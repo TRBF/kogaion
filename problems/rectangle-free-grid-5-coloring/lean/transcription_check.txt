@@ -1,0 +1,9 @@
+lean/RectangleFree.lean grid_11x36: sha256(lean)=975315678cd89db8 sha256(txt)=975315678cd89db8 match=True python_rect_free=True
+lean/RectangleFree.lean grid_11x37: sha256(lean)=1b8081f0b8fd2ab5 sha256(txt)=1b8081f0b8fd2ab5 match=True python_rect_free=True
+lean/RectangleFree.lean grid_11x38: sha256(lean)=10be1f7ebd7d8fa2 sha256(txt)=10be1f7ebd7d8fa2 match=True python_rect_free=True
+lean/RectangleFree.lean grid_12x36: sha256(lean)=3e0c70595c276b50 sha256(txt)=3e0c70595c276b50 match=True python_rect_free=True
+OpenProblems/RectangleFree.lean grid_11x36: sha256(lean)=975315678cd89db8 sha256(txt)=975315678cd89db8 match=True python_rect_free=True
+OpenProblems/RectangleFree.lean grid_11x37: sha256(lean)=1b8081f0b8fd2ab5 sha256(txt)=1b8081f0b8fd2ab5 match=True python_rect_free=True
+OpenProblems/RectangleFree.lean grid_11x38: sha256(lean)=10be1f7ebd7d8fa2 sha256(txt)=10be1f7ebd7d8fa2 match=True python_rect_free=True
+OpenProblems/RectangleFree.lean grid_12x36: sha256(lean)=3e0c70595c276b50 sha256(txt)=3e0c70595c276b50 match=True python_rect_free=True
+ALL OK

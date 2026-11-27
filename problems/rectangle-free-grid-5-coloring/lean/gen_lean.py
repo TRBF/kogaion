@@ -22,7 +22,7 @@ def thm(name):
     n, m = map(int, name.split("x"))
     return f"""
 theorem grid_{name}_rectangleFree : RectangleFree grid_{name} := by
-  decide +kernel
+  exact rectangleFree_of_check _ (by decide +kernel)
 
 theorem exists_rectangleFree_{name} : ∃ c : Fin {n} → Fin {m} → Fin 5, RectangleFree c :=
   ⟨grid_{name}, grid_{name}_rectangleFree⟩
@@ -34,4 +34,7 @@ if __name__ == "__main__":
     for g in GRIDS:
         out.append(grid_def(g, load(g)))
         out.append(thm(g))
-    sys.stdout.write("\n".join(out))
+    out.append("end RectangleFreeGrid5\n\n#print axioms RectangleFreeGrid5.rectangleFree_iff_ne")
+    for t in ["rectangleFree_of_check"] + [f"grid_{g}_rectangleFree" for g in GRIDS] + [f"exists_rectangleFree_{g}" for g in GRIDS]:
+        out.append(f"#print axioms RectangleFreeGrid5.{t}")
+    sys.stdout.write("\n".join(out) + "\n")
