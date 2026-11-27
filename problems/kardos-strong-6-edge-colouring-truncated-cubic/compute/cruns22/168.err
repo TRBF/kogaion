@@ -1,0 +1,6 @@
+SATCALLS 81
+TOTAL 27660 OK 27660 FAIL 0 HARD 0 maxnodes_bridgeless 50001 maxnodes_bridged 50001
+CLASS bridged=0 bip=0 clawfree=0 OK=27190 FAIL=0 HARD=0
+CLASS bridged=0 bip=1 clawfree=0 OK=23 FAIL=0 HARD=0
+CLASS bridged=1 bip=0 clawfree=0 OK=447 FAIL=0 HARD=0
+secs 177

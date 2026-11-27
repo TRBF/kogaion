@@ -1,0 +1,1827 @@
+Strong edge-colourings of truncations of cubic graphs
+Domenico Labbate
+Dipartimento di Ingegneria,
+Università degli Studi della Basilicata, Potenza, Italy
+
+Federico Romaniello
+
+arXiv:2610.41950v2 [math.CO] 12 Nov 2026
+
+Dipartimento per l’Innovazione Umanistica, Scientifica e Sociale,
+Università degli Studi della Basilicata, Potenza, Italy
+
+Abstract
+We study a problem posed by Kardoš asking whether the truncation of every connected simple bridgeless
+cubic graph has strong chromatic index six. The truncation T (G) is obtained by replacing each vertex of a
+graph G with a triangle and attaching its three incident edges to distinct vertices of that triangle. Han and Cui
+established an affirmative answer for prism bases. We prove that the strong chromatic index is six whenever G is
+a connected simple cubic graph that is bipartite or is both bridgeless and claw-free. Both proofs are constructive
+and use a common compatibility criterion for combining colourings of smaller pieces. The same equality holds
+for connected loopless cubic multigraphs in either class, with the sole exception of the 3-bond, whose truncation
+is the triangular prism and has strong chromatic index nine.
+Keywords: strong edge-colouring; graph truncation; cubic multigraphs; bipartite graphs; claw-free graphs;
+det-extremal graphs.
+Math. Subj. Class.: 05C15, 05C70, 05C76.
+
+1
+
+Introduction
+
+All graphs considered in this paper are finite and non-empty. Undirected graphs are loopless and are simple
+unless stated otherwise. Throughout the paper, base graphs are assumed to be connected unless explicitly stated
+otherwise. For standard graph-theoretic terminology we refer to Bondy and Murty [2]. In multigraphs we
+distinguish parallel edges and their incidences; two parallel edges form a cycle of length two. We write ∂G (v) for
+the set of edges incident with v and δG (S) for the edge cut determined by S ⊆ V (G). The term k-connected refers
+to vertex connectivity.
+Two distinct edges are in strong conflict if they are adjacent or are both adjacent to a common edge. A strong
+edge-colouring of G assigns distinct colours to edges in strong conflict. For simple graphs, this is equivalent to
+requiring each colour class to be an induced matching. The minimum number of colours in such a colouring is
+the strong chromatic index of G, denoted by χs′ (G).
+Strong edge-colourings were introduced by Fouquet and Jolivet in 1983 [6]. A central problem is to bound
+the strong chromatic index in terms of the maximum degree. In 1985, Erdős and Nešetřil conjectured that every
+graph of maximum degree ∆ has strong chromatic index at most 5∆2 /4; see [5]. For subcubic graphs, Andersen
+[1] and, independently, Horák, He Qing and Trotter [10] established the sharp upper bound of ten colours.
+Smaller bounds become possible when additional structure is imposed. The claw-free case is particularly
+relevant here. A claw is a graph isomorphic to K1,3 , and a diamond is a graph isomorphic to K4 with one edge
+deleted. The two nonadjacent vertices of a diamond are its tips. A graph is claw-free or diamond-free if it has no
+induced claw or induced diamond, respectively. For a multigraph, claw-freeness refers to its underlying simple
+graph.
+In 2022, Lv, Li and Zhang [14] proved that every connected claw-free subcubic graph other than the triangular
+prism admits a strong edge-colouring with at most eight colours. Lin and Lin [13] subsequently improved this
+bound to seven and constructed an infinite family attaining it. These results motivate the study of more restricted
+classes in which six colours might suffice.
+One such class is provided by truncations. Let G be a loopless cubic multigraph. Its truncation T (G) has a
+vertex (v, e) for each incidence of a vertex v with an edge e. The three vertices associated with v induce a triangle
+E-mail addresses: domenico.labbate@unibas.it (Domenico Labbate), federico.romaniello@unibas.it (Federico Romaniello).
+
+1
+
+∆v , called a canonical triangle. For every edge e = uv of G, the graph T (G) has the edge (u, e)(v, e). Edges
+within canonical triangles are called internal, and the edges corresponding to E(G) are called external. The
+vertex (v, e) is the port of e at v. In particular, parallel edges of G have distinct ports, and T (G) is a simple cubic
+graph that is both claw-free and diamond-free.
+Han and Cui [9] proved that truncations of the prisms Cn □K2 , for every n ≥ 3, admit strong edge-colourings
+with six colours. At the 33rd Workshop on Cycles and Colourings in 2025, Kardoš [11, Problem 4.1] asked
+whether six colours suffice for every diamond-free claw-free cubic graph, also formulating the question for
+truncations of cubic graphs. Kardoš subsequently clarified in a private communication [12] that the intended
+formulation includes the hypothesis of bridgelessness. For simple bases, this leads to the following question:
+Does every connected simple bridgeless cubic graph G satisfy χs′ (T (G)) = 6?
+Even when the graph to be coloured is simple, its base need not be: contracting two disjoint triangles joined
+by more than one edge produces parallel edges. There is then one unavoidable exception. Let M0 denote the
+3-bond, the multigraph consisting of two vertices joined by three parallel edges. Its truncation is the triangular
+prism. All nine edges of the prism are pairwise in strong conflict, so χs′ (T (M0 )) = 9.
+Tanwar [17] constructed an 18-vertex diamond-free claw-free cubic graph with strong chromatic index
+seven.1 His graph has a bridge, and its triangle contraction has parallel edges. It therefore does not refute the
+bridgeless version of the problem, nor the version restricted to simple cubic bases.
+We prove the following two cases of the question, allowing parallel edges in the base.
+Theorem 1.1. Let G be a connected loopless cubic bipartite multigraph other than M0 . Then χs′ (T (G)) = 6.
+Theorem 1.2. Let G be a connected loopless bridgeless cubic claw-free multigraph other than M0 . Then
+χs′ (T (G)) = 6.
+Six is a local lower bound: the three edges of a canonical triangle and the three external edges incident with it
+must all receive different colours. To attain it, we record at each port the colour of its external edge and the two
+colours exposed at that port. Section 2 determines when two such records are compatible. It also explains why a
+single pair of parallel edges is the difficult case in a replacement: it forces different colours at its two outside
+ports, whereas one ordinary edge has the same colour at both ends.
+Section 3 proves the bipartite theorem. When perfect matchings of both signs occur, a binary assignment on
+one partition set gives a colouring directly, even with parallel edges. When all signs agree, the same local rule
+allows a piece to replace a single vertex. For simple bases, Heawood vertex-sums and 2-edge cuts then complete
+the proof. This simple-base theorem is also needed for the general case: it forces a smallest counterexample to
+have parallel edges. Suppressing their blocks gives a simple core in which certain edges are marked. The signs of
+the perfect matchings restrict those marks, leaving two local replacements to check.
+Section 4 gives a single proof for claw-free bases. Its decomposition puts each vertex in a triangle, a
+diamond or a parallel-edge block, apart from the exceptional base K4 which is treated directly. Where triangle
+blocks remain, the graph obtained by suppressing the intervening chains is a truncation T (Q). Colouring its
+triangle pieces and restoring the chains gives the desired colouring of T (G). The same construction yields the
+double-truncation corollary, which does not require Q to be bridgeless.
+
+2
+
+Local colourings and replacements
+
+The proofs of Theorems 1.1 and 1.2 both build a colouring by joining smaller pieces. We first identify the
+boundary data needed for gluing and then determine how two parallel edges constrain the colours at their outside
+ports.
+
+2.1
+
+Local states and gluing
+
+Let G be a loopless cubic multigraph. The three edges of any canonical triangle ∆v and the three external edges
+incident with its ports are pairwise in strong conflict. Consequently,
+χs′ (T (G)) ≥ 6.
+
+(2.1)
+
+To attain this bound, the six edges around each canonical triangle must use all six colours. The problem is
+therefore to choose these local assignments so that they remain compatible across external edges.
+1 Tanwar uses diamond-free to exclude diamonds as arbitrary subgraphs. For connected simple cubic graphs, this convention differs from
+ours only for K4 and does not affect his example.
+
+2
+
+Fix a set Ω of six colours. The labels of these colours may vary between constructions. A local state at v
+assigns distinct colours to the three internal edges of ∆v and its three incident external edges. Write cv (e) for the
+external colour at the port of e ∈ ∂G (v). Let Iv be the set of internal colours, the complement in Ω of the three
+external colours. For e ∈ ∂G (v), let hv (e) be the colour of the internal edge opposite the port (v, e). Thus cv and
+hv map ∂G (v) bijectively onto the external and internal colour sets, respectively. The two colours on internal
+edges incident with (v, e) form its exposed pair
+Pv (e) = Iv \ {hv (e)}.
+The pair (cv (e), Pv (e)) is the signature at this port. These two pieces of information determine whether the port
+can be joined to a second port. With the ports ordered as (e0 , e1 , e2 ), we write the state as (c0 , c1 , c2 ; h0 , h1 , h2 ),
+where ci = cv (ei ) and hi = hv (ei ). Thus the entries before the semicolon are the external colours, and those after
+it are the colours opposite the corresponding ports. In a simple base, a port order may be specified by listing the
+neighbours. With parallel edges, we use edge labels whenever needed to distinguish the incidences.
+Later we will replace a vertex or an edge by a larger coloured piece. To describe the boundary of such a
+piece, we use cubic poles: loopless multigraphs with dangling half-edges in which every retained vertex has three
+incidences, counting half-edges. A dangling incidence is called a port of the pole.
+The augmented truncation of a pole replaces each retained vertex by its incidence triangle, keeps the ordinary
+external edges, and replaces each dangling half-edge by a pendant edge to a distinct new degree-1 vertex. These
+auxiliary degree-1 vertices are not truncated. A strong colouring of a pole means a strong colouring of this
+augmented truncation. The signature at a port of the pole is measured at the corresponding retained endpoint in
+the augmented truncation.
+Joining two dangling half-edges at the base level replaces them by one ordinary edge. In the augmented
+truncations, this deletes the two auxiliary endpoints and replaces their pendant edges by one external edge joining
+the retained ports. The operation may join ports of the same pole or of different poles, provided that the resulting
+base is loopless and cubic. The following criterion expresses compatibility entirely in terms of these signatures.
+Lemma 2.1. Let G be a loopless cubic multigraph, let Ω be a set of six colours, and let (cv , hv ) be a local state
+at each vertex v ∈ V (G). These states define a strong edge-colouring of T (G) with colour set Ω if and only if, for
+every edge e = uv ∈ E(G),
+cu (e) = cv (e),
+Pu (e) ∩ Pv (e) = ∅.
+(2.2)
+Equivalently, let c : E(G) → Ω be a proper edge-colouring and, for each v ∈ V (G), let hv : ∂G (v) → Iv be a
+bijection, where Iv = Ω \ {c( f ) : f ∈ ∂G (v)}. The assignments c and (hv )v∈V (G) define a strong edge-colouring
+of T (G) if and only if
+Iu ∩ Iv ⊆ {hu (e), hv (e)}
+(e = uv).
+(2.3)
+For the augmented truncation of a cubic pole, the same criterion applies to its ordinary edges. A dangling edge
+imposes only the local 6-colour condition at its retained endpoint.
+Proof. Suppose first that the local states define a strong edge-colouring. For each base edge e = uv, the
+corresponding external edge has the same colour at both ends, so cu (e) = cv (e). It joins the ports (u, e) and (v, e),
+so every internal edge incident with the first is in strong conflict with every internal edge incident with the second.
+Thus Pu (e) ∩ Pv (e) = ∅, proving necessity.
+Conversely, suppose that (2.2) holds for every base edge. Equality of the external colours makes the colouring
+well-defined. Two external edges in strong conflict have ports in the same canonical triangle, and an external edge
+conflicts with internal edges only in its two endpoint triangles. These conflicts, as well as those between internal
+edges in the same triangle, are covered by the local 6-colour states. Two internal edges in distinct canonical
+triangles can be in strong conflict only if an external edge joins an endpoint of one to an endpoint of the other.
+Their colours then belong to the two exposed pairs at that interface, which are disjoint by (2.2). Thus every pair
+of edges in strong conflict receives distinct colours, proving sufficiency.
+The equivalent formulation (2.3) follows from
+Pu (e) ∩ Pv (e) = (Iu ∩ Iv ) \ {hu (e), hv (e)}.
+For a pole, the auxiliary pendant endpoints introduce no internal edges, so the same description applies; each
+dangling edge is covered by the local state at its retained endpoint.
+In particular, one coloured piece may replace another whenever the signatures agree at corresponding
+boundary ports of the two pieces. This preserves compatibility with the rest of the graph.
+Figure 1 records the boundary data at an external edge.
+3
+
+∆v
+
+∆u
+β1
+
+α1
+c
+
+hu (e)
+α2
+
+(c,U)
+
+hv (e)
+(c,V )
+
+U = {α1 , α2 }
+
+β2
+
+V = {β1 , β2 }
+
+Figure 1. The boundary data at an external edge corresponding to e = uv. The exposed pairs are U = {α1 , α2 } and
+V = {β1 , β2 }. Their disjointness is the compatibility condition. The opposite internal colours are hu (e) and hv (e).
+
+The interface criterion gives a gluing rule for two coloured truncations. In the bipartite proof we use it to
+rejoin the two sides of a 2-edge cut; in the claw-free proof we use it to insert a chain of blocks while preserving
+the colouring on the rest of the graph.
+Lemma 2.2. Let P and R be disjoint loopless cubic multigraphs, and suppose that both T (P) and T (R) admit
+strong 6-edge-colourings. Choose edges e = uv ∈ E(P) and f = xy ∈ E(R), and let G be obtained from P ⊔ R
+by deleting e, f and adding uy, xv. Then T (G) admits a strong 6-edge-colouring. Given colourings of T (P) and
+T (R), the construction may keep the local states on P fixed and apply a single permutation of the six colours to
+those on R.
+Proof. Let c be the external colour at e, and let U,V be its exposed pairs at u, v. These are disjoint 2-element sets
+avoiding c. Hence {c},U,V and the remaining singleton partition the six colours. Denote the corresponding data
+at f by d, X,Y , where X is exposed at x and Y at y.
+Permute the colours of T (R) so that d maps to c, X to U, Y to V , and the remaining colour to the remaining
+colour. Assign c to both new external edges. On uy the exposed pairs are U,V , and on xv they are again U,V .
+The two new interfaces are therefore compatible. All local states agree with those in T (P) and the relabelled
+T (R), so Lemma 2.1 applies.
+
+2.2
+
+Parallel-edge blocks
+
+The parallel-edge block B is the 2-pole consisting of two vertices joined by two parallel edges, with one dangling
+half-edge at each vertex. The following rule determines which signatures can occur together at the two outside
+ports.
+Proposition 2.3. The boundary signatures realised by B are exactly
+(c,W ), (d,W ),
+
+c ̸= d,
+
+|W | = 2,
+
+W ∩ {c, d} = ∅.
+
+(2.4)
+
+Proof. Write W = {r, s} and Ω = {c, d, a, b, r, s}. In the port order outside, first parallel edge, second parallel
+edge, the states
+(c, a, b; d, r, s),
+(d, a, b; c, s, r)
+give the required signatures and compatible parallel interfaces. Conversely, let a, b be the parallel-edge colours.
+Equal outside colours would give identical three-element internal palettes, whose exposed two-element pairs
+cannot be disjoint. Thus the outside colours c, d are distinct, and a, b, c, d are four distinct colours. The internal
+palettes are {d, r, s} and {c, r, s}. At each parallel interface, its two opposite colours must cover both r, s. Since
+opposite colours at different ports of a vertex are distinct, each vertex uses r, s opposite its parallel ports. Its
+boundary exposed pair is consequently {r, s}, as required.
+Joining copies of B in a cycle gives the boundary prescriptions that we shall also use for bipartite 2-poles.
+The closure of a single copy is M0 , so we start with two copies.
+Proposition 2.4. If G is a cyclic arrangement of k ≥ 2 copies of B, then χs′ (T (G)) = 6.
+Proof. Number the blocks B1 , . . . , Bk in cyclic order and let ei join Bi to Bi+1 , with indices modulo k. Take
+U = {1, 2}, V = {3, 4} and Z = {5, 6} as exposed pairs. For even k, alternate U,V around the cycle and colour
+the joins alternately 5, 6.
+4
+
+For odd k, alternate U,V on B1 , . . . , Bk−1 and assign Z to Bk . Colour e1 , . . . , ek−2 alternately 5, 6, starting with
+5, and give ek−1 , ek colours 1, 3, respectively. Thus the two joins at each block have different colours outside its
+exposed pair, as required by Proposition 2.3. Consecutive blocks expose disjoint pairs, so all joins are compatible.
+The lower bound (2.1) gives equality.
+
+3
+
+Bipartite cubic multigraphs
+
+Let G be a connected loopless cubic bipartite multigraph with partition sets A and B. The proof of Theorem 1.1
+starts with the signs of the perfect matchings of G. If both signs occur, a binary assignment on A gives a colouring
+of T (G) directly. If all signs agree, deleting one vertex gives a piece that can replace a vertex in another coloured
+truncation. We use this replacement first to settle the simple case. A minimum counterexample would then have
+parallel edges; the final part of the proof shows how to reduce it to a smaller base and restore the colouring.
+
+3.1
+
+Matching signs and the colouring formula
+
+Since G is cubic and bipartite, |A| = |B| and Hall’s theorem [8] guarantees a perfect matching. Fix such a
+matching. Its complement is a union of even cycles, possibly of length two. Colouring the matching edges with
+one colour and alternating two further colours on these cycles gives a proper edge-colouring
+τ : E(G) −→ {0, 1, 2}.
+We call the values of τ types. Even when two edges have the same endpoints, their types distinguish their ports.
+The type will form the first coordinate of each colour. The second coordinate will be a bit assigned to vertices in
+A.
+Fix orders on A and B. A perfect matching M determines a bijection A → B, whose sign is denoted by sgn(M).
+Changing the orders multiplies all matching signs by the same constant. Replacing a matching edge by a parallel
+edge preserves the bijection and its sign.
+Definition 3.1. Let G be a bipartite multigraph with a perfect matching, and fix linear orders on its two partition
+sets. We call G det-extremal if all its perfect matchings have the same sign.
+This property is independent of the orders. Let BG be the biadjacency matrix, whose entries count edge
+multiplicities. The permanent counts all perfect matchings, while the determinant counts the same matchings
+with their signs. Thus G is det-extremal if and only if | det BG | = per BG ; see [7] for simple graphs.
+Lemma 3.2. Let G be a bipartite multigraph with a perfect matching M, and let C be an M-alternating cycle of
+length 2ℓ. Then
+sgn(M △ E(C)) = (−1)ℓ−1 sgn(M).
+Here △ denotes symmetric difference. Moreover, G is not det-extremal if and only if some perfect matching of G
+admits an alternating cycle whose length is divisible by four.
+Proof. Switching along C induces an ℓ-cycle on the matched images of A ∩ V (C), so the matching sign is
+multiplied by (−1)ℓ−1 . For ℓ = 1 the switch exchanges parallel edges and leaves the sign unchanged. A cycle
+of length divisible by four reverses the sign. Conversely, the symmetric difference of two perfect matchings of
+opposite signs is a union of alternating cycles whose sign changes have negative product. One of these cycles
+therefore has length divisible by four.
+To construct the bits, we contract a perfect matching and retain the direction from A to B on the remaining
+edges. Alternating cycles become directed cycles of half the length, so a cycle witnessing non-det-extremality
+becomes even. We can alternate the bits around this cycle and then extend the assignment to the remaining
+vertices.
+Lemma 3.3. Let G be a connected loopless cubic bipartite multigraph with partition sets A and B, and let
+M = {ai bi : i ∈ I} be a perfect matching, where ai ∈ A and bi ∈ B. Let DM be the digraph with vertex set I and an
+arc i → j for every edge ai b j ∈ E(G) \ M. Then DM is strongly connected. Contracting the edges of M induces a
+correspondence between M-alternating cycles of length 2ℓ in G and directed cycles of length ℓ in DM .
+
+5
+
+Proof. Every vertex of DM has indegree and outdegree two, and its underlying graph is connected. A source
+strongly connected component has no outgoing arcs by degree balance, so it must contain every vertex.
+A directed cycle i0 i1 · · · iℓ−1 i0 expands to the alternating cycle with edges ait bit+1 and bit ait , with indices
+modulo ℓ. Conversely, contracting the matching edges of an alternating cycle gives a directed cycle, oriented by
+its nonmatching edges from A to B. Parallel arcs are kept distinct. A loop represents an alternating 2-cycle; a pair
+of opposite arcs between distinct vertices represents an alternating 4-cycle.
+The condition needed by the colouring formula is that every vertex in B sees both bits. For simple graphs
+the equivalence below is the bipartite formulation of [4, Theorem 3.5]. Indeed, take A as the vertex set of a
+hypergraph and the neighbourhoods NG (b), indexed by b ∈ B, as its hyperedges. Its incidence graph is G, and
+a 2-colouring of this hypergraph is exactly the required bit assignment. The following constructive proof also
+allows parallel edges.
+Lemma 3.4. Let G be a connected loopless cubic bipartite multigraph with partition sets A and B. Then G is not
+det-extremal if and only if there exists a map s : A → {0, 1} such that
+s(NG (b)) = {0, 1}
+
+for every b ∈ B.
+
+Proof. Suppose that G is not det-extremal. By Lemma 3.2, choose a perfect matching M and an M-alternating
+cycle whose length is divisible by four. We construct s from these data. By Lemma 3.3, the corresponding cycle
+in DM has even length. Assign alternating bits s(ai ) to its vertices i. Whenever an arc i → j has an assigned tail
+and an unassigned head, extend the assignment by setting s(a j ) = 1 − s(ai ). Strong connectivity guarantees that
+this procedure reaches all vertices. Each vertex j has a predecessor i on the initial cycle or in this extension with
+s(ai ) ̸= s(a j ). Since both ai and a j are neighbours of b j , every neighbourhood in B contains both bits.
+Conversely, fix a perfect matching M. For each j, choose an incoming arc i → j such that s(ai ) ̸= s(a j ); such
+an arc exists because a j ∈ NG (b j ) and this neighbourhood contains both bits. The chosen arcs form a spanning
+digraph of indegree one, which contains a directed cycle. The bits alternate on that cycle, so its length is even.
+Lemmas 3.3 and 3.2 imply that G is not det-extremal.
+Use the colour set
+Ω = {(i,t) : i ∈ {0, 1, 2}, t ∈ {0, 1}}
+and index the ports at each vertex by their types. Thus cv (i) is the external colour at the type-i port, hv (i) is the
+colour of the opposite internal edge, and Pv (i) = {hv ( j) : j ̸= i}. At each vertex, complement the bit in each
+external colour to obtain the internal palette. To ensure compatibility, place these colours opposite ports of the
+same type at vertices in A. At a vertex in B, start with this placement and swap the colours opposite the two
+ports whose external colours carry the majority bit. This places each colour shared by adjacent internal palettes
+opposite their connecting edge at one or both endpoints.
+Lemma 3.5. Let G be a connected loopless cubic bipartite multigraph with partition sets A and B, let τ : E(G) →
+{0, 1, 2} be a proper edge-colouring, and let s : A → {0, 1} satisfy s(NG (b)) = {0, 1} for every b ∈ B. For an
+edge e of type i with endpoint a ∈ A, set
+c(e) = (i, s(a)).
+(3.1)
+At a ∈ A, put
+ha (i) = (i, 1 − s(a)).
+
+(3.2)
+
+At b ∈ B let ai be the other endpoint of its type-i edge and set ti = s(ai ). The vertices ai need not be distinct. The
+triple (t0 ,t1 ,t2 ) has a unique minority coordinate, namely the position of the bit that occurs once. Let πb fix this
+coordinate and interchange the other two. Put
+hb (i) = (πb (i), 1 − tπb (i) ).
+
+(3.3)
+
+Then these assignments define a strong 6-edge-colouring of T (G).
+Proof. At each a ∈ A, the external and internal palettes are {(i, s(a)) : i = 0, 1, 2} and {(i, 1 − s(a)) : i = 0, 1, 2}.
+At each b ∈ B, the internal palette is obtained by complementing the bit in each external colour. Hence every local
+state uses the six colours exactly once. It remains to check compatibility between adjacent triangles. By (2.3),
+every colour common to their internal palettes must lie opposite the connecting edge at one or both endpoints.
+For an edge ai b of type i, the intersection of its internal palettes is
+Iai ∩ Ib = {( j, 1 − ti ) : t j = ti }.
+6
+
+If i is the minority coordinate, this intersection is {(i, 1 − ti )}, and its colour is opposite the edge at both ends.
+Otherwise, let j be the other majority coordinate. The intersection is {(i, 1 − ti ), ( j, 1 − ti )}. Its first colour is
+opposite the edge at ai , and its second is opposite the edge at b, since πb (i) = j. Thus (2.3) holds on every edge,
+and Lemma 2.1 completes the proof.
+Example 3.6. If the neighbour bits at b are (t0 ,t1 ,t2 ) = (0, 0, 1), then
+port i
+cb (i)
+hb (i)
+
+0
+1
+2
+(0, 0) (1, 0) (2, 1)
+(1, 1) (0, 1) (2, 0)
+
+Here πb interchanges 0, 1 and fixes 2. Thus one first complements the bits of the three external colours and then
+exchanges the first two resulting colours; the minority position stays fixed.
+The matching used to construct s and the proper edge-colouring τ may be chosen independently. Combining
+the preceding lemmas gives the first part of the bipartite result.
+Corollary 3.7. Let G be a connected loopless cubic bipartite multigraph that is not det-extremal. Then
+χs′ (T (G)) = 6.
+Proof. Lemma 3.4 supplies the bits and Lemma 3.5 gives a strong 6-edge-colouring. The reverse inequality
+is (2.1).
+
+3.2
+
+Rooted replacements in the det-extremal case
+
+For a det-extremal graph, Lemma 3.4 rules out a binary assignment that makes every neighbourhood in B mixed.
+Removing one vertex from B changes the task: we require mixed neighbourhoods only at the remaining vertices
+of B, and the three new boundary signatures must reproduce a prescribed local state. The following construction
+achieves both requirements.
+For a loopless cubic multigraph H and v ∈ V (H), write H − v for the 3-pole obtained by deleting v and
+retaining its three incident half-edges. Its port signatures refer to the retained endpoints, as in Section 2.
+Definition 3.8. Let P be a cubic 3-pole. We call P an exact vertex simulator if, for every ordering of its
+three ports and every choice of six distinct colours c0 , c1 , c2 , h0 , h1 , h2 , its augmented truncation admits a strong
+edge-colouring with these six colours whose port signatures, in the prescribed order, are
+(c0 , {h1 , h2 }),
+
+(c1 , {h0 , h2 }),
+
+(c2 , {h0 , h1 }).
+
+(3.4)
+
+These are the signatures of a canonical triangle with state (c0 , c1 , c2 ; h0 , h1 , h2 ). Thus a simulator can be
+substituted for that triangle without changing any of the data seen by the rest of the coloured graph. Requiring
+every port order allows any prescribed attachment, rather than only one fixed correspondence.
+Theorem 3.9. Let H be a connected loopless cubic bipartite det-extremal multigraph, and let v ∈ V (H). Then
+the 3-pole H − v is an exact vertex simulator.
+Proof. We use a rooted tree to assign the bits. Its predecessor relations will give mixed neighbourhoods away
+from the deleted vertex, and the absence of even directed cycles will determine the boundary bits. Choose the
+bipartition so that v ∈ B, and a perfect matching M = {ai bi : i ∈ I} with v = br . By Lemmas 3.3 and 3.2, DM is
+strongly connected and every directed cycle in DM is odd. Choose an outgoing spanning arborescence T rooted
+at r: a spanning directed tree with a unique directed path from r to each vertex. Loops do not enter the tree. Set
+s(ai ) = 0 if the path from r to i in T has even length, and s(ai ) = 1 otherwise. For every j ̸= r, its predecessor i
+in T satisfies s(ai ) ̸= s(a j ), and ai , a j are both neighbours of b j . Hence s(NH (b)) = {0, 1} for all b ∈ B \ {v}.
+For each incoming arc i → r, the tree path from r to i followed by that arc is a directed cycle, including the
+loop itself when i = r. Its odd length forces i to have even tree depth. Since s(ar ) = 0, it follows that
+s(a) = 0
+
+for all a ∈ NH (v).
+
+(3.5)
+
+Thus only the deleted vertex has a monochromatic neighbourhood in B. After deletion each retained vertex
+of B satisfies the mixed-bit condition, and the three incidences at v retain distinct types even when they have
+the same neighbour. Choose a proper 3-edge-colouring τ of H and apply (3.1)–(3.3) to H − v. The proof of
+Lemma 3.5 verifies every ordinary interface. By (3.5), the signatures of the dangling ports, indexed by their
+types, are
+
+(i, 0), {( j, 1) : j ̸= i} ,
+i = 0, 1, 2.
+7
+
+Name the three types at v according to the prescribed port order. Relabelling (i, 0) as ci and (i, 1) as hi gives
+(3.4).
+Lemma 3.10. Let K be a loopless cubic multigraph, let ϕ be a strong 6-edge-colouring of T (K), and let x ∈ V (K).
+Let P be an exact vertex simulator, and let K ′ be obtained by replacing x with P according to any bijection
+between the three incidences at x and the three ports of P. Then T (K ′ ) admits a strong 6-edge-colouring that
+agrees with ϕ outside the replacement.
+Proof. Write the local state at x, in attachment order, as (c0 , c1 , c2 ; h0 , h1 , h2 ). Realise (3.4) in the simulator. The
+new signatures equal the old ones at x, so every outside interface remains valid. The internal interfaces of the
+pole are valid by definition. Lemma 2.1 gives the required colouring.
+The rooted construction also gives a family of 2-poles whose ends can be joined cyclically. For an edge e of a
+cubic multigraph H, write H − e for the 2-pole retaining a dangling half-edge at each endpoint of the deleted
+edge. When H is connected, bipartite and det-extremal, this pole realises every boundary prescription of the
+double-edge block.
+Corollary 3.11. Let k ≥ 2. For each i ∈ {1, . . . , k}, let Hi be a connected loopless cubic bipartite det-extremal
+multigraph and let ei ∈ E(Hi ). If G is obtained by joining disjoint copies of the 2-poles Hi − ei cyclically, then
+χs′ (T (G)) = 6.
+Proof. For any connected loopless cubic bipartite det-extremal multigraph H and any edge e incident with z,
+the 2-pole H − e realises every boundary prescription in (2.4). Indeed, start with a colouring of a double-edge
+block with the prescribed signatures and replace one of its vertices by the exact vertex simulator H − z from
+Theorem 3.9. Assign the port corresponding to e to the outside port of the replaced vertex. The unreplaced
+vertex of the block takes the role of z: its two non-boundary edges restore the other two incidences of z. The
+resulting pole is therefore H − e, with a dangling half-edge at each endpoint of e. The replacement preserves the
+prescribed boundary signatures by the interface criterion.
+Apply this observation to every Hi − ei , using the boundary prescriptions for a cycle of k double-edge blocks
+in the proof of Proposition 2.4. All joins are compatible, so the interface criterion supplies the colouring. The
+lower bound follows from (2.1).
+
+3.3
+
+The simple case
+
+It remains to consider det-extremal bases. We first settle the case in which G is simple. For a 3-connected base
+the rooted replacement works along a decomposition into Heawood graphs. For a base of connectivity two, a
+suitable 2-edge cut lets us join a colouring built in this way to one given by the binary formula.
+A vertex-sum of disjoint simple cubic graphs X,Y at vertices x, y is obtained by deleting x, y and joining their
+neighbour sets by a bijection. If X,Y are bipartite, choose their bipartitions so that the new edges join opposite
+parts. We use the following characterisation of McCuaig [15]; see also [7] and [4, Theorem 1.1].
+Theorem 3.12. Let G be a simple 3-connected cubic bipartite graph. Then G is det-extremal if and only if it can
+be obtained from copies of the Heawood graph by repeated vertex-sums.
+McCuaig’s characterisation explains why we start from the Heawood graph. Once its truncation is coloured,
+Theorem 3.9 supplies the rooted pieces for subsequent vertex-sums, without requiring colourings of their entire
+truncations. We first give the initial Heawood colouring.
+Let H be the Heawood graph with vertices Ai , Bi , indexed by Z7 , and edges
+Ai Bi ,
+
+Ai Bi+1 ,
+
+Ai Bi+3 .
+
+Give these edges types 0, 1, 2, respectively. At Ai the port order is (Bi , Bi+1 , Bi+3 ); at Bi it is (Ai , Ai−1 , Ai−3 ). This
+specifies a proper edge-colouring by types.
+Lemma 3.13. Let H be the Heawood graph. Then T (H) admits a strong 6-edge-colouring.
+Proof. Assign the states in Table 1, using colours 0, 1, . . . , 5 and the port orders above. The corresponding
+colouring is shown in Figure 2.
+Every state contains the six distinct colours, and the external entries agree at the ends of every edge. To verify
+(2.3), put d0 = 0, d1 = 1, d2 = 3 and define
+Ji,k = IAi ∩ IBi+d ,
+k
+
+Ki,k = {hAi (k), hBi+d (k)}.
+k
+
+8
+
+i
+
+State at Ai
+
+State at Bi
+
+0
+1
+2
+3
+4
+5
+6
+
+(0, 2, 4; 1, 3, 5)
+(1, 2, 4; 0, 3, 5)
+(0, 3, 4; 5, 2, 1)
+(1, 3, 5; 2, 0, 4)
+(1, 2, 5; 0, 3, 4)
+(0, 2, 5; 1, 4, 3)
+(1, 3, 4; 0, 2, 5)
+
+(0, 3, 5; 1, 2, 4)
+(1, 2, 5; 3, 0, 4)
+(0, 2, 4; 1, 5, 3)
+(1, 3, 4; 0, 5, 2)
+(1, 3, 4; 5, 2, 0)
+(0, 2, 4; 3, 1, 5)
+(1, 2, 5; 4, 3, 0)
+
+Table 1. A complete 6-colour state assignment for the Heawood graph.
+
+i
+
+type 0
+
+type 1
+
+type 2
+
+0
+1
+2
+3
+4
+5
+6
+
+{1}; {1}
+{0, 3}; {0, 3}
+{1, 5}; {1, 5}
+{0, 2}; {0, 2}
+{0}; {0, 5}
+{1, 3}; {1, 3}
+{0}; {0, 4}
+
+{3}; {0, 3}
+{3, 5}; {3, 5}
+{2, 5}; {2, 5}
+{0, 2}; {0, 2}
+{3}; {1, 3}
+{3, 4}; {3, 4}
+{2}; {2}
+
+{5}; {2, 5}
+{0, 5}; {0, 5}
+{1, 5}; {1, 5}
+{0, 4}; {0, 4}
+{4}; {4}
+{3, 4}; {3, 4}
+{5}; {3, 5}
+
+Table 2. Verification of every interface in the Heawood seed.
+
+5
+
+0
+4
+3
+5
+
+3
+
+B0 2
+
+A0
+
+2
+4
+3 B1
+0
+
+1
+
+1
+
+1
+3 A 5
+
+4
+
+A6 0
+
+1
+
+0
+
+2
+
+1
+
+2
+
+4
+4
+
+0 B6
+
+3
+
+1
+
+B2 3
+
+5
+
+4
+
+0
+
+2
+1
+3 A5
+
+5
+
+2
+4
+5
+
+4
+
+0
+
+1
+B5
+
+5
+
+5
+
+3
+2
+
+3
+
+0
+
+5
+
+0
+A4 3
+
+2
+
+4
+1
+
+B4
+
+0
+
+5
+0
+2 A3
+4
+
+5
+
+A2 1
+
+B3
+
+2
+
+1
+
+3
+
+Figure 2. A strong 6-edge-colouring of T (H) in the classical circular layout of the Heawood graph. Clockwise from the
+top, the canonical triangles follow the Hamiltonian cycle A0 , B1 , A1 , B2 , . . . , A6 , B0 ; the seven chords correspond to the edges
+Ai Bi+3 . Red numerals are the edge colours 0, . . . , 5 from Table 1.
+
+9
+
+Table 2 lists Ji,k ; Ki,k for all 21 edges. Each first set is contained in the second, as required.
+The result follows from Lemma 2.1.
+To follow the vertex-sum expression supplied by Theorem 3.12 recursively, we need the intermediate graphs
+to be det-extremal so that Theorem 3.9 applies. McCuaig’s characterisation gives this once their 3-connectivity is
+established, as in the next lemma.
+Lemma 3.14. Let X and Y be disjoint simple 3-connected cubic bipartite graphs, and let x ∈ V (X) and y ∈ V (Y ).
+Every vertex-sum of X and Y at x and y is a simple 3-connected cubic bipartite graph.
+Proof. Simplicity, cubicity and bipartiteness are immediate. Let S contain at most two vertices of the vertex-sum.
+If S meets each side in at most one vertex, both sides remain connected by the 3-connectivity of X,Y , and at least
+one joining edge survives. Otherwise, by symmetry, S ⊆ V (X) \ {x}. The side Y − y remains connected. Every
+component of X − (S ∪ {x}) contains a surviving neighbour of x, since otherwise it would be separated from x
+in X − S. Each such component therefore has a joining edge to Y − y. Thus deletion of S leaves a connected
+graph.
+We can now combine the Heawood seed with the replacement construction. At each vertex-sum, a colouring
+on one side supplies the boundary state to be realised by the simulator on the other side.
+Lemma 3.15. Let G be a simple 3-connected cubic bipartite det-extremal graph. Then T (G) admits a strong
+6-edge-colouring, which can be constructed from a vertex-sum expression for G in terms of Heawood graphs.
+Proof. By Theorem 3.12, G has an expression as repeated vertex-sums of Heawood graphs. Every intermediate
+graph is simple and 3-connected by Lemma 3.14, and det-extremal by Theorem 3.12. We induct on this expression.
+Lemma 3.13 colours each initial copy. If an intermediate graph is a vertex-sum of X,Y at x, y, colour T (X)
+by induction and replace x by Y − y. We need only the colouring on the X side: the pole Y − y is assigned
+the signatures of the removed triangle at x. Theorem 3.9 and Lemma 3.10 extend the colouring across this
+replacement.
+This settles the 3-connected case. We turn to simple det-extremal bases of vertex connectivity two. We shall
+find a 2-edge cut for which one closure is simple, 3-connected and det-extremal, while the other is simple and
+non-det-extremal. The Heawood construction and the binary colouring formula will then colour the truncations
+of the two closures separately.
+For a 2-edge cut δ (S), its shores are S and V (G) \ S. When the two boundary endpoints on a shore are distinct,
+adding an edge between them to the subgraph induced by that shore gives its closure; the added edge is its
+marker. These markers are the two edges to which we apply Lemma 2.2: deleting them and restoring the original
+cut edges joins the two colourings to give a colouring of T (G). The next lemma shows that both closures are
+connected cubic bipartite multigraphs. A closure may initially have parallel edges; simplicity will be established
+when the appropriate cut is chosen.
+Lemma 3.16. Let G be a connected loopless cubic bipartite multigraph with partition sets A and B. Then the
+following statements hold.
+(i) G is bridgeless and has no cut vertex.
+(ii) For every 2-edge cut, each shore induces a connected subgraph and contains equally many vertices of A
+and B. Its two boundary endpoints are distinct and belong to opposite partition sets, so its closure is a
+connected loopless cubic bipartite multigraph.
+(iii) If G is simple, then G has vertex connectivity two if and only if it has a 2-edge cut. In either closure of such
+a cut, every pair of parallel edges contains the marker.
+Proof. Write dA (S) and dB (S) for the numbers of edges leaving S at vertices of A and B, respectively. Counting
+degrees gives
+
+3 |A ∩ S| − |B ∩ S| = dA (S) − dB (S).
+(3.6)
+A bridge would make the right-hand side ±1. A cut vertex would have at least two edges to each of at least two
+components, since no incident edge is a bridge. This proves (i).
+If |δ (S)| = 2, the identity forces dA (S) = dB (S) = 1 and |A ∩ S| = |B ∩ S|. Each component of a shore would
+need at least two boundary edges, so the shore is connected. Adding the marker between the two boundary
+vertices gives the closure in (ii).
+
+10
+
+For (iii), suppose that G is simple and deleting x, y disconnects G. Each resulting component has at least two
+boundary edges. If none has exactly two, there are exactly two components C, D, each with three boundary edges,
+and xy is not an edge. Neither x nor y is a cut vertex, so both have neighbours in both components. Renaming x, y
+if necessary, C has two edges to y and one to x, and then C ∪ {y} gives a 2-edge cut. Conversely, a shore of a
+2-edge cut contains vertices other than its two boundary vertices: a two-vertex shore of a simple cubic graph
+would have at least four boundary edges. Removing its two boundary vertices therefore disconnects G. Finally,
+simplicity of G means that only a marker can introduce parallel edges into a closure.
+An arbitrary 2-edge cut need not give a 3-connected closure. We first recall the structural result that permits a
+suitable choice. For a simple 2-connected cubic bipartite graph G, declare two vertices equivalent if they coincide
+or are joined by three edge-disjoint paths. Contracting the equivalence classes and deleting loops gives a cactus
+C: a connected multigraph whose blocks are cycles, including cycles of length two.
+At a vertex x of C, start with the subgraph induced by its class. For each pair of edges incident with x that
+forms a 2-edge cut of C, add a marker between their endpoints in that class. The resulting piece Gx is either a
+3-bond (two vertices joined by three parallel edges) or a simple 3-connected cubic bipartite graph. These are the
+decomposition and pieces of [7, Section 2]; see also [4, Definition 5.1 and Observation 5.2]. We need only the
+case in which x has degree two in the cactus.
+Theorem 3.17. Let G be a simple cubic bipartite det-extremal graph of connectivity two, with decomposition
+cactus C and pieces Gx as above. If degC (x) = 2, then Gx is det-extremal.
+This follows from the structural theorem of Funk, Jackson, Labbate and Sheehan [7, Theorem 2.3]; see also
+[4, Theorem 5.4]. The next lemma gives both closures needed for the colouring argument.
+Lemma 3.18. Let G be a connected simple cubic bipartite det-extremal graph with vertex connectivity two.
+Then G has a 2-edge cut with simple closures P, R such that P is 3-connected and det-extremal, whereas R is not
+det-extremal.
+Proof. The decomposition cactus C has at least two vertices, since G has connectivity two. Choose an end cycle
+of C, that is, a cycle containing at most one cut vertex, and let z be a non-cut vertex on it. Then degC (z) = 2. Its
+class S therefore has exactly two boundary edges, and the piece P = Gz is the closure of G[S] with exactly one
+marker. Theorem 3.17 makes P det-extremal. If P were a 3-bond, its two nonmarker edges would be parallel
+edges of G, contradicting simplicity. The description of the pieces therefore makes P simple and 3-connected.
+Let R be the other closure. By Lemma 3.16, both closures are connected cubic bipartite multigraphs. Write
+their markers as e = uv in P and f = xy in R, so that G is obtained by deleting e, f and adding uy, xv. Choose
+perfect matchings p0 , p1 of P avoiding and containing e, respectively, and r0 , r1 of R avoiding and containing
+f . Such matchings exist because each closure admits a proper 3-edge-colouring. Let CP and CR be the cycles
+containing the markers in p0 △ p1 and r0 △ r1 , respectively. Cycles of length two are allowed in R. Since P is
+det-extremal, Lemma 3.2 gives |CP | ≡ 2 (mod 4).
+Joining the paths CP − e and CR − f with uy, xv gives a cycle in G of length |CP | + |CR |. It is alternating with
+respect to the perfect matching
+
+M = (p1 ∪ r1 ) \ {e, f } ∪ {uy, xv}.
+Indeed, the two joining edges belong to M, and each path alternates with its first and last edges outside M. Since
+G is det-extremal, another application of Lemma 3.2 yields
+|CP | + |CR | ≡ 2
+
+(mod 4),
+
+hence
+
+|CR | ≡ 0
+
+(mod 4).
+
+This holds for every choice of r0 , r1 as above. If f were parallel to an old edge g, choose r1 containing f and
+put r0 = (r1 \ { f }) ∪ {g}. Then CR would have length two, a contradiction. By Lemma 3.16, every possible pair
+of parallel edges in R contains its marker, so R is simple. Finally, CR is an r1 -alternating cycle of length divisible
+by four. Lemma 3.2 therefore shows that R is not det-extremal.
+Theorem 3.19. Let G be a connected simple cubic bipartite graph. Then χs′ (T (G)) = 6.
+Proof. Corollary 3.7 settles the non-det-extremal case. If G is det-extremal, Lemma 3.16 and cubicity leave
+vertex connectivities two and three. In the 3-connected case, Lemma 3.15 gives the required colouring.
+If the connectivity is two, use the closures P, R of Lemma 3.18. Lemma 3.15 colours T (P) and Corollary 3.7
+colours T (R). Lemma 2.2 joins these colourings along the markers, and (2.1) gives equality.
+
+11
+
+3.4
+
+The marked core of a minimum counterexample
+
+Theorem 3.19 rules out a simple counterexample, and Corollary 3.7 rules out a non-det-extremal one. Thus a
+counterexample to Theorem 1.1 of minimum order would be det-extremal and have parallel edges. We show that
+suppressing its parallel-edge blocks gives a simple cubic core. The edges on which these blocks must be restored
+carry a marking constrained by the signs of the perfect matchings.
+For a cubic multigraph P and F ⊆ E(P), let PF be obtained by inserting one block B on each edge of F.
+Call the edges of F marked. A signing σ : E(P) → {±1} of a simple bipartite graph P with a perfect matching
+is Pfaffian if sgn(M) ∏e∈M σ (e) is the same for all perfect matchings M of P. Orient positive edges from one
+partition set to the other and negative edges in the reverse direction. The resulting orientation is Pfaffian exactly
+when the signing is Pfaffian; see the survey of Thomas [18, Theorem 3.4]. A cycle C is central if P −V (C) has a
+perfect matching.
+Two elementary configurations explain the restrictions on a minimum counterexample: three marks at a single
+vertex, and three blocks on the three edges of the 3-bond. For these two constructions take Ω = {1, 2, 3, 4, 5, 6}.
+Lemma 3.20. Let K be a loopless cubic multigraph whose truncation has a strong 6-edge-colouring. Inserting
+one B on each of the three edges incident with a vertex x preserves colourability while fixing every retained state
+except the state at x, and every external colour away from those three edges.
+Proof. Change the state at x from (c0 , c1 , c2 ; h0 , h1 , h2 ) to (h0 , h1 , h2 ; c0 , c1 , c2 ). On the block at port i, prescribe
+boundary colours ci toward the old neighbour and hi toward x, with common pair Wi = {h j : j ̸= i}. Proposition 2.3
+applies. The outer signature is the former signature at x, while Wi is disjoint from the new pair {c j : j ̸= i} at the
+inner interface. All other interfaces are unchanged. If K is bipartite, the new base is also bipartite.
+Proposition 3.21. The base consisting of two vertices joined through three disjoint copies of B is bipartite and
+has a truncation of strong chromatic index six.
+Proof. At the two new vertices use (1, 2, 3; 4, 5, 6) and (2, 3, 1; 4, 5, 6), ordering ports by the three blocks. Prescribe the following data on those blocks, listing their two boundary colours and common exposed pair:
+(1, 2, {3, 4}),
+
+(2, 3, {1, 5}),
+
+(3, 1, {2, 6}).
+
+Proposition 2.3 realises them. At either new vertex the exposed pairs are {5, 6}, {4, 6}, {4, 5}, respectively,
+disjoint from the corresponding block pairs. All joins are compatible. Each branch has underlying length three,
+proving bipartiteness. The local lower bound gives equality.
+Lemma 3.22. A counterexample G of minimum order to Theorem 1.1 has the form PF , where P is simple,
+3-connected, cubic and bipartite, F ̸= ∅, and every vertex is incident with at most two edges of F. Moreover, G
+is det-extremal and the signing of P negative precisely on F is Pfaffian.
+Proof. Theorem 3.19 and Corollary 3.7 imply that G is non-simple and det-extremal. By Lemma 3.16, each
+shore of a 2-edge cut is connected and balanced, and its two boundary vertices are in opposite partition sets.
+Both closures are therefore connected loopless cubic bipartite multigraphs of smaller order. If neither is M0 ,
+minimality gives a colouring of each truncation. Gluing along the markers as in Lemma 2.2 would then colour
+T (G), a contradiction. Hence every 2-edge cut isolates a single block B.
+Triple edges would give G = M0 ; double-edge blocks are vertex-disjoint. If they cover G, Proposition 2.4
+colours their cycle. Otherwise no two blocks are adjacent: their four-vertex shore would have a 2-edge boundary,
+forcing the complement to be one block and again giving a cycle. Suppressing all blocks therefore gives a
+connected loopless cubic bipartite multigraph P with G = PF .
+If P has exactly two parallel edges uv, at least one is marked. The vertices u, v and the blocks on these
+edges form a shore of order at least four with a 2-edge boundary. Its complement must be a single block, whose
+suppression would give a third edge uv, a contradiction. Thus P is simple unless P = M0 . In the latter case zero
+marked edges give the excluded M0 ; one gives a cycle of two blocks; two give a non-det-extremal graph, since a
+direct and an expanded connection form a central 4-cycle; and three give the theta coloured in Proposition 3.21.
+All cases are excluded.
+If P had a 2-edge cut, both shores would have at least four vertices, since P is simple, cubic and bipartite. The
+cut would lift to one of G: for each marked cut edge, cut one outside edge of its block. Neither shore of the lifted
+cut would be a single B. Thus P is 3-edge-connected and, being simple and cubic, 3-vertex-connected. If all three
+edges at a vertex were marked, suppressing their blocks would give a smaller admissible graph, whose truncation
+is colourable by minimality: it still contains the vertices of the simple core P, so it is not M0 . Lemma 3.20 would
+extend this colouring. The marked degree is therefore at most two.
+12
+
+A perfect matching of PF uses either both or neither of the outside edges of each block. It therefore projects
+to a perfect matching M of P: for a marked edge in M it uses both outside edges, and for a marked edge outside
+M it chooses one of the two internal edges. Every M has such a lift e
+M. Order the new vertices after the old ones,
+in the same block order on both sides. Relative to matching each new pair internally, passing through a block on
+e ∈ M ∩ F interchanges two matched images. Thus
+sgn( e
+M) = (−1)|M∩F| sgn(M).
+Since G is det-extremal, the signing negative precisely on F is Pfaffian.
+The signing now explains which local configurations have to be restored. First suppose that the core contains
+a 4-cycle.
+Lemma 3.23. Let P be a simple cubic bipartite graph with a Pfaffian signing negative precisely on F. Each
+4-cycle of P contains either one or three edges of F.
+Proof. Every 4-cycle C in P is central. Indeed, deleting it preserves the equality of the partition sizes. If Hall’s
+condition failed for a set X on one side of P −V (C), degree counting would give 3|X| ≤ 3|NP−V (C) (X)| + 2: the
+two opposite-part vertices of C have only two incidences outside C. This contradicts |NP−V (C) (X)| < |X|. Extend
+a perfect matching of P −V (C) by either of the two matchings of C. Switching between them multiplies the
+permutation sign by −1 and the product of edge signs by (−1)|F∩E(C)| . Their product must be unchanged, so the
+number of marks on C is odd.
+When P has no 4-cycle, the corresponding replacement will be a Heawood graph with one vertex deleted. To
+locate it we must keep the signs of the marked edges when taking a closure.
+For a 3-edge cut, the closure of a shore is obtained by replacing the opposite shore with a new vertex, called
+the root, while preserving the three cut incidences. The cut is nontrivial if neither shore is a single vertex. A
+graph is cyclically 4-edge-connected if no edge cut of size at most three has a cycle on both shores.
+Lemma 3.24. Let P be a simple 3-connected cubic bipartite graph with a Pfaffian signing. Each closure of a
+nontrivial 3-edge cut is simple, 3-connected, cubic and bipartite, and admits a Pfaffian signing agreeing with the
+original signing on all non-root edges.
+Proof. The cut count (3.6) puts all three boundary incidences of a shore in the same partition set. A nontrivial
+shore has at least five vertices; its boundary vertices are distinct, since otherwise at most two vertices would
+separate it from the other shore. Adding a root at these vertices gives a simple cubic bipartite closure. Any edge
+cut of size at most two can be taken on a shore avoiding the root and would lift to such a cut of P. The closure is
+therefore 3-edge-connected and 3-vertex-connected.
+Every perfect matching crosses the original cut once: on each shore the partition sizes differ by one and
+the boundary incidences all belong to the larger set. Let H, R be the closures, with root edges numbered 1, 2, 3
+according to the original cut edges. For each i, fix a perfect matching of R using root edge i; one exists since R is
+cubic and bipartite. Every perfect matching of H using root edge i combines with it to give a perfect matching of
+P. The symmetric difference of two such matchings lies in H − r, so extension preserves the ratio of their signed
+determinant terms. The Pfaffian signing of P therefore makes all terms in this class have a common sign αi in H,
+initially assigning positive signs to its root edges. Assigning sign αi to root edge i makes every term positive,
+without changing any non-root sign. Apply the same argument to R.
+Lemma 3.25. Let P be a simple 3-connected cubic bipartite Pfaffian graph without a 4-cycle. Then P is Heawood
+or has a nontrivial 3-edge cut with one Heawood closure.
+Proof. By [7, Lemma 4.6], a cyclically 4-edge-connected cubic bipartite Pfaffian graph other than Heawood
+contains two vertex-disjoint 4-cycles. This proves the assertion when P is cyclically 4-edge-connected. Otherwise
+choose a smallest shore S of a nontrivial 3-edge cut and let H be its closure, with root r. By Lemma 3.24, H is
+simple, 3-connected, cubic, bipartite and Pfaffian. It is cyclically 4-edge-connected: a nontrivial 3-edge cut in H
+would have a shore avoiding r, strictly contained in S, and lifting to a smaller such shore in P. If H were not
+Heawood, its two disjoint 4-cycles would include one avoiding r, hence a 4-cycle of P, a contradiction.
+
+3.5
+
+Restoring the marked pieces and completing the proof
+
+The core either contains a 4-cycle or has the Heawood structure described in Lemma 3.25. For each possibility
+we give a local replacement that extends a colouring of a smaller graph across the deleted piece.
+13
+
+3.5.1
+
+The marked 4-cycle
+
+By Lemma 3.23, a 4-cycle in the marked core expands to one of just two 4-poles. Removing it and pairing its
+four outside incidences gives two ordinary edges. In a colouring of the smaller graph each edge has one external
+colour and disjoint exposed pairs at its ends. The following lemma shows that these are the only assumptions
+needed to put the 4-pole back. In both local constructions below we name the colours 0, 1, 2, 3, 4, 5.
+Lemma 3.26. Let R1 be obtained from the cycle v0 v1 v2 v3 v0 by inserting B on v0 v1 , and let R3 instead have
+B on v0 v1 , v1 v2 , v2 v3 . Give each vi one outside port. If the signatures prescribed by the exterior, in the order
+v0 , v1 , v2 , v3 , are
+(c,U), (c,V ), (d, X), (d,Y ),
+where U,V are disjoint two-element subsets of Ω \ {c} and X,Y are disjoint two-element subsets of Ω \ {d}, then
+the augmented truncation of each 4-pole has a strong 6-edge-colouring compatible with these signatures.
+Proof. Order the ports at each vi as outside, forward, backward. In a state (a, b, c; d, e, f ) the outside port
+has signature (a, {e, f }). By Proposition 2.3, a block can join signatures (a, P), (b, Q) whenever a ̸= b and a
+two-element subset W ⊆ Ω \ (P ∪ Q ∪ {a, b}) exists; use W as its common exposed pair.
+For c ̸= d, Table 3 realises the following exposed-pair patterns in both 4-poles, with outside colours c, c, d, d
+and normalisation (c, d, a, b, p, q) = (0, 1, 2, 3, 4, 5):
+
+A
+B
+B∗
+C
+
+P0
+{a, b}
+{a, b}
+{d, p}
+{d, a}
+
+P1
+{p, q}
+{d, p}
+{a, b}
+{d, b}
+
+P2
+P3
+{p, q} {a, b}
+{a, q} {b, p}
+{b, p} {a, q}
+{a, p} {b, q}
+
+We choose a pattern whose four pairs avoid U,V, X,Y , respectively. Put Z = Ω \ {c, d}.
+If d ∈ U, write U = {d, u} and Z = V ˙∪ {u,t}. Set D = X if c ∈
+/ X, and D = Z \Y otherwise. Then |D| = 2,
+X ∩ Z ⊆ D and D ∩Y = ∅. If D = V , use A with {a, b} = V and {p, q} = {u,t}. Otherwise write D = {b, p} with
+b ̸= u and p ∈
+/ V : for D = {u,t} take (b, p) = (t, u); otherwise take b ∈ D ∩V and p ∈ D \V . Write Z \ D = {a, q}
+with a ̸= u. Pattern B works: {a, b} avoids U, {d, p} avoids V , {a, q} = Z \ D avoids X, and {b, p} = D avoids
+Y . If d ∈ V , interchange U,V and simultaneously X,Y in this argument, obtaining A or B∗ in the original order.
+The latter has its own realisation; no reflection of the 4-pole is assumed.
+If d ∈
+/ U ∪ V , then U,V partition Z. Set D = Y if c ∈
+/ Y , and D = Z \ X otherwise. Now D ∩ X = ∅ and
+Y ∩ Z ⊆ D. For D = U, use A with {a, b} = V, {p, q} = U. Otherwise choose a ∈ D ∩ V and b ∈ (Z \ D) ∩ U,
+which exist since D ̸= U, and write D = {a, p} and Z \ D = {b, q}. Pattern C works: {d, a}, {d, b} avoid U,V ,
+and {a, p} = D, {b, q} = Z \ D avoid X,Y .
+For c = d, both 4-poles realise
+D:
+
+(P0 , P1 , P2 , P3 ) = ({a, b}, {p, q}, {b, p}, {a, q}),
+
+with outside colour c and normalisation (c, a, b, p, q, r) = (0, 1, 2, 3, 4, 5). Put Z = Ω \ {c} and let {r0 } =
+Z \ (U ∪V ), {s0 } = Z \ (X ∪Y ). The family D is invariant under simultaneously swapping its first two and last
+two entries, by renaming (a, b, p, q) as (p, q, a, b), and under swapping its last two entries, by renaming them
+as (b, a, q, p). These are symmetries of colour assignments, not of the pole. If r0 ̸= s0 , they allow us to assume
+U = {s0 , u} with u ∈ X. Write X = {u, a}, take any b ∈ Y and put (p, q) = (s0 , u). The colours a, b, p, q are
+distinct, and {a, b}, {p, q} = U, {b, p}, {a, q} = X avoid U,V, X,Y , respectively.
+If r0 = s0 and X ∈
+/ {U,V }, write U = {u1 , u2 }, V = {v1 , v2 }, X = {u1 , v1 }, Y = {u2 , v2 }. Taking (a, b, p, q) =
+(v1 , v2 , u2 , u1 ) gives pairs V,U,Y, X. In the two remaining cases normalise c = 0,U = {1, 2},V = {3, 4}, r0 = 5
+and use
+(X,Y )
+P0
+P1
+P2
+P3
+E + (U,V ) {3, 4} {1, 5} {4, 5} {1, 2}
+E − (V,U) {4, 5} {1, 5} {1, 2} {3, 4}.
+The required disjointness is immediate.
+Every state in the table is a permutation of the palette. Direct interfaces have equal external colours and
+disjoint exposed pairs; at each block the external colours differ and the listed Wi j avoids both colours and both
+endpoint pairs. Proposition 2.3 and the interface criterion therefore verify all seven patterns. The preceding
+choices cover every outside prescription.
+
+14
+
+Pattern Pole
+A
+A
+B
+B
+B∗
+B∗
+C
+C
+D
+D
+E+
+E+
+E−
+E−
+
+R1
+R3
+R1
+R3
+R1
+R3
+R1
+R3
+R1
+R3
+R1
+R3
+R1
+R3
+
+v0
+
+v1
+
+v2
+
+v3
+
+(0, 4, 5; 1, 2, 3) (0, 2, 3; 1, 4, 5) (1, 0, 2; 3, 4, 5) (1, 5, 0; 4, 2, 3)
+(0, 1, 4; 5, 2, 3) (0, 1, 2; 3, 5, 4) (1, 0, 2; 3, 4, 5) (1, 4, 5; 0, 2, 3)
+(0, 4, 5; 1, 3, 2) (0, 3, 2; 5, 4, 1) (1, 0, 3; 4, 2, 5) (1, 5, 0; 2, 3, 4)
+(0, 1, 5; 4, 2, 3) (0, 2, 3; 5, 1, 4) (1, 0, 3; 4, 2, 5) (1, 5, 2; 0, 4, 3)
+(0, 2, 3; 5, 1, 4) (0, 5, 4; 1, 2, 3) (1, 0, 5; 2, 4, 3) (1, 3, 0; 4, 5, 2)
+(0, 2, 3; 5, 1, 4) (0, 1, 4; 5, 2, 3) (1, 2, 0; 5, 3, 4) (1, 3, 0; 4, 5, 2)
+(0, 3, 4; 5, 1, 2) (0, 5, 2; 4, 3, 1) (1, 0, 5; 3, 2, 4) (1, 4, 0; 2, 5, 3)
+(0, 3, 4; 5, 1, 2) (0, 4, 2; 5, 1, 3) (1, 3, 0; 5, 4, 2) (1, 4, 0; 2, 5, 3)
+(0, 4, 3; 5, 1, 2) (0, 1, 2; 5, 4, 3) (0, 5, 1; 4, 2, 3) (0, 3, 5; 2, 1, 4)
+(0, 3, 5; 4, 2, 1) (0, 2, 1; 5, 3, 4) (0, 1, 5; 4, 2, 3) (0, 5, 2; 3, 4, 1)
+(0, 1, 5; 2, 3, 4) (0, 2, 4; 3, 1, 5) (0, 3, 2; 1, 4, 5) (0, 5, 3; 4, 2, 1)
+(0, 1, 5; 2, 3, 4) (0, 3, 2; 4, 1, 5) (0, 1, 2; 3, 5, 4) (0, 5, 3; 4, 2, 1)
+(0, 1, 2; 3, 5, 4) (0, 3, 4; 2, 1, 5) (0, 5, 3; 4, 1, 2) (0, 2, 5; 1, 3, 4)
+(0, 1, 2; 3, 5, 4) (0, 2, 3; 4, 1, 5) (0, 3, 4; 5, 1, 2) (0, 2, 5; 1, 3, 4)
+
+W01
+
+W12
+
+W23
+
+{0, 2} —
+—
+{0, 4} {0, 5} {1, 4}
+{0, 3} —
+—
+{0, 2} {0, 1} {1, 3}
+{0, 3} —
+—
+{0, 1} {2, 4} {1, 3}
+{0, 1} —
+—
+{0, 4} {1, 2} {1, 4}
+{0, 1} —
+—
+{0, 2} {0, 1} {0, 5}
+{0, 5} —
+—
+{0, 3} {0, 1} {0, 5}
+{0, 5} —
+—
+{0, 2} {0, 3} {0, 4}
+
+Table 3. Realisations of the seven patterns, in port order outside, forward, backward. A listed pair Wi j is exposed at both ends
+of the block on vi v j ; a dash denotes an unmarked edge. Colour normalisations are given in the proof.
+
+3.5.2
+
+The Heawood pole
+
+When the core has no 4-cycle, Lemma 3.25 gives a Heawood closure H with root r, or the core is itself the
+Heawood graph. Since H is det-extremal, any Pfaffian signing of H differs from the all-positive signing on a
+cut [7, Corollary 4.3]. Thus on H − r the marked edges are exactly those joining different values of a binary
+vertex function. Its values at the three neighbours of r determine which smaller pole suffices for the replacement.
+Lemma 3.27. Let H be the Heawood graph, r ∈ V (H) and s : V (H) \ {r} → {0, 1}. Form a 3-pole Rs by
+replacing each edge uv of H − r with s(u) ̸= s(v) by one block B. If s is constant on NH (r), then Rs is an exact
+vertex simulator. Otherwise let x be the unique neighbour with the minority value. Then Rs realises every ordered
+boundary-signature triple realised by a vertex with a single block B on the arm corresponding to x.
+Proof. If the neighbours of r have common value t, extend s by s(r) = t and put S = s−1 (1). No edge at r is
+expanded in HδH (S) . The matching-lift calculation in Lemma 3.22 shows that every perfect matching of the
+expanded graph projects to a perfect matching M of H and has sign
+(−1)|M∩δH (S)| sgn(M) = (−1)|S| sgn(M).
+Here |M ∩ δH (S)| ≡ |S| (mod 2), since matching edges inside S cover vertices in pairs. Thus HδH (S) is detextremal, as H is. Deleting r gives Rs , so Theorem 3.9 applies.
+For the mixed case write H in the cyclic model of Section 3.3:
+V (H) = {ai , bi : i ∈ Z7 },
+
+E(H) = {ai bi+d : d ∈ {0, 1, 3}}.
+
+Translations and ai ↔ b−i give vertex transitivity. The vertex stabiliser acts as S3 on its neighbours: in the Fanoplane model, every invertible map of a fixed two-dimensional subspace extends to the ambient three-dimensional
+space. We may therefore take r = b0 , x = a0 and, by complementing s, assume s(a0 ) = 1, s(a4 ) = s(a6 ) = 0. For
+the tables below, order the ports at ai towards bi , bi+1 , bi+3 and those at b j by increasing index in {0, . . . , 6} of
+their a-neighbours. Missing ports retain their positions, namely 0, 2, 1 at a0 , a4 , a6 .
+Normalise the central state of the comparison pole, with the marked arm first, to (0, 1, 2; 3, 4, 5). Its direct-arm
+signatures are (1, {3, 5}), (2, {3, 4}); its other signature is (d,W ), where
+d ̸= 0,
+
+|W | = 2,
+
+W ∩ {0, d, 4, 5} = ∅.
+
+The automorphism ϕ = (a2 a3 )(a4 a6 )(b2 b4 )(b5 b6 ), combined with the colour permutation ρ = (1 2)(4 5),
+fixes the minority arm and interchanges the majority arms while preserving their signatures. Its orbits on the nine
+possibilities are
+{(1, {2, 3}), (2, {1, 3})},
+{(3, {1, 2})},
+{(4, {1, 2}), (5, {1, 2})},
+
+{(4, {1, 3}), (5, {2, 3})},
+
+{(4, {2, 3}), (5, {1, 3})}.
+It suffices to realise the five representatives in Table 5. Assign to each vertex v the state σv (s(v)) in Table 4;
+dashes mark unused states and the three starred entries are supplied by Table 5.
+15
+
+v
+σv (0)
+σv (1)
+a0
+−
+∗
+a1 (2, 1, 4; 5, 0, 3) (4, 0, 3; 2, 1, 5)
+a2 (3, 4, 2; 0, 1, 5) (4, 5, 0; 3, 2, 1)
+a3 (0, 5, 3; 4, 2, 1) (1, 2, 4; 3, 5, 0)
+a4 (0, 4, 1; 3, 5, 2)
+−
+a5 (0, 4, 1; 3, 2, 5) (2, 3, 5; 4, 0, 1)
+a6 (0, 2, 5; 3, 1, 4)
+−
+b1 (3, 2, 1; 4, 0, 5)
+∗
+b2 (1, 3, 5; 4, 0, 2) (0, 4, 2; 5, 1, 3)
+b3 (2, 4, 0; 3, 5, 1)
+∗
+b4 (4, 5, 0; 3, 1, 2) (3, 2, 1; 5, 0, 4)
+b5 (2, 4, 0; 1, 3, 5) (0, 3, 2; 4, 5, 1)
+b6 (3, 4, 0; 2, 5, 1) (4, 3, 1; 5, 0, 2)
+
+σa0 (1)
+σb1 (1)
+σb3 (1)
+(d,W )
+(1, {2, 3}) (1, 0, 4; 5, 2, 3) (0, 4, 5; 3, 1, 2) (4, 5, 1; 2, 3, 0)
+(3, {1, 2}) (3, 0, 4; 5, 1, 2) (0, 4, 5; 2, 1, 3) (4, 5, 1; 2, 3, 0)
+(4, {1, 2}) (4, 0, 3; 5, 1, 2) (0, 4, 5; 2, 1, 3) (3, 5, 1; 2, 4, 0)
+(4, {1, 3}) (4, 2, 0; 5, 1, 3) (2, 4, 5; 3, 1, 0) (0, 5, 1; 2, 3, 4)
+(4, {2, 3}) (4, 1, 0; 5, 2, 3) (1, 4, 5; 3, 2, 0) (0, 5, 1; 2, 3, 4)
+Table 5. The three states depending on the boundary signature.
+
+Table 4. States common to all five cases.
+
+Each displayed state is a permutation of the palette. Direct substitution at every edge uv of H − r gives
+endpoint signatures (c, P), (d, Q) satisfying
+c = d,
+c ̸= d,
+
+P ∩ Q = ∅,
+s(u) = s(v),
+|P ∪ Q ∪ {c, d}| ≤ 4, s(u) ̸= s(v).
+
+These are the direct-edge and single-block interface conditions. At each edge only its two endpoint values
+matter, so checking at most four pairs of states for each of the five representatives covers every assignment of the
+remaining ten values of s. The boundary rows give exactly (d,W ), (1, {3, 5}), (2, {3, 4}). The interface criterion
+completes the required colouring.
+3.5.3
+
+Completion of the bipartite proof
+
+We are now ready to prove Theorem 1.1. In each case it remains to identify the smaller base, check that it is not
+the 3-bond, and apply the appropriate replacement.
+Proof. Take a minimum counterexample G = PF as in Lemma 3.22. Suppose first that P has a 4-cycle C. By
+Lemma 3.23, k = |F ∩ E(C)| is one or three. The graph P −V (C) is connected, since each component would
+require at least three of the four edges leaving C. Label C so its expanded pole is R1 or R3 . Delete that pole,
+retaining all blocks on edges leaving C, and pair the free incidences as (v0 , v1 ), (v2 , v3 ). This gives a connected
+loopless cubic bipartite multigraph K: each new edge joins opposite partition sets. Moreover P ̸= K3,3 , whose six
+signed determinant terms always have negative product (each matrix entry occurs twice), whereas six terms of a
+common sign have positive product. Hence |V (P)| ≥ 8 and
+|V (K)| = |V (P)| − 4 + 2(|F| − k) ≥ 4.
+Thus K ̸= M0 and |V (K)| < |V (G)|. Minimality gives a colouring of T (K). At each of the two new edges, the
+two endpoint signatures have a common colour and disjoint exposed pairs; these are precisely the data required
+by Lemma 3.26. Restoring the pole therefore gives a colouring of T (G), a contradiction.
+Assume now that P has no 4-cycle and is not Heawood. Lemmas 3.25 and 3.24 give a Heawood closure H,
+rooted at r, with a Pfaffian signing agreeing with F on its non-root edges. Write its negative edges as a cut, with
+binary vertex function s, as in the construction above. Replace the expanded shore by a vertex if s is constant on
+NH (r), and otherwise by a vertex with one block on the minority arm. Retain all original blocks on cut edges,
+including any two consecutive blocks created by this operation. The new graph G′ is connected, loopless, cubic
+and bipartite. The complementary closure R of P is simple cubic bipartite, so |V (G′ )| ≥ |V (R)| ≥ 6. Replacing the
+thirteen Heawood vertices and their internal blocks by at most three vertices gives |V (G′ )| < |V (G)|. Minimality
+colours T (G′ ); Lemma 3.27 then restores the shore with unchanged boundary signatures, a contradiction.
+Finally let P = H be the Heawood graph. Again F is a non-empty cut: write F = δH (S) and s = 1S . Choose
+r incident with F, of marked degree k ∈ {1, 2}. Replace the expanded H − r by its single-block comparison pole.
+If k = 1, its minority arm is the marked arm; the replacement gives two direct connections and a third through
+two blocks. The direct edges form another block, so this is a cycle of three blocks. If k = 2, its minority arm is
+unmarked, giving one block on each of three connections, the three-block theta. Propositions 2.4 and 3.21 colour
+these graphs, and Lemma 3.27 restores H − r, a final contradiction. The lower bound (2.1) gives equality.
+16
+
+4
+
+Claw-free cubic multigraphs
+
+Let G be a connected bridgeless cubic claw-free multigraph different from the 3-bond M0 . We prove Theorem 1.2
+directly, whether or not G has parallel edges. The block decomposition first identifies the chains of diamonds
+and parallel-edge blocks in G. We then show which chains can be restored without changing the colours at their
+attachments. Only a single block B needs to be coloured together with its neighbouring triangles.
+
+4.1
+
+From the base to its skeleton
+
+In the simple case the following partition is the triangle-and-diamond decomposition underlying [16, Proposition 1]. In a multigraph, the blocks B account for the vertices lying on no triangle.
+Lemma 4.1. Suppose G ̸∼
+= K4 . The parallel-edge blocks B, the induced diamonds and the triangles outside all
+diamonds partition V (G). Each block B and each diamond has two edges leaving it, and each triangle block has
+three.
+Proof. A triple edge would give the excluded component M0 . Thus each parallel pair forms a block B, and these
+blocks are vertex-disjoint by cubicity. If both ends of a block B had the same outside neighbour, the remaining
+edge at that neighbour would be a bridge. Hence no vertex of B belongs to a triangle.
+Every remaining vertex has three distinct neighbours. By claw-freeness, two of them are adjacent, so the
+vertex belongs to a triangle. Two distinct triangles that meet must share an edge, by cubicity. Their union induces
+a diamond or a K4 ; the latter would be a whole component. Every triangle meeting an induced diamond lies
+inside it: its centres have no outside neighbours, and its two tips are nonadjacent and have only one outside
+edge each. Consequently, distinct diamonds are disjoint, as are the triangles outside them. Counting the unused
+incidences at each block gives its boundary size.
+Contract the blocks, discarding the edges internal to each block and retaining each edge between blocks with
+its original attachment vertices. Write J for the resulting multigraph. Its triangle vertices have degree three, and
+its other vertices have degree two.
+Lemma 4.2. If G has no triangle block, J is a cycle, possibly of length two. Otherwise the edges of J partition
+into paths between distinct triangle vertices, with all internal vertices of degree two. Replacing each path by one
+edge gives a connected loopless cubic multigraph Q, the skeleton of G. Replacing the corresponding chains in G
+by edges between their attachment vertices gives a reduced base G0 ∼
+= T (Q).
+Proof. J is connected and bridgeless: a bridge between contracted blocks would lift to a bridge of G. If every
+vertex has degree two, J is therefore a cycle. Otherwise follow the unique continuation through each degree-two
+vertex until reaching a triangle vertex. A trail returning to the triangle at which it started would leave only the
+third incidence at that triangle as a connection to the rest of J, contrary to bridgelessness. Thus the paths have
+distinct endpoints and their suppression produces a loopless cubic multigraph Q.
+Each retained triangle of G now corresponds to a vertex of Q. Its three attachment vertices are precisely the
+three incidences at that vertex, and each new joining edge connects the two incidences of one edge of Q. This
+identifies the reduced graph with T (Q), even when two paths give parallel edges of Q.
+A direct edge between two triangle blocks represents a chain of length zero. For each non-empty chain,
+record its block sequence and both attachment vertices so that the reduction can be reversed. Figure 3 illustrates
+the operation for a chain of diamonds.
+
+17
+
+Dk
+
+D1
+G:
+
+···
+x
+
+y
+replace the chain by one edge
+f = xy
+
+G0 :
+
+x
+
+y
+
+Figure 3. Suppression of a diamond chain in the base graph. The two triangle blocks and their attachment vertices x, y are
+retained, and the chain is replaced by an edge f = xy. The diamond chains and attachment ports are recorded. Unfinished
+edges continue to the rest of the base.
+
+4.2
+
+Colouring diamond chains and mixed chains
+
+The decomposition tells us which chains have been suppressed. We now colour their truncations so that the
+chains can be put back at their recorded attachments. Regard a diamond as a 2-pole with one dangling half-edge
+at each tip.
+The diamond can replace an edge without disturbing the colouring at either end. To see why, suppose that
+the edge to be replaced has colour c and exposed pairs U,V at its two ends. The diamond must expose a pair
+disjoint from U at the first join and one disjoint from V at the second. We can arrange for these pairs to be V and
+U, respectively, which also permits iteration.
+Lemma 4.3. Let D be a diamond with tips a, b and centres u, v. Let c ∈ Ω, and let U,V be disjoint 2-element
+subsets of Ω \ {c}. Equip D with one dangling half-edge at each tip. Its augmented truncation admits a strong
+edge-colouring with colours in Ω whose boundary signatures are
+(c,V ) at a,
+
+(c,U) at b.
+
+Proof. Identify Ω with {1, 2, 3, 4, 5, 6}. Use the colouring in Table 6. The first ports at a, b are the boundary
+ports.
+Vertex
+
+Ordered ports
+
+Local state
+
+a
+b
+u
+v
+
+(out, u, v)
+(out, u, v)
+(a, b, v)
+(a, b, u)
+
+(1, 4, 5; 6, 2, 3)
+(1, 2, 3; 6, 4, 5)
+(4, 2, 6; 3, 5, 1)
+(5, 3, 6; 2, 4, 1)
+
+Table 6. A strong 6-edge-colouring of the 2-port truncation of a diamond. The signatures at its two outside ports are (1, {2, 3})
+and (1, {4, 5}).
+
+Each row contains all six colours. The five internal interfaces of the 2-port piece are checked explicitly below:
+base edge
+au
+av
+bu
+bv
+uv
+
+external colour
+4
+5
+2
+3
+6
+
+first exposed pair
+{6, 3}
+{6, 2}
+{6, 5}
+{6, 4}
+{3, 5}
+
+second exposed pair
+{5, 1}
+{4, 1}
+{3, 1}
+{2, 1}
+{2, 4}
+
+The external colours agree and the exposed pairs are disjoint at every interface, so Lemma 2.1 applies. The
+boundary signatures are (1, {2, 3}) at a and (1, {4, 5}) at b.
+Choose a permutation of Ω taking 1 to c, {2, 3} to V , and {4, 5} to U, and apply it to the table. The resulting
+colouring is strong and has the required signatures.
+We can now use one copy of the same colouring for every diamond in a chain.
+
+18
+
+Lemma 4.4. Let K be a loopless cubic multigraph, let ϕ be a strong edge-colouring of T (K) with colours in Ω,
+and let F ⊆ E(K). For each e ∈ F, choose a positive integer ke , and form K ′ by replacing e with a chain of ke
+diamonds. Then T (K ′ ) admits a strong edge-colouring with colours in Ω that agrees with ϕ on every retained
+canonical triangle and on every external edge corresponding to an edge of E(K) \ F.
+Proof. At the endpoints x, y of a replaced edge, write the old signatures as (c,U), (c,V ). By Lemma 2.1 the pairs
+are disjoint and avoid c. Orient the chain from x to y and use Lemma 4.3 on each diamond, with entry signature
+(c,V ) and exit signature (c,U). At every join, including the first and the last, the colour is c and the exposed
+pairs are U,V . This preserves the state at each old port. The replacements therefore work simultaneously even
+when two chosen edges share an endpoint.
+Figure 4 shows the local colouring and its repetition along a chain. Chains of length zero correspond to
+unreplaced edges.
+∆u
+1
+4
+3
+1
+∆a
+2
+(1, {2, 3})
+
+3
+
+5
+
+6
+
+2
+
+6
+
+5
+
+4
+
+6
+
+2
+
+retained
+piece
+
+5
+1
+∆b
+4
+(1, {4, 5})
+
+c
+
+c
+
+U V
+
+c
+···
+
+D1
+U
+
+c
+Dk
+
+V
+
+retained
+piece
+
+U V
+
+Every Di : entry (c,V ), exit (c,U)
+
+3
+
+1
+∆v
+(a) A 2-port diamond colouring
+
+(b) The same boundary state on every diamond
+
+Figure 4. (a) The 2-port diamond colouring of Table 6. Red numbers denote edge colours; open circles are auxiliary degree-1
+endpoints. (b) Already coloured pieces are joined through the restored diamond pieces. Each diamond has entry signature
+(c,V ) and exit signature (c,U), so every join compares the disjoint pairs U,V , regardless of the chain length. For k = 1 there
+is one diamond; for k = 0 the end blocks are joined directly.
+
+A closed chain in the block decomposition may contain both diamonds and copies of B. The colouring above
+and the cycle of parallel-edge blocks from Section 2 handle all but one small case.
+Proposition 4.5. Every cyclic arrangement of copies of B and diamond 2-poles, other than the closure M0 of
+one copy of B, has a truncation of strong chromatic index six.
+Proof. For the explicit colourings take Ω = {1, 2, 3, 4, 5, 6}. If there are no blocks B, orient the cycle and use
+the diamond colouring of Table 6 on every block, with entry signature (1, {2, 3}) and exit signature (1, {4, 5}).
+Every join is compatible, including the closing one. For one diamond, joining its tips gives K4 .
+If there are at least two copies of B, suppress the intervening diamond chains. Proposition 2.4 colours the
+truncation of the resulting cycle of blocks B, and Lemma 4.4 restores the suppressed chains with all retained
+states fixed.
+It remains to treat one B and at least one diamond. For one of each, take a diamond with tips a, b and centres
+u, v, parallel edges p, q between x, y, and joins ax, by. The following states give compatible interfaces:
+vertex
+a
+b
+u
+v
+x
+y
+
+port order
+(u, v, x)
+(u, v, y)
+(a, b, v)
+(a, b, u)
+(p, q, a)
+(p, q, b)
+
+state
+(1, 2, 3; 4, 5, 6)
+(2, 6, 4; 5, 3, 1)
+(1, 2, 5; 6, 3, 4)
+(2, 6, 5; 4, 1, 3)
+(6, 5, 3; 2, 1, 4)
+(6, 5, 4; 1, 2, 3)
+
+Lemma 4.4 inserts any further diamonds. The local lower bound (2.1) gives equality in all cases.
+
+19
+
+To insert a chain in place of an edge of K, we apply Lemma 2.2 to that edge and the edge used to close the
+chain. Only the colours on the closed chain need to be permuted, so the local states on K stay fixed.
+Corollary 4.6. Let K be a loopless cubic multigraph with a strongly 6-edge-coloured truncation. Replacing an
+edge of K by a non-empty chain of copies of B and diamonds preserves this colourability, with all retained local
+states and all other external colours fixed, unless the chain consists of a single B.
+Proof. If the chain is not a single B, closing it by an edge gives a base other than M0 . Proposition 4.5 colours its
+truncation. The gluing described above now inserts the chain. A single B cannot preserve both endpoint states
+because its two boundary colours must differ, whereas a direct edge has one common colour.
+
+4.3
+
+Colouring the triangles and the single parallel-edge blocks
+
+For a connected loopless cubic multigraph Q and F ⊆ E(Q), let GF be obtained from T (Q) by inserting a block
+B into the external edge corresponding to each e ∈ F. Thus G∅ = T (Q). For the base G above, F will consist
+precisely of the edges of its skeleton that represent a single B. In this construction itself Q need not be bridgeless.
+In T (GF ) each triangle of T (Q) contributes a piece X on nine vertices, one canonical triangle for each vertex
+of the original triangle. It has three outside ports; attaching a pendant edge to each gives its augmented truncation.
+In Figure 5 the three canonical triangles are p0 p1 p2 , p3 p5 p6 and p4 p7 p8 , with outside ports p0 , p5 , p8 .
+p0
+
+p1
+
+p2
+
+p3
+
+p4
+
+p5
+
+p8
+
+p6
+
+p7
+
+Figure 5. The 9-vertex piece X, with ports p0 , p5 , p8 shown as open circles. Dashed segments represent the three interblock
+edges.
+
+We use the same palette Ω = {1, 2, 3, 4, 5, 6} throughout this construction. The following property of X lets
+us adapt a boundary colour to a neighbouring block without changing the exposed pair.
+Lemma 4.7. Fix two colours a, b ∈ Ω and a two-element set W ⊆ Ω \ {a, b}, with a ̸= b. Any assignment of
+colours from {a, b} to the three outside ports of X extends to a strong 6-edge-colouring of the augmented piece
+with exposed pair W at every outside port.
+Proof. Up to permuting colours and ports, take W = {4, 5} and prescribe (1, 1,t) with t ∈ {1, 2}. Let t ′ be the
+other element of {1, 2}. List the vertices of the base triangle in cyclic order, and at each vertex order the ports as
+outside, next, previous. Use the following three local states in that cyclic order:
+(1, 2, 3; 6, 5, 4),
+
+(1, 6, 2; 3, 5, 4),
+
+(t, 3, 6;t ′ , 5, 4).
+
+Each outside port exposes {4, 5}. The three joins have colours 2, 6, 3, respectively. The pairs across them are
+{6, 4}, {3, 5}; {3, 4}, {t ′ , 5}; and {t ′ , 4}, {6, 5}, respectively. Each pair is disjoint from its partner, so Lemma 2.1
+gives the required colouring.
+For completeness, the same triangle piece also admits a mixed prescription with different exposed pairs. If
+a, b, γ are distinct, the two ports of colour a may expose {b, γ} and the port of colour b may expose {a, γ}. In the
+same cyclic port order, the states
+(2, 3, 5; 6, 4, 1),
+
+(1, 6, 3; 5, 4, 2),
+
+(1, 5, 6; 3, 4, 2)
+
+give this prescription for (a, b, γ) = (1, 2, 4), with boundary colours (2, 1, 1). At the three joins the pairs are
+{6, 1}, {5, 4}; {5, 2}, {3, 4}; and {3, 2}, {6, 4}. They are disjoint at each join; permuting colours and ports gives
+the stated prescription.
+
+20
+
+Lemma 2.1 also applies when whole pieces are joined: given strong colourings of the augmented pieces,
+replacing each pair of corresponding pendant edges by its joining edge gives a strong colouring if and only if
+their boundary colours agree and their exposed pairs are disjoint. Indeed, these joins are the only new interfaces
+between canonical triangles. Across a marked edge the two triangle pieces instead connect to opposite ends of
+B: their boundary colours must differ, and the block needs a pair disjoint from the two exposed pairs and both
+boundary colours (Proposition 2.3). The next construction meets both requirements at once.
+Proposition 4.8. If D = (V (Q), E(Q) \ F) has a proper 3-vertex-colouring, then χs′ (T (GF )) = 6.
+Proof. Partition the palette into pairs U = {u, u′ }, V = {v, v′ }, Z = {z, z′ }. Fix representatives u, v, z once and
+use U,V, Z as the three vertex colours of D. Prescribe at every port of a triangle piece the exposed pair assigned
+to its vertex. For each edge of Q choose the boundary colours as in the table, up to permuting the pairs together
+with their fixed representatives.
+edge of Q
+e∈
+/F
+e∈F
+e∈F
+
+endpoint pairs
+U,V
+U,V
+U,U
+
+boundary colours
+z, z
+v, u
+v, z
+
+pair on B
+—
+Z
+{v′ , z′ }
+
+The first row covers every unmarked edge because the colouring of D is proper. In the last row the choice of
+which endpoint receives v is immaterial. All boundary colours at a piece assigned U lie in {v, z}, so Lemma 4.7
+realises the three prescriptions simultaneously; the same holds for V and Z. Unmarked interfaces are compatible
+by the first row. On each marked edge the common pair on B avoids both boundary colours and is disjoint
+from both endpoint pairs. Proposition 2.3 therefore supplies the block colouring, and Lemma 2.1 gives a strong
+colouring of the assembled truncation. The lower bound is (2.1).
+We explain why this construction needs just one further certificate. If F ̸= ∅, every component of D contains
+a vertex incident in Q with an edge of F, since Q is connected. This vertex has degree at most two in D. Root a
+spanning tree of the component there and colour vertices in nonincreasing order of depth. Each non-root vertex
+still has its parent uncoloured when its turn comes, and the root has at most two neighbours. Thus three colours
+always suffice. If F = ∅, the underlying simple graph of Q is connected of maximum degree at most three. By
+Brooks’ theorem [3] it too has a proper 3-vertex-colouring, unless it is K4 (paths and cycles also admit three
+colours). In the latter case cubicity forces Q = K4 itself. This leaves G∅ = T (K4 ).
+Proposition 4.9. Let G0 = T (K4 ). Then T (G0 ) admits a strong 6-edge-colouring.
+Proof. Label the vertices of G0 by 0, . . . , 11 so that its four triangle blocks have vertex sets
+{0, 1, 2},
+
+{3, 4, 5},
+
+{6, 7, 8},
+
+{9, 10, 11},
+
+47,
+
+8 11.
+
+and the six edges between these triangles are
+03,
+
+16,
+
+29,
+
+5 10,
+
+For a vertex q of G0 , list its neighbours in increasing order as (q1 , q2 , q3 ). Use the local states in Table 7 to colour
+T (G0 ), with the ports at each vertex in this order.
+In every row, the two colour triples together contain exactly 1, . . . , 6. The external colours agree at both
+endpoints of every edge of G0 , so the colouring is well-defined. Each exposed pair Pq (qqi ) is obtained by deleting
+hq (qqi ) from the opposite internal triple. All eighteen interfaces are listed below; each edge qr is specified by its
+two vertex labels.
+e
+Pq (e) Pr (e)
+e
+Pq (e) Pr (e)
+0 1 {4, 6} {1, 3}
+02
+{5, 6} {1, 4}
+0 3 {4, 5} {2, 3}
+12
+{3, 6} {2, 4}
+1 6 {1, 6} {2, 3}
+29
+{1, 2} {3, 5}
+3 4 {2, 6} {1, 3}
+35
+{3, 6} {1, 4}
+4 5 {3, 5} {4, 6}
+47
+{1, 5} {3, 4}
+5 10 {1, 6} {2, 5}
+67
+{2, 6} {3, 5}
+6 8 {3, 6} {1, 4}
+78
+{4, 5} {1, 3}
+8 11 {3, 4} {1, 5}
+9 10 {3, 4} {5, 6}
+9 11 {4, 5} {1, 3}
+10 11 {2, 6} {3, 5}
+Every displayed pair of sets is disjoint, so Lemma 2.1 gives the required colouring.
+21
+
+q
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+
+(q1 , q2 , q3 )
+(1, 2, 3)
+(0, 2, 6)
+(0, 1, 9)
+(0, 4, 5)
+(3, 5, 7)
+(3, 4, 10)
+(1, 7, 8)
+(4, 6, 8)
+(6, 7, 11)
+(2, 10, 11)
+(5, 9, 11)
+(8, 9, 10)
+
+Local state
+(2, 3, 1; 5, 4, 6)
+(2, 5, 4; 6, 1, 3)
+(3, 5, 6; 2, 1, 4)
+(1, 4, 5; 6, 3, 2)
+(4, 2, 6; 5, 1, 3)
+(5, 2, 3; 6, 1, 4)
+(4, 1, 5; 6, 3, 2)
+(6, 1, 2; 5, 4, 3)
+(5, 2, 6; 3, 4, 1)
+(6, 1, 2; 4, 5, 3)
+(3, 1, 4; 6, 2, 5)
+(6, 2, 4; 3, 5, 1)
+
+Table 7. A complete local-state certificate for T (G0 ) when G0 = T (K4 ).
+
+Lemma 4.10. For every connected loopless cubic multigraph Q and every F ⊆ E(Q), the graph GF satisfies
+χs′ (T (GF )) = 6.
+Proof. The preceding argument gives a proper 3-vertex-colouring of Q − F in every case except F = ∅ and
+Q = K4 . Apply Proposition 4.8 in the first case, and Proposition 4.9 and (2.1) in the exceptional case.
+
+4.4
+
+Restoring the chains and double truncations
+
+We are now ready to prove Theorem 1.2. When triangle blocks are present, Lemma 4.10 colours them together
+with the chains consisting of a single parallel-edge block. The remaining chains can then be restored without
+changing any retained state.
+Proof. For G = K4 , close a single diamond by joining its tips and apply Proposition 4.5. Otherwise form the
+block partition of Lemma 4.1. If it has no triangle block, the base is a cycle of diamonds and blocks B by
+Lemma 4.2, so Proposition 4.5 again applies.
+If there is a triangle block, Lemma 4.2 gives the reduced base T (Q). Mark the edges F of Q that represent a
+single B. Lemma 4.10 colours T (GF ), so these blocks are already in place. Each remaining non-empty chain can
+be restored by Corollary 4.6 while preserving all retained states. The resulting strong 6-edge-colouring of T (G)
+attains the lower bound (2.1).
+Bridgelessness was needed to identify the skeleton of a general claw-free base. When the base already has a
+partition into triangles, the colouring construction does not need this assumption.
+Corollary 4.11. If the vertices of a simple cubic graph G0 , not necessarily connected, admit a partition into
+triangles, then χs′ (T (G0 )) = 6. In particular, every loopless cubic multigraph Q satisfies
+χs′ (T (T (Q))) = 6,
+including when Q has bridges or is disconnected.
+Proof. Contract the triangles of G0 , keeping the joining edges with their incidences. Each vertex of a triangle has
+precisely one edge leaving it, so the result is a loopless cubic multigraph Q with G0 ∼
+= T (Q). On every component
+of Q use Lemma 4.10 with F = ∅ and reuse the palette between components. Conversely, the canonical triangles
+give the required partition for every base of the form T (Q). When Q is bridgeless, its truncation is also bridgeless
+and claw-free, so the double-truncation statement follows as well by applying Theorem 1.2 to each component of
+T (Q).
+
+5
+
+Concluding remarks
+
+The strong chromatic index of T (G) is six for connected cubic bipartite multigraphs and for connected bridgeless
+cubic claw-free multigraphs, with the sole exception of the 3-bond M0 (Theorems 1.1 and 1.2). Its truncation
+is the triangular prism and has strong chromatic index nine. In the bipartite case the matchings of opposite
+signs give a direct colouring. The remaining det-extremal bases require a distinction: the structural description
+22
+
+handles simple bases, and the marked-core argument handles parallel edges. In the claw-free case one block
+decomposition treats both kinds of base.
+Corollary 4.11 also gives a result for bases with bridges: χs′ (T (T (Q))) = 6 for every loopless cubic multigraph
+Q, since the canonical triangles partition the vertices of T (Q).
+Beyond the bipartite and claw-free classes, the multigraph form of Kardoš’s question remains open:
+Does every connected loopless bridgeless cubic multigraph G ̸∼
+= M0 satisfy χs′ (T (G)) = 6?
+
+References
+[1] L. D. Andersen, The strong chromatic index of a cubic graph is at most 10, Discrete Math. 108 (1992), 231–252.
+[2] J. A. Bondy and U. S. R. Murty, Graph Theory, Graduate Texts in Mathematics, vol. 244, Springer, London, 2008.
+[3] R. L. Brooks, On colouring the nodes of a network, Proc. Cambridge Philos. Soc. 37 (1941), 194–197.
+[4] M. Choi, H. Kwon and B. Park, Det-extremal cubic graphs and the total domatic number, preprint, arXiv:2609.33902v1
+(2026). https://arxiv.org/abs/2609.33902v1.
+[5] P. Erdős, Problems and results in combinatorial analysis and graph theory, Discrete Math. 72 (1988), 81–92.
+[6] J.-L. Fouquet and J.-L. Jolivet, Strong edge-colorings of graphs and applications to multi-k-gons, Ars Combin. 16-A
+(1983), 141–150.
+[7] M. Funk, B. Jackson, D. Labbate and J. Sheehan, Det-extremal cubic bipartite graphs, J. Graph Theory 44 (2003),
+50–64.
+[8] P. Hall, On representatives of subsets, J. London Math. Soc. s1-10 (1935), 26–30.
+[9] Z. Han and Q. Cui, A note on strong edge-coloring of claw-free cubic graphs, J. Appl. Math. Comput. 69 (2023),
+2503–2508.
+[10] P. Horák, He Qing and W. T. Trotter, Induced matchings in cubic graphs, J. Graph Theory 17 (1993), no. 2, 151–160.
+[11] F. Kardoš, Strong edge coloring of claw-free cubic graphs, in A. Onderko (ed.), Open problems of the 33rd Workshop
+on Cycles and Colourings, arXiv:2511.02892v1 (2025), Section 4, Problem 4.1, p. 5.
+https://arxiv.org/abs/2511.02892v1.
+[12] F. Kardoš, Private communication clarifying the intended bridgeless formulation of Problem 4.1 of the 33rd Workshop
+on Cycles and Colourings.
+[13] Y. Lin and W. Lin, The tight bound for the strong chromatic indices of claw-free subcubic graphs, Graphs Combin. 39
+(2023), Article 58.
+[14] J.-B. Lv, J. Li and X. Zhang, On strong edge-coloring of claw-free subcubic graphs, Graphs Combin. 38 (2022),
+Article 63.
+[15] W. McCuaig, Even dicycles, J. Graph Theory 35 (2000), 46–68.
+[16] S.-il. Oum, Perfect matchings in claw-free cubic graphs, Electron. J. Combin. 18 (2011), no. 1, Paper P62.
+[17] K. R. Tanwar, A diamond-free claw-free cubic graph with strong chromatic index 7, preprint, arXiv:2607.23462v1
+(2026). https://arxiv.org/abs/2607.23462v1.
+[18] R. Thomas, A survey of Pfaffian orientations of graphs, in Proc. Int. Congr. Math. (Madrid, 2006), vol. III, Eur. Math.
+Soc., Zürich, 2006, 963–984.
+
+23
+
+

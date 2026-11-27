@@ -1,0 +1,7 @@
+# n=5 R=15 cycles=12; columns: size aut ngood maximal relations(a b c d; meaning a+b=c+d)
+0 120 12 0
+1 8 8 0 0312
+2 2 5 0 0134 0312
+3 2 3 0 0214 0324 0413
+3 6 3 1 0214 0312 0413
+5 20 2 1 0134 0213 0324 0412 1423

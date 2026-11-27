@@ -8,7 +8,7 @@
 - **Doubling Lemma (Lemma 3).** It says exactly when a matching S of Q_n turns a good factorization of Q_n into a good one of Q_{n+1}.
 - **Obstruction lemmas (Lemmas 4-5).** The natural algebraic families fail (directional, group-based and translation-invariant "orthomorphism" Latin squares). Every colour class must use at least d-2 directions.
 
-Using these, computer certificates (each checked by two independent methods) give **r(d)=3 for every d from 11 to 24**. These values were not known before. The run log in Computational evidence lists which d are certified and how.
+Using these, compact computer certificates give **r(d)=3 for every d from 11 to 24**. All are re-checked by an independent implementation of Lemma 1; d ≤ 17 are also brute-force checked on the full Q_d. These values were not known before. The run log in Computational evidence lists which d are certified and how.
 
 **Verdict.** PARTIAL. There is no proof of r(d)=3 (or of any constant bound) for all d. The doubling step works every time on computer from Q_3 to Q_11, but no proof is found that a suitable S always exists. That is the precise remaining gap (Conjecture D).
 
@@ -134,10 +134,12 @@ So it is bad by Lemma 4. Affine-semilinear groups AΓL(1,2^m) are not 3-transiti
    - translation-invariant orthomorphism squares fail for every triple when m ≥ 3;
    - GL-equivariance forces the XOR square.
 5. **Computer-certified results (not in the literature): r(d)=3 for every d with 11 ≤ d ≤ 24**, via quotient certificates.
-   - d=11–14 have certificates on 32-vertex quotients and were verified on the full Q_d (all triples, scipy) and by the quotient checker.
-   - d=15–24 have certificates on 64-vertex quotients and were verified by the independent quotient checker `verify_quotient.py`, which is a separate implementation of Lemma 1.
+   - d=11–14 have certificates on 32-vertex quotients (k=5).
+   - d=15–24 have certificates on 64-vertex quotients (k=6).
+   - All of them pass the independent quotient checker `verify_quotient.py`, a separate implementation of Lemma 1.
+   - d ≤ 17 were also checked on the full Q_d: the colouring is a 1-factorization and all C(d,3) triples are connected (scipy).
    - d=11 is also covered by the doubling chain.
-   - Searches for d=25–32 and d=40, 48, 64 were running when this was written; see the log below.
+   - Searches for d=25–32 were still running when this was written. They had come down to 5–577 bad-triple score and were left running, with output in `k6_q25…32.txt/.err`. They are not claimed.
    - Together with the earlier lit-check witnesses: **r(d)=3 for all 3 ≤ d ≤ 24.**
 
 No statement about all d was proved.
@@ -163,4 +165,15 @@ All code is in `problems/behague-hypercube-connected-1-factorization-r-d/compute
 | `ssearch.c`, `doubling.py`, `chain_continue.py`, `dbl_q*.txt`, `dbl_S*.txt` | Doubling chain Q_3 → Q_11. Each step verified. |
 | `latin_lift.py`, `latin_search.py`, `ortho_test.py`, `rand_ortho.py`, `cyclo.py`, `gf.py`, `singer*.py`, `twisted*.py`, `compat.py` | Experiments behind Lemmas 4–5, the negative findings in §3, and the failed invariant in §4. |
 
-Verification log: see the end of this file (appended after the runs finished).
+## Verification log (2026-11-27)
+- `verify_quotient.py` (Lemma 1, independent code) reported 0 disconnected lifted triples for every certificate:
+  - q8_bip, q9_bip … q14_bip (n=8–14, k=4/5);
+  - k6_q15 … k6_q24 (n=15–24, k=6).
+  - Log: `verify_quotient.log`.
+- `verify_lift.py` (full Q_n, independent of Lemma 1) reported "1-factorization OK; disconnected triples: 0" for:
+  - n=8–14 (q*_bip.txt);
+  - n=15 (0/455), n=16 (0/560), n=17 (0/680).
+  - Log: `verify_lift_15_17.log`.
+- Negative control: the directional colouring written as a k=4, n=8 certificate gives 56/56 bad in **both** checkers. This shows the checkers do detect failures, and that Lemma 1 agrees with brute force on it.
+- Doubling chain Q_3→Q_11: `doubling.py` re-checked each Q_{n+1} on the full cube (0 bad triples, n+1 = 4,…,11). An attempt to continue to Q_12–13 (`chain_continue.py`) was killed by a machine reboot and was not completed.
+- `qsearch.c` runtimes: n ≤ 24 found within 173–15,477 annealing steps, i.e. seconds to minutes. This suggests good quotient colourings are plentiful.

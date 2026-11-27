@@ -1,0 +1,57 @@
+2460 mask 011111111111111111111111111111111100000011110000001111000000
+     (4, 'uv_nonadj', 'common_nbrs=2', 'bridges=0') 1
+3240 mask 011111111101111111110111111111111111111011111111101111111110
+     (6, 'uv_adj', 'common_nbrs=0', 'bridges=0') 1
+3240 mask 111111100011111111111111111111111111111011111111101111111110
+     (8, 'uv_adj', 'common_nbrs=1', 'bridges=1') 1
+     (10, 'uv_adj', 'common_nbrs=1', 'bridges=1') 4
+     (12, 'uv_adj', 'common_nbrs=1', 'bridges=1') 18
+     (12, 'uv_adj', 'common_nbrs=1', 'bridges=2') 1
+     (14, 'uv_adj', 'common_nbrs=1', 'bridges=1') 105
+     (14, 'uv_adj', 'common_nbrs=1', 'bridges=2') 8
+     (14, 'uv_adj', 'common_nbrs=1', 'bridges=3') 1
+3420 mask 111111111111111111111111111111111111111011111111101111111110
+     (8, 'uv_adj', 'common_nbrs=0', 'bridges=0') 4
+     (10, 'uv_adj', 'common_nbrs=0', 'bridges=0') 18
+     (10, 'uv_adj', 'common_nbrs=0', 'bridges=1') 1
+     (12, 'uv_adj', 'common_nbrs=0', 'bridges=0') 105
+     (12, 'uv_adj', 'common_nbrs=0', 'bridges=1') 8
+     (12, 'uv_adj', 'common_nbrs=0', 'bridges=3') 1
+     (14, 'uv_adj', 'common_nbrs=0', 'bridges=0') 777
+     (14, 'uv_adj', 'common_nbrs=0', 'bridges=1') 56
+     (14, 'uv_adj', 'common_nbrs=0', 'bridges=2') 2
+     (14, 'uv_adj', 'common_nbrs=0', 'bridges=3') 4
+3480 mask 111111111101111111110111111111111111111111111111111111111111
+     (6, 'uv_nonadj', 'common_nbrs=0', 'bridges=0') 2
+     (6, 'uv_nonadj', 'common_nbrs=1', 'bridges=0') 1
+3600 mask 111111111111111111111111111111111111111111111111111111111111
+     (8, 'uv_nonadj', 'common_nbrs=0', 'bridges=0') 8
+     (8, 'uv_nonadj', 'common_nbrs=0', 'bridges=1') 1
+     (8, 'uv_nonadj', 'common_nbrs=1', 'bridges=0') 4
+     (8, 'uv_nonadj', 'common_nbrs=2', 'bridges=0') 1
+     (10, 'uv_nonadj', 'common_nbrs=0', 'bridges=0') 56
+     (10, 'uv_nonadj', 'common_nbrs=0', 'bridges=1') 4
+     (10, 'uv_nonadj', 'common_nbrs=0', 'bridges=2') 1
+     (10, 'uv_nonadj', 'common_nbrs=1', 'bridges=0') 23
+     (10, 'uv_nonadj', 'common_nbrs=1', 'bridges=1') 1
+     (10, 'uv_nonadj', 'common_nbrs=2', 'bridges=0') 4
+     (10, 'uv_nonadj', 'common_nbrs=2', 'bridges=1') 1
+     (12, 'uv_nonadj', 'common_nbrs=0', 'bridges=0') 461
+     (12, 'uv_nonadj', 'common_nbrs=0', 'bridges=1') 38
+     (12, 'uv_nonadj', 'common_nbrs=0', 'bridges=2') 9
+     (12, 'uv_nonadj', 'common_nbrs=1', 'bridges=0') 160
+     (12, 'uv_nonadj', 'common_nbrs=1', 'bridges=1') 10
+     (12, 'uv_nonadj', 'common_nbrs=1', 'bridges=2') 1
+     (12, 'uv_nonadj', 'common_nbrs=2', 'bridges=0') 18
+     (12, 'uv_nonadj', 'common_nbrs=2', 'bridges=1') 5
+     (14, 'uv_nonadj', 'common_nbrs=0', 'bridges=0') 4684
+     (14, 'uv_nonadj', 'common_nbrs=0', 'bridges=1') 322
+     (14, 'uv_nonadj', 'common_nbrs=0', 'bridges=2') 68
+     (14, 'uv_nonadj', 'common_nbrs=0', 'bridges=3') 3
+     (14, 'uv_nonadj', 'common_nbrs=1', 'bridges=0') 1338
+     (14, 'uv_nonadj', 'common_nbrs=1', 'bridges=1') 78
+     (14, 'uv_nonadj', 'common_nbrs=1', 'bridges=2') 9
+     (14, 'uv_nonadj', 'common_nbrs=1', 'bridges=3') 1
+     (14, 'uv_nonadj', 'common_nbrs=2', 'bridges=0') 105
+     (14, 'uv_nonadj', 'common_nbrs=2', 'bridges=1') 26
+     (14, 'uv_nonadj', 'common_nbrs=2', 'bridges=2') 2

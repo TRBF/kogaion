@@ -1,0 +1,8 @@
+indep n=4: orbits=2 labelled=4 maximal_orbits=1 labelled_maximal=3 time=4s
+compare with out_n4.orbits.txt: same orbit set=True (enum.c 2 vs indep 2), maximal flags agree=True, |Aut| agree=True
+indep n=5: orbits=6 labelled=162 maximal_orbits=2 labelled_maximal=26 time=1s
+compare with out_n5.orbits.txt: same orbit set=True (enum.c 6 vs indep 6), maximal flags agree=True, |Aut| agree=True
+indep n=6: orbits=28 labelled=8901 maximal_orbits=7 labelled_maximal=1340 time=2s
+compare with out_n6.orbits.txt: same orbit set=True (enum.c 28 vs indep 28), maximal flags agree=True, |Aut| agree=True
+indep n=7: orbits=250 labelled=942909 maximal_orbits=41 labelled_maximal=147414 time=11s
+compare with out_n7.orbits.txt: same orbit set=True (enum.c 250 vs indep 250), maximal flags agree=True, |Aut| agree=True

@@ -1,0 +1,50 @@
+out_n9.orbits.txt: maximal orbits by (lattice rank, odd torsion invariants) [n-1=8]:
+  rank=7 torsion=(3, 3): 15 orbits
+  rank=7 torsion=(3, 5): 2 orbits
+  rank=7 torsion=(5,): 1 orbits
+  rank=7 torsion=(7,): 8 orbits
+  rank=7 torsion=(9,): 55 orbits
+  rank=7 torsion=(11,): 83 orbits
+  rank=7 torsion=(13,): 39 orbits
+  rank=7 torsion=(15,): 5 orbits
+  rank=8 torsion=(3, 3): 1 orbits
+  rank=8 torsion=(3, 3, 3): 11 orbits
+  rank=8 torsion=(3, 3, 5): 1 orbits
+  rank=8 torsion=(3, 5): 7 orbits
+  rank=8 torsion=(3, 7): 62 orbits
+  rank=8 torsion=(3, 9): 666 orbits
+  rank=8 torsion=(3, 11): 619 orbits
+  rank=8 torsion=(3, 13): 484 orbits
+  rank=8 torsion=(3, 15): 100 orbits
+  rank=8 torsion=(3, 17): 10 orbits
+  rank=8 torsion=(5, 5): 101 orbits
+  rank=8 torsion=(5, 7): 248 orbits
+  rank=8 torsion=(5, 9): 75 orbits
+  rank=8 torsion=(7, 7): 6 orbits
+  rank=8 torsion=(9,): 1 orbits
+  rank=8 torsion=(11,): 1 orbits
+  rank=8 torsion=(13,): 7 orbits
+  rank=8 torsion=(15,): 44 orbits
+  rank=8 torsion=(17,): 87 orbits
+  rank=8 torsion=(19,): 235 orbits
+  rank=8 torsion=(21,): 840 orbits
+  rank=8 torsion=(23,): 1017 orbits
+  rank=8 torsion=(25,): 2069 orbits
+  rank=8 torsion=(27,): 3754 orbits
+  rank=8 torsion=(29,): 3497 orbits
+  rank=8 torsion=(31,): 4219 orbits
+  rank=8 torsion=(33,): 6529 orbits
+  rank=8 torsion=(35,): 6206 orbits
+  rank=8 torsion=(37,): 4019 orbits
+  rank=8 torsion=(39,): 4239 orbits
+  rank=8 torsion=(41,): 2448 orbits
+  rank=8 torsion=(43,): 1678 orbits
+  rank=8 torsion=(45,): 1518 orbits
+  rank=8 torsion=(47,): 608 orbits
+  rank=8 torsion=(49,): 352 orbits
+  rank=8 torsion=(51,): 152 orbits
+  rank=8 torsion=(53,): 64 orbits
+  rank=8 torsion=(55,): 21 orbits
+  rank=8 torsion=(57,): 8 orbits
+  rank=8 torsion=(59,): 2 orbits
+  rank=8 torsion=(61,): 1 orbits

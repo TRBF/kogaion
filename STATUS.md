@@ -1,13 +1,14 @@
-# STATUS — regenerated 2026-11-27T17:02+00:00
+# STATUS — regenerated 2026-11-27T18:00+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
 | UNVERIFIED | 3 |
-| IN_PROGRESS | 5 |
-| OPEN | 11 |
+| IN_PROGRESS | 4 |
+| OPEN | 10 |
 | CANDIDATE | 142 |
+| STALLED | 2 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
@@ -25,8 +26,6 @@ _none yet_
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
 | kourovka-21-130-sun-distinct-cyclic-sums | UNVERIFIED | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
-| rainbow-multiples-coloring-n-smooth | IN_PROGRESS | 3 | 0.2 | 0.6 | rainbow-multiples-coloring-n-smooth | MO question 26358 |
-| graham-3-coloring-plane-avoid-triangle | OPEN | 3 | 0.2 | 0.6 | graham-3-coloring-plane-avoid-triangle | TOPP Problem 58 |
 | intersecting-triangulations-ekr | UNVERIFIED | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
 | monotone-ap-permutations-of-z | IN_PROGRESS | 3 | 0.15 | 0.45 | monotone-ap-permutations-of-Z | erdosproblems.com #195 |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
@@ -186,6 +185,8 @@ _none yet_
 | union-closed-sets | CANDIDATE | union-closed-sets | discovered by scout |
 | vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
 | word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
+| graham-3-coloring-plane-avoid-triangle | STALLED | graham-3-coloring-plane-avoid-triangle | Computation: no 4-chromatic T-copy hypergraph found (up to ~11k points). Residue-colouring lemma gives necessary conditions on any counterexample (coordinate fi |
+| rainbow-multiples-coloring-n-smooth | STALLED | rainbow-multiples-coloring-n-smooth | n=195 undecided after computation. Finite-interval SAT cannot decide (known-NO cases 205/211 are SAT at same N). Periodic single-prime-quotient colourings exclu |
 | minimum-circles-small-n | ALREADY_SOLVED | minimum-circles-small-n | lit-check done: already solved. |
 | propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
 | bmp-unit-distances-u23 | AMBIGUOUS | bmp-unit-distances-u23 | lit-check done. Compute far beyond this machine (AMP: ~5000 CPU-h for n=18-19). Demoted. |

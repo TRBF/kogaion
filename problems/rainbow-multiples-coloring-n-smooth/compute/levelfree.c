@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #define MAXC 64
+static int crel[20000][8], ncrel=0; static int snapNcrel[400];
 static int n,p,R; static long long nodes=0,leaves=0,cands=0,pruned=0,maxleaf=0;
 static int primes[400],np=0,bigp[1000],lab[400][300],nlab[400],ncore,nblock_end,assigned[400],col[1000],ncols;
 static int w[1000],V[1000],fcnt[4096],frep[4096];
@@ -28,21 +29,55 @@ static int addrow(const int*r0){ int r[MAXC]; for(int j=0;j<ncols;j++) r[j]=((r0
 /* NOTE: popping a basis row after back-substitution into earlier rows is not an exact inverse.
    So we keep a stack of full basis snapshots instead (cheap: <= MAXC*MAXC ints per level). */
 static int snapB[400][MAXC][MAXC], snapPiv[400][MAXC], snapNb[400];
-static int put(int m,int v){ if(fcnt[v]>=p) return 0; if(fcnt[v]==0) frep[v]=m; else { int r[MAXC]; for(int j=0;j<ncols;j++) r[j]=tvec[m][j]-tvec[frep[v]][j]; addrow(r);} fcnt[v]++; return 1; }
+
+/* ---- core-reduced relation lattice (Tietze elimination of tail generators) ----
+   Each tail prime r (index >= ncore among non-singleton columns) is a generator; union-find with core-vector
+   offsets: e_x = e_root(x) + off(x), root CORE means e_CORE = 0.  Each new row either links two components
+   (eliminating a generator; no new core relation) or yields a relation in Z^ncore, added to an F_p basis CB.
+   If rank_Fp(CB) == ncore then [Z^ncore : D''] is finite and prime to p for this and every extension
+   (further rows only add core relations or eliminate generators with coefficient +-1), so prune. */
+#define CORE_ID 999
+static int par[MAXC], poff[MAXC][8]; static int ustack[4096], usp=0;
+static int CB[8][8], cpiv[8], nbc=0;
+static int snapCB[400][8][8], snapCpiv[400][8], snapNbc[400], snapUsp[400];
+static int findoff(int x,int *off){ for(int j=0;j<ncore;j++) off[j]=0; if(x==CORE_ID) return CORE_ID; while(1){ for(int j=0;j<ncore;j++) off[j]+=poff[x][j]; if(par[x]==x) return x; x=par[x]; if(x==CORE_ID) return CORE_ID; } }
+/* note: root has poff = 0 */
+static int addcore(const int*r0){ if(ncrel<20000){ memcpy(crel[ncrel],r0,sizeof(int)*8); ncrel++; } else { fprintf(stderr,"crel overflow\n"); exit(2);} int r[8]; for(int j=0;j<ncore;j++) r[j]=((r0[j]%p)+p)%p;
+  for(int i=0;i<nbc;i++){ int c=cpiv[i]; if(r[c]){ int f=r[c]; for(int j=0;j<ncore;j++) r[j]=(r[j]-f*CB[i][j]%p+p*p)%p; } }
+  int c=-1; for(int j=0;j<ncore;j++) if(r[j]){c=j;break;} if(c<0) return 0;
+  int inv=1; for(int x=1;x<p;x++) if(x*r[c]%p==1){inv=x;break;}
+  for(int j=0;j<ncore;j++) r[j]=r[j]*inv%p;
+  for(int i=0;i<nbc;i++){ if(CB[i][c]){ int f=CB[i][c]; for(int j=0;j<ncore;j++) CB[i][j]=(CB[i][j]-f*r[j]%p+p*p)%p; } }
+  memcpy(CB[nbc],r,sizeof(int)*ncore); cpiv[nbc]=c; nbc++; return 1; }
+static int tailof[1000]; /* column index of tail prime of label (>= ncore, < ncols) or CORE_ID */
+static void corerow(int m,int rep){
+  int c[8]; for(int j=0;j<ncore;j++) c[j]=tvec[m][j]-tvec[rep][j];
+  int a=tailof[m], b=tailof[rep];
+  if(a==b){ addcore(c); return; }
+  int oa[8],ob[8]; int Ra=findoff(a,oa), Rb=findoff(b,ob);
+  /* row = e_a - e_b + c = e_Ra + oa - e_Rb - ob + c */
+  int d[8]; for(int j=0;j<ncore;j++) d[j]=oa[j]-ob[j]+c[j];
+  if(Ra==Rb){ addcore(d); return; }
+  /* e_Ra = e_Rb - d */
+  if(Ra!=CORE_ID){ par[Ra]=Rb; for(int j=0;j<ncore;j++) poff[Ra][j]=-d[j]; ustack[usp++]=Ra; }
+  else { /* 0 = e_Rb - d  => e_Rb = d */ par[Rb]=CORE_ID; for(int j=0;j<ncore;j++) poff[Rb][j]=d[j]; ustack[usp++]=Rb; }
+}
+static void undo_to(int sp){ while(usp>sp){ int x=ustack[--usp]; par[x]=x; for(int j=0;j<ncore;j++) poff[x][j]=0; } }
+static int put(int m,int v){ if(fcnt[v]>=p) return 0; if(fcnt[v]==0) frep[v]=m; else { int r[MAXC]; for(int j=0;j<ncols;j++) r[j]=tvec[m][j]-tvec[frep[v]][j]; (void)r; if(bigp[m]*2<=n && bigp[frep[v]]*2<=n) corerow(m,frep[v]); } fcnt[v]++; return 1; }
 static int place(int i,int x,int*cnt){ int q=primes[i]; w[q]=x; for(int j=0;j<nlab[i];j++){ int m=lab[i][j]; int v=(V[m/q]+x)%R; V[m]=v; if(!put(m,v)){*cnt=j;return 0;} } *cnt=nlab[i]; return 1; }
 static void unplace(int i,int c){ for(int t=c-1;t>=0;t--){ int m=lab[i][t]; fcnt[V[m]]--; } }
 static int depth=0;
-static void save(void){ memcpy(snapB[depth],B,sizeof B); memcpy(snapPiv[depth],piv,sizeof piv); snapNb[depth]=nb; depth++; }
-static void restore(void){ depth--; memcpy(B,snapB[depth],sizeof B); memcpy(piv,snapPiv[depth],sizeof piv); nb=snapNb[depth]; }
-static void peek(void){ memcpy(B,snapB[depth-1],sizeof B); memcpy(piv,snapPiv[depth-1],sizeof piv); nb=snapNb[depth-1]; }
+static void save(void){ memcpy(snapCB[depth],CB,sizeof CB); memcpy(snapCpiv[depth],cpiv,sizeof cpiv); snapNbc[depth]=nbc; snapUsp[depth]=usp; snapNcrel[depth]=ncrel; depth++; }
+static void restore(void){ depth--; ncrel=snapNcrel[depth]; memcpy(CB,snapCB[depth],sizeof CB); memcpy(cpiv,snapCpiv[depth],sizeof cpiv); nbc=snapNbc[depth]; undo_to(snapUsp[depth]); }
+static void peek(void){ memcpy(CB,snapCB[depth-1],sizeof CB); memcpy(cpiv,snapCpiv[depth-1],sizeof cpiv); nbc=snapNbc[depth-1]; undo_to(snapUsp[depth-1]); ncrel=snapNcrel[depth-1]; }
 static long long notes_verified=0, notes_unverified=0;
 static const long long LP=2147483629LL;
 static long long pw(long long b,long long e){ long long r=1; b%=LP; if(b<0) b+=LP; while(e){ if(e&1) r=(__int128)r*b%LP; b=(__int128)b*b%LP; e>>=1;} return r; }
-static int nrM; static long long Mi[400][MAXC]; /* integer difference rows */
+static int nrM; static long long Mi[20000][MAXC]; /* integer difference rows */
 static void build_rows(void){ nrM=0; for(int m=1;m<=n;m++){ if(bigp[m]*2>n) continue; int v=V[m]; if(frep[v]==m) continue; for(int j=0;j<ncols;j++) Mi[nrM][j]=tvec[m][j]-tvec[frep[v]][j]; nrM++; } }
 /* rank mod LP; if want_kernel, verify that rank_Q == rank_LP by exhibiting an integer kernel basis */
 static int rank_and_verify(int *verified){
-  static long long M[400][MAXC]; int pivc[MAXC]; int isp[MAXC]; memset(isp,0,sizeof isp);
+  static long long M[20000][MAXC]; int pivc[MAXC]; int isp[MAXC]; memset(isp,0,sizeof isp);
   for(int i=0;i<nrM;i++) for(int j=0;j<ncols;j++) M[i][j]=((Mi[i][j]%LP)+LP)%LP;
   int rk=0; for(int c=0;c<ncols&&rk<nrM;c++){ int pr=-1; for(int i=rk;i<nrM;i++) if(M[i][c]){pr=i;break;} if(pr<0) continue;
     for(int j=0;j<ncols;j++){long long t=M[rk][j];M[rk][j]=M[pr][j];M[pr][j]=t;}
@@ -65,16 +100,22 @@ static int rank_and_verify(int *verified){
   }
   return rk; }
 static void leaf(void){ leaves++;
-  build_rows(); int ver; long long rq=rank_and_verify(&ver);
-  if(nb<rq){ cands++; printf("CAND rankFp=%d rank_l=%lld SOL",nb,rq); for(int i=0;i<nblock_end;i++) printf(" %d:%d",primes[i],w[primes[i]]); printf("\n"); fflush(stdout);
+  /* rank_l of integer core relations, with integer-kernel verification that rank_Q == rank_l */
+  nrM=ncrel; for(int i=0;i<ncrel;i++){ for(int j=0;j<ncore;j++) Mi[i][j]=crel[i][j]; }
+  int save_ncols=ncols; ncols=ncore; int ver; long long rq=rank_and_verify(&ver); ncols=save_ncols;
+  if(nbc<rq){ cands++; printf("CAND rankFp(core)=%d rankQ(core)>=%lld SOL",nbc,rq); for(int i=0;i<nblock_end;i++) printf(" %d:%d",primes[i],w[primes[i]]); printf("\n"); fflush(stdout);
     if(maxleaf&&cands>=maxleaf){ printf("stopped\n"); exit(0);} }
-  else if(nb<ncols){ if(ver) notes_verified++; else { notes_unverified++; printf("UNVERIFIED rankFp=%d rank_l=%lld SOL",nb,rq); for(int i=0;i<nblock_end;i++) printf(" %d:%d",primes[i],w[primes[i]]); printf("\n"); fflush(stdout);} }
+  else { if(ver) notes_verified++; else { notes_unverified++; printf("UNVERIFIED rankFp(core)=%d rank_l=%lld SOL",nbc,rq); for(int i=0;i<nblock_end;i++) printf(" %d:%d",primes[i],w[primes[i]]); printf("\n"); fflush(stdout);} }
 }
-static int divR[64],ndR=0; static int splitk=0,splitK=1;
+static int divR[64],ndR=0; static int nassigned=0; static long long core_pruned=0, cores_reached=0; static int splitk=0,splitK=1;
 static void rec(int i){
   nodes++;
-  if(getenv("PROGRESS") && nodes%1000000==0){ fprintf(stderr,"w2=%d w3=%d nodes=%lld leaves=%lld pruned=%lld cands=%lld defic_verified=%lld unverified=%lld\n",w[2],w[3],nodes,leaves,pruned,cands,notes_verified,notes_unverified); }
-  if(nb==ncols){ pruned++; return; }
+  if(getenv("PROGRESS") && nodes%100000==0){ fprintf(stderr,"core_pruned=%lld cores_left=%lld ",core_pruned,cores_reached); fprintf(stderr,"w2=%d w3=%d nodes=%lld leaves=%lld pruned=%lld cands=%lld defic_verified=%lld unverified=%lld\n",w[2],w[3],nodes,leaves,pruned,cands,notes_verified,notes_unverified); }
+  /* core-saturation pruning: while only core labels are placed, all rows lie in the 6 core columns; if their
+     F_p-rank is already ncore, [Z^ncore : D0] is finite and prime to p, and Z^d/D(v) has no p-torsion for
+     every completion (tail generators are eliminated by Tietze moves; remaining core relations contain D0). */
+  if(nbc==ncore){ core_pruned++; return; }
+  if(i==ncore && nassigned==0) cores_reached++;
   if(i<ncore){ int nv=(i==0)?ndR:R;
     save();
     for(int t=0;t<nv;t++){ int x=(i==0)?divR[t]:t; if(i==1 && (t%splitK)!=splitk) continue; int c; if(place(i,x,&c)) rec(i+1); unplace(i,c); peek(); }
@@ -84,9 +125,9 @@ static void rec(int i){
     for(int x=0;x<R;x++){ int ok=1; for(int j=0;j<nlab[b];j++){ int m=lab[b][j]; int v=(V[m/q]+x)%R; int need=1; for(int jj=0;jj<j;jj++) if((V[lab[b][jj]/q]+x)%R==v) need++; if(fcnt[v]+need>p){ok=0;break;} } if(ok) c++; }
     if(c<bestc){bestc=c;best=b;} if(c==0) return; }
   if(best<0){ leaf(); return; }
-  assigned[best]=1; save();
+  assigned[best]=1; nassigned++; save();
   for(int x=0;x<R;x++){ int c; if(place(best,x,&c)) rec(i); unplace(best,c); peek(); }
-  restore(); assigned[best]=0;
+  restore(); assigned[best]=0; nassigned--;
 }
 int main(int argc,char**argv){
   n=atoi(argv[1]); p=atoi(argv[2]); R=n/p; if(argc>4){ splitk=atoi(argv[3]); splitK=atoi(argv[4]); } if(getenv("MAXLEAF")) maxleaf=atoll(getenv("MAXLEAF"));
@@ -99,8 +140,10 @@ int main(int argc,char**argv){
   ncols=nblock_end; if(ncols>MAXC){fprintf(stderr,"too many cols\n");return 1;}
   for(int i=0;i<ncols;i++) col[primes[i]]=i;
   for(int m=1;m<=n;m++){ memset(tvec[m],0,sizeof tvec[m]); int x=m; for(int i=0;i<ncols;i++) while(x%primes[i]==0){tvec[m][i]++; x/=primes[i];} }
+  for(int x=0;x<MAXC;x++){par[x]=x; for(int j=0;j<8;j++) poff[x][j]=0;}
+  for(int m=1;m<=n;m++){ tailof[m]=CORE_ID; for(int i=ncore;i<ncols;i++) if(tvec[m][i]) tailof[m]=i; }
   V[1]=0; fcnt[0]=1; frep[0]=1;
   rec(0);
-  printf("split=%d/%d n=%d p=%d R=%d cols=%d nodes=%lld leaves(p-to-1 maps)=%lld pruned(rank_Fp full)=%lld candidates(p-torsion)=%lld rank-deficient-leaves: rank_Q=rank_Fp verified by integer kernel=%lld unverified=%lld (exhaustive)\n",splitk,splitK,n,p,R,ncols,nodes,leaves,pruned,cands,notes_verified,notes_unverified);
+  printf("core_pruned=%lld cores_with_Fp_rank<%d=%lld ",core_pruned,ncore,cores_reached); printf("split=%d/%d n=%d p=%d R=%d cols=%d nodes=%lld leaves(p-to-1 maps)=%lld pruned(rank_Fp full)=%lld candidates(p-torsion)=%lld rank-deficient-leaves: rank_Q=rank_Fp verified by integer kernel=%lld unverified=%lld (exhaustive)\n",splitk,splitK,n,p,R,ncols,nodes,leaves,pruned,cands,notes_verified,notes_unverified);
   return 0;
 }

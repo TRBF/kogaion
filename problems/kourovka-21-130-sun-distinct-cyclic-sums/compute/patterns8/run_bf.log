@@ -1,0 +1,52 @@
+Beendet                    timeout 3h ./bf $k ${g//_/ } > bfout/k${k}_$g.txt 2> bfout/k${k}_$g.err
+Beendet                    timeout 3h ./bf $k ${g//_/ } > bfout/k${k}_$g.txt 2> bfout/k${k}_$g.err
+Beendet                    timeout 3h ./bf $k ${g//_/ } > bfout/k${k}_$g.txt 2> bfout/k${k}_$g.err
+lookup bfout/k8_11.txt: patterns=120 missing=0 ngood_mismatch=0 distinct_orbits_hit=2 (maximal: 2)
+lookup bfout/k8_13.txt: patterns=792 missing=0 ngood_mismatch=0 distinct_orbits_hit=10 (maximal: 9)
+lookup bfout/k8_15.txt: patterns=3348 missing=0 ngood_mismatch=0 distinct_orbits_hit=65 (maximal: 51)
+lookup bfout/k8_17.txt: patterns=11368 missing=0 ngood_mismatch=0 distinct_orbits_hit=95 (maximal: 57)
+lookup bfout/k8_19.txt: patterns=31388 missing=0 ngood_mismatch=0 distinct_orbits_hit=227 (maximal: 95)
+lookup bfout/k8_21.txt: patterns=70256 missing=0 ngood_mismatch=0 distinct_orbits_hit=696 (maximal: 231)
+lookup bfout/k8_23.txt: patterns=159992 missing=0 ngood_mismatch=0 distinct_orbits_hit=890 (maximal: 129)
+lookup bfout/k8_25.txt: patterns=291012 missing=0 ngood_mismatch=0 distinct_orbits_hit=1578 (maximal: 132)
+lookup bfout/k8_27.txt: patterns=506356 missing=0 ngood_mismatch=0 distinct_orbits_hit=2655 (maximal: 106)
+lookup bfout/k8_3_3_3.txt: patterns=55468 missing=0 ngood_mismatch=0 distinct_orbits_hit=28 (maximal: 8)
+lookup bfout/k8_3_7.txt: patterns=66008 missing=0 ngood_mismatch=0 distinct_orbits_hit=696 (maximal: 231)
+lookup bfout/k8_3_9.txt: patterns=374565 missing=0 ngood_mismatch=0 distinct_orbits_hit=632 (maximal: 38)
+lookup bfout/k8_5_5.txt: patterns=137510 missing=0 ngood_mismatch=0 distinct_orbits_hit=114 (maximal: 11)
+lookup bfout/k8_9.txt: patterns=8 missing=0 ngood_mismatch=0 distinct_orbits_hit=1 (maximal: 1)
+lookup bfout/k9_11.txt: patterns=45 missing=0 ngood_mismatch=0 distinct_orbits_hit=1 (maximal: 1)
+lookup bfout/k9_13.txt: patterns=495 missing=0 ngood_mismatch=0 distinct_orbits_hit=7 (maximal: 7)
+lookup bfout/k9_15.txt: patterns=2991 missing=0 ngood_mismatch=0 distinct_orbits_hit=54 (maximal: 52)
+lookup bfout/k9_17.txt: patterns=12861 missing=0 ngood_mismatch=0 distinct_orbits_hit=95 (maximal: 87)
+lookup bfout/k9_19.txt: patterns=43677 missing=0 ngood_mismatch=0 distinct_orbits_hit=280 (maximal: 235)
+lookup bfout/k9_21.txt: patterns=122701 missing=0 ngood_mismatch=0 distinct_orbits_hit=1166 (maximal: 910)
+lookup bfout/k9_23.txt: patterns=317754 missing=0 ngood_mismatch=0 distinct_orbits_hit=1625 (maximal: 1017)
+lookup bfout/k9_3_3_3.txt: patterns=0 missing=0 ngood_mismatch=0 distinct_orbits_hit=0 (maximal: 0)
+lookup bfout/k9_3_7.txt: patterns=118991 missing=0 ngood_mismatch=0 distinct_orbits_hit=1166 (maximal: 910)
+lookup bfout/k9_3_9.txt: patterns=0 missing=0 ngood_mismatch=0 distinct_orbits_hit=0 (maximal: 0)
+lookup bfout/k9_5_5.txt: patterns=0 missing=0 ngood_mismatch=0 distinct_orbits_hit=0 (maximal: 0)
+lookup bfout/k9_9.txt: patterns=1 missing=0 ngood_mismatch=0 distinct_orbits_hit=1 (maximal: 1)
+group Z11 k=8 subsets(containing 0)=120 distinct_labelled_patterns=120 min_good=95 no_good_cycle=0
+group Z13 k=8 subsets(containing 0)=792 distinct_labelled_patterns=792 min_good=176 no_good_cycle=0
+group Z15 k=8 subsets(containing 0)=3432 distinct_labelled_patterns=3348 min_good=176 no_good_cycle=0
+group Z17 k=8 subsets(containing 0)=11440 distinct_labelled_patterns=11368 min_good=176 no_good_cycle=0
+group Z19 k=8 subsets(containing 0)=31824 distinct_labelled_patterns=31388 min_good=176 no_good_cycle=0
+group Z21 k=8 subsets(containing 0)=77520 distinct_labelled_patterns=70256 min_good=168 no_good_cycle=0
+group Z23 k=8 subsets(containing 0)=170544 distinct_labelled_patterns=159992 min_good=176 no_good_cycle=0
+group Z25 k=8 subsets(containing 0)=346104 distinct_labelled_patterns=291012 min_good=176 no_good_cycle=0
+group Z27 k=8 subsets(containing 0)=657800 distinct_labelled_patterns=506356 min_good=21 no_good_cycle=0
+group Z3 Z3 Z3 k=8 subsets(containing 0)=657800 distinct_labelled_patterns=55468 min_good=6 no_good_cycle=0
+group Z3 Z7 k=8 subsets(containing 0)=77520 distinct_labelled_patterns=66008 min_good=168 no_good_cycle=0
+group Z3 Z9 k=8 subsets(containing 0)=657800 distinct_labelled_patterns=374565 min_good=6 no_good_cycle=0
+group Z5 Z5 k=8 subsets(containing 0)=346104 distinct_labelled_patterns=137510 min_good=185 no_good_cycle=0
+group Z9 k=8 subsets(containing 0)=8 distinct_labelled_patterns=8 min_good=21 no_good_cycle=0
+group Z11 k=9 subsets(containing 0)=45 distinct_labelled_patterns=45 min_good=215 no_good_cycle=0
+group Z13 k=9 subsets(containing 0)=495 distinct_labelled_patterns=495 min_good=614 no_good_cycle=0
+group Z15 k=9 subsets(containing 0)=3003 distinct_labelled_patterns=2991 min_good=880 no_good_cycle=0
+group Z17 k=9 subsets(containing 0)=12870 distinct_labelled_patterns=12861 min_good=955 no_good_cycle=0
+group Z19 k=9 subsets(containing 0)=43758 distinct_labelled_patterns=43677 min_good=955 no_good_cycle=0
+group Z21 k=9 subsets(containing 0)=125970 distinct_labelled_patterns=122701 min_good=882 no_good_cycle=0
+group Z23 k=9 subsets(containing 0)=319770 distinct_labelled_patterns=317754 min_good=955 no_good_cycle=0
+group Z3 Z7 k=9 subsets(containing 0)=125970 distinct_labelled_patterns=118991 min_good=882 no_good_cycle=0
+group Z9 k=9 subsets(containing 0)=1 distinct_labelled_patterns=1 min_good=180 no_good_cycle=0

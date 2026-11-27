@@ -12,6 +12,6 @@ seeds = [0j, 1 + 0j, z] + [om ** j for j in range(6)]
 for X in (1, 11, 31):
     a = complex(X / 2, math.sqrt(239) / 2); u = a / a.conjugate()
     seeds += [u, u.conjugate(), -u, -u.conjugate()]
-pts, E, st, hist = run(z, k=3, seed_pts=seeds, rounds=200, batch=int(os.environ.get("BATCH", 300)), maxpts=maxpts, Rmax=Rmax, mode=mode)
+pts, E, st, hist = run(z, k=3, seed_pts=seeds, rounds=200, batch=int(os.environ.get("BATCH", 300)), maxpts=maxpts, Rmax=Rmax, mode=mode, log=os.environ.get("LOG"))
 print('final', st, len(pts), len(E))
 np.save(sys.argv[4] if len(sys.argv) > 4 else f'cegar3_g239_{mode}.npy', pts)

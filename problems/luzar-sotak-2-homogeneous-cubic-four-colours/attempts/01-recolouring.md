@@ -119,7 +119,7 @@ So v can be recoloured freely (to any x outside the ≤ 5 colours forbidden by (
 - N(2j+1) = {2j+5, 2j+6, 2j+7} has colours {j+2, j+3, j+3} (indices mod 5).
 - So T(2j) = T(2j+1) = {j, j+2, j+3}. These triangles realise the differences 2, 3 and 1, i.e. all of Z_5 \ {0}, so C(c) = K_5.
 
-By the exhaustive search in `stuck.py`, no cubic graph on ≤ 8 vertices has a stuck colouring. On n = 10 exactly 6 graphs have one: `I?BeeOwM?`, `I?bFB_wF?` (the prism), `I?bEHow[?`, `I?`bfAWF?`, `I?`cm`gM?`, `ICOfBaKF?`. One of them, `I?BeeOwM?`, is **bipartite**, so naive merging fails even in the bipartite case. On n = 12, 37 graphs have stuck 5-colourings and 5 graphs have stuck 6-colourings. ∎
+By the exhaustive search in `stuck.py`, no cubic graph on ≤ 8 vertices has a stuck colouring. On n = 10 exactly 6 graphs have one: `I?BeeOwM?`, `I?bFB_wF?` (the prism), `I?bEHow[?`, `I?`bfAWF?`, `I?`cm`gM?`, `ICOfBaKF?`. One of them, `I?BeeOwM?`, is **bipartite**, so naive merging fails even in the bipartite case. On n = 12, 37 graphs have stuck 5-colourings and 5 graphs have stuck 6-colourings. On n = 14, 356 of the 509 graphs have a stuck 5-colouring and 67 have a stuck 6-colouring. ∎
 
 **Proposition 7 (infinite family).** For odd t ≥ 3 let G = C_{4t}(2t−1, 2t). This is the Möbius ladder M_{4t}: the (2t−1)-jumps form a Hamiltonian cycle, because gcd(2t−1, 4t) = 1, and the 2t-jumps join antipodal vertices of that cycle, because 2t·(2t−1) ≡ 2t mod 4t. Let c(i) = ⌊i/2⌋ ∈ Z_{2t}. Then c is a 2-homogeneous 2t-colouring with χ(C(c)) ≥ 5.
 
@@ -250,7 +250,7 @@ All files are in `/data/code/conjecturesgobrr/problems/luzar-sotak-2-homogeneous
   - n = 6, 8: none;
   - n = 10: 6 graphs (k = 5);
   - n = 12: 37 graphs with k = 5 and 5 graphs with k = 6.
-  - The n = 14 run (k = 5..8) is logged in `stuck_n14.log` if it finished; see the appended note below.
+  - n = 14 (k = 5, 6 only): 356 graphs have a stuck 5-colouring and 67 graphs have a stuck 6-colouring (out of 509 connected cubic graphs on 14 vertices). Log in `stuck_n14.log`, data in `stuck_n14.json`.
 - `recolour.py`: enumerates all stuck colourings up to colour permutation and computes one(c) and d(c). Output in `recolour_n10.{log,json}` and `recolour_n12.{log,json}`.
 - `typegraph.py`: enumerates all admissible types and χ(H_s), and cross-checks the h-distribution (`types.log`, n = 6..12).
 - `flips.py` / `flips.log` give flip distances. `hamming.py` / `hamming.log` give Hamming distances from bad to good types.

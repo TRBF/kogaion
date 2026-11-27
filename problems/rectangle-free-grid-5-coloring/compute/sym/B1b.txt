@@ -1,0 +1,8 @@
+B20a_20x31|20 31 --rows 20 --cols 20,10 --colperm 1,2,3,4,0
+B20b_20x31|20 31 --rows 20 --cols 20,10 --colperm 1,2,3,0,4
+B20c_20x31|20 31 --rows 20 --cols 20,5,5 --colperm 1,2,3,4,0
+B20d_20x31|20 31 --rows 20 --cols 20,10 --colperm 1,0,3,2,4
+B20e_20x31|20 31 --rows 10,10 --cols 10,10,10 --colperm 1,2,3,4,0
+B18a_18x31|18 31 --rows 18 --cols 18,9,3 --colperm 1,2,0,4,3
+B18b_18x31|18 31 --rows 18 --cols 18,6,6 --colperm 1,2,0,4,3
+B18c_18x31|18 31 --rows 9,9 --cols 9,9,9,3 --colperm 1,2,0,3,4

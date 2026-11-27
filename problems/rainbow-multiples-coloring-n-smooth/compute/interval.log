@@ -13,3 +13,9 @@ n=205 N=1000 result='s SATISFIABLE' time=21s
 check n=205 N=1000: vertices=801 cascades_checked=444 violations=0
 n=211 N=2000 smooth=1430 vars=2031297 clauses=5612553
 n=195 N=1500 smooth=1106 vars=1398735 clauses=3843386
+n=195 N=1500 result='s SATISFIABLE' time=1976s
+check n=195 N=1500: vertices=1106 cascades_checked=623 violations=0
+n=211 N=2000 smooth=1430 vars=2031297 clauses=5612553
+n=211 N=2000 result='' time=1802s
+n=205 N=2000 smooth=1421 vars=1958980 clauses=5413011
+n=205 N=2000 result='c UNKNOWN' time=378s

@@ -1,0 +1,6 @@
+indep n=8: orbits=5096 labelled=191158283 maximal_orbits=882 labelled_maximal=33940872 time=271s
+compare with out_n8.orbits.txt: same orbit set=True (enum.c 5096 vs indep 5096), maximal flags agree=True, |Aut| agree=True
+
+real	4m37,527s
+user	0m4,377s
+sys	0m0,872s

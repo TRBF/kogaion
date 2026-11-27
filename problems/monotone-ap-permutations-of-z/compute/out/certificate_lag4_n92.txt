@@ -1,0 +1,7 @@
+n=92 lam=4 mode=all solver=cadical195 vars=17020 clauses=1481841: UNSAT build=49.4s total=382.4s mem=289MB
+proof written lag/cnf/lag_4_1_all_n92.drup
+drup_check: VERIFIED (311419 lemmas, 724101 deletions)
+kissat404: UNSAT
+glucose4: UNSAT
+28752840 lag/cnf/lag_4_1_all_n92.cnf
+6086802 lag/cnf/lag_4_1_all_n92.drup.gz

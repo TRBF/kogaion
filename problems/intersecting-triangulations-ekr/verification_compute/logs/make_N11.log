@@ -1,0 +1,2 @@
+N=11 K=1431 noear=False cube=None: n=4862 classes m=1601 (bound from partition alone: 1601) vars=278633 clauses=3057461
+N=10 K=429 noear=True cube=None: n=1430 classes m=484 (bound from partition alone: 484) vars=28534 clauses=292682

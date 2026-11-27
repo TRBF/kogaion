@@ -135,3 +135,294 @@ N4_r4-4-4-4-4_c4-4-4-4-4-4-4_k221_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4
 N8_r8-8_c8-8-8-4-2_k221_16x31 [16 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 5s
 N8_r8-8_c8-8-8_k41_16x31 [16 31 --rows 8,8 --cols 8,8,8 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 5s
 N4_r4-4-2_c4-4-4-4-4-4-4-4-4-2_k2111_11x39 [11 39 --rows 4,4,2 --cols 4,4,4,4,4,4,4,4,4,2 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6_c6-6-6-6-6-6-3_k2111_11x39 [11 39 --rows 6 --cols 6,6,6,6,6,6,3 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N6_r6-6_c6-6-6-6-6_k311_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12_k2111_16x31 [16 31 --rows 12,4 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 4s
+N12_r6-4_c12-12-12_k11111_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 1s
+N4_r4-4-2_c4-4-4-4-4-4-4-4-4-2_k221_11x39 [11 39 --rows 4,4,2 --cols 4,4,4,4,4,4,4,4,4,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N12_r12_c12-12-6_k311_16x31 [16 31 --rows 12 --cols 12,12,6 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 3s
+N8_r8-8_c8-8-8-8_k2111_16x33 [16 33 --rows 8,8 --cols 8,8,8,8 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N12_r12-12-2_c12-12_k32_26x26 [26 26 --rows 12,12,2 --cols 12,12 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+N6_r6-6-3_c6-6-6-6-6-3_k221_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6,3 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N6_r6-6-6-2_c6-6-6-6-6_k311_20x31 [20 31 --rows 6,6,6,2 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4_c4-4-4-4-4-4-4_k221_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+B16a_16x31 [16 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 3s
+N12_r12-6-2_c12-12-6_k221_20x31 [20 31 --rows 12,6,2 --cols 12,12,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 6s
+N6_r6-6_c6-6-6-6-6-2_k221_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N4_r4-4-2_c4-4-4-4-4-4-4-4-4_k11111_11x39 [11 39 --rows 4,4,2 --cols 4,4,4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N4_r4-4_c4-4-4-4-4-4-4-4-4_k2111_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+B20a_20x31 [20 31 --rows 20 --cols 20,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 7s
+N6_r6-6-3-2_c6-6-6-6-6_k221_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N6_r6-6-3_c6-6-6-6-6_k311_16x31 [16 31 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+B16b_16x31 [16 31 --rows 16 --cols 16,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N8_r8_c8-8-8-8-4-2_k11111_11x39 [11 39 --rows 8 --cols 8,8,8,8,4,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+N10_r10_c10-10-10_k2111_11x39 [11 39 --rows 10 --cols 10,10,10 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N6_r6-6_c6-6-6-6-6_k32_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 0s
+N10_r10_c10-10-10_k11111_11x39 [11 39 --rows 10 --cols 10,10,10 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+B16c_16x31 [16 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 3s
+N6_r6-3-2_c6-6-6-6-6-6-3_k11111_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6,3 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 1s
+B16d_16x31 [16 31 --rows 16 --cols 16,8,4,2,1 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 1s
+N12_r6-4_c12-12-12-3_k11111_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 0s
+N12_r6-4_c12-12-12-3_k311_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 1s
+N8_r8_c8-8-8-8_k2111_11x39 [11 39 --rows 8 --cols 8,8,8,8 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N8_r8-8_c8-8-8-8_k221_16x33 [16 33 --rows 8,8 --cols 8,8,8,8 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N15_r15_c15-15_k11111_16x31 [16 31 --rows 15 --cols 15,15 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12-6_k311_16x31 [16 31 --rows 12,4 --cols 12,12,6 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 2s
+N6_r6-6-6_c6-6-6-6-6_k11111_20x31 [20 31 --rows 6,6,6 --cols 6,6,6,6,6 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12_k41_16x31 [16 31 --rows 12,4 --cols 12,12 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 5s
+N4_r4-4-4-4_c4-4-4-4-4-4-4_k11111_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N15_r15_c15-15_k5_20x31 [20 31 --rows 15 --cols 15,15 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N2_r2-2-2-2-2_c2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2_k221_11x39 [11 39 --rows 2,2,2,2,2 --cols 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N12_r12_c12-12-6_k41_16x31 [16 31 --rows 12 --cols 12,12,6 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 0s
+N10_r10-5-2_c10-10-10_k2111_17x32 [17 32 --rows 10,5,2 --cols 10,10,10 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N8_r8-8_c8-8-8-4-2_k41_16x31 [16 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 6s
+N12_r12_c12-12-6_k221_16x31 [16 31 --rows 12 --cols 12,12,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N12_r12_c12-12_k11111_16x31 [16 31 --rows 12 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 2s
+N6_r6-6-3-2_c6-6-6-6-6-2_k11111_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N8_r8-8_c8-8-8-4-2_k221_20x31 [20 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 9s
+N12_r12_c12-12_k311_16x31 [16 31 --rows 12 --cols 12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 3s
+N10_r10_c10-10-10_k2111_16x31 [16 31 --rows 10 --cols 10,10,10 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 3s
+N8_r8-8_c8-8-8_k41_20x31 [20 31 --rows 8,8 --cols 8,8,8 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N9_r9_c9-9-9-9_k311_11x39 [11 39 --rows 9 --cols 9,9,9,9 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r6-4_c12-12-12_k311_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 0s
+N8_r8-8_c8-8-8_k221_16x31 [16 31 --rows 8,8 --cols 8,8,8 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 6s
+N12_r12_c12-12-6_k32_20x31 [20 31 --rows 12 --cols 12,12,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N12_r12-4_c12-12_k11111_16x31 [16 31 --rows 12,4 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+N8_r8-8_c8-8-8-8_k41_16x33 [16 33 --rows 8,8 --cols 8,8,8,8 --colperm 1,2,3,0,4] -> TIMEOUT 60s
+B17a_17x32 [17 32 --rows 16 --cols 16,16 --colperm 1,2,3,0,4] -> TIMEOUT 120s
+N12_r12-6-2_c12-12_k221_20x31 [20 31 --rows 12,6,2 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 7s
+N12_r12_c12-12_k32_20x31 [20 31 --rows 12 --cols 12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+B20b_20x31 [20 31 --rows 20 --cols 20,10 --colperm 1,2,3,0,4] -> TIMEOUT 120s
+N4_r4-4_c4-4-4-4-4-4-4-4-4-2_k11111_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4,2 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N8_r8-8-4_c8-8-8_k11111_20x31 [20 31 --rows 8,8,4 --cols 8,8,8 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 8s
+B20c_20x31 [20 31 --rows 20 --cols 20,5,5 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 7s
+N12_r12_c12-12_k221_20x31 [20 31 --rows 12 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N5_r5-5-5_c5-5-5-5-5-5_k11111_17x32 [17 32 --rows 5,5,5 --cols 5,5,5,5,5,5 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4_c4-4-4-4-4-4-4_k2111_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+B20d_20x31 [20 31 --rows 20 --cols 20,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N10_r10-5-2_c10-10-10-2_k11111_17x32 [17 32 --rows 10,5,2 --cols 10,10,10,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 2s
+N2_r2-2-2-2-2_c2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2_k11111_11x39 [11 39 --rows 2,2,2,2,2 --cols 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N8_r8-2_c8-8-8-8-4-2_k2111_11x39 [11 39 --rows 8,2 --cols 8,8,8,8,4,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N10_r10_c10-10-10-2_k11111_17x32 [17 32 --rows 10 --cols 10,10,10,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N12_r6-4_c12-12-12_k221_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 2s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-2_k11111_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N6_r6-6_c6-6-6-6-6-3_k311_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6,3 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N6_r6_c6-6-6-6-6-6-3_k11111_11x39 [11 39 --rows 6 --cols 6,6,6,6,6,6,3 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 2s
+N12_r12_c12-12-6_k32_16x31 [16 31 --rows 12 --cols 12,12,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 0s
+N10_r10-5-2_c10-10-10_k11111_17x32 [17 32 --rows 10,5,2 --cols 10,10,10 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N6_r6-3-2_c6-6-6-6-6-6_k221_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 0s
+N12_r12_c12-12_k11111_16x33 [16 33 --rows 12 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+N10_r10-5-2_c10-10-10-2_k5_17x32 [17 32 --rows 10,5,2 --cols 10,10,10,2 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 0s
+N12_r12_c12-12_k221_16x31 [16 31 --rows 12 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 0s
+N4_r4-4_c4-4-4-4-4-4-4-4-4_k221_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N12_r6-4_c12-12-12-3_k41_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N12_r12_c12-12-6_k2111_16x31 [16 31 --rows 12 --cols 12,12,6 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 4s
+N6_r6-6_c6-6-6-6-6-3_k2111_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6,3 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 8s
+N4_r4-4_c4-4-4-4-4-4-4-4-4-2_k2111_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4,2 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12_k2111_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 6s
+N8_r8-2_c8-8-8-8-4-2_k11111_11x39 [11 39 --rows 8,2 --cols 8,8,8,8,4,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N15_r15_c15-15_k5_16x31 [16 31 --rows 15 --cols 15,15 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N10_r10_c10-10-10_k5_11x39 [11 39 --rows 10 --cols 10,10,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 0s
+N12_r6-4_c12-12-12_k32_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 0s
+N12_r12_c12-12-6-3_k41_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 0s
+N12_r12_c12-12-6-2_k311_17x32 [17 32 --rows 12 --cols 12,12,6,2 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 4s
+N12_r6-4_c12-12-12-3_k2111_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4-2_k2111_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N15_r15_c15-15_k311_16x31 [16 31 --rows 15 --cols 15,15 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r12_c12-12_k311_20x31 [20 31 --rows 12 --cols 12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 4s
+B17b_17x32 [17 32 --rows 16 --cols 16,16 --colperm 1,0,3,2,4] -> TIMEOUT 120s
+N10_r10-5_c10-10-10_k2111_16x33 [16 33 --rows 10,5 --cols 10,10,10 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6-3-2_c6-6-6-6-6-6_k2111_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N8_r8-8_c8-8-8-8_k221_17x32 [17 32 --rows 8,8 --cols 8,8,8,8 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+B20e_20x31 [20 31 --rows 10,10 --cols 10,10,10 --colperm 1,2,3,4,0] -> TIMEOUT 120s
+N10_r10_c10-10-10_k221_11x39 [11 39 --rows 10 --cols 10,10,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N12_r12-4_c12-12_k2111_16x33 [16 33 --rows 12,4 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 3s
+N5_r5-5-5_c5-5-5-5-5-5_k5_17x32 [17 32 --rows 5,5,5 --cols 5,5,5,5,5,5 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 0s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-2_k41_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 1,2,3,0,4] -> TIMEOUT 61s
+N6_r6-6-3_c6-6-6-6-6_k32_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N10_r10_c10-10-10_k221_16x31 [16 31 --rows 10 --cols 10,10,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N12_r12_c12-12-6-2_k41_17x32 [17 32 --rows 12 --cols 12,12,6,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+B18a_18x31 [18 31 --rows 18 --cols 18,9,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 7s
+N10_r10-10_c10-10-10_k11111_20x31 [20 31 --rows 10,10 --cols 10,10,10 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12_c12-12-6-2_k221_17x32 [17 32 --rows 12 --cols 12,12,6,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 2s
+N10_r10_c10-10-10-2_k11111_16x33 [16 33 --rows 10 --cols 10,10,10,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 2s
+N10_r10_c10-10-10_k11111_16x31 [16 31 --rows 10 --cols 10,10,10 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N6_r6-6_c6-6-6-6-6-2_k11111_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 6s
+B18b_18x31 [18 31 --rows 18 --cols 18,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 5s
+N12_r12-4_c12-12-6-3_k32_16x33 [16 33 --rows 12,4 --cols 12,12,6,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 6s
+N10_r10_c10-10-10-2_k5_17x32 [17 32 --rows 10 --cols 10,10,10,2 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N12_r12-4_c12-12_k11111_16x33 [16 33 --rows 12,4 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N5_r5-5-5_c5-5-5-5-5-5_k5_16x33 [16 33 --rows 5,5,5 --cols 5,5,5,5,5,5 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N4_r4-4-2_c4-4-4-4-4-4-4-4-4_k2111_11x39 [11 39 --rows 4,4,2 --cols 4,4,4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N12_r12_c12-12-6-3_k2111_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 3s
+B16e_16x33 [16 33 --rows 16 --cols 16,16 --colperm 1,2,3,0,4] -> TIMEOUT 120s
+N10_r10-5_c10-10-10_k2111_16x31 [16 31 --rows 10,5 --cols 10,10,10 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6-6-6-2_c6-6-6-6-6_k32_20x31 [20 31 --rows 6,6,6,2 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+N6_r6-6_c6-6-6-6-6_k32_16x31 [16 31 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N15_r15_c15-15_k311_17x32 [17 32 --rows 15 --cols 15,15 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12-6_k221_16x31 [16 31 --rows 12,4 --cols 12,12,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N6_r6-3-2_c6-6-6-6-6-6-3_k2111_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6,3 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k221_16x33 [16 33 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N6_r6_c6-6-6-6-6-6_k221_11x39 [11 39 --rows 6 --cols 6,6,6,6,6,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 0s
+N6_r6-3-2_c6-6-6-6-6-6-3_k221_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6,3 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N10_r10-5_c10-10-10-2_k11111_16x33 [16 33 --rows 10,5 --cols 10,10,10,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+B18c_18x31 [18 31 --rows 9,9 --cols 9,9,9,3 --colperm 1,2,0,3,4] -> TIMEOUT 120s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4-2_k41_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 1,2,3,0,4] -> TIMEOUT 60s
+N6_r6-6-3-2_c6-6-6-6-6-2_k2111_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6,2 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-2_k221_16x31 [16 31 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N12_r12-6-2_c12-12_k2111_20x31 [20 31 --rows 12,6,2 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 7s
+N8_r8-8-4_c8-8-8_k41_20x31 [20 31 --rows 8,8,4 --cols 8,8,8 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 14s
+N3_r3-3-3_c3-3-3-3-3-3-3-3-3-3-3-3-3_k311_11x39 [11 39 --rows 3,3,3 --cols 3,3,3,3,3,3,3,3,3,3,3,3,3 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N6_r6-6_c6-6-6-6-6_k311_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+B16f_16x33 [16 33 --rows 16 --cols 16,16 --colperm 1,0,3,2,4] -> TIMEOUT 120s
+N15_r15_c15-15_k311_20x31 [20 31 --rows 15 --cols 15,15 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 11s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k221_17x32 [17 32 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N10_r10_c10-10-10_k11111_17x32 [17 32 --rows 10 --cols 10,10,10 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N10_r10_c10-10-10-2_k2111_17x32 [17 32 --rows 10 --cols 10,10,10,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 4s
+N2_r2-2-2-2-2_c2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2_k2111_11x39 [11 39 --rows 2,2,2,2,2 --cols 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6-6-3_c6-6-6-6-6_k311_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12_k32_16x33 [16 33 --rows 12,4 --cols 12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 2s
+N10_r10_c10-10-10_k5_16x33 [16 33 --rows 10 --cols 10,10,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 0s
+N10_r10_c10-10-10-2_k221_16x33 [16 33 --rows 10 --cols 10,10,10,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N6_r6-6-6-2_c6-6-6-6-6_k11111_20x31 [20 31 --rows 6,6,6,2 --cols 6,6,6,6,6 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-6-2_c12-12_k311_20x31 [20 31 --rows 12,6,2 --cols 12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 3s
+N8_r8-8_c8-8-8_k2111_20x31 [20 31 --rows 8,8 --cols 8,8,8 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 6s
+N6_r6-6-3-2_c6-6-6-6-6_k311_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N8_r8-8-4_c8-8-8-4-2_k221_20x31 [20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 8s
+N10_r10_c10-10-10-5-2-2_k221_11x39 [11 39 --rows 10 --cols 10,10,10,5,2,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+B16g_16x32 [16 32 --rows 16 --cols 16,16 --colperm 1,2,3,0,4] -> TIMEOUT 120s
+N8_r8-8_c8-8-8-4-2_k2111_20x31 [20 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 13s
+N6_r6-6_c6-6-6-6-6_k11111_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-6-2_c12-12_k11111_20x31 [20 31 --rows 12,6,2 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 5s
+N6_r6-6-6_c6-6-6-6-6_k32_20x31 [20 31 --rows 6,6,6 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k41_17x32 [17 32 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 1,2,3,0,4] -> TIMEOUT 61s
+N4_r4-4-2_c4-4-4-4-4-4-4-4-4_k221_11x39 [11 39 --rows 4,4,2 --cols 4,4,4,4,4,4,4,4,4 --colperm 1,0,3,2,4] -> TIMEOUT 61s
+N12_r6-4_c12-12-12_k41_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 0s
+N15_r15_c15-15_k11111_20x31 [20 31 --rows 15 --cols 15,15 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 9s
+N12_r12-4_c12-12-6-3_k41_16x33 [16 33 --rows 12,4 --cols 12,12,6,3 --colperm 1,2,3,0,4] -> TIMEOUT 60s
+N8_r8-8-4_c8-8-8-4-2_k2111_20x31 [20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 10s
+N15_r15_c15-15-3_k5_16x33 [16 33 --rows 15 --cols 15,15,3 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N8_r8-8-4_c8-8-8-4-2_k11111_20x31 [20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 11s
+N6_r6-6-3-2_c6-6-6-6-6-2_k221_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N6_r6-3-2_c6-6-6-6-6-6_k32_11x39 [11 39 --rows 6,3,2 --cols 6,6,6,6,6,6 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+B16h_16x32 [16 32 --rows 16 --cols 16,16 --colperm 1,0,3,2,4] -> TIMEOUT 120s
+N8_r8-8-4_c8-8-8_k2111_20x31 [20 31 --rows 8,8,4 --cols 8,8,8 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 10s
+N8_r8_c8-8-8-8-4-2_k41_11x39 [11 39 --rows 8 --cols 8,8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N12_r12-4_c12-12_k32_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 0s
+B19a_19x31 [19 31 --rows 18 --cols 18,9,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+B17c_17x31 [17 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 2s
+N6_r6-6_c6-6-6-6-6_k11111_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 7s
+N10_r10_c10-10-10_k5_17x32 [17 32 --rows 10 --cols 10,10,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 0s
+N6_r6-6-3_c6-6-6-6-6-3_k11111_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6,3 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12-6-2_k2111_17x32 [17 32 --rows 12,4 --cols 12,12,6,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 3s
+N12_r12-4_c12-12_k311_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 5s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4_k2111_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6_c6-6-6-6-6-6-3_k32_11x39 [11 39 --rows 6 --cols 6,6,6,6,6,6,3 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+N6_r6-6_c6-6-6-6-6_k2111_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 15s
+N8_r8-2_c8-8-8-8-4-2_k221_11x39 [11 39 --rows 8,2 --cols 8,8,8,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 4s
+N10_r10_c10-10-10-5-2-2_k11111_11x39 [11 39 --rows 10 --cols 10,10,10,5,2,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 13s
+N6_r6-6_c6-6-6-6-6-2_k2111_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 16s
+N8_r8_c8-8-8-8-4-2_k221_11x39 [11 39 --rows 8 --cols 8,8,8,8,4,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 3s
+N6_r6-6-3_c6-6-6-6-6-3_k311_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6,3 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N4_r4-4_c4-4-4-4-4-4-4-4-4_k41_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N12_r6-4_c12-12-12_k2111_11x39 [11 39 --rows 6,4 --cols 12,12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 1s
+N12_r12-4_c12-12_k221_16x33 [16 33 --rows 12,4 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 5s
+N6_r6-6_c6-6-6-6-6-3_k221_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6,3 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N5_r5-5-5-5_c5-5-5-5-5-5_k11111_20x31 [20 31 --rows 5,5,5,5 --cols 5,5,5,5,5,5 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N8_r8-8_c8-8-8-4-2_k11111_20x31 [20 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 9s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k11111_17x32 [17 32 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N4_r4-4_c4-4-4-4-4-4-4-4-4_k11111_11x39 [11 39 --rows 4,4 --cols 4,4,4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12-4_c12-12-6-2_k11111_17x32 [17 32 --rows 12,4 --cols 12,12,6,2 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 3s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k2111_16x33 [16 33 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N10_r10-10_c10-10-10_k2111_20x31 [20 31 --rows 10,10 --cols 10,10,10 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k2111_17x32 [17 32 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 1,0,2,3,4] -> TIMEOUT 61s
+N6_r6-6-3_c6-6-6-6-6-3_k32_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6,3 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+N10_r10_c10-10-10-2_k221_17x32 [17 32 --rows 10 --cols 10,10,10,2 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 10s
+N12_r12_c12-12_k32_17x32 [17 32 --rows 12 --cols 12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4_k11111_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 61s
+N6_r6-6-3_c6-6-6-6-6-3_k2111_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6,3 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N6_r6-6-3_c6-6-6-6-6_k221_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N12_r12-4_c12-12-6-2_k41_17x32 [17 32 --rows 12,4 --cols 12,12,6,2 --colperm 1,2,3,0,4] -> TIMEOUT 60s
+N10_r10_c10-10-10_k2111_16x33 [16 33 --rows 10 --cols 10,10,10 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 6s
+N6_r6-6_c6-6-6-6-6-2_k311_17x32 [17 32 --rows 6,6 --cols 6,6,6,6,6,2 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 1s
+N6_r6-6-6_c6-6-6-6-6_k2111_20x31 [20 31 --rows 6,6,6 --cols 6,6,6,6,6 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+C1_11x39 [11 39 --rows 8,2 --cols 8,8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 0s
+N6_r6-6_c6-6-6-6-6-3_k32_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6,3 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+C2_11x39 [11 39 --rows 8,2 --cols 8,8,8,8,4,2,1 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+C3_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N12_r12_c12-12_k2111_16x33 [16 33 --rows 12 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 2s
+N6_r6-6-3-2_c6-6-6-6-6-2_k32_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6,2 --colperm 1,2,0,4,3] -> TIMEOUT 61s
+C4_11x39 [11 39 --rows 6,4 --cols 12,12,12,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 2s
+C5_11x39 [11 39 --rows 8,3 --cols 24,12,3 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+C6_11x39 [11 39 --rows 4,4,2 --cols 12,12,12,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N3_r3-3-3-3-3-3_c3-3-3-3-3-3-3-3-3-3_k311_20x31 [20 31 --rows 3,3,3,3,3,3 --cols 3,3,3,3,3,3,3,3,3,3 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+C7_11x39 [11 39 --rows 6,3,2 --cols 12,12,12,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 2s
+C8_11x39 [11 39 --rows 4,4,3 --cols 12,12,12,3 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N4_r4-4-4-4_c4-4-4-4-4-4-4-4_k11111_16x33 [16 33 --rows 4,4,4,4 --cols 4,4,4,4,4,4,4,4 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N8_r8-8_c8-8-8-8_k2111_17x32 [17 32 --rows 8,8 --cols 8,8,8,8 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N10_r10-5-2_c10-10-10-2_k2111_17x32 [17 32 --rows 10,5,2 --cols 10,10,10,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 7s
+N10_r10-10_c10-10-10_k221_20x31 [20 31 --rows 10,10 --cols 10,10,10 --colperm 1,0,3,2,4] -> TIMEOUT 62s
+N12_r12-4_c12-12_k221_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 5s
+N10_r10-5-2_c10-10-10_k221_17x32 [17 32 --rows 10,5,2 --cols 10,10,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 2s
+N8_r8-8_c8-8-8_k11111_20x31 [20 31 --rows 8,8 --cols 8,8,8 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 9s
+N6_r6-6_c6-6-6-6-6_k2111_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,0,2,3,4] -> TIMEOUT 61s
+C1_16x33 [16 33 --rows 8,8 --cols 8,8,8,8 --colperm 1,2,3,0,4] -> TIMEOUT 150s
+C2_16x33 [16 33 --rows 12,4 --cols 12,12,8 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 3s
+N6_r6-6-3-2_c6-6-6-6-6_k32_17x32 [17 32 --rows 6,6,3,2 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> TIMEOUT 60s
+N15_r15-5_c15-15_k5_20x31 [20 31 --rows 15,5 --cols 15,15 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 36s
+N6_r6-6-3_c6-6-6-6-6_k2111_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 1,0,2,3,4] -> TIMEOUT 60s
+N12_r12_c12-12-6-3_k11111_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 4s
+N6_r6-6_c6-6-6-6-6_k32_16x33 [16 33 --rows 6,6 --cols 6,6,6,6,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 1s
+N10_r10_c10-10-10_k221_16x33 [16 33 --rows 10 --cols 10,10,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N15_r15_c15-15_k11111_17x32 [17 32 --rows 15 --cols 15,15 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N12_r12_c12-12_k221_16x33 [16 33 --rows 12 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N6_r6-6-6-2_c6-6-6-6-6_k221_20x31 [20 31 --rows 6,6,6,2 --cols 6,6,6,6,6 --colperm 1,0,3,2,4] -> TIMEOUT 61s
+N12_r12-4_c12-12-6-2_k311_17x32 [17 32 --rows 12,4 --cols 12,12,6,2 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 6s
+N12_r12-4_c12-12_k41_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 7s
+N12_r12_c12-12-6_k311_20x31 [20 31 --rows 12 --cols 12,12,6 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 6s
+N10_r10-5-2_c10-10-10_k5_17x32 [17 32 --rows 10,5,2 --cols 10,10,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N12_r12_c12-12_k11111_17x32 [17 32 --rows 12 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 5s
+C3_17x32 [17 32 --rows 8,8 --cols 8,8,8,8 --colperm 1,2,3,0,4] -> TIMEOUT 151s
+N8_r8-8_c8-8-8-8_k11111_16x33 [16 33 --rows 8,8 --cols 8,8,8,8 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+C4_17x32 [17 32 --rows 12,4 --cols 12,12,8 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 3s
+C5_20x31 [20 31 --rows 12,8 --cols 24,6 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 3s
+N15_r15-5_c15-15_k311_20x31 [20 31 --rows 15,5 --cols 15,15 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N8_r8-8-4_c8-8-8-4-2_k41_20x31 [20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 11s
+N3_r3-3-3-3-3_c3-3-3-3-3-3-3-3-3-3_k311_17x32 [17 32 --rows 3,3,3,3,3 --cols 3,3,3,3,3,3,3,3,3,3 --colperm 1,2,0,3,4] -> TIMEOUT 60s
+N12_r12-6-2_c12-12_k32_20x31 [20 31 --rows 12,6,2 --cols 12,12 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 7s
+N15_r15_c15-15-3_k11111_16x33 [16 33 --rows 15 --cols 15,15,3 --colperm 0,1,2,3,4] -> TIMEOUT 61s
+N15_r15_c15-15_k11111_16x33 [16 33 --rows 15 --cols 15,15 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 15s
+N12_r12-4_c12-12_k311_16x33 [16 33 --rows 12,4 --cols 12,12 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 3s
+N10_r10-5-2_c10-10-10-2_k221_17x32 [17 32 --rows 10,5,2 --cols 10,10,10,2 --colperm 1,0,3,2,4] -> TIMEOUT 60s
+N12_r12-4_c12-12-6-3_k311_16x33 [16 33 --rows 12,4 --cols 12,12,6,3 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 5s
+N12_r12-4_c12-12_k11111_17x32 [17 32 --rows 12,4 --cols 12,12 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 6s
+N10_r10-10_c10-10-10_k5_20x31 [20 31 --rows 10,10 --cols 10,10,10 --colperm 1,2,3,4,0] -> TIMEOUT 60s
+N12_r12_c12-12-6-3_k311_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 1,2,0,3,4] -> s UNSATISFIABLE 6s
+N10_r10-5_c10-10-10-2_k2111_16x33 [16 33 --rows 10,5 --cols 10,10,10,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 11s
+N10_r10-5_c10-10-10_k5_16x33 [16 33 --rows 10,5 --cols 10,10,10 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+C6_16x31 [16 31 --rows 12,4 --cols 12,12,6 --colperm 1,2,3,0,4] -> TIMEOUT 150s
+N12_r12_c12-12-6-3_k221_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 0s
+C7_20x31 [20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 11s
+N8_r8-8_c8-8-8-8_k11111_17x32 [17 32 --rows 8,8 --cols 8,8,8,8 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4-2_k11111_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4,2 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+C8_18x31 [18 31 --rows 12,6 --cols 12,12,6 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N12_r12_c12-12-6-2_k32_17x32 [17 32 --rows 12 --cols 12,12,6,2 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 5s
+N12_r12_c12-12_k221_17x32 [17 32 --rows 12 --cols 12,12 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 1s
+N12_r12-6-2_c12-12-6_k32_20x31 [20 31 --rows 12,6,2 --cols 12,12,6 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 7s
+N12_r12_c12-12-6-2_k2111_17x32 [17 32 --rows 12 --cols 12,12,6,2 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 4s
+N12_r12_c12-12_k2111_20x31 [20 31 --rows 12 --cols 12,12 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 6s
+N15_r15_c15-15_k5_17x32 [17 32 --rows 15 --cols 15,15 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N6_r6-6-3_c6-6-6-6-6_k11111_16x33 [16 33 --rows 6,6,3 --cols 6,6,6,6,6 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N10_r10-5_c10-10-10-2_k5_16x33 [16 33 --rows 10,5 --cols 10,10,10,2 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N12_r12_c12-12-6_k11111_20x31 [20 31 --rows 12 --cols 12,12,6 --colperm 0,1,2,3,4] -> s UNSATISFIABLE 7s
+N5_r5-5-5_c5-5-5-5-5-5_k11111_16x33 [16 33 --rows 5,5,5 --cols 5,5,5,5,5,5 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N15_r15-5_c15-15_k11111_20x31 [20 31 --rows 15,5 --cols 15,15 --colperm 0,1,2,3,4] -> TIMEOUT 60s
+N15_r15_c15-15_k5_16x33 [16 33 --rows 15 --cols 15,15 --colperm 1,2,3,4,0] -> s UNSATISFIABLE 1s
+N10_r10-5_c10-10-10_k221_16x33 [16 33 --rows 10,5 --cols 10,10,10 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 0s
+N12_r12_c12-12-6-3_k32_16x33 [16 33 --rows 12 --cols 12,12,6,3 --colperm 1,2,0,4,3] -> s UNSATISFIABLE 5s
+N5_r5-5-5-5_c5-5-5-5-5-5_k5_20x31 [20 31 --rows 5,5,5,5 --cols 5,5,5,5,5,5 --colperm 1,2,3,4,0] -> TIMEOUT 71s
+N8_r8-8_c8-8-8_k221_20x31 [20 31 --rows 8,8 --cols 8,8,8 --colperm 1,0,3,2,4] -> s UNSATISFIABLE 2s
+N4_r4-4-4-4-4_c4-4-4-4-4-4-4_k41_20x31 [20 31 --rows 4,4,4,4,4 --cols 4,4,4,4,4,4,4 --colperm 1,2,3,0,4] -> TIMEOUT 61s
+N12_r12_c12-12-6_k41_20x31 [20 31 --rows 12 --cols 12,12,6 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 1s
+N8_r8-8_c8-8-8-4-2_k41_20x31 [20 31 --rows 8,8 --cols 8,8,8,4,2 --colperm 1,2,3,0,4] -> s UNSATISFIABLE 2s
+N12_r12_c12-12-6_k2111_20x31 [20 31 --rows 12 --cols 12,12,6 --colperm 1,0,2,3,4] -> s UNSATISFIABLE 7s

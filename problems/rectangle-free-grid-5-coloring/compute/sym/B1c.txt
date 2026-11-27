@@ -1,0 +1,8 @@
+B17a_17x32|17 32 --rows 16 --cols 16,16 --colperm 1,2,3,0,4
+B17b_17x32|17 32 --rows 16 --cols 16,16 --colperm 1,0,3,2,4
+B16e_16x33|16 33 --rows 16 --cols 16,16 --colperm 1,2,3,0,4
+B16f_16x33|16 33 --rows 16 --cols 16,16 --colperm 1,0,3,2,4
+B16g_16x32|16 32 --rows 16 --cols 16,16 --colperm 1,2,3,0,4
+B16h_16x32|16 32 --rows 16 --cols 16,16 --colperm 1,0,3,2,4
+B19a_19x31|19 31 --rows 18 --cols 18,9,3 --colperm 1,2,0,4,3
+B17c_17x31|17 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4

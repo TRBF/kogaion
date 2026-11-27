@@ -9,3 +9,12 @@ Coefficient ranges:
   RHS     [1e+00, 1e+00]
 Presolving model
 133469 rows, 1430 cols, 373552 nonzeros 0s
+   Considered 31 / 1430 binaries; 31 probed  (rate 161/ms => expected probing finish time 1290s) 1064s
+   Considered 64 / 1430 binaries; 64 probed  (rate 158/ms => expected probing finish time 1286s) 1069s
+   Considered 110 / 1430 binaries; 110 probed  (rate 138/ms => expected probing finish time 1257s) 1074s
+   Considered 146 / 1430 binaries; 146 probed  (rate 141/ms => expected probing finish time 1261s) 1079s
+   Considered 175 / 1430 binaries; 175 probed  (rate 172/ms => expected probing finish time 1301s) 1084s
+   Considered 213 / 1430 binaries; 213 probed  (rate 142/ms => expected probing finish time 1263s) 1089s
+   Considered 244 / 1430 binaries; 244 probed  (rate 161/ms => expected probing finish time 1286s) 1094s
+   Considered 273 / 1430 binaries; 273 probed  (rate 173/ms => expected probing finish time 1300s) 1099s
+# killed by verifier at ~2900s wall (still in HiGHS presolve probing under load ~80); superseded by DRAT-verified SAT result

@@ -1,0 +1,8 @@
+C1_16x33|16 33 --rows 8,8 --cols 8,8,8,8 --colperm 1,2,3,0,4
+C2_16x33|16 33 --rows 12,4 --cols 12,12,8 --colperm 1,2,3,0,4
+C3_17x32|17 32 --rows 8,8 --cols 8,8,8,8 --colperm 1,2,3,0,4
+C4_17x32|17 32 --rows 12,4 --cols 12,12,8 --colperm 1,2,3,0,4
+C5_20x31|20 31 --rows 12,8 --cols 24,6 --colperm 1,2,3,0,4
+C6_16x31|16 31 --rows 12,4 --cols 12,12,6 --colperm 1,2,3,0,4
+C7_20x31|20 31 --rows 8,8,4 --cols 8,8,8,4,2 --colperm 1,2,3,0,4
+C8_18x31|18 31 --rows 12,6 --cols 12,12,6 --colperm 1,2,3,0,4

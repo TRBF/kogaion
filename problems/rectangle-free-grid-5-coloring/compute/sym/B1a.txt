@@ -1,0 +1,4 @@
+B16a_16x31|16 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4
+B16b_16x31|16 31 --rows 16 --cols 16,8,4,2 --colperm 1,0,3,2,4
+B16c_16x31|16 31 --rows 16 --cols 16,8,4,2 --colperm 1,2,3,0,4
+B16d_16x31|16 31 --rows 16 --cols 16,8,4,2,1 --colperm 1,0,2,3,4

@@ -1,0 +1,45 @@
+n=9 R=378 cycles=20160
+level 0: 1 orbits processed, total orbits 2, t=2.7s
+level 1: 1 orbits processed, total orbits 8, t=2.8s
+level 2: 4 orbits processed, total orbits 58, t=2.9s
+level 3: 33 orbits processed, total orbits 652, t=3.1s
+level 4: 302 orbits processed, total orbits 7357, t=4.1s
+level 5: 2670 orbits processed, total orbits 48796, t=12.7s
+level 6: 13335 orbits processed, total orbits 142996, t=44.6s
+level 7: 31266 orbits processed, total orbits 197461, t=102.0s
+level 8: 40064 orbits processed, total orbits 210686, t=171.2s
+level 9: 37412 orbits processed, total orbits 212622, t=243.5s
+level 10: 29102 orbits processed, total orbits 212772, t=275.9s
+level 11: 20723 orbits processed, total orbits 212773, t=295.5s
+level 12: 13515 orbits processed, total orbits 212775, t=306.3s
+level 13: 8554 orbits processed, total orbits 212775, t=312.9s
+level 14: 5775 orbits processed, total orbits 212775, t=316.5s
+level 15: 3729 orbits processed, total orbits 212775, t=319.4s
+level 16: 2176 orbits processed, total orbits 212775, t=321.2s
+level 17: 1461 orbits processed, total orbits 212775, t=322.2s
+level 18: 931 orbits processed, total orbits 212775, t=323.5s
+level 19: 592 orbits processed, total orbits 212775, t=324.0s
+level 20: 440 orbits processed, total orbits 212775, t=324.3s
+level 21: 234 orbits processed, total orbits 212775, t=324.8s
+level 22: 147 orbits processed, total orbits 212775, t=325.1s
+level 23: 86 orbits processed, total orbits 212775, t=325.3s
+level 24: 68 orbits processed, total orbits 212775, t=325.6s
+level 25: 40 orbits processed, total orbits 212775, t=325.7s
+level 26: 28 orbits processed, total orbits 212775, t=325.9s
+level 27: 12 orbits processed, total orbits 212775, t=326.0s
+level 28: 24 orbits processed, total orbits 212775, t=326.2s
+level 29: 17 orbits processed, total orbits 212775, t=326.3s
+level 30: 16 orbits processed, total orbits 212775, t=326.6s
+level 31: 3 orbits processed, total orbits 212775, t=326.7s
+level 32: 1 orbits processed, total orbits 212775, t=326.9s
+level 33: 1 orbits processed, total orbits 212775, t=327.0s
+level 34: 5 orbits processed, total orbits 212775, t=327.1s
+level 35: 1 orbits processed, total orbits 212775, t=327.3s
+level 36: 3 orbits processed, total orbits 212775, t=327.9s
+level 42: 1 orbits processed, total orbits 212775, t=328.2s
+level 54: 2 orbits processed, total orbits 212775, t=328.6s
+n=9 relations=378 cycles=20160 orbits=212775 labelled_patterns=75828487475 maximal_orbits=46215 labelled_maximal=16673622804 failures=0 min_good=180 min_good_maximal=180 time=335.7s
+
+real	5m37,960s
+user	12m55,031s
+sys	0m4,906s

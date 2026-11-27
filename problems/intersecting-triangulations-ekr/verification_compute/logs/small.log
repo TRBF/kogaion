@@ -1,0 +1,18 @@
+N=7 K=15 noear=False cube=None: n=42 classes m=17 (bound from partition alone: 17) vars=93 clauses=414
+s UNSATISFIABLE
+drat-trim: s VERIFIED
+N=8 K=43 noear=False cube=None: n=132 classes m=49 (bound from partition alone: 49) vars=475 clauses=3247
+s UNSATISFIABLE
+drat-trim: s VERIFIED
+N=9 K=133 noear=False cube=None: n=429 classes m=155 (bound from partition alone: 155) vars=3994 clauses=30927
+s UNSATISFIABLE
+drat-trim: s VERIFIED
+N=7 K=14 noear=True cube=None: n=42 classes m=17 (bound from partition alone: 17) vars=110 clauses=454
+s UNSATISFIABLE
+drat-trim: s VERIFIED
+N=8 K=42 noear=True cube=None: n=132 classes m=49 (bound from partition alone: 49) vars=524 clauses=3352
+s UNSATISFIABLE
+drat-trim: s VERIFIED
+N=9 K=132 noear=True cube=None: n=429 classes m=155 (bound from partition alone: 155) vars=4149 clauses=31245
+s UNSATISFIABLE
+drat-trim: s VERIFIED

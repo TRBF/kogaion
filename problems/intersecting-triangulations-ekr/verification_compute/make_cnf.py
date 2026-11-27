@@ -13,7 +13,16 @@ import sys, json, numpy as np, graph
 def vertex_clique_partition(A, M, seed=1):
     n = len(A); rem = np.ones(n, bool); P = []
     rng = np.random.default_rng(seed)
+    degrem = A.sum(1).astype(np.int64) if n > 2000 else None   # fast path for large n (N>=11)
     while rem.any():
+        if degrem is not None:
+            c = np.flatnonzero(rem); v = int(c[np.argmin(degrem[c] + rng.random(len(c)))]); Q = [v]; cand = A[v] & rem
+            while cand.any():
+                cc = np.flatnonzero(cand); d2 = (A[cc][:, cc]).sum(1)
+                k = int(cc[np.argmax(d2 + rng.random(len(cc)))]); Q.append(k); cand &= A[k]
+            for a in Q: rem[a] = False
+            degrem -= A[:, Q].sum(1)
+            P.append(Q); continue
         # pick the remaining vertex of smallest remaining degree, extend greedily (prefer low remaining degree)
         c = np.flatnonzero(rem); deg = (A[c][:, c]).sum(1)
         v = int(c[np.argmin(deg + rng.random(len(c)))]); Q = [v]; cand = A[v] & rem

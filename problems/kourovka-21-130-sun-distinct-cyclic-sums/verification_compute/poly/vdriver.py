@@ -50,7 +50,8 @@ def coef(mode, n, t, seed=1, nprimes=None):
         for g in grids: s.append(f"{len(g)} " + " ".join(map(str, g)))
         for f in F: s.append(f"{len(f)} " + " ".join(f"{a} {b}" for a, b in f.items()))
         return "\n".join(s) + "\n"
-    rs = [int(subprocess.run(['./vcoef'], input=inp(p), capture_output=True, text=True, check=True).stdout) for p in primes]
+    with ThreadPoolExecutor(4) as ex:
+        rs = list(ex.map(lambda p: int(subprocess.run(['./vcoef'], input=inp(p), capture_output=True, text=True, check=True).stdout), primes))
     v, Mod = crt(primes, rs); v = int(v); Mod = int(Mod)
     if v > Mod//2: v -= Mod
     assert math.log2(Mod) > logb + 1

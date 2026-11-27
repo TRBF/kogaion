@@ -1,0 +1,5 @@
+out_n9.orbits.txt: orbits=212775 problems=0 full-good-count-crosschecked=3 (realising groups by number of cyclic factors: {2: 129376, 3: 72016, 4: 10484, 5: 826, 6: 64, 7: 7, 8: 1, 9: 1})
+
+real	5m30,558s
+user	0m5,991s
+sys	0m1,942s

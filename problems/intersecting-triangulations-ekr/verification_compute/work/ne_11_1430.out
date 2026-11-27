@@ -1,0 +1,42 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c Armin Biere, Mathias Fleury, Nils Froleyks, Katalin Fazekas
+c Florian Pollitt, Tobias Faller, Emil Landbeck
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.1.0 e4d9bd93af444c6575a908a24da2c4130cb2a1c7
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG
+c Fri Nov 27 16:23:53 CET 2026 Linux millenniumfalcon 7.2.9-arch1-1 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'ne_11_1430.drat'
+c writing binary proof trace to 'ne_11_1430.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'ne_11_1430.cnf'
+c opening file to read 'ne_11_1430.cnf'
+c found 'p cnf 280234 3060673' header
+c parsed 3060673 clauses in 2.26 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reduction conflicts       size tier2         variables
+c          MB    restarts   redundant    glue  trail            remaining
+c           level     rate       size/glu tier1   irredundant
+c 
+c *  2.29 359  0 0   0  0    0    0 0.0 0 0 2 6  0% 3060163 280064 100%
+c {  2.73 368  0 0   0  0    0    0 0.0 0 0 2 6  0% 3060163 280064 100%
+c -  4.61 383 1951 1   5 11  306  152 1.6 17 10 2 6 87% 3060163 280064 100%
+c }  9.20 385 615 1  24  6 1002  654 1.9 25 13 2 6 90% 3060163 280064 100%
+c [  9.20 385  0 1  24  0 1002  654 0.0 0 0 2 6  0% 3060163 280064 100%
+c O  9.33 386 645 1  24 646 1003  655 1.0 113 112 2 6 99% 3060163 280064 100%
