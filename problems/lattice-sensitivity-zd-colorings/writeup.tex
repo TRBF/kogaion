@@ -6,6 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -23,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Colour the points of $\Z^d$ red and blue so that the origin is red and each of the $d$ coordinate axes contains a blue point. Let $s(C)$ be the largest number of differently coloured lattice neighbours that any point has. We prove that $s(C)\ge (d/2)^{1/4}$ for every such colouring, and $s(C)\ge d^{1/4}$ if Tal's bound $\bs(f)\le\deg(f)^2$ is used. The bound does not depend on how far from the origin the blue axis points are. Previous lower bounds degrade with that distance (the ``min-width'' $k$); the best of them is of order $d^{1/4}/k$. Our bound answers the polynomial form of Aaronson's MathOverflow question~31482: $d$ is bounded by a polynomial in $s(C)$, namely $d\le 2\,s(C)^4$. The proof combines Nisan--Szegedy's degree bound, a finite-difference telescoping identity, and Huang's sensitivity theorem. Aaronson's example target, $s(C)\ge k\sqrt d$, is \emph{not} proved here. If a 2026 Lean-verified preprint giving a superquadratic separation between block sensitivity and sensitivity is correct, then that target is false.
+Colour the points of $\Z^d$ red and blue so that the origin is red and each of the $d$ coordinate axes contains a blue point. Let $s(C)$ be the largest number of differently coloured lattice neighbours that any point has. We prove that $s(C)\ge (d/2)^{1/4}$ for every such colouring, and $s(C)\ge d^{1/4}$ if Tal's bound $\bs(f)\le\deg(f)^2$ is used. The bound does not depend on how far from the origin the blue axis points are. Previous lower bounds degrade with that distance (the ``min-width'' $k$); the best of them is of order $d^{1/4}/k$. Our bound answers the polynomial form of Aaronson's MathOverflow question~31482: $d$ is bounded by a polynomial in $s(C)$, namely $d\le 2\,s(C)^4$. In fact $d\le 2\,r(C)^4$, where $r(C)\le s(C)$ counts the \emph{axes} along which a point has a differently coloured neighbour. This settles Conjecture~1 of Boppana's paper \emph{Lattice variant of the sensitivity conjecture} (``There exist constants $c$ and $k$ such that for all non-trivial colorings $C$, $d \leq c \cdot s(C)^{k}$''), with $c=2$ and $k=4$. We give two derivations of the bound. Exact rational certificates also show that $s(C)\ge r(C)\ge3$ for every $d\ge 11$ and $s(C)\ge r(C)\ge 4$ for every $d\ge48$. The proof combines Nisan--Szegedy's degree bound, a finite-difference telescoping identity, and Huang's sensitivity theorem. Aaronson's example target, $s(C)\ge k\sqrt d$, is \emph{not} proved here. If a 2026 Lean-verified preprint giving a superquadratic separation between block sensitivity and sensitivity is correct, then that target is false.
 \end{abstract}
 
 \section{Statement and source}
@@ -40,7 +41,12 @@ Let the ``sensitivity'' of a point $x$ with respect to $C$, or $s_x(C)$, be the 
 QUESTION: Can you give me any decent lower bound on $s(C)$ in terms of $d$? For example, that $s(C) \ge k \sqrt{d}$ for some constant $k > 0$?
 \end{quote}
 
-\paragraph{Context.} Hatami, Kulkarni and Pankratov \cite[Sec.~4.6]{HKP} state the question in polynomial form: is $d$ bounded by a polynomial in $s(C)$? Aaronson observed that a positive answer implies the Sensitivity Conjecture. M.~Boppana \cite{Boppana} calls the polynomial form the ``Lattice Variant'' (Conjecture~1 there: $d\le c\cdot s(C)^k$ for constants $c,k$). She records Aaronson's reduction \cite[Thm.~4]{Boppana}: for every Boolean $f$ there is a nontrivial colouring $C$ of $\Z^{\bs(f)}$ with $s(C)\le s(f)$. She also proves a partial converse in which a factor of the min-width is lost \cite[Thm.~5]{Boppana}.
+\paragraph{Context.} Hatami, Kulkarni and Pankratov \cite[Sec.~4.6]{HKP} state the question in polynomial form: is $d$ bounded by a polynomial in $s(C)$? Aaronson observed that a positive answer implies the Sensitivity Conjecture. M.~Boppana \cite{Boppana} calls the polynomial form the ``Lattice Variant''. Her Conjecture~1 reads, verbatim:
+\begin{quote}
+\textbf{Conjecture 1} (Aaronson). There exist constants $c$ and $k$ such that for all non-trivial colorings $C$,
+\[ d \leq c \cdot s(C)^{k}. \]
+\end{quote}
+Theorem~\ref{thm:main} below proves this conjecture exactly as stated, with $c=2$ and $k=4$ (and with $c=1$, $k=4$ if Tal's bound is used). The only other conjecture in \cite{Boppana} is her Conjecture~2, the Sensitivity Conjecture of Nisan and Szegedy (``There exist constants $c$ and $k$ such that for all Boolean functions $f$, $bs(f) \leq c \cdot s(f)^k$''). Huang \cite{Huang} proved that one in 2019; we do not claim it. She records Aaronson's reduction \cite[Thm.~4]{Boppana}: for every Boolean $f$ there is a nontrivial colouring $C$ of $\Z^{\bs(f)}$ with $s(C)\le s(f)$. She also proves a partial converse in which a factor of the min-width is lost \cite[Thm.~5]{Boppana}.
 
 Since $s_x(C)\le 2d$, the maximum $s(C)$ is always attained.
 
@@ -55,6 +61,8 @@ Since $s_x(C)\le 2d$, the maximum $s(C)$ is always attained.
 \section{Notation}
 
 Throughout, $d\ge1$ and $[d]=\{1,\dots,d\}$. We encode a colouring as $F:\Z^d\to\{+1,-1\}$, with $F(x)=+1$ meaning red. Nontriviality says: $F(0)=+1$, and for every $i\in[d]$ there is an integer $b_i\neq 0$ with $F(b_ie_i)=-1$. We fix one such choice $\beta=(b_1,\dots,b_d)$. The $b_i$ may be negative, and no bound on $|b_i|$ is assumed.
+
+\paragraph{Axis-sensitivity.} Following \cite{Boppana}, the \emph{axis-sensitivity} $r_x(C)$ of a point $x$ is the number of axes $i$ such that $x+e_i$ or $x-e_i$ is coloured differently from $x$, and $r(C)=\max_x r_x(C)$. Each such axis contributes one or two to $s_x(C)$, so $r(C)\le s(C)\le 2r(C)$. (Boppana writes $s(C)\le r(C)\le 2s(C)$; the inequalities go the other way, as just shown.) Boppana \cite[Sec.~2.1]{Boppana} replaces every lattice point by a $2\times\cdots\times2$ block of points of the same colour. This turns a nontrivial colouring with $r(C)=n$ into a nontrivial colouring $C'$ with $s(C')\le n$. Hence $\min_C s(C)=\min_C r(C)$, where both minima run over the nontrivial colourings of $\Z^d$.
 
 \paragraph{Boolean functions.} Let $V$ be a finite index set and $g:\{0,1\}^V\to\{\pm1\}$. Define
 \[
@@ -79,9 +87,9 @@ For each $i\in S$, choose either the term $\tau_i^{b_i}$ (for $i\in U$) or the t
 \begin{theorem}\label{thm:main}
 Let $C$ be a nontrivial red/blue colouring of $\Z^d$. Then
 \[
-s(C)\ \ge\ (d/2)^{1/4},\qquad\text{equivalently}\qquad d\le 2\,s(C)^4 .
+s(C)\ \ge\ r(C)\ \ge\ (d/2)^{1/4},\qquad\text{equivalently}\qquad d\le 2\,r(C)^4\le 2\,s(C)^4 .
 \]
-If one also uses Tal's inequality $\bs(f)\le\deg(f)^2$ \cite{Tal}, then $s(C)\ge d^{1/4}$, i.e.\ $d\le s(C)^4$. More precisely, for every choice $\beta$ of blue axis points we have $s(C)\ge\sqrt{\deg G_\beta}$, where $G_\beta$ is the corner function defined in Lemma~\ref{lem:A}. Moreover, there are a set $S\subseteq[d]$ with $|S|=\deg G_\beta$ and a point $x\in\Z^d$ such that the restriction of $C$ to the unit cube $x+\{0,1\}^S$ has full Fourier degree $|S|$.
+If one also uses Tal's inequality $\bs(f)\le\deg(f)^2$ \cite{Tal}, then $s(C)\ge r(C)\ge d^{1/4}$, i.e.\ $d\le r(C)^4$. More precisely, for every choice $\beta$ of blue axis points we have $s(C)\ge r(C)\ge\sqrt{\deg G_\beta}$, where $G_\beta$ is the corner function defined in Lemma~\ref{lem:A}. Moreover, there are a set $S\subseteq[d]$ with $|S|=\deg G_\beta$ and a point $x\in\Z^d$ such that the restriction of $C$ to the unit cube $x+\{0,1\}^S$ has full Fourier degree $|S|$.
 \end{theorem}
 
 The proof uses five lemmas.
@@ -143,7 +151,7 @@ Instead of using negative ranges $T(b)$, one may first reflect: the map $x_i\map
 For $x\in\Z^d$ and $S\subseteq[d]$, define $g_x:\{0,1\}^S\to\{\pm1\}$ by $g_x(u)=F\bigl(x+\sum_{i\in S}u_ie_i\bigr)$. Then:
 \begin{enumerate}
 \item[(a)] $(\Delta_SF)(x)=(-1)^{|S|}\,2^{|S|}\,\widehat{g_x}(S)$. Hence, if $(\Delta_SF)(x)\neq0$, then $\deg g_x=|S|$; that is, $g_x$ has full degree.
-\item[(b)] For every $u\in\{0,1\}^S$, the point $y(u)=x+\sum_{i\in S}u_ie_i$ satisfies $s_{y(u)}(C)\ge s_u(g_x)$.
+\item[(b)] For every $u\in\{0,1\}^S$, the point $y(u)=x+\sum_{i\in S}u_ie_i$ satisfies $s_{y(u)}(C)\ge r_{y(u)}(C)\ge s_u(g_x)$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -155,7 +163,7 @@ For $x\in\Z^d$ and $S\subseteq[d]$, define $g_x:\{0,1\}^S\to\{\pm1\}$ by $g_x(u)
 \end{aligned}
 \] Since $S$ is the whole variable set of $g_x$, the inequality $\widehat{g_x}(S)\ne0$ means $\deg g_x=|S|$.
 
-(b) Let $j\in S$. The point $y(u\oplus e_j)$ equals $y(u)+e_j$ if $u_j=0$ and $y(u)-e_j$ if $u_j=1$, so it is a lattice neighbour of $y(u)$. Different $j$ give different neighbours. Each $j$ with $g_x(u\oplus e_j)\ne g_x(u)$ therefore gives a distinct differently coloured neighbour of $y(u)$. (Equivalently, the unit cube $x+\{0,1\}^S$ induces a copy of the hypercube $Q_{|S|}$ in the lattice graph $\Z^d$.)
+(b) Let $j\in S$. The point $y(u\oplus e_j)$ equals $y(u)+e_j$ if $u_j=0$ and $y(u)-e_j$ if $u_j=1$, so it is a lattice neighbour of $y(u)$. Different $j$ give different neighbours. Each $j$ with $g_x(u\oplus e_j)\ne g_x(u)$ therefore gives a differently coloured neighbour of $y(u)$ along axis $j$, and different $j$ give different axes. This proves $r_{y(u)}(C)\ge s_u(g_x)$. (Equivalently, the unit cube $x+\{0,1\}^S$ induces a copy of the hypercube $Q_{|S|}$ in the lattice graph $\Z^d$.)
 \end{proof}
 
 \begin{lemma}[Huang; Gotsman--Linial]\label{lem:E}
@@ -172,7 +180,7 @@ This is the full-degree case of Huang's Theorem~1.2 \cite{Huang}, which states $
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Let $D=\deg G_\beta$; we have $D\ge1$ by Lemma~\ref{lem:A}. Choose $S\subseteq[d]$ with $|S|=D$ and $\widehat{G_\beta}(S)\neq0$. By Lemma~\ref{lem:B} there is a point $a=a(w)$ with $(\Delta^\beta_SF)(a)\neq0$. By Lemma~\ref{lem:C} there is a point $x=a+t$, $t\in T_S$, with $(\Delta_SF)(x)\neq0$. By Lemma~\ref{lem:D}(a) the restriction $g_x$ of $F$ to the unit cube $x+\{0,1\}^S$ has full degree $D$. By Lemma~\ref{lem:E} some $u$ has $s_u(g_x)\ge\sqrt D$. By Lemma~\ref{lem:D}(b),
 \[
-s(C)\ \ge\ s_{y(u)}(C)\ \ge\ s_u(g_x)\ \ge\ \sqrt{D}\ =\ \sqrt{\deg G_\beta}.
+s(C)\ \ge\ r(C)\ \ge\ r_{y(u)}(C)\ \ge\ s_u(g_x)\ \ge\ \sqrt{D}\ =\ \sqrt{\deg G_\beta}.
 \]
 Lemma~\ref{lem:A} gives $\sqrt{\deg G_\beta}\ge (d/2)^{1/4}$, and $\sqrt{\deg G_\beta}\ge d^{1/4}$ with Tal's inequality.
 \end{proof}
@@ -189,6 +197,97 @@ The idea of restricting to a two-point-per-coordinate subcube of full degree and
 Feed Aaronson's reduction (a nontrivial colouring of $\Z^{\bs(f)}$ with $s(C)\le s(f)$) into Theorem~\ref{thm:main}. The result is $\bs(f)\le 2s(f)^4$, which is the known consequence of Huang's theorem. This is as it should be, since Theorem~\ref{thm:main} uses Huang's theorem.
 \end{remark}
 
+\section{An independent second derivation, and exact small cases}\label{sec:dual}
+
+This section proves the sharper form $d\le 2r(C)^4$ of Theorem~\ref{thm:main} a second way. The order of the steps is reversed: Huang's theorem is applied first, to \emph{every} unit cube, and the Nisan--Szegedy step comes last. This route also gives exact bounds for small $r(C)$. In this section we use the $0/1$ encoding $c:\Z^d\to\{0,1\}$, with $c(x)=0$ for red and $c(x)=1$ for blue. By the remark in Section~3 on the two conventions, degrees are the same in both encodings, and $\Delta_S c=-\tfrac12\Delta_S F$ for $S\neq\emptyset$.
+
+\begin{lemma}[Huang on every unit cube]\label{lem:vanish}
+Let $r=r(C)$. Then $(\Delta_Sc)(x)=0$ for every $x\in\Z^d$ and every $S\subseteq[d]$ with $|S|>r^2$.
+\end{lemma}
+\begin{proof}
+Let $g_x$ be the restriction of $C$ to the unit cube $x+\{0,1\}^S$, as in Lemma~\ref{lem:D}. By Lemma~\ref{lem:D}(b), $s_u(g_x)\le r_{y(u)}(C)\le r$ for every $u$, so $s(g_x)\le r<\sqrt{|S|}$. If $(\Delta_Sc)(x)\neq0$, then $(\Delta_SF)(x)\ne0$, so $\widehat{g_x}(S)\neq0$ by Lemma~\ref{lem:D}(a). Lemma~\ref{lem:E} then gives $s(g_x)\ge\sqrt{|S|}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Every scaled axis cube has low degree]\label{lem:axisdeg}
+Let $r=r(C)$, let $\beta=(b_1,\dots,b_d)$ be any vector of nonzero integers, and define $g:\{0,1\}^d\to\{0,1\}$ by $g(y)=c\bigl(\sum_iy_ib_ie_i\bigr)$. Then $\deg g\le r^2$.
+\end{lemma}
+\begin{proof}
+Let $S\subseteq[d]$. By M\"obius inversion and \eqref{eq:expand}, the coefficient of $\prod_{i\in S}y_i$ in the multilinear representation of $g$ is
+\[
+\sum_{U\subseteq S}(-1)^{|S\setminus U|}g(1_U)=(\Delta^\beta_Sc)(0).
+\]
+By Lemma~\ref{lem:C} this equals $\varepsilon_S\sum_{t\in T_S}(\Delta_Sc)(t)$. If $|S|>r^2$, every term vanishes by Lemma~\ref{lem:vanish}.
+\end{proof}
+
+\begin{proof}[Second proof of $d\le 2r(C)^4$]
+Choose $b_i\neq0$ with $c(b_ie_i)=1$, as nontriviality allows. Then $g(0)=0$ and $g(e_i)=1$ for every $i$, so $\bs(g)\ge s_0(g)=d$. Nisan--Szegedy \cite{NS} and Lemma~\ref{lem:axisdeg} give $d\le\bs(g)\le2\deg(g)^2\le 2r(C)^4$.
+\end{proof}
+
+Both proofs use the same three ingredients: Huang's theorem, the telescoping identity, and $\bs\le2\deg^2$. The second one shows something more: when $r(C)\le r$, \emph{every} mixed difference of $c$ of order greater than $r^2$ vanishes, at every scale.
+
+\paragraph{Exact bounds for small $r(C)$.} For $D\ge1$ let $d^*(D)$ be the largest $d$ for which some real polynomial $p$ of degree at most $D$ satisfies
+\begin{equation}\label{eq:relax}
+p(0)=0,\qquad p(1)=1,\qquad 0\le p(j)\le1\quad(j=0,1,\dots,d).
+\end{equation}
+
+\begin{lemma}\label{lem:sym}
+Every nontrivial colouring satisfies $d\le d^*(r(C)^2)$.
+\end{lemma}
+\begin{proof}
+Let $g$ be as in the second proof above, so $\deg g\le r(C)^2$, $g(0)=0$ and $g(e_i)=1$ for all $i$. Let $p(j)$ be the average of $g$ over the inputs of Hamming weight $j$. A monomial $\prod_{i\in T}y_i$ averages to $\binom{j}{|T|}/\binom{d}{|T|}$ on the weight-$j$ layer. This is a polynomial in $j$ of degree $|T|$, so $p$ agrees on $\{0,\dots,d\}$ with a polynomial of degree at most $\deg g$ (Minsky--Papert). Moreover $p(0)=g(0)=0$, $p(1)=\frac1d\sum_ig(e_i)=1$, and $0\le p(j)\le1$ because $g$ is $0/1$-valued.
+\end{proof}
+
+\begin{lemma}[Divided-difference certificate]\label{lem:cert}
+Let $0=t_0<1=t_1<t_2<\dots<t_{D+1}$ be integers, and put $w_j=1/\prod_{l\neq j}(t_j-t_l)$. Multiply all $w_j$ by $-1$ if necessary so that $w_1>0$. If
+\[
+w_1+\sum_{j\ge2,\ w_j<0}w_j>0,
+\]
+then no polynomial of degree at most $D$ satisfies \eqref{eq:relax} for any $d\ge t_{D+1}$; that is, $d^*(D)<t_{D+1}$.
+\end{lemma}
+\begin{proof}
+The sum $\sum_jw_jp(t_j)$ is the divided difference of order $D+1$ of $p$ on the $D+2$ nodes, which is $0$ when $\deg p\le D$. If $p$ satisfied \eqref{eq:relax}, then $p(t_0)=0$, $p(t_1)=1$ and $p(t_j)\in[0,1]$ for $j\ge2$, so $0=w_1+\sum_{j\ge2}w_jp(t_j)\ge w_1+\sum_{j\ge2,\,w_j<0}w_j>0$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+For every nontrivial colouring $C$ of $\Z^d$:
+\begin{enumerate}
+\item[(a)] if $r(C)=1$ then $d\le1$;
+\item[(b)] if $r(C)\le2$ then $d\le10$;
+\item[(c)] if $r(C)\le3$ then $d\le47$.
+\end{enumerate}
+Consequently $s(C)\ge r(C)\ge2$ for $d\ge2$, $s(C)\ge r(C)\ge3$ for $d\ge11$, and $s(C)\ge r(C)\ge4$ for $d\ge48$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:sym} it suffices to show $d^*(1)\le1$, $d^*(4)\le10$ and $d^*(9)\le47$. We apply Lemma~\ref{lem:cert} with the following nodes.
+\begin{itemize}
+\item $D=1$, nodes $(0,1,2)$: after the sign change $w=(-\tfrac12,1,-\tfrac12)$, and the margin is $1-\tfrac12=\tfrac12>0$.
+\item $D=4$, nodes $(0,1,2,5,9,11)$:
+\[w=\bigl(-\tfrac1{990},\tfrac1{320},-\tfrac1{378},\tfrac1{1440},-\tfrac1{4032},\tfrac1{11880}\bigr),\]
+and the margin is $\tfrac1{320}-\tfrac1{378}-\tfrac1{4032}=\tfrac1{4320}>0$.
+\item $D=9$, nodes $(0,1,2,6,12,19,28,36,42,46,48)$: the margin is $\tfrac{227}{25853459917824000}>0$.
+\end{itemize}
+The first two cases can be checked by hand. All three were checked in exact rational arithmetic by two independent scripts (\nolinkurl{compute/construction/ns_cert2.py} and \nolinkurl{verification_compute/A02/cert_check.py}).
+\end{proof}
+
+The relaxation \eqref{eq:relax} is exact at these thresholds. Explicit polynomials with exact rational coefficients satisfy \eqref{eq:relax} for $(D,d)=(4,10)$ and $(9,47)$ (\nolinkurl{verification_compute/A02/tight_check.py}). So $d^*(4)=10$ and $d^*(9)=47$, and the degree argument alone cannot improve Proposition~\ref{prop:small}. For comparison, Theorem~\ref{thm:main} alone gives only $r\ge2$ at $d=11$ and $r\ge3$ at $d=48$.
+
+\paragraph{Small dimensions.} Let $m(d)=\min\{s(C)\}=\min\{r(C)\}$ over nontrivial colourings of $\Z^d$ (the two minima agree by the blow-up in Section~3). Restricting a nontrivial colouring to the coordinate subspace $\Z^{d'}\times\{0\}^{d-d'}$ keeps it nontrivial and does not increase $s$ or $r$, so $m$ is non-decreasing. Boppana's construction \cite[Thm.~3]{Boppana} gives $r(C)=n$ with $d=2n^2-n$, i.e.\ $d=1,6,15,28,45,\dots$ for $n=1,2,3,4,5,\dots$. P\'alv\"olgyi's colouring gives $d=6$, $s=2$. So $m(d)\le n$ whenever $d\le 2n^2-n$. Together with Proposition~\ref{prop:small} this gives the following table.
+\begin{center}
+\begin{tabular}{lll}
+$d$ & $m(d)$ & source of the lower bound\\\hline
+$1$ & $1$ & trivial\\
+$2\le d\le 6$ & $2$ & Proposition~\ref{prop:small}(a)\\
+$7\le d\le 10$ & $2$ or $3$ (open) & Proposition~\ref{prop:small}(a)\\
+$11\le d\le 15$ & $3$ & Proposition~\ref{prop:small}(b)\\
+$16\le d\le 28$ & $3$ or $4$ & Proposition~\ref{prop:small}(b)\\
+$29\le d\le 45$ & $3$, $4$ or $5$ & Proposition~\ref{prop:small}(b)\\
+$46\le d\le 47$ & between $3$ and $6$ & Proposition~\ref{prop:small}(b)\\
+$d\ge 48$ & $\ge4$ & Proposition~\ref{prop:small}(c)\\
+all $d$ & $\ge (d/2)^{1/4}$ & Theorem~\ref{thm:main}
+\end{tabular}
+\end{center}
+For $7\le d\le10$ and $r=2$ the degree relaxation is not decisive: $d^*(4)=10$, and Boolean functions $g$ on $d=7$ and $d=8$ variables with $\deg g\le4$, $g(0)=0$ and all $g(e_i)=1$ exist (found by CP-SAT). Settling these cases would need more than the degree of the axis cube.
+
 \section{Remarks}
 
 \paragraph{(i) The exponent $1/4$ of the method.} The argument loses a square root twice. The first loss is $\deg G\ge\sqrt{d/2}$, which uses only $s_0(G)=d$. The second is $s\ge\sqrt{\deg}$ from Huang's theorem. For general Boolean functions the second inequality is tight up to a constant: $\mathrm{AND}_{\sqrt n}\circ\mathrm{OR}_{\sqrt n}$ has degree $n$ and sensitivity $\sqrt n$. As structured, the argument therefore yields exponent $\tfrac12\cdot\tfrac12=\tfrac14$. It could do better only with a stronger lower bound on $\deg G_\beta$ than the general $\bs\le\deg^2$ bound, or with a lattice-specific substitute for Huang's inequality applied to the particular restrictions $g_x$. We did not determine whether either loss actually occurs for corner functions of colourings of small sensitivity.
@@ -197,7 +296,7 @@ Feed Aaronson's reduction (a nontrivial colouring of $\Z^{\bs(f)}$ with $s(C)\le
 
 This conclusion is \emph{conditional} on the correctness of \cite{OpenAI}, which we have not independently verified. We know of no source that states this consequence for the lattice question. Combined with Theorem~\ref{thm:main}, it shows the following about $m(d)=\min\{s(C): C \text{ a nontrivial colouring of }\Z^d\}$. Unconditionally, $m(d)\ge (d/2)^{1/4}$ for all $d$. Conditionally, $m(d)\le d^{1/\alpha}$ for infinitely many $d$. Hence the true growth exponent, $\liminf_d \log m(d)/\log d$, lies in $[1/4,1/\alpha]$.
 
-\paragraph{(iii) What remains open.} Three questions remain. First, the correct exponent: is $m(d)=d^{1/4+o(1)}$, or is it larger? Second, whether the lattice question and the Boolean question have the same exponent. Aaronson's reduction shows that the lattice lower-bound exponent is at most the Boolean one, i.e.\ it is at most $1/\gamma$ whenever functions with $\bs\ge s^\gamma$ exist. Third, small cases, such as whether $s=2$ is possible for $d=7$.
+\paragraph{(iii) What remains open.} Three questions remain. First, the correct exponent: is $m(d)=d^{1/4+o(1)}$, or is it larger? Second, whether the lattice question and the Boolean question have the same exponent. Aaronson's reduction shows that the lattice lower-bound exponent is at most the Boolean one, i.e.\ it is at most $1/\gamma$ whenever functions with $\bs\ge s^\gamma$ exist. Third, small cases: whether $s=2$ is possible for some $d$ with $7\le d\le10$ (Section~\ref{sec:dual}).
 
 \section{Verification record}\label{sec:verif}
 
@@ -208,6 +307,8 @@ This conclusion is \emph{conditional} on the correctness of \cite{OpenAI}, which
 \item \textbf{V3} focused on the cited theorems. V3 confirmed the hypotheses and constants of Nisan--Szegedy ($\bs\le2\deg^2$), Tal ($\bs\le\deg^2$, ECCC TR12-163) and Huang (Theorems~1.1 and~1.2), and the Gotsman--Linial derivation. V3's fresh code checked the identities of Lemmas~\ref{lem:B} and~\ref{lem:C} on 300 random colourings ($d\in\{2,3,4\}$, $b_i\in\{1,\dots,4\}$, all subsets $S$) and found zero mismatches.
 \end{itemize}
 The original attempt also included a sanity script (\nolinkurl{compute/huang/check_telescoping.py}, 560 trials). While preparing this write-up we reread the argument once more as a fourth reader and found no error. We also checked the negative-$b$ form \eqref{eq:tele1} directly.
+
+\paragraph{Second derivation and small cases.} The second derivation and Proposition~\ref{prop:small} come from a separate attempt (\nolinkurl{attempts/02-constructions-small-d.md}). A further adversarial verifier checked every step of the chain in Section~\ref{sec:dual}. It recomputed the certificates of Proposition~\ref{prop:small} and their tightness in fresh exact-arithmetic code, and ran a randomised test of $\deg g\le$ (maximal unit mixed order) $\le r^2$ on boxes. It also confirmed Boppana's Conjecture~1 verbatim from the arXiv source of \cite{Boppana}. Notes are in \nolinkurl{verification_attempt02.md}.
 
 \paragraph{Novelty search (27 November 2026).} The following sources were searched:
 \begin{itemize}
