@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-27T21:32+00:00
+# STATUS — regenerated 2026-11-27T21:42+00:00
 
 ## Counts per status
 
@@ -7,14 +7,14 @@
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 7 |
 | UNVERIFIED | 1 |
-| IN_PROGRESS | 4 |
-| OPEN | 12 |
+| IN_PROGRESS | 6 |
+| OPEN | 13 |
 | CANDIDATE | 124 |
 | STALLED | 4 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
-| LITCHECK | 8 |
+| LITCHECK | 5 |
 | POLICY | 1 |
 
 ## Results (SOLVED_* / PARTIAL)
@@ -32,8 +32,10 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| kamatchi-arumugam-distance-antimagic | IN_PROGRESS | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | IN_PROGRESS | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
+| gyarfas-3-colour-6-chromatic-monochromatic-p3 | IN_PROGRESS | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | meunier-stable-kneser-chromatic-number | UNVERIFIED | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
@@ -43,6 +45,7 @@
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
 | kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
 | binary-determinant-spectrum | OPEN | 2 | 0.08 | 0.16 | binary-determinant-spectrum | MO answer (big-list); Orrick–Solomon determinant spectrum |
+| kourovka-20-115-wilde-character-zero-order | OPEN | 3 | 0.05 | 0.15 | kourovka-20-115-wilde-character-zero-order | Kourovka 20.115 (T. Wilde) |
 | covering-system-moduli-p-minus-1 | OPEN | 3 | 0.05 | 0.15 | covering-system-moduli-p-minus-1 | erdosproblems.com #273 |
 | factor-difference-sets-intersection | OPEN | 3 | 0.05 | 0.15 | factor-difference-sets-intersection | erdosproblems.com #885 |
 | johnson-wickes-six-permutations-shatter-triples | OPEN | 2 | 0.05 | 0.1 | johnson-wickes-six-permutations-shatter-triples | BCC30 problem session (arXiv), Problem 30.14 |
@@ -198,10 +201,7 @@
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
 | _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
 | avoidability-index-6-pattern | LITCHECK | avoidability-index-6-pattern | lit-check batch 4 dispatched |
-| gyarfas-3-colour-6-chromatic-monochromatic-p3 | LITCHECK | gyarfas-3-colour-6-chromatic-monochromatic-P3 | lit-check batch 4 dispatched |
 | horak-rosa-extended-petersen-class-1 | LITCHECK | horak-rosa-extended-petersen-class-1 | lit-check batch 4 dispatched |
-| kamatchi-arumugam-distance-antimagic | LITCHECK | kamatchi-arumugam-distance-antimagic | lit-check batch 4 dispatched |
 | kourovka-14-74-pyber-class-number-sylow-product | LITCHECK | kourovka-14-74-pyber-class-number-sylow-product | lit-check batch 4 dispatched |
-| kourovka-20-115-wilde-character-zero-order | LITCHECK | kourovka-20-115-wilde-character-zero-order | lit-check batch 4 dispatched |
 | kourovka-20-21-verret-normal-subgroups-index-12 | LITCHECK | kourovka-20-21-verret-normal-subgroups-index-12 | lit-check batch 4 dispatched |
 | propp-benzel-type-013-existence | LITCHECK | propp-benzel-type-013-existence | lit-check batch 4 dispatched |

@@ -97,7 +97,18 @@ I ran `compute/verify_all.sh` with `DRATTRIM=tools/drat-trim/drat-trim`. Everyth
 
 ## N = 11 status
 
-Both of my N = 11 runs (α ≤ 1430, i.e. K = 1431 UNSAT, and uniqueness with K = 1430 plus the no-ear clauses) were still running in CaDiCaL when this report was written. The machine load was about 80, so each job got roughly 25 % of a core. Progress at the time of writing was about 1,200 s and 650 s of solver CPU. The scripts are `verification_compute/work/run11.sh` and `run_ne11.sh`, and the outputs go to `work/*.out`. If they finish, the `.drat` files can be checked with `tools/drat-trim/drat-trim <cnf> <drat>`.
+Both of my N = 11 runs were still running in CaDiCaL when I handed back:
+- α ≤ 1430, i.e. K = 1431 UNSAT;
+- uniqueness, i.e. K = 1430 plus the no-ear clauses UNSAT.
+
+**Progress.** After about 85 min wall they had used about 1,320 s and 770 s of solver CPU (roughly 135 s of CPU per 10 min wall, because the load was about 80). For comparison, N=10 needed 442 s CPU, so the N=11 runs may need many hours.
+
+**How they run.**
+- The runs are detached in `verification_compute/work/` (`run11.sh`, `run_ne11.sh`).
+- `post11.sh` (also detached) waits for them and then runs drat-trim automatically.
+- The results land in `work/vc_11_1431.out`, `work/ne_11_1430.out` and `work/*_11_*.dratcheck.log`. Look for `s UNSATISFIABLE` from CaDiCaL and `s VERIFIED` from drat-trim.
+
+**Upgrade rule.** If both show `s UNSATISFIABLE` and `s VERIFIED`, the N = 11 verdicts below become CORRECT.
 
 ## Verdict
 
@@ -122,4 +133,4 @@ Both of my N = 11 runs (α ≤ 1430, i.e. K = 1431 UNSAT, and uniqueness with K 
 - `enum_tri.py`, `graph.py`, `make_cnf.py`, `test_counter.py`, `check_model.py`, `mip_highs.py`, `reproduce.sh`
 - `tri_N*.txt`
 - `logs/`: `mip_N9_max.log`, `mip_N10_max.log` (killed), `small.log`, `make_*.log`
-- `work/`: CNFs; DRAT proofs (N ≤ 9 plain; N = 10 as `.drat.xz`); `*.out`; `*.dratcheck.log`
+- `work/`: CNFs; DRAT proofs (N ≤ 9 plain; N = 10 `vc_10_430.drat.xz` (xz) and `ne_10_429.drat`); `*.out`; `*.dratcheck.log`
