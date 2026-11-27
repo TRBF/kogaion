@@ -51,3 +51,4 @@ n=92 lam=4 mode=all solver=cadical195 vars=17020 clauses=1481841: UNSAT build=2.
 n=91 lam=4 mode=all solver=cadical195 vars=16653 clauses=1434171: SAT build=23.8s total=114.4s mem=293MB
 n=30 lam=3 mode=same solver=cadical195 vars=1830 clauses=63975: SAT build=0.9s total=1.0s mem=40MB
 n=35 lam=3 mode=same solver=cadical195 vars=2485 clauses=101739: SAT build=1.8s total=2.0s mem=44MB
+n=120 lam=9/2 mode=all solver=cadical195: TIMEOUT/ERROR exit=124

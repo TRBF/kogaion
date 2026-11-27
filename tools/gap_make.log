@@ -1,0 +1,98 @@
+GAP_BUILD_VERSION = 4.16.1
+    * new C compiler flags
+    * new preprocessor flags
+   SED     src/version.c.in => build/version.c
+    * new C++ compiler flags
+sed -e "s;@SYSINFO_GAPROOT@;/data/code/conjecturesgobrr/tools/gap;" < cnf/gac.in > gac
+    * new object list
+    * new library flags
+    * new link flags
+chmod a+x gac
+   C       src/main.c => build/obj/src/main.c.o
+   C       src/ariths.c => build/obj/src/ariths.c.o
+   C       src/blister.c => build/obj/src/blister.c.o
+   C       src/bags.c => build/obj/src/bags.c.o
+   C       src/bool.c => build/obj/src/bool.c.o
+   C       src/calls.c => build/obj/src/calls.c.o
+   C       src/code.c => build/obj/src/code.c.o
+   CXX     src/collectors.cc => build/obj/src/collectors.cc.o
+   C       src/compiler.c => build/obj/src/compiler.c.o
+   C       src/costab.c => build/obj/src/costab.c.o
+   C       src/cyclotom.c => build/obj/src/cyclotom.c.o
+   C       src/debug.c => build/obj/src/debug.c.o
+   C       src/dt.c => build/obj/src/dt.c.o
+   C       src/dteval.c => build/obj/src/dteval.c.o
+   C       src/error.c => build/obj/src/error.c.o
+   C       src/exprs.c => build/obj/src/exprs.c.o
+   C       src/finfield.c => build/obj/src/finfield.c.o
+   C       src/funcs.c => build/obj/src/funcs.c.o
+   C       src/gap.c => build/obj/src/gap.c.o
+   C       src/gaptime.c => build/obj/src/gaptime.c.o
+   C       build/version.c => build/obj/build/version.c.o
+   C       src/gvars.c => build/obj/src/gvars.c.o
+   C       src/hookintrprtr.c => build/obj/src/hookintrprtr.c.o
+   C       src/info.c => build/obj/src/info.c.o
+   C       src/integer.c => build/obj/src/integer.c.o
+   C       src/intfuncs.c => build/obj/src/intfuncs.c.o
+   C       src/intrprtr.c => build/obj/src/intrprtr.c.o
+   C       src/io.c => build/obj/src/io.c.o
+   C       src/iostream.c => build/obj/src/iostream.c.o
+   C       src/libgap-api.c => build/obj/src/libgap-api.c.o
+   C       src/listfunc.c => build/obj/src/listfunc.c.o
+   C       src/listoper.c => build/obj/src/listoper.c.o
+   C       src/lists.c => build/obj/src/lists.c.o
+   C       src/macfloat.c => build/obj/src/macfloat.c.o
+   C       src/modules_builtin.c => build/obj/src/modules_builtin.c.o
+   C       src/modules.c => build/obj/src/modules.c.o
+   C       src/objcftl.c => build/obj/src/objcftl.c.o
+   C       src/objects.c => build/obj/src/objects.c.o
+   CXX     src/objfgelm.cc => build/obj/src/objfgelm.cc.o
+   CXX     src/objpcgel.cc => build/obj/src/objpcgel.cc.o
+   C       src/objset.c => build/obj/src/objset.c.o
+   CXX     src/opers.cc => build/obj/src/opers.cc.o
+   CXX     src/permutat.cc => build/obj/src/permutat.cc.o
+   C       src/plist.c => build/obj/src/plist.c.o
+   CXX     src/pperm.cc => build/obj/src/pperm.cc.o
+   C       src/precord.c => build/obj/src/precord.c.o
+   C       src/profile.c => build/obj/src/profile.c.o
+   C       src/range.c => build/obj/src/range.c.o
+   C       src/rational.c => build/obj/src/rational.c.o
+   C       src/read.c => build/obj/src/read.c.o
+   C       src/records.c => build/obj/src/records.c.o
+   C       src/saveload.c => build/obj/src/saveload.c.o
+   C       src/scanner.c => build/obj/src/scanner.c.o
+   C       src/sctable.c => build/obj/src/sctable.c.o
+   C       src/sha256.c => build/obj/src/sha256.c.o
+   C       src/set.c => build/obj/src/set.c.o
+   C       src/stats.c => build/obj/src/stats.c.o
+   C       src/streams.c => build/obj/src/streams.c.o
+   C       src/stringobj.c => build/obj/src/stringobj.c.o
+   C       src/symbols.c => build/obj/src/symbols.c.o
+   C       src/syntaxtree.c => build/obj/src/syntaxtree.c.o
+   C       src/sysfiles.c => build/obj/src/sysfiles.c.o
+src/sysfiles.c: In Funktion »SyFopen«:
+src/sysfiles.c:655:25: warning: Initialisierung streicht Qualifizierer »const« von Zeiger-Zieltyp [-Wdiscarded-qualifiers]
+  655 |     Char * terminator = strrchr(name, '.');
+      |                         ^~~~~~~
+   C       src/sysroots.c => build/obj/src/sysroots.c.o
+   C       src/sysstr.c => build/obj/src/sysstr.c.o
+   C       src/system.c => build/obj/src/system.c.o
+   C       src/tietze.c => build/obj/src/tietze.c.o
+   C       src/tracing.c => build/obj/src/tracing.c.o
+   CXX     src/trans.cc => build/obj/src/trans.cc.o
+   C       src/trycatch.c => build/obj/src/trycatch.c.o
+   C       src/vars.c => build/obj/src/vars.c.o
+   C       src/vec8bit.c => build/obj/src/vec8bit.c.o
+   C       src/vecffe.c => build/obj/src/vecffe.c.o
+   C       src/vecgf2.c => build/obj/src/vecgf2.c.o
+   C       src/vector.c => build/obj/src/vector.c.o
+   C       src/weakptr.c => build/obj/src/weakptr.c.o
+   C       src/gasman.c => build/obj/src/gasman.c.o
+   C       src/sysmem.c => build/obj/src/sysmem.c.o
+   C       src/ffdata.c => build/obj/src/ffdata.c.o
+   C       src/c_oper1.c => build/obj/./src/c_oper1.c.o
+   C       src/c_type1.c => build/obj/./src/c_type1.c.o
+   C       src/compstat.c => build/obj/src/compstat.c.o
+   LINK    gap
+   LINK    libgap.so.11
+ln -sf libgap.so.11 libgap.so

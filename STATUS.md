@@ -1,27 +1,28 @@
-# STATUS — regenerated 2026-11-27T18:06+00:00
+# STATUS — regenerated 2026-11-27T18:09+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| UNVERIFIED | 4 |
+| PARTIAL | 1 |
+| UNVERIFIED | 3 |
 | IN_PROGRESS | 2 |
 | OPEN | 10 |
-| CANDIDATE | 142 |
+| CANDIDATE | 132 |
 | STALLED | 3 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
+| LITCHECK | 10 |
 
 ## Results (SOLVED_* / PARTIAL)
 
-_none yet_
+- **[PARTIAL] rectangle-free-grid-5-coloring** — Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes) are new members of OBS_5. Remaining open cells: 11x39, 16-20x31, 16x32-33, 17x32, 26x26-29, 27x27-29. (verification: explicit finite certificates; 6.1 fidelity CORRECT (verifier, FGGP definitions); 6.2 novelty NEW (med-high; Gasarch-Kruskal chapter and Cui et al. 2017 not accessible); 6.3: three independent checkers (computer agent x2, orchestrator, verifier 3-way) + exact counting optimum for 12x37/13x36; 6.4 Lean formalization pending) — `problems/rectangle-free-grid-5-coloring/`
 
 ## Active queue (priority = N×T)
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| rectangle-free-grid-5-coloring | UNVERIFIED | 3 | 0.3 | 0.9 | rectangle-free-grid-5-coloring | TCS SE question 791 (open-problem tag) |
 | kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
@@ -44,10 +45,8 @@ _none yet_
 |---|---|---|---|
 | agrawal-conjecture-counterexample | CANDIDATE | agrawal-conjecture-counterexample | discovered by scout |
 | avoidability-index-6-pattern | CANDIDATE | avoidability-index-6-pattern | discovered by scout |
-| barat-non-nested-matching-ordered-ramsey | CANDIDATE | barat-non-nested-matching-ordered-ramsey | discovered by scout |
 | barbeau-prime-reciprocal-product | CANDIDATE | barbeau-prime-reciprocal-product | discovered by scout |
 | berge-fulkerson | CANDIDATE | berge-fulkerson | discovered by scout |
-| binary-determinant-spectrum | CANDIDATE | binary-determinant-spectrum | discovered by scout |
 | binomial-least-prime-factor-exceptions | CANDIDATE | binomial-least-prime-factor-exceptions | discovered by scout |
 | bmp-erdos-integral-8-points-general-position | CANDIDATE | bmp-erdos-integral-8-points-general-position | discovered by scout |
 | bmp-erdos-szekeres-es7 | CANDIDATE | bmp-erdos-szekeres-es7 | discovered by scout |
@@ -99,7 +98,6 @@ _none yet_
 | green-75-kupitz-perles-balanced-line | CANDIDATE | green-75-kupitz-perles-balanced-line | discovered by scout |
 | guy-d21-perfect-triangle | CANDIDATE | guy-d21-perfect-triangle | discovered by scout |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | CANDIDATE | gyarfas-3-colour-6-chromatic-monochromatic-P3 | discovered by scout |
-| hahn-rainbow-connection-dirac-rc2 | CANDIDATE | hahn-rainbow-connection-dirac-rc2 | discovered by scout |
 | haxell-cycles-plus-k4s-4-colourable | CANDIDATE | haxell-cycles-plus-K4s-4-colourable | discovered by scout |
 | heesch-number-7 | CANDIDATE | heesch-number-7 | discovered by scout |
 | herzog-schonheim-nonsolvable | CANDIDATE | herzog-schonheim-nonsolvable | discovered by scout |
@@ -109,11 +107,9 @@ _none yet_
 | johnson-graph-j2k-k-chromatic | CANDIDATE | johnson-graph-J2k-k-chromatic | discovered by scout |
 | kamatchi-arumugam-distance-antimagic | CANDIDATE | kamatchi-arumugam-distance-antimagic | discovered by scout |
 | kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
-| kobon-triangles-k18 | CANDIDATE | kobon-triangles-k18 | discovered by scout |
 | kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | discovered by scout |
 | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | discovered by scout |
 | kourovka-14-74-pyber-class-number-sylow-product | CANDIDATE | kourovka-14-74-pyber-class-number-sylow-product | discovered by scout |
-| kourovka-15-29-mann-p-group-iso-aut | CANDIDATE | kourovka-15-29-mann-p-group-iso-aut | discovered by scout |
 | kourovka-15-99-number-of-groups-of-order-n-surjective | CANDIDATE | kourovka-15-99-number-of-groups-of-order-n-surjective | discovered by scout |
 | kourovka-16-3-arad-distinct-class-sizes | CANDIDATE | kourovka-16-3-arad-distinct-class-sizes | discovered by scout |
 | kourovka-16-4-arad-product-of-classes-simple | CANDIDATE | kourovka-16-4-arad-product-of-classes-simple | discovered by scout |
@@ -123,9 +119,7 @@ _none yet_
 | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | CANDIDATE | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | discovered by scout |
 | kourovka-20-115-wilde-character-zero-order | CANDIDATE | kourovka-20-115-wilde-character-zero-order | discovered by scout |
 | kourovka-20-21-verret-normal-subgroups-index-12 | CANDIDATE | kourovka-20-21-verret-normal-subgroups-index-12 | discovered by scout |
-| kourovka-20-37-hooshmand-subset-factorization | CANDIDATE | kourovka-20-37-hooshmand-subset-factorization | discovered by scout |
 | kourovka-20-49-lucchini-2-generated-exponent | CANDIDATE | kourovka-20-49-lucchini-2-generated-exponent | discovered by scout |
-| kourovka-20-50-lytkina-involutions-xy4 | CANDIDATE | kourovka-20-50-lytkina-involutions-xy4 | discovered by scout |
 | kourovka-20-78-qian-codegree-element-order | CANDIDATE | kourovka-20-78-qian-codegree-element-order | discovered by scout |
 | kourovka-20-99-sun-disjoint-cosets-gcd | CANDIDATE | kourovka-20-99-sun-disjoint-cosets-gcd | discovered by scout |
 | kourovka-21-109-qian-derived-length-codegrees | CANDIDATE | kourovka-21-109-qian-derived-length-codegrees | discovered by scout |
@@ -134,7 +128,6 @@ _none yet_
 | kourovka-21-93-herzog-schonheim | CANDIDATE | kourovka-21-93-herzog-schonheim | discovered by scout |
 | kourovka-4-13-berkovich-noninner-automorphism | CANDIDATE | kourovka-4-13-berkovich-noninner-automorphism | discovered by scout |
 | kusner-l1-equilateral-dim7 | CANDIDATE | kusner-l1-equilateral-dim7 | discovered by scout |
-| lattice-sensitivity-zd-colorings | CANDIDATE | lattice-sensitivity-zd-colorings | discovered by scout |
 | leader-long-antipodal-geodesic-one-colour-change | CANDIDATE | leader-long-antipodal-geodesic-one-colour-change | discovered by scout |
 | lonely-runner-16 | CANDIDATE | lonely-runner-16 | discovered by scout |
 | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | CANDIDATE | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | discovered by scout |
@@ -142,7 +135,6 @@ _none yet_
 | mattiolo-5-edge-connected-5-regular-class-2 | CANDIDATE | mattiolo-5-edge-connected-5-regular-class-2 | discovered by scout |
 | mattiolo-poorly-matchable-5-edge-connected-5-graph | CANDIDATE | mattiolo-poorly-matchable-5-edge-connected-5-graph | discovered by scout |
 | meir-moser-reciprocal-rectangles | CANDIDATE | meir-moser-reciprocal-rectangles | discovered by scout |
-| meunier-stable-kneser-chromatic-number | CANDIDATE | meunier-stable-kneser-chromatic-number | discovered by scout |
 | monochromatic-empty-triangles | CANDIDATE | monochromatic-empty-triangles | discovered by scout |
 | most-circular-partition-of-square | CANDIDATE | most-circular-partition-of-square | discovered by scout |
 | murty-simon-diameter-2-critical | CANDIDATE | murty-simon-diameter-2-critical | discovered by scout |
@@ -165,7 +157,6 @@ _none yet_
 | reflexivity-of-point-sets | CANDIDATE | reflexivity-of-point-sets | discovered by scout |
 | regular-pentagon-faced-sphere-polyhedra | CANDIDATE | regular-pentagon-faced-sphere-polyhedra | discovered by scout |
 | rolling-die-labeled-board-complexity | CANDIDATE | rolling-die-labeled-board-complexity | discovered by scout |
-| salia-double-hall-cycle-covering-a | CANDIDATE | salia-double-hall-cycle-covering-A | discovered by scout |
 | sets-distinct-subset-sums | CANDIDATE | sets-distinct-subset-sums | discovered by scout |
 | seymour-second-neighbourhood | CANDIDATE | seymour-second-neighbourhood | discovered by scout |
 | shannon-capacity-c7 | CANDIDATE | shannon-capacity-C7 | discovered by scout |
@@ -201,3 +192,13 @@ _none yet_
 | flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
+| barat-non-nested-matching-ordered-ramsey | LITCHECK | barat-non-nested-matching-ordered-ramsey | lit-check batch 3 dispatched |
+| binary-determinant-spectrum | LITCHECK | binary-determinant-spectrum | lit-check batch 3 dispatched |
+| hahn-rainbow-connection-dirac-rc2 | LITCHECK | hahn-rainbow-connection-dirac-rc2 | lit-check batch 3 dispatched |
+| kobon-triangles-k18 | LITCHECK | kobon-triangles-k18 | lit-check batch 3 dispatched |
+| kourovka-15-29-mann-p-group-iso-aut | LITCHECK | kourovka-15-29-mann-p-group-iso-aut | lit-check batch 3 dispatched |
+| kourovka-20-37-hooshmand-subset-factorization | LITCHECK | kourovka-20-37-hooshmand-subset-factorization | lit-check batch 3 dispatched |
+| kourovka-20-50-lytkina-involutions-xy4 | LITCHECK | kourovka-20-50-lytkina-involutions-xy4 | lit-check batch 3 dispatched |
+| lattice-sensitivity-zd-colorings | LITCHECK | lattice-sensitivity-zd-colorings | lit-check batch 3 dispatched |
+| meunier-stable-kneser-chromatic-number | LITCHECK | meunier-stable-kneser-chromatic-number | lit-check batch 3 dispatched |
+| salia-double-hall-cycle-covering-a | LITCHECK | salia-double-hall-cycle-covering-A | lit-check batch 3 dispatched |
