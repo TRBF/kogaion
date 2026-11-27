@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline\hline}}
+\IfFileExists{infwarerr.sty}{\usepackage{hyperref}}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\col}{\mathrm{col}}
+
+\title{Connected 3-unions in 1-factorizations of the hypercube:\\ $r(d)=3$ for $3\le d\le 54$}
+\author{Open Problems Hunter (autonomous Claude pipeline: orchestrator Claude Fable 5.1;\\ solver/verifier agents Claude Opus)}
+\date{27 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+For $d\ge 3$ let $r(d)$ be the least $r$ such that some 1-factorization of the hypercube $Q_d$ has the property that the union of any $r$ of its 1-factors is connected (Behague, 2019). It is known that $3\le r(d)\le\min\{\lceil d/2\rceil+1,\;45\log_2 d\}$, the first bound for $d\ne 6$ and the second for $d\ge 3000$. Whether $r(d)$ is bounded is open. We prove that $r(d)=3$ for every $3\le d\le 54$. The witnesses are 1-factorizations of $Q_d$ that are invariant under translation by a linear code $H=\ker\pi$. Such a factorization is the lift of a proper edge colouring of a Cayley graph $\mathrm{Cay}(\F^m,\{\pi(e_j)\})$ with $2^m\le 256$ vertices. A standard covering (voltage-graph) argument reduces ``every three factors have a connected union in $Q_d$'' to a polynomial-size check on this base graph. We also record an exact criterion for a one-step doubling $Q_n\to Q_{n+1}$, several obstructions for structured constructions, and heuristics on the asymptotic question. \textbf{The general question, whether $r(d)$ is bounded, remains open.}
+\end{abstract}
+
+\section{The problem and its source}
+
+All graphs are finite. The hypercube $Q_d$ has vertex set $\F^d$, and $x,y$ are adjacent iff $x+y=e_j$ for some standard basis vector $e_j$; the edge $\{x,x+e_j\}$ has \emph{direction} $j$. A \emph{1-factorization} of a $d$-regular graph is a partition of its edge set into $d$ perfect matchings (1-factors). Equivalently, it is a proper edge colouring with $d$ colours.
+
+\begin{question}[Behague {\cite[Question~5]{Beh}}; restated verbatim in {\cite[Question~2.1]{Leader60}} and {\cite[Question~1.1]{HRS}}]
+For each $d$, let $r=r(d)$ be minimal subject to there existing a 1-factorization $\cM$ of $Q_d$ where the union of any $r$ distinct 1-factors is connected. What is the value of $r(d)$?
+\end{question}
+
+Here ``connected'' refers to the spanning subgraph $(\F^d, M_{i_1}\cup\dots\cup M_{i_r})$. The property is monotone in $r$, since adding edges to a connected spanning subgraph keeps it connected, and $r(d)\le d$ trivially. We call a 1-factorization of $Q_d$ \emph{good} if every union of three of its factors is connected. For $d\ge3$, $r(d)=3$ iff $Q_d$ has a good 1-factorization (given the lower bound below).
+
+\section{Prior state of knowledge}
+
+\begin{itemize}
+\item \textbf{Lower bound $r(d)\ge 3$.} For a 1-factorization $\cM$ let $G[\cM]$ be the graph on the factors in which $M_i\sim M_j$ iff $M_i\cup M_j$ is a Hamilton cycle. Laufer~\cite{Lau} (as reproved by Behague, \cite[Theorem~1]{Beh}) showed that for a bipartite graph whose two classes have the same even size $n$, $G[\cM]$ is bipartite. For $Q_d$ with $d\ge 2$ we have $n=2^{d-1}$, which is even. If $r(d)=2$, then every pair of factors would form a Hamilton cycle (a connected 2-regular spanning graph), so $G[\cM]=K_d$, which contains a triangle when $d\ge 3$. This is a contradiction. Also $r=1$ is impossible because a perfect matching is disconnected. Hence $r(d)\ge3$.
+\item \textbf{Upper bound $r(d)\le\lceil d/2\rceil+1$ for $d\neq 6$} \cite[Theorem~2]{Beh}. Behague constructs a 1-factorization with $G[\cM]\cong K_{\lfloor d/2\rfloor,\lceil d/2\rceil}$. Any $\lceil d/2\rceil+1$ factors include one from each side, hence a Hamiltonian pair.
+\item \textbf{Upper bound $r(d)\le 45\log_2 d$ for $d\ge 3000$} (Hollom and Randall Shaw~\cite{HRS}). This comes from random local perturbations of the directional factorization. They conjecture \cite[Conjecture~3.1]{HRS} that a uniformly random 1-factorization $\cM$ of $Q_d$ has $r(\cM)=(1+o(1))\log_2 d$ with high probability. They write that a constant upper bound is ``entirely plausible'' and that any improvement of the lower bound would be of great interest.
+\item \textbf{Small cases.} $r(3)=3$ trivially. $r(4)=3$ follows from Behague's $K_{2,2}$ construction, since any 3 of 4 factors contain a cross pair. $r(6)=3$ is an unstated corollary of Lambard~\cite{Lam}, who exhibits (by a computer certificate) a 1-factorization of $Q_6$ with $G[\cM]\cong K_{3,3}$. Any three factors of it contain a cross pair, or else are a whole side; the latter triples were checked to be connected in our literature check. Lambard does not mention $r(d)$.
+\end{itemize}
+
+As far as we found (Section~\ref{sec:record}), no value $r(d)=3$ with $d\in\{5\}\cup\{7,8,\dots\}$ had been stated anywhere.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+$r(d)=3$ for every integer $3\le d\le 54$.
+\end{theorem}
+
+The lower bound is Laufer's theorem as above. The upper bound is given by explicit good 1-factorizations of $Q_d$, specified by compact certificates (Section~\ref{sec:cert} and Appendix~\ref{app:cert}). The certificates for $d\ge 6$ (except $9,10$) are \emph{periodic}. Their correctness for $d\le 20$ was checked by brute force in $Q_d$ itself, and for all $d$ in $6..8,\,11..54$ by the covering criterion of Section~\ref{sec:cover}.
+
+\section{Method}
+
+\subsection{$H$-invariant 1-factorizations and the quotient colouring}\label{sec:quot}
+
+Fix $d\ge1$ and $k\ge0$, and vectors $g_1,\dots,g_d\in\F^k$ that \emph{span} $\F^k$. They need not be distinct or nonzero for the general statements. All our certificates have them distinct, nonzero and of odd weight. Let $\pi:\F^d\to\F^k$ be the linear map with $\pi(e_j)=g_j$. It is surjective. Put $H=\ker\pi$, so $\dim H=d-k$.
+
+The \emph{base graph} $\Gamma=\Gamma(g_1,\dots,g_d)$ is the Cayley multigraph $\mathrm{Cay}(\F^k;g_1,\dots,g_d)$. A \emph{dart} is a pair $(t,j)\in\F^k\times[d]$. The edges of $\Gamma$ are the sets $\{(t,j),(t+g_j,j)\}$ (a loop if $g_j=0$). Such an edge joins $t$ and $t+g_j$ and has \emph{label} $j$. When the $g_j$ are distinct and nonzero, $\Gamma$ is a simple $d$-regular graph on $2^k$ vertices and each edge has a unique label.
+
+\begin{definition}
+A \emph{quotient colouring} is a map $\kappa:\F^k\times[d]\to[d]$ such that
+\begin{enumerate}
+\item[(Q1)] $\kappa(t+g_j,j)=\kappa(t,j)$ for all $t,j$ (so $\kappa$ is a function on edges of $\Gamma$), and
+\item[(Q2)] $j\mapsto\kappa(t,j)$ is a bijection $[d]\to[d]$ for each $t$.
+\end{enumerate}
+Equivalently, $\kappa$ is a proper $d$-edge-colouring (a 1-factorization) of $\Gamma$. Its \emph{lift} is the colouring of $Q_d$ given by $\col(\{x,x+e_j\}):=\kappa(\pi x,j)$.
+\end{definition}
+
+\begin{proposition}\label{prop:lift}
+The lift is well defined and is a 1-factorization of $Q_d$ invariant under every translation $x\mapsto x+h$, $h\in H$. Conversely, every $H$-invariant 1-factorization of $Q_d$ is the lift of exactly one quotient colouring.
+\end{proposition}
+\begin{proof}
+From the endpoint $x+e_j$ the same edge receives $\kappa(\pi x+g_j,j)=\kappa(\pi x,j)$ by (Q1), so the lift is well defined. The $d$ edges at $x$ receive the colours $\kappa(\pi x,1),\dots,\kappa(\pi x,d)$, which are distinct by (Q2), so each colour class is a perfect matching. Since $\pi(x+h)=\pi x$ for $h\in H$, the colouring is $H$-invariant. Conversely, given an $H$-invariant proper colouring $\col$, set $\kappa(t,j):=\col(\{x,x+e_j\})$ for any $x$ with $\pi x=t$. This is independent of the choice of $x$ by $H$-invariance, satisfies (Q1) because $\{x,x+e_j\}$ is also the direction-$j$ edge at $x+e_j$, and satisfies (Q2) by properness. Uniqueness is clear.
+\end{proof}
+
+For a colour set $T\subseteq[d]$ let $X_T$ be the spanning subgraph of $Q_d$ formed by the edges with colour in $T$. Let $\Gamma_T$ be the spanning sub-multigraph of $\Gamma$ formed by the edges with $\kappa$-colour in $T$. The \emph{voltage} of an edge of label $j$ is $e_j\in\F^d$. For a walk or edge multiset $W$ in $\Gamma$, write $\nu(W)\in\F^d$ for the sum of the voltages of its edges, counted with multiplicity. For a component $K$ of $\Gamma_T$ let $Z(K)$ be its cycle space over $\F$ (edge sets in which every vertex has even degree; a loop contributes $2$), and let $\Lambda_K:=\nu(Z(K))$.
+
+\subsection{The covering criterion}\label{sec:cover}
+
+\begin{theorem}[covering criterion]\label{thm:cover}
+In the setting above, for every $T\subseteq[d]$:
+\begin{enumerate}
+\item[(i)] $\Lambda_K\subseteq H$ for every component $K$ of $\Gamma_T$;
+\item[(ii)] the number of components of $X_T$ is
+\[\#\mathrm{comp}(X_T)=\sum_{K\text{ component of }\Gamma_T}2^{(d-k)-\dim\Lambda_K};\]
+\item[(iii)] in particular, $X_T$ is connected iff $\Gamma_T$ is connected and $\nu(Z(\Gamma_T))=H$. Equivalently: $\Gamma_T$ is connected, and for some (any) spanning tree $\mathcal T$ of $\Gamma_T$ with potentials $p(t_0)=0$, $p(t+g_j)=p(t)+e_j$ along tree edges of label $j$, the vectors $p(t)+p(t+g_j)+e_j$ over the non-tree edges of $\Gamma_T$ span a subspace of dimension $d-k$.
+\end{enumerate}
+\end{theorem}
+
+This is an instance of a standard fact about regular covers and voltage graphs: the components of a derived graph correspond to the cosets of the local voltage group. See Gross and Tucker~\cite[\S2.5]{GT} (and \cite{Gross74}), or, in covering-space language, the correspondence between components of a regular cover and cosets of the image of $\pi_1$ \cite[\S1.3]{Hatcher}. It is the edge-colouring analogue of the ``factor group lemma'' used to lift Hamilton cycles in Cayley graphs \cite{WG}. To match the standard set-up exactly, choose a linear section $s:\F^k\to\F^d$ with $\pi\circ s=\mathrm{id}$. Then $x\mapsto(\pi x,\,x+s(\pi x))$ identifies $\F^d$ with $\F^k\times H$, and $X_T$ becomes the derived graph of $\Gamma_T$ with the $H$-valued voltage $e_j+s(g_j)$ on label-$j$ edges, since $s(t)+s(t+g_j)=s(g_j)$. For completeness we give a self-contained proof.
+
+\begin{proof}
+\emph{Walk lifting.} A walk in $\Gamma_T$ from $t_0$ is a sequence of darts $(t_0,j_1),(t_1,j_2),\dots,(t_{\ell-1},j_\ell)$ with $t_s=t_{s-1}+g_{j_s}$ and $\kappa(t_{s-1},j_s)\in T$. Given $x_0$ with $\pi x_0=t_0$, put $x_s:=x_{s-1}+e_{j_s}$. Then $\pi x_s=t_s$, and $\{x_{s-1},x_s\}$ is an edge of $X_T$ because its colour is $\kappa(\pi x_{s-1},j_s)\in T$. So every walk $W$ in $\Gamma_T$ lifts to a walk in $X_T$ from any prescribed point of the fibre over its start, and the lift ends at $x_0+\nu(W)$. Conversely, applying $\pi$ to a walk in $X_T$ gives a walk in $\Gamma_T$.
+
+(i) If $W$ is a closed walk in $\Gamma_T$, then $\pi(\nu(W))=\sum_s g_{j_s}=t_\ell-t_0=0$, so $\nu(W)\in H$. The multiset of edges of $W$, reduced mod $2$, lies in the cycle space, since every vertex is entered and left equally often (a loop contributes $2$). Conversely, every element of $Z(K)$ is an edge-disjoint union of cycles (including loops). A single cycle $C$ is the mod-2 edge set of a closed walk based at any $t_0\in K$: walk along a path $P$ to $C$, go around $C$, and return along $P$; the edges of $P$ are used twice. Concatenating closed walks at $t_0$ adds voltages. Hence, for any $t_0\in K$,
+\[\Lambda_K=\{\nu(W): W\text{ a closed walk at }t_0\text{ in }K\}.\tag{$*$}\]
+In particular $\Lambda_K\subseteq H$.
+
+(ii) Projections of walks are walks, so vertices of $X_T$ lying over different components of $\Gamma_T$ are in different components of $X_T$. Fix a component $K$, a vertex $t_0\in K$ and $x_0\in\pi^{-1}(t_0)$; the fibre is $x_0+H$, nonempty because $\pi$ is onto. Every vertex $x$ with $\pi x\in K$ is joined in $X_T$ to the fibre $x_0+H$: lift a path in $K$ from $\pi x$ to $t_0$ starting at $x$. A vertex $x_0+h$ of the fibre is joined to $x_0$ iff some walk in $X_T$ from $x_0$ ends at $x_0+h$. That walk projects to a closed walk $W$ at $t_0$ with $\nu(W)=h$, and conversely such a $W$ lifts to such a walk. By $(*)$, the component of $x_0$ meets the fibre exactly in $x_0+\Lambda_K$. The translation $x\mapsto x+h$ ($h\in H$) is an automorphism of $X_T$ by Proposition~\ref{prop:lift}, so the component of $x_0+h$ meets the fibre exactly in $x_0+h+\Lambda_K$. Hence the components of $X_T$ over $K$ are in bijection with $H/\Lambda_K$, and there are $2^{(d-k)-\dim\Lambda_K}$ of them.
+
+(iii) Every summand in (ii) is at least $1$, so $X_T$ is connected iff $\Gamma_T$ has one component (on all $2^k$ vertices) and $\Lambda=H$. For the spanning-tree form: the fundamental cycles of the non-tree edges form a basis of $Z(\Gamma_T)$. The voltage of the fundamental cycle of a non-tree edge $\{t,t+g_j\}$ is $p(t)+p(t+g_j)+e_j$, because the two tree paths from $t_0$ cancel on their common part mod $2$. Since $\nu$ is linear on edge sets mod $2$, these vectors span $\nu(Z(\Gamma_T))\subseteq H$, which has dimension $d-k$ exactly when it equals $H$.
+\end{proof}
+
+\begin{remark}[dual form]\label{rem:dual}
+Equivalently \cite[verification of Lemma~1]{files}, $X_T$ is connected iff (a) every label $j$ carries a $T$-coloured edge, and (b) every $h:\F^k\to\F$ such that, for each $j$, $h(t)+h(t+g_j)$ is constant over the darts $(t,j)$ with $\kappa(t,j)\in T$, is affine. We use (b) only in Lemma~\ref{lem:ortho}. The direction needed there is: if (b) fails, then $X_T$ is disconnected. Proof: suppose $X_T$ is connected and $h$ satisfies the hypothesis of (b) with constants $f(j)$. Then $\tilde h(x):=h(\pi x)+\sum_j f(j)x_j$ is constant along every edge of $X_T$, hence constant on $\F^d$. So $h\circ\pi$ is affine, and therefore $h$ is affine (compose with a linear section of $\pi$).
+\end{remark}
+
+\begin{corollary}[polynomial-size certificate]\label{cor:check}
+Let $\kappa$ be a quotient colouring. The lift is a good 1-factorization of $Q_d$ iff for every $T\in\binom{[d]}{3}$, $\Gamma_T$ is connected and the fundamental-cycle voltages of $\Gamma_T$ have rank $d-k$ over $\F$. This can be checked in time $O\big(\binom d3\cdot 2^k\cdot d^2\big)$, without constructing $Q_d$.
+\end{corollary}
+
+\begin{lemma}[necessary conditions for periodic witnesses]\label{lem:nec}
+Suppose the $g_j$ are distinct and nonzero, and the lift of $\kappa$ is good. Then:
+\begin{enumerate}
+\item[(a)] $2^{k-1}+1\ge d-k$;
+\item[(b)] if $g_j\in\mathrm{span}\{g_i:i\neq j\}$, then every triple $T$ has a $T$-coloured edge of label $j$. Hence the label-$j$ class carries at least $d-2$ distinct colours, and $2^{k-1}\ge d-2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Gamma_T$ is a connected cubic graph on $N=2^k$ vertices. Its cycle space therefore has dimension $3N/2-N+1=N/2+1$, and by Theorem~\ref{thm:cover}(iii) this is at least $\dim H=d-k$. (b) Write $g_j=\sum_{i\in I}g_i$ with $j\notin I$. Then $e_j+\sum_{i\in I}e_i\in H$ has $j$-th coordinate $1$. If no edge of $\Gamma_T$ has label $j$, every voltage in $\nu(Z(\Gamma_T))$ has $j$-th coordinate $0$, so $\nu(Z(\Gamma_T))\neq H$. Hence every one of the $\binom{d}{3}$ triples meets the colours on label class $j$, which forces at least $d-2$ distinct colours there. The label-$j$ class is a perfect matching with $2^{k-1}$ edges.
+\end{proof}
+
+So a periodic witness needs a base with roughly $2^k\gtrsim 2d$ vertices. Our certificates use $2^k\in\{32,64,128,256\}$.
+
+\subsection{How the certificates were found and how they are verified}\label{sec:cert}
+
+\paragraph{Search.} We chose $m=k\in\{5,6,7,8\}$ and a random spanning list $A=(a_1,\dots,a_d)$ of distinct odd-weight vectors of $\F^m$, so that $\Gamma=\mathrm{Cay}(\F^m,A)$ is simple, bipartite and $d$-regular. We started from the label colouring $\kappa(t,j)=j$, optionally scrambled by random Kempe swaps, and ran simulated annealing over \emph{Kempe swaps}. A Kempe swap picks colours $a\neq b$ and a component (an alternating even cycle) of the $\{a,b\}$-subgraph of $\Gamma$, and exchanges $a$ and $b$ on it. Every Kempe swap maps a proper colouring to a proper colouring, so the search stays among quotient colourings. The objective was
+\[\textstyle\sum_{T\in\binom{[d]}3}\Big[4\big(\#\mathrm{comp}(\Gamma_T)-1\big)+\big((d-m)-\dim\nu(Z(\Gamma_T))\big)\Big],\]
+which vanishes iff every triple passes Corollary~\ref{cor:check}. Only the triples containing $a$ or $b$ are rescored after a swap. Zero-score bases were found for all $d$ tried, from under a second ($d\le16$) to minutes ($d\approx48$). Runs for $55\le d\le 64$ were stopped unfinished for lack of time. They are not failures, but we claim nothing for them.
+
+\paragraph{Verification.} The search output was not trusted. Each certificate was re-verified from the file by code independent of the search:
+\begin{itemize}
+\item \emph{Base check} (Corollary~\ref{cor:check}). Check (Q1) and (Q2), that $\mathrm{rank}\,A=m$, and, for every one of the $\binom d3$ triples, that $\Gamma_T$ is connected and its cycle voltages have rank $d-m$. Two independent implementations were used: the solver's \texttt{base\_verify.py} and the verifier's \texttt{covering\_check.py}, which additionally asserts that every cycle voltage lies in $\ker\pi$. Both report $0$ failing triples on all certificates.
+\item \emph{Explicit check in $Q_d$} (no lemma used). Build the lifted colouring on all $2^d$ vertices, check that it is a 1-factorization, and check connectivity of all $\binom d3$ triple unions by union--find/BFS. This was done for $d\le 20$, and for $d=22$ on a random sample of $60$ triples.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small\begin{tabular}{@{}p{2.3cm}p{4.2cm}lp{1.2cm}p{5.2cm}@{}}
+\toprule
+$d$ & witness type & $m$ & $2^m$ & verification \\
+\midrule
+3 & directional factorization & -- & -- & trivial (only one triple, all of $E(Q_3)$) \\
+4 & explicit witness (Behague $K_{2,2}$ or searched) & -- & -- & explicit BFS in $Q_4$ \\
+5 & explicit Kempe-annealed witness & -- & -- & explicit BFS in $Q_5$ \\
+6, 7, 8 & periodic & 5 & 32 & explicit BFS in $Q_d$ + covering criterion \\
+9, 10 & explicit Kempe-annealed witness & -- & -- & explicit BFS in $Q_d$ \\
+11--20 & periodic & 6 & 64 & explicit BFS in $Q_d$ + covering criterion \\
+21 & periodic & 6 & 64 & covering criterion \\
+22 & periodic & 6 & 64 & covering criterion + explicit sample (60 triples) \\
+23, 24 & periodic & 6 & 64 & covering criterion \\
+24 (second cert.) & periodic & 7 & 128 & covering criterion \\
+25--32 & periodic & 7 & 128 & covering criterion \\
+33--54 & periodic & 8 & 256 & covering criterion \\
+\bottomrule
+\end{tabular}
+\caption{Certificates behind Theorem~\ref{thm:main}. ``Explicit BFS'' means that all $\binom d3$ triple unions were checked to be connected in $Q_d$ itself. Files are listed in Appendix~\ref{app:cert}.}
+\label{tab:cert}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound $r(d)\ge3$ was shown in Section~2. For the upper bound, Table~\ref{tab:cert} gives, for each $3\le d\le 54$, a 1-factorization of $Q_d$ in which every union of three factors is connected. For $d\le 20$ this was checked directly in $Q_d$. For the periodic certificates with $d\ge 21$, Proposition~\ref{prop:lift} shows that the lift is a 1-factorization, and Theorem~\ref{thm:cover}(iii) together with the base check shows that every triple union is connected. By monotonicity, $r(d)\le 3$.
+\end{proof}
+
+\section{Further results}
+
+The results in this section are proved but do not, by themselves, give new values of $r(d)$.
+
+\subsection{Direction coverage}
+
+\begin{lemma}\label{lem:dir}
+If every union of $r$ factors of a 1-factorization of $Q_d$ is connected, then for every direction $j$, the edges of direction $j$ carry at least $d-r+1$ distinct colours. In particular, in a good factorization every direction meets at least $d-2$ colour classes.
+\end{lemma}
+\begin{proof}
+Otherwise some $r$-set $S$ of colours contains no edge of direction $j$. Then coordinate $j$ is constant on each component of $X_S$, so $0$ and $e_j$ lie in different components.
+\end{proof}
+
+\subsection{Projection obstruction for product/doubling constructions}
+
+Write $Q_{a+b}=Q_a\,\square\,Q_b$ with vertices $(u,v)$, and call the edges $(u,v)(u',v)$ \emph{horizontal}.
+
+\begin{lemma}[projection lemma]\label{lem:proj}
+Let $\cM$ be a 1-factorization of $Q_{a+b}$ and $S$ a set of colours. Let $H_S\subseteq E(Q_a)$ be the set of edges $uu'$ for which some horizontal edge $(u,v)(u',v)$ has colour in $S$. Then every component of $X_S$ lies inside $C\times V(Q_b)$ for some component $C$ of $(V(Q_a),H_S)$.
+\end{lemma}
+\begin{proof}
+Vertical edges do not change $u$. Horizontal $S$-edges change $u$ along an edge of $H_S$.
+\end{proof}
+
+\begin{corollary}\label{cor:proj}
+Let $F$ be a 1-factorization of $Q_a$ with $a\ge3$, and let $p$ map the colours of $\cM$ to the colours of $F$ in such a way that all horizontal edges of colour $\kappa$ lie in $F_{p(\kappa)}$. (Colours with no horizontal edges form a set $P_0$; these may be mapped anywhere.) Then
+\[r(\cM)>\min\big\{\,|p^{-1}\{c,c'\}\cup P_0| : F_c\cup F_{c'}\text{ not a Hamilton cycle}\big\},\]
+and the minimum is over a nonempty set. In particular, consider the ``square doubling'' of $Q_{2a}=Q_a\square Q_a$, in which colour $(c,s)$, $s\in\{0,1\}$, takes one of the two perfect matchings of each 4-cycle $e\times e'$ with $e,e'\in F_c$ (the choice made by an arbitrary rule), and $p(c,s)=c$. For this construction $r(\cM)\ge5$.
+\end{corollary}
+\begin{proof}
+By Laufer's theorem $G[F]$ is bipartite, hence not complete for $a\ge 3$. So some $F_c\cup F_{c'}$ is a disconnected 2-factor. Let $S=p^{-1}\{c,c'\}\cup P_0$. Then $H_S\subseteq F_c\cup F_{c'}$ is disconnected (as a spanning subgraph of $Q_a$), so $X_S$ is disconnected by Lemma~\ref{lem:proj}. Every subset of $S$ also has a disconnected union, so $r(\cM)>|S|$. In the square doubling, the horizontal edges of colour $(c,s)$ lie in $F_c\times V(Q_a)$, so the hypothesis holds with $p(c,s)=c$. Then $|S|\ge|p^{-1}\{c,c'\}|=4$, and so $r(\cM)\ge5$.
+\end{proof}
+
+So any recursion of the type ``new colour $=$ old colour $\times$ bit'' cannot preserve $r=3$. This includes Behague's direction-respecting construction, for which the same argument gives the known bound $\lceil d/2\rceil+1$.
+
+\subsection{The exact Doubling Lemma}
+
+Let $F=\{F_1,\dots,F_n\}$ be a 1-factorization of $Q_n$ and $S\subseteq E(Q_n)$ a matching. Write $S_a=S\cap F_a$, $F_{ab}=F_a\cup F_b$, $F_{abc}=F_a\cup F_b\cup F_c$, and $V(S)$ for the set of vertices covered by $S$. Colour $Q_{n+1}=Q_n\times\{0,1\}$ with colours $[n]\cup\{\star\}$ as follows. Start from the product colouring, in which the copies $e\times\{z\}$ keep their colour and the cross edges $\{(v,0),(v,1)\}$ get $\star$. Then, for each $e\in S$, Kempe-swap the colours $\mathrm{col}(e)$ and $\star$ on the 4-cycle $e\times\{0,1\}$. Thus
+\[F'_a=(F_a\setminus S_a)\times\{0,1\}\ \cup\ X(V(S_a)),\qquad F'_\star=S\times\{0,1\}\ \cup\ X(V\setminus V(S)),\]
+where $X(U)$ is the set of cross edges at the vertices of $U$. $F'$ is a 1-factorization of $Q_{n+1}$. To see this, note that since $S$ is a matching, each vertex $v$ is covered by at most one $S$-edge. If it is covered by one, of colour $a$ and direction $i$, then at $(v,z)$ only the direction-$i$ edge (now $\star$) and the cross edge (now $a$) change colour, and the two swap. Otherwise nothing changes at $(v,z)$.
+
+\begin{lemma}[Doubling Lemma]\label{lem:dbl}
+$F'$ is good iff both of the following hold:
+\begin{enumerate}
+\item[(1)] for all $a<b$ in $[n]$: $F_{ab}\cup S$ is connected, and $V(S_a\cup S_b)\cup(V\setminus V(S))\neq\emptyset$;
+\item[(2)] for all $a<b<c$ in $[n]$: $F_{abc}\setminus S$ is connected, and $S\cap F_{abc}\neq\emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $G_0$ be a spanning subgraph of $Q_n$ and $Y\subseteq V$. Consider $G_0\times\{0,1\}\cup X(Y)$. Its components are $K\times\{0,1\}$ for the components $K$ of $G_0$ meeting $Y$, together with $K\times\{0\}$ and $K\times\{1\}$ for the components not meeting $Y$. So it is connected iff $G_0$ is connected and $Y\neq\emptyset$.
+For a triple $\{a,b,c\}\subseteq[n]$, the union of the new classes is of this form with $G_0=F_{abc}\setminus S$ and $Y=V(S_a\cup S_b\cup S_c)$, and $Y\ne\emptyset$ iff $S\cap F_{abc}\ne\emptyset$.
+For a triple $\{a,b,\star\}$, each copy carries $(F_{ab}\setminus S)\cup S=F_{ab}\cup S$, and the cross edges are at $Y=V(S_a\cup S_b)\cup(V\setminus V(S))$.
+\end{proof}
+
+The second clause of (1) fails only if $S$ is a perfect matching avoiding $F_a\cup F_b$. Starting from the directional $Q_3$, simulated annealing found a valid $S$ at every step $n=3,\dots,10$, with $|S|=3,6,10,23,43,87,172$. Each resulting $Q_{n+1}$, up to $Q_{11}$, was checked explicitly. The simplest self-reproducing choice $S'=S\times\{0\}\cup R\times\{1\}$ was tested and fails.
+
+\begin{conjecture}[Conjecture D]\label{conj:D}
+Every good 1-factorization of $Q_n$, $n\ge3$, admits a matching $S$ satisfying (1) and (2). (Weaker form: every factorization produced by iterating the doubling does.)
+\end{conjecture}
+
+By Lemma~\ref{lem:dbl} and induction from $Q_3$, Conjecture~D (even the weaker form) implies $r(d)=3$ for all $d\ge3$. Condition (1) asks $S$ to reconnect every 2-factor $F_{ab}$, which needs $|S|\ge\max_{a,b}\#\mathrm{comp}(F_{ab})-1$. Condition (2) asks $S$ not to disconnect any cubic union $F_{abc}$. In the known witnesses, the 2-unions have many cycles (for $d=10$, between $12$ and $40$), so neither condition is obviously easy.
+
+\subsection{Obstructions for algebraic quotient colourings}
+
+\begin{lemma}[Latin-square quotients]\label{lem:latin}
+Let $N=2^m$, index the directions of $Q_N$ by $V=\F^m$, and let $\pi(x)=(s(x),p(x))\in\F^m\times\F$ with $s(x)=\sum_{a:x_a=1}a$ and $p(x)=|x|\bmod 2$. Then $g_a=(a,1)$, these span $\F^{m+1}$, and $\Gamma\cong K_{N,N}$: the ``row'' $(u,0)$ is joined to the ``column'' $(w,1)$ by the unique edge of label $a=u+w$. Proper $N$-edge-colourings of $\Gamma$ are exactly Latin squares $L$ of order $N$ with rows and columns indexed by $V$. Every such $L$ lifts to a 1-factorization of $Q_N$.
+\end{lemma}
+\begin{proof}
+$(0,1)$ and $(a,1)+(0,1)=(a,0)$ are among the generators and their sums, so the $g_a$ span. The rest is Proposition~\ref{prop:lift}.
+\end{proof}
+
+\begin{lemma}[group-isotope squares fail]\label{lem:group}
+If $L(u,w)=\sigma(u)\ast\tau(w)$ for a group $(G,\ast)$ of order $N\ge8$ and bijections $\sigma:V\to G$, $\tau:V\to G$ (colours identified with $G$), then for some triple $T$, $\Gamma_T$ is disconnected, so the lift is not good.
+\end{lemma}
+\begin{proof}
+Going from row $u$ to column $w$ along colour $c=\sigma(u)\tau(w)$, and then back to a row $u'$ along colour $c'=\sigma(u')\tau(w)$, gives $\sigma(u')=c'c^{-1}\sigma(u)$. So the rows reachable from $u$ in $\Gamma_T$ have $\sigma$-values in $\langle c'c^{-1}:c,c'\in T\rangle\,\sigma(u)$. A group of order $2^m\ge8$ has a subgroup $K$ of order $4$ (a $p$-group has subgroups of every order dividing its order). If $T\subseteq K$, all the $c'c^{-1}$ lie in $K$, so at most $4<N$ rows are reachable and $\Gamma_T$ is disconnected.
+\end{proof}
+
+This covers the directional factorization ($L(u,w)=u+w$) and all linear squares.
+
+\begin{lemma}[translation-invariant squares fail]\label{lem:ortho}
+Let $m\ge3$ and $L(u,w)=u+\psi(u+w)$, where $\psi$ and $\mathrm{id}+\psi$ are permutations of $V$ (orthomorphism squares; these are exactly the Latin squares invariant under $(u,w,c)\mapsto(u+r,w+r,c+r)$). Then no triple $T$ has a connected lift.
+\end{lemma}
+\begin{proof}
+Let $T=\{c_1,c_2,c_3\}$ and $K=\mathrm{span}\{c_1+c_2,c_1+c_3\}$, so $\dim K\le2<m$. The $T$-edges of label $a$ are at the rows $u=c_i+\psi(a)$, and these all lie in the coset $c_1+\psi(a)+K$. Choose a non-constant $g:V\to\F$ that is constant on $K$-cosets. Put $h(u,0)=g(u)$ and $h(w,1)=0$. For each label $a$, $h(\text{row})+h(\text{column})=g(c_1+\psi(a))$ is the same for all $T$-edges of label $a$. If $h$ were affine, $h(s,p)=\lambda\cdot s+\mu p+\varepsilon$, then vanishing on $p=1$ would force $\lambda=0$, and $g$ would be constant. So $h$ is not affine, and by Remark~\ref{rem:dual} the lift of $T$ is disconnected.
+\end{proof}
+
+\begin{remark}
+If a Latin square on $V$ is equivariant under $\mathrm{GL}(m,2)$ acting simultaneously on rows, columns and symbols, it is forced to be the XOR square. Indeed, $L(0,0)=0$ and $L(0,w)\in\{0,w\}$ give $L(0,w)=w$; likewise $L(u,0)=u$ and then $L(u,u)=0$; finally $L(u,w)\in\mathrm{span}\{u,w\}\setminus\{0,u,w\}$. So it fails by Lemma~\ref{lem:group}. Computationally, Singer-cycle-equivariant squares work for $N=8$ ($294$ of $931$ are good), but none were found for $N=16$. The good squares found by search have little visible symmetry. We did not find an algebraic family.
+\end{remark}
+
+\subsection{The asymptotic question: reduction and heuristics}
+
+By Proposition~\ref{prop:lift} and Theorem~\ref{thm:cover}, the following would suffice for $r(d)=3$ for all $d$ (it is a sufficient condition, not an equivalence): for each $d$, some spanning list $A\subseteq\F^m$ with $2^m=d^{O(1)}$ and some 1-factorization of $\mathrm{Cay}(\F^m,A)$ in which every triple $T$ gives a connected $\Gamma_T$ whose cycle voltages span $\ker\pi$. By Lemma~\ref{lem:nec} this needs $2^m\gtrsim 2d$. The point of the reduction is that the family of failure events has size polynomial in $d$, whereas the obstructions in $Q_d$ itself range over $2^d$ local regions.
+
+\paragraph{Heuristic (not a theorem): a uniformly random factorization has $r\gtrsim\log_2 d$.} Fix $r$. If every edge of an $r$-dimensional subcube $Q$ of $Q_d$ has its colour in an $r$-set $S$, then $Q$ is a component of $X_S$. Treat the $r2^{r-1}$ edge colours of $Q$ as roughly uniform subject to properness. The expected number of such pairs $(Q,S)$ is then about $2^{d-r}\binom dr^2F_r\,d^{-r2^{r-1}}$, where $F_r$ is the number of proper colourings of $Q_r$ by $r$ colours. This tends to infinity while $r2^{r-1}\log_2 d<(1-o(1))d$, that is, for $r\le\log_2 d-\log_2\log_2 d-O(\log\log\log d)$. This is consistent with the lower half of \cite[Conjecture~3.1]{HRS}. It suggests that constant $r$ requires factorizations that repeat their local structure, as periodic ones do.
+
+\paragraph{Heuristic for random periodic colourings.} For a random 1-factorization of a base with $N=2^m$ vertices, the expected number of the following failure events is small once $N\gtrsim d\log d$: closed small substructures ($\approx Nd^{-6}$), a missing label in some triple ($\approx\binom d3 d\,e^{-1.5N/d}$), and rank deficiency ($\approx 2^{d-m-N/2}$). In experiments with heavily Kempe-scrambled bases, for the seven pairs $(m,d)=(6,12)$, $(6,16)$, $(7,16)$, $(7,24)$, $(7,32)$, $(8,32)$, $(8,48)$, the failing triples were \emph{exactly} the missing-label triples. Their numbers ($0,27,0,7,276,1,227$) were close to the heuristic prediction ($0.9,22,0.1,16,393,1.0,279$). We found no other failures among about $30{,}000$ triples. Turning this into a proof needs control of random (or explicit) well-mixed 1-factorizations of $d$-regular Cayley graphs on $\mathrm{poly}(d)$ vertices, a problem of the same type as random Latin squares. We do not have it.
+
+\section{Verification record}\label{sec:record}
+
+\begin{itemize}
+\item \textbf{Independent certificate re-verification} (verifier, own code in \texttt{verification\_compute/}):
+  \begin{itemize}
+  \item \texttt{covering\_check.py}, run on all 49 certificate files (48 distinct $d$ plus a duplicate): proper and consistent base colouring, $\mathrm{rank}\,A=m$, every cycle voltage in $\ker\pi$, and $0$ failing triples;
+  \item \texttt{explicit\_lift.py}: explicit lift to $Q_d$ with all triples checked, for $d=6,7,8,11,\dots,20$;
+  \item \texttt{explicit\_sample.py}: $d=22$ ($2^{22}$ vertices), a 1-factorization, and 60 random triples all connected;
+  \item \texttt{witness\_check.py}: witnesses for $d=3,4,5,9,10$ (and $5..10$) checked explicitly;
+  \item a cross-check of the exact component-count formula against brute force on 4372 triples (1890 of them disconnected): $0$ mismatches.
+  \end{itemize}
+  The solver's own explicit lift check covered $d=6,7,8,11..18$, and the solver's formula cross-check had $0$ mismatches. While writing this note, a fourth reader re-checked the certificates for $d=6,7,8,11$ by explicit union--find in $Q_d$ ($0$ bad triples).
+\item \textbf{Two independent lemma verifications.} One verified the covering lemma with the exact count, including multigraph bases with repeated generators and loops (about 3700 random brute-force cases, $0$ mismatches). The other verified the lift criterion and its dual form (a),(b), with fresh code that is exhaustive over all $h$ (4251 cases, $0$ mismatches). Both verdicts were CORRECT, with only presentational issues, which are fixed in the formulation above.
+\item \textbf{Independent reproduction.} A second solver, using a different search (Latin-square-type ``bipartite'' quotients and $k=6$ Cayley quotients) and its own checkers, independently produced good factorizations for every $d\le 24$. Its checkers were a separate implementation of the lift criterion, plus full-$Q_d$ checks for $d\le17$; a negative control (the directional factorization) was rejected by both checkers. The same solver also built the doubling chain $Q_3\to Q_{11}$.
+\item \textbf{Novelty search.}
+  \begin{itemize}
+  \item Checked: full texts of \cite{Beh,HRS,Lam,Leader60}; the forward citations of \cite{Beh} (OpenAlex, Semantic Scholar: only \cite{Leader60,HRS,Lam} and one unrelated paper) and of \cite{HRS,Lam} (none); arXiv listings and keyword searches; GitHub; web searches. No statement of $r(d)=3$ for any $d\in\{5,7,8,\dots,54\}$ was found, and no use of quotient/voltage lifts for this problem. The covering lemma itself is standard and is attributed as such.
+  \item \emph{Not} checked: Google Scholar, zbMATH, the full text of Gochev--Gotchev~\cite{GG} (known only through secondary descriptions as a product construction), and the exact theorem number in \cite{GT}.
+  \end{itemize}
+\item \textbf{Formalization.} Lean status: see \texttt{lean/report.md} (placeholder; no formal verification is claimed in this note).
+\end{itemize}
+
+\paragraph{What is not claimed.} Nothing is claimed for $d\ge55$. Whether $r(d)$ is bounded, and whether $r(d)=3$ for all $d$, remain open. So do Conjecture~\ref{conj:D} and \cite[Conjecture~3.1]{HRS}.
+
+\appendix
+\section{Certificates}\label{app:cert}
+
+\paragraph{Format.} A file \texttt{base\_m$m$\_d$d$.txt} has three parts:
+\begin{itemize}
+\item a header line \texttt{m $m$ d $d$};
+\item a line \texttt{A $a_1\dots a_d$}, where $a_j\in\{1,\dots,2^m-1\}$ is an integer whose binary digits give the vector $g_j=\pi(e_j)\in\F^m$ (bit $i$ is coordinate $i$);
+\item $2^m$ rows, where row $y$ (for $y=0,\dots,2^m-1$, read as a vector of $\F^m$ in the same way) lists $\kappa(y,0),\dots,\kappa(y,d-1)$, the colour of the base edge $\{y,y\oplus a_j\}$ (labels and colours are $0$-indexed).
+\end{itemize}
+The lifted factorization of $Q_d$ colours $\{x,x\oplus e_j\}$ by $\kappa(\pi x,j)$, where $\pi x=\bigoplus_{j:x_j=1}a_j$. Validity requires (Q1) $\kappa(y,j)=\kappa(y\oplus a_j,j)$ and (Q2) that each row is a permutation of $0..d-1$.
+
+\paragraph{The $d=6$ certificate} (\texttt{compute/recursive/base\_m5\_d6.txt}). Here $m=5$ and $A=(25,1,21,28,7,31)$. All weights are odd and $\mathrm{rank}\,A=5$, so $\dim H=1$, $\Gamma$ is a 6-regular bipartite graph on 32 vertices, and every triple needs $\Gamma_T$ connected with at least one cycle of voltage $\neq0$. Rows $y=0,\dots,31$, in four columns of eight:
+
+\begin{center}\small
+\begin{tabular}{@{}rl@{\qquad}rl@{\qquad}rl@{\qquad}rl@{}}
+\toprule
+$y$ & $\kappa(y,\cdot)$ & $y$ & $\kappa(y,\cdot)$ & $y$ & $\kappa(y,\cdot)$ & $y$ & $\kappa(y,\cdot)$\\
+\midrule
+0 & 0 5 4 1 3 2 & 8 & 0 3 1 5 4 2 & 16 & 0 2 3 1 4 5 & 24 & 1 3 2 0 5 4\\
+1 & 1 5 2 3 0 4 & 9 & 0 3 5 1 4 2 & 17 & 0 2 4 5 3 1 & 25 & 0 3 4 5 2 1\\
+2 & 0 1 3 5 4 2 & 10 & 3 1 4 5 0 2 & 18 & 0 2 1 3 5 4 & 26 & 5 4 3 2 0 1\\
+3 & 5 1 4 0 3 2 & 11 & 0 1 3 5 2 4 & 19 & 3 2 4 1 0 5 & 27 & 0 4 5 2 3 1\\
+4 & 5 2 4 0 3 1 & 12 & 0 3 4 1 2 5 & 20 & 1 3 2 5 0 4 & 28 & 0 4 5 1 3 2\\
+5 & 0 2 3 5 4 1 & 13 & 1 3 2 5 0 4 & 21 & 0 3 4 1 5 2 & 29 & 5 4 1 3 0 2\\
+6 & 3 5 4 2 0 1 & 14 & 0 2 5 3 4 1 & 22 & 0 1 4 5 3 2 & 30 & 0 1 3 5 2 4\\
+7 & 0 5 1 2 3 4 & 15 & 0 2 3 1 4 5 & 23 & 0 1 3 5 4 2 & 31 & 3 1 4 0 5 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All $\binom63=20$ triples pass the base check, and the lift to $Q_6$ (64 vertices, 192 edges) was checked explicitly: it is a 1-factorization in which all 20 triple unions are connected.
+
+\paragraph{Other files.} Paths are relative to the problem directory\\ \texttt{problems/behague-hypercube-connected-1-factorization-r-d/}.
+\begin{itemize}
+\item periodic certificates: \texttt{compute/recursive/base\_m$m$\_d$d$.txt} for $(m,d)\in\{5\}\times\{6,7,8\}\cup\{6\}\times\{11..24\}\cup\{7\}\times\{24..32\}\cup\{8\}\times\{33..54\}$;
+\item explicit witnesses for $d=5..10$: \texttt{compute/litcheck\_r3\_witnesses/q$d$.txt} (Python lists of ((u,v),colour));
+\item search code: \texttt{compute/recursive/quot.c}, \texttt{quot2.c};
+\item verifiers: \texttt{compute/recursive/base\_verify.py}, \texttt{lift\_verify.py}, and \texttt{verification\_compute/covering\_check.py}, \texttt{explicit\_lift.py}, \texttt{explicit\_sample.py}, \texttt{witness\_check.py}, with their \texttt{.out} logs;
+\item second solver's certificates and doubling chain: \texttt{compute/algebraic/}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Leader60} R.~Baber, N.~Behague, A.~Calbet, D.~Ellis, J.~Erde, R.~Gray, M.-R.~Ivan, B.~Janzer, R.~Johnson, L.~Mili\'cevi\'c, J.~Talbot, T.~S.~Tan, B.~Wickes, \emph{A collection of open problems in celebration of Imre Leader's 60th birthday}, arXiv:2310.18163 (2023), Question~2.1.
+\bibitem{Beh} N.~Behague, \emph{Semi-perfect 1-factorizations of the hypercube}, Discrete Math.\ 342 (2019) 1696--1702; arXiv:1811.06389.
+\bibitem{GG} V.~Gochev and I.~Gotchev, \emph{On $k$-semi-perfect 1-factorizations of $Q_n$ and Craft's conjecture}, Graph Theory Notes N.\,Y.\ 58 (2010) 36--41.
+\bibitem{Gross74} J.~L.~Gross, \emph{Voltage graphs}, Discrete Math.\ 9 (1974) 239--246.
+\bibitem{GT} J.~L.~Gross and T.~W.~Tucker, \emph{Topological Graph Theory}, Wiley, 1987 (Dover reprint 2001), \S2.5.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002, \S1.3.
+\bibitem{HRS} L.~Hollom and B.~Randall Shaw, \emph{Connecting hypercube 1-factors}, arXiv:2508.15698 (2025).
+\bibitem{Lam} G.~Lambard, \emph{A 3-semi-perfect 1-factorization of the six-dimensional hypercube}, arXiv:2607.15609 (2026).
+\bibitem{Lau} P.~J.~Laufer, \emph{On strongly Hamiltonian complete bipartite graphs}, Ars Combin.\ 9 (1980) 43--46.
+\bibitem{WG} D.~Witte and J.~A.~Gallian, \emph{A survey: Hamiltonian cycles in Cayley graphs}, Discrete Math.\ 51 (1984) 293--304.
+\bibitem{files} Open Problems Hunter, project files \texttt{verification\_lemma\_B.md}, \texttt{attempts/01-algebraic-construction.md} (Lemma~1), 2026.
+\end{thebibliography}
+
+\end{document}
