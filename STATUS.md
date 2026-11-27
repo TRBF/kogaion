@@ -1,42 +1,51 @@
-# STATUS — regenerated 2026-11-27T18:09+00:00
+# STATUS — regenerated 2026-11-27T18:38+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| PARTIAL | 1 |
+| PARTIAL | 2 |
 | UNVERIFIED | 3 |
-| IN_PROGRESS | 2 |
-| OPEN | 10 |
+| IN_PROGRESS | 6 |
+| OPEN | 15 |
 | CANDIDATE | 132 |
 | STALLED | 3 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
-| LITCHECK | 10 |
 
 ## Results (SOLVED_* / PARTIAL)
 
 - **[PARTIAL] rectangle-free-grid-5-coloring** — Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes) are new members of OBS_5. Remaining open cells: 11x39, 16-20x31, 16x32-33, 17x32, 26x26-29, 27x27-29. (verification: explicit finite certificates; 6.1 fidelity CORRECT (verifier, FGGP definitions); 6.2 novelty NEW (med-high; Gasarch-Kruskal chapter and Cui et al. 2017 not accessible); 6.3: three independent checkers (computer agent x2, orchestrator, verifier 3-way) + exact counting optimum for 12x37/13x36; 6.4 Lean formalization pending) — `problems/rectangle-free-grid-5-coloring/`
+- **[PARTIAL] lattice-sensitivity-zd-colorings** — Uniform lower bound s(C) >= (d/2)^{1/4} (and >= d^{1/4} via Tal) for every nontrivial 2-colouring of Z^d (origin red, a blue point on each axis), independent of how far out the blue axis points are. First k-free bound tending to infinity; answers the polynomial form of Aaronson MO 31482. The suggested k*sqrt(d) target is NOT proved and is conditionally false (OpenAI 2026 superquadratic bs/s separation + Boppana s4 reduction give colourings with s(C)=o(sqrt d)). Proof: corner-cube function + Nisan-Szegedy + telescoping to a unit cube + Huang. (verification: 6.1 fidelity: MATCHES setup, PARTIAL vs sqrt(d) example (3 verifiers agree); 6.2 novelty: NEW (med-high; must cite Asensio-Filmus-Garcia-Marco-Knauer 2505.08951 as closest technique); 6.3: three independent adversarial verifiers CORRECT (~90% each), identities re-derived and numerically tested by fresh code; 6.4 Lean: attempt dispatched (Huang is in Mathlib Archive; Nisan-Szegedy not)) — `problems/lattice-sensitivity-zd-colorings/`
 
 ## Active queue (priority = N×T)
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| salia-double-hall-cycle-covering-a | IN_PROGRESS | 3 | 0.3 | 0.9 | salia-double-hall-cycle-covering-A | BCC30 problem session (arXiv), Problem 30.19 |
+| hahn-rainbow-connection-dirac-rc2 | IN_PROGRESS | 3 | 0.25 | 0.75 | hahn-rainbow-connection-dirac-rc2 | arXiv workshop open problem session (Cycles and Colourings 2 |
+| kourovka-20-37-hooshmand-subset-factorization | OPEN | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
+| barat-non-nested-matching-ordered-ramsey | IN_PROGRESS | 2 | 0.35 | 0.7 | barat-non-nested-matching-ordered-ramsey | arXiv workshop open problem session (Cycles and Colourings 2 |
 | behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
+| meunier-stable-kneser-chromatic-number | IN_PROGRESS | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
 | kourovka-21-130-sun-distinct-cyclic-sums | UNVERIFIED | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
 | intersecting-triangulations-ekr | UNVERIFIED | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
+| kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
+| kourovka-15-29-mann-p-group-iso-aut | OPEN | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
 | kourovka-21-27-derangement-products | OPEN | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
 | kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
+| binary-determinant-spectrum | OPEN | 2 | 0.08 | 0.16 | binary-determinant-spectrum | MO answer (big-list); Orrick–Solomon determinant spectrum |
 | covering-system-moduli-p-minus-1 | OPEN | 3 | 0.05 | 0.15 | covering-system-moduli-p-minus-1 | erdosproblems.com #273 |
 | factor-difference-sets-intersection | OPEN | 3 | 0.05 | 0.15 | factor-difference-sets-intersection | erdosproblems.com #885 |
 | johnson-wickes-six-permutations-shatter-triples | OPEN | 2 | 0.05 | 0.1 | johnson-wickes-six-permutations-shatter-triples | BCC30 problem session (arXiv), Problem 30.14 |
 | kourovka-20-51-machale-odd-order-class-number | OPEN | 2 | 0.05 | 0.1 | kourovka-20-51-machale-odd-order-class-number | Kourovka 20.51 (D. MacHale) |
+| kobon-triangles-k18 | OPEN | 3 | 0.03 | 0.09 | kobon-triangles-k18 | Kobon triangle problem (recreational geometry; Friedman/Pegg |
 | triangle-into-n-congruent-triangles | OPEN | 3 | 0.03 | 0.09 | triangle-into-n-congruent-triangles | erdosproblems.com #634 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
@@ -192,13 +201,3 @@
 | flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
-| barat-non-nested-matching-ordered-ramsey | LITCHECK | barat-non-nested-matching-ordered-ramsey | lit-check batch 3 dispatched |
-| binary-determinant-spectrum | LITCHECK | binary-determinant-spectrum | lit-check batch 3 dispatched |
-| hahn-rainbow-connection-dirac-rc2 | LITCHECK | hahn-rainbow-connection-dirac-rc2 | lit-check batch 3 dispatched |
-| kobon-triangles-k18 | LITCHECK | kobon-triangles-k18 | lit-check batch 3 dispatched |
-| kourovka-15-29-mann-p-group-iso-aut | LITCHECK | kourovka-15-29-mann-p-group-iso-aut | lit-check batch 3 dispatched |
-| kourovka-20-37-hooshmand-subset-factorization | LITCHECK | kourovka-20-37-hooshmand-subset-factorization | lit-check batch 3 dispatched |
-| kourovka-20-50-lytkina-involutions-xy4 | LITCHECK | kourovka-20-50-lytkina-involutions-xy4 | lit-check batch 3 dispatched |
-| lattice-sensitivity-zd-colorings | LITCHECK | lattice-sensitivity-zd-colorings | lit-check batch 3 dispatched |
-| meunier-stable-kneser-chromatic-number | LITCHECK | meunier-stable-kneser-chromatic-number | lit-check batch 3 dispatched |
-| salia-double-hall-cycle-covering-a | LITCHECK | salia-double-hall-cycle-covering-A | lit-check batch 3 dispatched |

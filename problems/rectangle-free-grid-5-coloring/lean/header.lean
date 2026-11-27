@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Order.Basic
 
 /-!
 # Rectangle-free 5-colourings of the 11x36, 11x37, 11x38 and 12x36 grids
@@ -41,6 +42,9 @@ theorem rectangleFree_iff_ne {n m k : ℕ} (c : Fin n → Fin m → Fin k) :
     · exact h i' i hi j' j hj ⟨h3.symm.trans h2, h3.symm.trans h1, h3.symm⟩
   · intro h i i' hi j j' hj
     exact h i i' (ne_of_lt hi) j j' (ne_of_lt hj)
+
+instance {n m k : ℕ} (c : Fin n → Fin m → Fin k) : Decidable (RectangleFree c) := by
+  unfold RectangleFree; infer_instance
 
 -- The kernel decision procedures below need extra recursion depth.
 set_option maxRecDepth 100000
