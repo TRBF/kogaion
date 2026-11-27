@@ -1,11 +1,11 @@
-# STATUS — regenerated 2026-11-27T18:00+00:00
+# STATUS — regenerated 2026-11-27T18:02+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| UNVERIFIED | 3 |
-| IN_PROGRESS | 4 |
+| UNVERIFIED | 4 |
+| IN_PROGRESS | 3 |
 | OPEN | 10 |
 | CANDIDATE | 142 |
 | STALLED | 2 |
@@ -21,7 +21,7 @@ _none yet_
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| rectangle-free-grid-5-coloring | IN_PROGRESS | 3 | 0.3 | 0.9 | rectangle-free-grid-5-coloring | TCS SE question 791 (open-problem tag) |
+| rectangle-free-grid-5-coloring | UNVERIFIED | 3 | 0.3 | 0.9 | rectangle-free-grid-5-coloring | TCS SE question 791 (open-problem tag) |
 | kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |

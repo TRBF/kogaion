@@ -33,12 +33,17 @@ def solve(G,E,inc,tau,allowed,m0const=False):
                     cl.append(pre+[a,b]); cl.append(pre+[-a,-b])
     with Solver(name='cd15',bootstrap_with=cl) as S:
         return S.solve()
-variants={
+variants0={
  'no3cyc':([p for p in P3 if any(p[i]==i for i in range(3))],False),
  'id+trans01_02':([(0,1,2),(1,0,2),(2,1,0)],False),
  'm0const':(P3,True),
  'trans_only':([p for p in P3 if sum(p[i]==i for i in range(3))==1],False),
 }
+variants={
+ 'id+3cyc':([(0,1,2),(1,2,0),(2,0,1)],False),
+ 'id+3cyc+':([(0,1,2),(1,2,0)],False),
+}
+if len(sys.argv)>2: variants={k:v for k,v in {**variants0,**variants}.items() if k in sys.argv[2:]}
 fn=sys.argv[1]
 for name,(allowed,mc) in variants.items():
     bad=0;tot=0;badg=set()
