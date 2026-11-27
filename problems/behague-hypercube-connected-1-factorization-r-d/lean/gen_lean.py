@@ -8,6 +8,7 @@ explicit witness colouring.  A Python re-implementation of the Lean checker is r
 result before writing.
 """
 import ast, os, sys, random, itertools
+sys.set_int_max_str_digits(0)
 
 ROOT = '/data/code/conjecturesgobrr/problems/behague-hypercube-connected-1-factorization-r-d'
 LEANDIR = '/data/code/conjecturesgobrr/lean/OpenProblems/OpenProblems/HypercubeFactorization'
@@ -74,6 +75,7 @@ def reduce(B, v):
     return v
 
 def check_triple(m, d, A, tau, sig, S):
+    """Mirror of the Lean `checkTriple` (DFS with stack, basis capped at d - m)."""
     pot = {0: 0}; st = [0]; B = []
     fuel = 2 ** m + 1
     while fuel > 0 and st:
@@ -84,14 +86,14 @@ def check_triple(m, d, A, tau, sig, S):
         for s in S:
             i = sig[y][s]; z = y ^ A[i]
             if tau[y][i] == s and i < d and y < 2 ** m:
-                if z not in pot:
-                    pot[z] = v ^ (1 << i); st.insert(0, z)
-                else:
+                if z in pot:
                     g = v ^ (1 << i) ^ pot[z]
-                    if g:
-                        r = reduce(B, g)
-                        if r:
-                            B.append(r); B.sort(reverse=True)
+                    if g == 0 or len(B) == d - m: continue
+                    r = reduce(B, g)
+                    if r:
+                        B.append(r); B.sort(reverse=True)
+                else:
+                    pot[z] = v ^ (1 << i); st.insert(0, z)
     if len(pot) != 2 ** m: return False
     return all(reduce(B, (1 << f) ^ A[f]) == 0 for f in range(m, d))
 
@@ -100,7 +102,7 @@ def tree_lit(vals, lo, n):
     # build recursively: keys with given low bits
     def build(prefix, lvl):
         if lvl == n:
-            return f"(.leaf {vals[prefix]})"
+            return f"(.leaf {hex(vals[prefix])})"
         return f"(.node {build(prefix, lvl + 1)} {build(prefix | (1 << lvl), lvl + 1)})"
     return build(0, 0)
 
@@ -119,28 +121,33 @@ def emit(d, m, A, tau, src, check_all=True):
     if check_all:
         bad = [S for S in itertools.combinations(range(d), 3) if not check_triple(m, d, A, tau, sig, list(S))]
         assert not bad, bad[:5]
-    taurows = [pack(r, 6) for r in tau]
-    sigrows = [pack(r, 6) for r in sig]
-    name = f"D{d}"
+    tauP = 0; sigP = 0
+    for y in range(2 ** m):
+        for i in range(d):
+            tauP |= tau[y][i] << (6 * (64 * y + i))
+            sigP |= sig[y][i] << (6 * (64 * y + i))
     lines = []
     lines.append("import OpenProblems.HypercubeFactorization.Checker\n")
     lines.append(f"/-! Certificate data for d = {d}, base m = {m}. Source: `{src}` (normalised by gen_lean.py). -/\n")
     lines.append("namespace HypercubeFactorization\n")
     lines.append(f"/-- Normalised base certificate for `d = {d}` (base graph on `2^{m}` vertices). -/")
     lines.append(f"def data{d} : Data where\n  m := {m}\n  d := {d}\n  aPacked := {pack(A, 16)}")
-    lines.append(f"  tauRows := {tree_lit(taurows, 0, m)}")
-    lines.append(f"  sigRows := {tree_lit(sigrows, 0, m)}\n")
+    lines.append(f"  tauPacked := {hex(tauP)}")
+    lines.append(f"  sigPacked := {hex(sigP)}\n")
     lines.append("end HypercubeFactorization\n")
     return "\n".join(lines)
 
 def source_for(d):
     if d == 3:
         return (3, 3, [1, 2, 4], [[0, 1, 2] for _ in range(8)]), 'directional factorization'
-    if d in (4, 5, 9, 10):
-        p = f'{ROOT}/compute/litcheck_r3_witnesses/q{d}.txt'
-        if d == 4:
-            p = f'{ROOT}/lean/q4_witness.txt'
+    if d == 4:
+        p = f'{ROOT}/lean/q4_witness.txt'
         return load_witness(p, d), os.path.relpath(p, ROOT)
+    if d in (5, 9, 10):
+        # small bases found with compute/recursive/quot2 (this formalization run)
+        m = {5: 4, 9: 5, 10: 5}[d]
+        p = f'{ROOT}/lean/bases/base_m{m}_d{d}.txt'
+        return load_base(p), os.path.relpath(p, ROOT)
     for m in (5, 6, 7, 8):
         p = f'{ROOT}/compute/recursive/base_m{m}_d{d}.txt'
         if os.path.exists(p):

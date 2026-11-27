@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-27T22:40+00:00
+# STATUS — regenerated 2026-11-27T22:46+00:00
 
 ## Counts per status
 
@@ -7,8 +7,7 @@
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 7 |
 | UNVERIFIED | 3 |
-| IN_PROGRESS | 5 |
-| OPEN | 15 |
+| OPEN | 20 |
 | CANDIDATE | 124 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 3 |
@@ -31,15 +30,15 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| kamatchi-arumugam-distance-antimagic | IN_PROGRESS | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
+| kamatchi-arumugam-distance-antimagic | OPEN | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
-| horak-rosa-extended-petersen-class-1 | IN_PROGRESS | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
-| gyarfas-3-colour-6-chromatic-monochromatic-p3 | IN_PROGRESS | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
+| horak-rosa-extended-petersen-class-1 | OPEN | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
+| gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | meunier-stable-kneser-chromatic-number | UNVERIFIED | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
-| kourovka-14-74-pyber-class-number-sylow-product | IN_PROGRESS | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
+| kourovka-14-74-pyber-class-number-sylow-product | OPEN | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
-| kourovka-15-29-mann-p-group-iso-aut | IN_PROGRESS | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
+| kourovka-15-29-mann-p-group-iso-aut | OPEN | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
 | kourovka-21-27-derangement-products | UNVERIFIED | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
 | kourovka-20-21-verret-normal-subgroups-index-12 | OPEN | 2 | 0.15 | 0.3 | kourovka-20-21-verret-normal-subgroups-index-12 | Kourovka 20.21 (M. Conder) |
 | avoidability-index-6-pattern | OPEN | 3 | 0.08 | 0.24 | avoidability-index-6-pattern | MO question 93997; WORDS open problems list |

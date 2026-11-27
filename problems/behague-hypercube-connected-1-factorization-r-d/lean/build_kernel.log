@@ -1,0 +1,3 @@
+d= 7 8 9 10 rc=0 wall=244s Built OpenProblems.HypercubeFactorization.CertK7 (131s) Built OpenProblems.HypercubeFactorization.CertK8 (143s) Built OpenProblems.HypercubeFactorization.CertK9 (155s) Built OpenProblems.HypercubeFactorization.CertK10 (179s) 
+d= 11 12 13 14 rc=143 wall=2891s Built OpenProblems.HypercubeFactorization.CertK11 (2489s) 
+DONE
