@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\IfFileExists{infwarerr.sty}{\usepackage[hidelinks]{hyperref}}{\providecommand{\url}[1]{\texttt{#1}}\providecommand{\href}[2]{#2}}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \providecommand{\toprule}{\hline\hline}\providecommand{\midrule}{\hline}\providecommand{\bottomrule}{\hline\hline}}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zh}{\mathbb{Z}[\tfrac12]}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RELS}{\mathcal{R}}
+\newcommand{\NA}{\mathrm{NA}}
+\newcommand{\spanh}{\operatorname{span}_{\Zh}}
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+
+\title{Cyclic orderings with distinct adjacent sums:\\ Sun's conjecture for small sets, elementary abelian groups,\\ and arithmetic progressions}
+\author{Open Problems Hunter\\ {\small (autonomous Claude pipeline: orchestrator Claude Fable 5.1; solver/verifier agents Claude Opus)}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Z.-W.~Sun conjectured (Kourovka Notebook Problem 21.130; arXiv:1309.1679, Conjecture~3.3(i)) the following. Let $G$ be a finite abelian group of odd order. Then every subset $A\subseteq G$ with $|A|=n>2$ can be listed as $a_1,\dots,a_n$ so that the $n$ cyclic adjacent sums $a_1+a_2,\dots,a_{n-1}+a_n,a_n+a_1$ are pairwise distinct. We prove three partial results.
+\begin{itemize}
+\item \textbf{Theorem~A.} The conjecture holds for $|A|\le 9$ in every odd-order abelian group. The cases $|A|\le 5$ are proved by hand. The cases $6\le|A|\le 9$ use a computer-assisted reduction to finitely many ``relation patterns'' over $\Zh$; two independent implementations agree orbit by orbit.
+\item \textbf{Theorem~B.} The conjecture holds for $|A|\le 12$ in every elementary abelian group $\Z_p^k$ with $p$ odd. The proof uses the Combinatorial Nullstellensatz with explicit integer certificate coefficients, each computed twice independently.
+\item \textbf{Theorem~C.} The conjecture holds for every arithmetic progression $\{x+kd:0\le k<L\}$ with $3\le L\le \operatorname{ord}(d)$, in every odd-order abelian group, via explicit orderings.
+\end{itemize}
+We also check by computer every subset of every odd-order abelian group of order at most $39$. None of this proves the conjecture. The main obstruction is sets with a popular sum, such as dense pieces of cosets, and we explain why.
+\end{abstract}
+
+\tableofcontents
+
+\section{The problem}
+
+\begin{conjecture}[Kourovka 21.130; Sun {\cite[Conj.~3.3(i)]{Sun13}}]\label{conj}
+``Let $G$ be a finite additive abelian group with $|G|$ odd. Then any subset $A$ of $G$ with $|A|=n>2$ can be written as $\{a_1,\ldots,a_n\}$ in such a way that all the sums
+$a_1+a_2,\ a_2+a_3,\ \ldots,\ a_{n-1}+a_n,\ a_n+a_1$
+are distinct.''
+\end{conjecture}
+
+The quotation is verbatim from the Kourovka Notebook, issue~21 (arXiv:1401.0300v50, 2~Nov 2026) \cite{Kour}. There the problem is listed among the new problems and carries neither the ``solved'' mark nor the ``AI-solution'' mark. Sun first stated it in 2013 as part~(i) of Conjecture~3.3 of \cite{Sun13}. Part~(ii), about cyclic \emph{differences}, is not part of 21.130; it is known to be false ($A=\{0,1,2\}\subseteq\Z_5$). Throughout, a cyclic ordering $(a_1,\dots,a_n)$ of $A$ is called \emph{good} if its $n$ adjacent sums, including the wrap-around sum $a_n+a_1$, are pairwise distinct.
+
+\paragraph{Rainbow reformulation.} Let $K_A$ be the complete graph on vertex set $A$, and colour each edge $\{a,b\}$ with $a+b\in G$. If $a+b=a+c$ then $b=c$, so the colouring is proper. Moreover, $|G|$ is odd, so $x\mapsto 2x$ is a bijection of $G$. Hence for each $s\in G$ the colour class
+\[M_s=\bigl\{\{x,s-x\}: x\in A,\ s-x\in A,\ x\neq s-x\bigr\}\]
+is a matching of size at most $\lfloor n/2\rfloor$. A good cyclic ordering is exactly a \emph{rainbow Hamilton cycle} of $K_A$, that is, a Hamilton cycle whose $n$ edges have distinct colours. Two adjacent edges of a cycle never share a colour, so:
+
+\begin{lemma}[collisions are disjoint]\label{lem:disjoint}
+For $n\ge 4$, a cyclic ordering of $A$ is bad if and only if it contains two \emph{vertex-disjoint} edges $\{a,b\},\{c,d\}$ with $a+b=c+d$.
+\end{lemma}
+
+\begin{lemma}[affine invariance]\label{lem:affine}
+Let $\alpha\in\mathrm{Aut}(G)$ and $t\in G$. A cyclic ordering $(a_i)$ of $A$ is good if and only if $(\alpha(a_i)+t)$ is a good ordering of $\alpha(A)+t$. If $A\subseteq x+H$ for a subgroup $H$, the problem for $A$ in $G$ is the same as the problem for $A-x$ in $H$.
+\end{lemma}
+\begin{proof}
+We have $(\alpha(a)+t)+(\alpha(b)+t)=\alpha(a+b)+2t$, and $u\mapsto\alpha(u)+2t$ is injective. For the second claim, translate by $-x$: all sums of elements of $A-x$ then lie in $H$.
+\end{proof}
+
+The hypothesis that $|G|$ is odd is necessary. In $\Z_2^2$, take $A=G$. Every $4$-cycle $a,b,c,d$ satisfies $a+b+c+d=0$, so $a+b=c+d$ and the cycle is bad.
+
+\section{Prior state of the problem}
+
+\begin{itemize}
+\item \textbf{$A=G$ and $A=G\setminus\{a\}$.} Beals, Gallian, Headley and Jungreis \cite{BGHJ} proved that odd-order abelian groups are harmonious, and the $\#$-harmonious variant gives $G$ minus a point.
+\item \textbf{Dense sets in large groups.} Müyesser and Pokrovskiy \cite[Thm.~6.9, Cor.~6.10]{MP} give rainbow Hamilton cycles in $K^+_G[V;C]$ for $|V|+1=|C|\ge |G|-|G|^{1/2}$ when $G$ is sufficiently large (ineffective). This yields the conjecture for $|A|\ge|G|-|G|^{1/2}$ when $|G|$ is large.
+\item \textbf{$|A|\le 5$ and $|A|\ge|G|-4$.} H.~Shimizu's repository \cite{Shim} (October 2026) states these. It was written by AI (GPT/Codex and Claude) and is not refereed, though the deletion results carry Lean~4 proofs. It also covers complements of cosets and unions of 3--5 cosets of one subgroup.
+\item \textbf{Computation.} Yu-Xuan Ji checked $|G|<30$, as reported by Sun \cite[\S4]{Sun18}. Shimizu checked $|G|\le 35$.
+\item \textbf{Torsion-free groups.} Sun \cite{Sun13} remarks that the analogue holds in torsion-free abelian groups. This is the ``zigzag'' of Lemma~\ref{lem:zigzag} below.
+\end{itemize}
+Before this work, no uniform result was known for any fixed $n\ge 6$ across all odd-order groups. No Nullstellensatz treatment of the cyclic adjacent-sum problem was known, and nothing was known about sparse or medium-density $A$ in general groups, not even in $\Z_p$.
+
+\section{Theorem A: all sets of size at most nine}
+
+\begin{theorem}\label{thm:A}
+Let $G$ be a finite abelian group of odd order and let $A\subseteq G$ with $3\le|A|\le 9$. Then $A$ has a good cyclic ordering. The cases $|A|\le 5$ have the short proofs below. The cases $6\le |A|\le 9$ are computer-assisted.
+\end{theorem}
+
+\subsection{Hand proofs for $n=3,4,5$}
+
+\paragraph{$n=3$.} Any two of the sums $a+b,\,b+c,\,c+a$ share a summand, so they are distinct by cancellation.
+
+\paragraph{$n=4$.} $K_4$ on $\{a,b,c,d\}$ has three perfect matchings: $\{ab,cd\}$, $\{ac,bd\}$ and $\{ad,bc\}$. Each of the three Hamilton $4$-cycles is the union of two of them. Call a matching \emph{bad} if its two edges have the same sum. By Lemma~\ref{lem:disjoint}, a $4$-cycle is good if and only if both of its matchings are good. We claim that at most one matching is bad. Three cases:
+\begin{itemize}
+\item If $a+b=c+d$ and $a+c=b+d$, subtracting gives $2(b-c)=0$, so $b=c$.
+\item If $a+b=c+d$ and $a+d=b+c$, we get $2(b-d)=0$, so $b=d$.
+\item If $a+c=b+d$ and $a+d=b+c$, we get $2(c-d)=0$, so $c=d$.
+\end{itemize}
+In each case we used that $2$ is injective on $G$, and each conclusion contradicts distinctness. So two matchings are good, and their union is a good cycle.
+
+\paragraph{$n=5$.} Let $A=\{a_1,\dots,a_5\}$. For $v\in A$ put $Q_v=A\setminus\{v\}$. By the case $n=4$, $Q_v$ has at most one bad perfect matching; call it $M_v$ when it exists, and let $k$ be the number of $v$ for which it does. $K_5$ has $4!/2=12$ Hamilton cycles.
+\begin{enumerate}
+\item[(a)] \emph{A cycle is bad if and only if it contains some $M_v$.} By Lemma~\ref{lem:disjoint}, a bad cycle contains disjoint edges $e,f$ with equal sums. These span a $4$-set $Q_v$ and form a bad perfect matching of it, which must be $M_v$. Conversely, a cycle containing $M_v$ has a repeated sum.
+\item[(b)] \emph{Exactly $4$ Hamilton cycles contain a given pair of disjoint edges $\{ab,cd\}$.} Let $e$ be the fifth vertex. In any such cycle $e$ is adjacent to one endpoint of $ab$ and one endpoint of $cd$, and the other two endpoints are adjacent to each other. The two binary choices determine the cycle, and all four choices occur.
+\item[(c)] \emph{If $v\ne w$ and both $M_v,M_w$ exist, they are edge-disjoint, and their union is a Hamilton path from $v$ to $w$.}
+\begin{itemize}
+\item $M_v\ne M_w$, because they span different $4$-sets.
+\item Suppose they shared an edge. Then all edges of $M_v\cup M_w$ have the colour of that edge, so this colour class contains $3$ distinct edges. But a colour class is a matching, and $K_5$ has no matching with $3$ edges.
+\item So $M_v\cup M_w$ has $4$ edges. The three vertices of $Q_v\cap Q_w$ have degree $2$ in it, while $v$ (which lies only in $Q_w$) and $w$ have degree $1$.
+\item A union of two matchings has maximum degree $2$, and its cycles alternate and so have even length $\ge 4$. Only $3$ vertices have degree $2$, so there is no cycle. The union is therefore a single path with endpoints $v,w$ through all $5$ vertices.
+\item The edge $vw$ lies in neither $M_v$ (which avoids $v$) nor $M_w$ (which avoids $w$).
+\end{itemize}
+Hence exactly one Hamilton cycle contains both $M_v$ and $M_w$, namely the path closed up by $vw$.
+\item[(d)] \emph{No cycle contains three different $M$'s.} By (c) they are pairwise edge-disjoint, so together they have $6>5$ edges.
+\end{enumerate}
+Let $B_v$ be the set of cycles containing $M_v$. By (b), (c) and (d), inclusion--exclusion is exact:
+\[\Bigl|\bigcup_v B_v\Bigr|=4k-\binom k2\in\{0,4,7,9,10,10\}\qquad(k=0,\dots,5).\]
+So at least $12-10=2$ of the $12$ cycles are good. The bound is attained by $A=\Z_5$.
+
+\subsection{Relation patterns}
+
+Fix $n$. For two disjoint $2$-subsets $\{a,b\},\{c,d\}$ of $[n]=\{1,\dots,n\}$, the \emph{edge-pair relation} is $r_{ab|cd}=e_a+e_b-e_c-e_d\in\Z^n$, identified with its negative. Let $\RELS_n$ be the set of these relations; $|\RELS_n|=3\binom n4$.
+
+\begin{definition}
+A set $P\subseteq\RELS_n$ is a \emph{pattern}. It is \emph{closed} if $\spanh(P)\cap\RELS_n=P$, and \emph{consistent} if $e_i-e_j\notin\spanh(P)$ for all $i\ne j$. A Hamilton cycle $C$ on $[n]$ is \emph{good for $P$} if no relation $r_{ab|cd}\in P$ has both edges $ab$ and $cd$ in $C$.
+\end{definition}
+
+For $A=\{a_1,\dots,a_n\}\subseteq G$ let $\varphi:\Z^n\to G$, $e_i\mapsto a_i$, and let $P(A)=\{r\in\RELS_n:\varphi(r)=0\}$.
+
+\begin{lemma}[closure]\label{lem:closure}
+If $|G|$ is odd, then $P(A)$ is closed and consistent. A cyclic ordering of $A$ is good if and only if the corresponding Hamilton cycle on $[n]$ is good for $P(A)$.
+\end{lemma}
+\begin{proof}
+Let $r\in\spanh(P(A))$, say $r=\sum_i (m_i/2^k) r_i$ with $m_i\in\Z$ and $r_i\in P(A)$. Then $2^k r=\sum m_i r_i\in\ker\varphi$, so $2^k\varphi(r)=0$. Multiplication by $2$ is injective on $G$ because $|G|$ is odd, so $\varphi(r)=0$. Hence every relation in $\spanh(P(A))$ lies in $P(A)$. The same argument applied to $e_i-e_j$ would give $a_i=a_j$, so $P(A)$ is consistent. The last statement is Lemma~\ref{lem:disjoint} (for $n=3$ every cycle is good anyway).
+\end{proof}
+
+The odd-order hypothesis enters only here. If closure is taken over $\Z$ instead of $\Zh$, the enumeration produces the $\Z_2^2$ pattern at $n=4$ with all three matchings bad, as it must.
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+If $P\subseteq P'$, every cycle good for $P'$ is good for $P$. Hence it suffices to treat patterns that are maximal among closed consistent ones.
+\end{lemma}
+\begin{proof}
+A forbidden pair of edges for $P$ is also forbidden for $P'$.
+\end{proof}
+
+\begin{lemma}[realisability]\label{lem:realise}
+Every closed consistent pattern $P$ equals $P(A)$ for some $n$-set $A$ in some finite abelian group of odd order.
+\end{lemma}
+\begin{proof}
+$\Zh$ is a principal ideal domain, being a localisation of $\Z$. Let $M=\Zh^n/\spanh(P)$. By the structure theorem, $M\cong\Zh^f\oplus\bigoplus_i \Zh/(d_i)$. Since $2$ is a unit we may take each $d_i$ odd, and then $\Zh/(d_i)\cong\Z/d_i$. So $M\cong\Zh^f\oplus T$ with $T$ finite of odd order. Let $x_i\in M$ be the image of $e_i$, and for $r\in\Z^n$ write $r(x)=\sum r_ix_i$.
+\begin{enumerate}
+\item For $r\in\RELS_n$, we have $r(x)=0$ if and only if $r\in\spanh(P)$, which by closedness holds if and only if $r\in P$.
+\item By consistency, $x_i-x_j\neq0$ for $i\ne j$.
+\end{enumerate}
+Consider the finite set $N=\{r(x): r\in\RELS_n\setminus P\}\cup\{x_i-x_j:i\neq j\}$ of nonzero elements of $M$. Write each $u\in N$ as $(u_{\mathrm{free}},u_T)$. If $u_T\ne 0$, record nothing. Otherwise $u_{\mathrm{free}}\ne0$, so some coordinate equals $a_u/2^{k_u}$ with $a_u\in\Z\setminus\{0\}$; record $a_u$.
+
+Choose an odd prime $p$ dividing none of the recorded $a_u$. Let $\pi:\Zh^f\to\Z_p^f$ be the coordinatewise ring map sending $1/2$ to $2^{-1}\bmod p$, and put $\Pi=\pi\oplus\mathrm{id}_T:M\to H:=\Z_p^f\oplus T$. Then $H$ is a finite group of odd order, and $\Pi(u)\neq0$ for every $u\in N$:
+\begin{itemize}
+\item if $u_T\ne 0$, the $T$-component is untouched;
+\item otherwise the recorded coordinate maps to $a_u\cdot 2^{-k_u}\not\equiv0\pmod p$.
+\end{itemize}
+Put $A=\{\Pi(x_1),\dots,\Pi(x_n)\}$. These $n$ elements are distinct, and for $r\in\RELS_n$ we have $\sum r_i\Pi(x_i)=\Pi(r(x))$. This is $0$ if $r\in P$, because $\Pi$ is a homomorphism, and nonzero if $r\notin P$. So $P(A)=P$.
+\end{proof}
+
+By Lemmas~\ref{lem:closure} and~\ref{lem:realise}, the closed consistent patterns on $[n]$ are \emph{exactly} the patterns of $n$-sets in odd-order abelian groups. Lemma~\ref{lem:realise} is not needed for the direction ``patterns $\Rightarrow$ conjecture''. It shows that the extremal counts below are attained by actual sets. As an additional safeguard, the program \fpath{realise.py} constructs an explicit realisation for every orbit with $n\le 9$.
+
+\begin{proposition}[certificate]\label{prop:cert}
+For each $n\in\{4,\dots,9\}$, every closed consistent pattern on $[n]$ has a good Hamilton cycle.
+\end{proposition}
+
+Theorem~\ref{thm:A} for $6\le n\le 9$ follows from Proposition~\ref{prop:cert} and Lemma~\ref{lem:closure}. For $n\le 5$ the proposition is a second, independent check of the hand proofs.
+
+\paragraph{Enumeration.} The symmetric group $S_n$ acts on patterns, preserving closedness, consistency and the number of good cycles. Every closed consistent $T\ne\emptyset$ can be written as $\mathrm{cl}(P\cup\{r\})$ with $P\subsetneq T$ closed consistent and $r\in T\setminus P$. To see this, add the elements of $T$ one at a time and take closures. Each closure lies in $T$, since $T$ is closed, and is consistent, since its span lies inside $\spanh(T)$. Hence a breadth-first search from $\emptyset$ that adds one relation and closes, keeping one representative per $S_n$-orbit, reaches every orbit.
+
+\textbf{Implementation~1} (\fpath{enum.c}):
+\begin{itemize}
+\item The lattice $\spanh(P)\cap\Z^n$ is maintained as an integer Hermite normal form with an overflow guard.
+\item Canonical forms use individualisation--refinement.
+\item For each orbit it records $|\mathrm{Aut}|$, maximality, and the exact number of good Hamilton cycles out of all $(n-1)!/2$.
+\end{itemize}
+\textbf{Implementation~2} (verifier, no shared code; \fpath{verification_compute/patterns89/}):
+\begin{itemize}
+\item $\Zh$-closure uses echelon form plus dyadic back-substitution.
+\item Canonical keys come from nauty \cite{nauty} on a \emph{different} graph encoding (points, plus two half-vertices per relation).
+\item Good cycles are counted by a separate plain enumerator.
+\end{itemize}
+In Implementation~2 the keys are isomorphic copies of the patterns. A faulty canonical labeller could therefore only split orbits, never merge them, so the completeness of that list does not depend on nauty.
+
+\begin{table}[ht]\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $|\RELS_n|$ & cycles & orbits & labelled patterns & maximal orbits & min \#good\\
+\midrule
+4 & 3 & 3 & 2 & 4 & 1 & 1\\
+5 & 15 & 12 & 6 & 162 & 2 & 2\\
+6 & 45 & 60 & 28 & 8{,}901 & 7 & 1\\
+7 & 105 & 360 & 250 & 942{,}909 & 41 & 18\\
+8 & 210 & 2{,}520 & 5{,}096 & 191{,}158{,}283 & 882 & 6\\
+9 & 378 & 20{,}160 & 212{,}775 & 75{,}828{,}487{,}475 & 46{,}215 & 180\\
+\bottomrule
+\end{tabular}
+\caption{Closed consistent relation patterns up to $S_n$. No pattern has zero good cycles. ``Cycles'' is the number $(n-1)!/2$ of Hamilton cycles of $K_n$.}\label{tab:patterns}
+\end{table}
+
+\paragraph{Results and cross-checks.} Table~\ref{tab:patterns} shows the results. The two implementations agree \emph{orbit by orbit} for every $n\le 9$: the same $212{,}775$ orbits at $n=9$, every $|\mathrm{Aut}|$, every maximality flag, and every good-cycle count. Every representative found by Implementation~1 is fixed by Implementation~2's closure. A first independent enumeration (SNF realisation plus nauty, \fpath{indep_bfs.py}) also matches Implementation~1 for $n\le 8$. The counts $4,162,8901,942909$ for $n\le 7$ were reproduced by a third, earlier code (\fpath{compute/induction/patterns.c}) and by the round-1 critic's own BFS for $n\le 6$.
+
+Group brute force provides a further check. For every $n$-subset containing $0$ of each of the following groups, we computed the pattern by group arithmetic and found a good cycle; the pattern was always closed and always present in the orbit list (0 failures, 0 missing patterns):
+\begin{itemize}
+\item $n=8$: $\Z_m$ for odd $m\le 27$, $\Z_3^2$, $\Z_3\times\Z_7$, $\Z_3\times\Z_9$, $\Z_5^2$, $\Z_3^3$;
+\item $n=9$: about $9.3\cdot10^6$ subsets in total, from $16$ groups up to order $29$, including $\Z_3\times\Z_9$, $\Z_3^3$ and $\Z_5^2$.
+\end{itemize}
+The checker does detect failures in $\Z_4$, $\Z_2^2$ and $\Z_2^3$.
+
+\paragraph{Extremal sets.} The patterns with the fewest good cycles are realised, up to affine maps, by
+\begin{itemize}
+\item $n=6$: $\Z_7\setminus\{\mathrm{pt}\}$, with exactly $1$ good cycle;
+\item $n=7$: $\Z_9\setminus\{4,7\}$, with $18$;
+\item $n=8$: $\Z_3^2\setminus\{\mathrm{pt}\}$, with $6$ (a unique orbit);
+\item $n=9$: $\Z_9$, with $180$ (a unique orbit).
+\end{itemize}
+We recounted these four numbers by direct brute force in the groups, using the script \fpath{check.py} in \fpath{compute/writeup_check/}. In every case the hardest sets are cosets or near-cosets of a subgroup. The maximal patterns have lattice rank $n-1$ or $n-2$, and their largest torsion orders are $5,11,19,33,61$ for $n=5,\dots,9$.
+
+\section{Theorem B: elementary abelian groups, $|A|\le 12$}
+
+\begin{theorem}\label{thm:B}
+Let $\F$ be a field with $\operatorname{char}\F\ne2$ and let $3\le n\le 12$. Every $n$-subset of $\F$ has a cyclic ordering with pairwise distinct adjacent sums. In particular, Conjecture~\ref{conj} holds for $|A|\le 12$ in every elementary abelian group $\Z_p^k\cong(\F_{p^k},+)$ with $p$ odd.
+\end{theorem}
+
+For $n\le 9$ this is contained in Theorem~\ref{thm:A}. The new content is $n=10,11,12$, together with an independent proof for $n\le 9$ in fields.
+
+\paragraph{Tools.} We use two results.
+\begin{itemize}
+\item \emph{Combinatorial Nullstellensatz} \cite{Alon}. Let $f\in\F[y_1,\dots,y_m]$ with $\deg f=\sum t_i$, and suppose the coefficient of $\prod y_i^{t_i}$ is nonzero. If $S_i\subseteq\F$ with $|S_i|>t_i$, then $f(s)\neq 0$ for some $s\in\prod S_i$.
+\item \emph{Coefficient formula} \cite{Lason,KP}. Let $R$ be a commutative ring and $f\in R[y]$ with $\deg f\le\sum t_i$. Let $C_i\subseteq R$ with $|C_i|=t_i+1$ such that all differences of distinct elements of $C_i$ are units, and put $\phi_i(z)=\prod_{c\in C_i}(z-c)$. Then
+\[[y^t]f=\sum_{c\in\prod C_i} \frac{f(c)}{\prod_i\phi_i'(c_i)}.\]
+\end{itemize}
+The coefficient formula follows by linearity from the case $f=y^e$. There the right side factors as $\prod_i h_{e_i-t_i}(C_i)$, where $h_j$ is the complete homogeneous symmetric polynomial and $h_j=0$ for $j<0$. If $\sum e_i\le\sum t_i$, this product vanishes unless $e=t$, and then it equals $1$.
+
+\paragraph{The encodings.} Write $s_i=x_i+x_{i+1}$ with indices mod $n$, and $V(z)=\prod_{i<j}(z_j-z_i)$. Let $\NA$ be the set of $n(n-3)/2$ \emph{non-adjacent} position pairs $(i,j)$, $i<j$, $j-i\not\equiv\pm1\pmod n$. If the $x_i$ are distinct and $n\ge3$, then $s_{i+1}-s_i=x_{i+2}-x_i\neq0$. So adjacent positions need no factor.
+
+\emph{Pinned encoding.} Translating $A$ preserves goodness (Lemma~\ref{lem:affine}), so we may assume $0\in A$ and set $x_1=0$. In the variables $y=(y_2,\dots,y_n)=(x_2,\dots,x_n)$ define
+\[Q(y)=V(y_2,\dots,y_n)\cdot\prod_{(i,j)\in\NA}(s_j-s_i)\big|_{x_1=0}.\]
+\emph{Degree count.} $Q$ is homogeneous of degree
+\[\binom{n-1}2+\frac{n(n-3)}2=\frac{(n^2-3n+2)+(n^2-3n)}2=n^2-3n+1=(n-1)(n-2)-1.\]
+We apply the Nullstellensatz with every $S_i=A\setminus\{0\}$, so $|S_i|=n-1$ and the exponents may be at most $n-2$. The total budget is $(n-1)(n-2)$, exactly one more than $\deg Q$. So the admissible monomials are exactly
+\[\mu_m=\Bigl(\prod_{i=2}^n y_i^{n-2}\Bigr)\big/y_m,\qquad m=2,\dots,n.\]
+
+\emph{Unpinned encoding.} $P'(x)=V(x_1,\dots,x_n)\prod_{\NA}(s_j-s_i)$ has degree $\binom n2+\frac{n(n-3)}2=n(n-2)$. We use $S_i=A$ with $|S_i|=n$, so the admissible monomials are $x^t$ with $t_i\le n-1$ and $\sum t_i=n(n-2)$.
+
+\begin{lemma}[encoding]\label{lem:enc}
+Suppose $0\in A\subseteq\F$, $|A|=n\ge 3$, and $[\mu_m]Q\ne0$ in $\F$ for some $m$. Then $A$ has a good cyclic ordering. The same conclusion holds, without assuming $0\in A$, if $[x^t]P'\ne0$ in $\F$ for some admissible $t$.
+\end{lemma}
+\begin{proof}
+For the pinned case, the Nullstellensatz gives $y\in(A\setminus\{0\})^{n-1}$ with $Q(y)\ne0$. Since $V(y)\ne0$, the $y_i$ are $n-1$ distinct elements of the $(n-1)$-set $A\setminus\{0\}$, so $(0,y_2,\dots,y_n)$ lists $A$. Non-adjacent sums differ by the $\NA$ factors, and adjacent sums differ because $x_{i+2}\ne x_i$. The unpinned case is the same argument with $S_i=A$.
+\end{proof}
+
+The coefficients are integers that do not depend on $\F$ or $A$, and their images in $\F$ are their residues mod $\operatorname{char}\F$. So a single integer coefficient $c\neq0$ handles every characteristic not dividing $c$, for all $n$-sets at once.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rlll}
+\toprule
+$n$ & enc. & exponent vector $t$ & coefficient (factored)\\
+\midrule
+4 & pin & $(2,2,1)$ & $-4=-2^2$\\
+5 & pin & $(3,3,3,2)$ & $32=2^5$\\
+6 & pin & $(4,4,4,4,3)$ & $520=2^3\cdot5\cdot13$\\
+6 & unp & $(5,5,4,2,5,3)$ & $476=2^2\cdot7\cdot17$\\
+7 & pin & $(5,5,5,4,5,5)$ & $-16756=-2^2\cdot59\cdot71$\\
+7 & pin & $(5,5,5,5,5,4)$ & $-17042=-2\cdot8521$\\
+8 & pin & $(6^6,5)$ & $-1104264=-2^3\cdot3^2\cdot7^2\cdot313$\\
+8 & unp & $(7,7,7,7,7,6,4,3)$ & $2270792=2^3\cdot17\cdot59\cdot283$\\
+9 & pin & $(7^7,6)$ & $137176976=2^4\cdot8573561$\\
+9 & pin & $(7,7,7,7,6,7,7,7)$ & $229104212=2^2\cdot57276053$\\
+10 & pin & $(8^8,7)$ & $30955393332=2^2\cdot3^2\cdot19^2\cdot67\cdot73\cdot487$\\
+10 & unp & $(9^7,7,8,2)$ & $571397289503$ (prime)\\
+11 & pin & $(9^9,8)$ & $-11098103614834=-2\cdot17\cdot31\cdot193^2\cdot282679$\\
+11 & pin & $(9^5,8,9^4)$ & $-57741547347212=-2^2\cdot19\cdot759757201937$\\
+12 & pin & $(10^{10},9)$ & $-2675124111304469=-11^2\cdot51001\cdot433490789$\\
+12 & pin & $(10^8,9,10,10)$ & $-381117960294483071=-11\cdot19\cdot1021\cdot1786024398139$\\
+12 & unp & $(11^{10},9,1)$ & $-190765329572954914=-2\cdot23\cdot487\cdot32411\cdot262736387$\\
+\bottomrule
+\end{tabular}
+\caption{Certificate coefficients. ``pin'' means $[y^t]Q$ in variables $y_2,\dots,y_n$; ``unp'' means $[x^t]P'$ in $x_1,\dots,x_n$. $a^k$ inside a vector denotes $k$ repeated entries. For each $n$, the odd parts of the listed coefficients have no common prime factor.}\label{tab:cert}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The case $n=3$ is trivial. For $4\le n\le 12$, Table~\ref{tab:cert} lists, for each $n$, admissible monomials whose integer coefficients are nonzero and whose odd parts are coprime:
+\begin{itemize}
+\item at $n=6$ the pinned coefficients are all divisible by $5$, and the unpinned row $476$ covers characteristic $5$;
+\item at $n=8$ the pinned ones are all divisible by $3^2\cdot 7$, and the unpinned row covers characteristics $3$ and $7$;
+\item at $n=10$ the pinned ones are all divisible by $3$;
+\item at $n=12$ the pinned ones are all divisible by $11$, and the unpinned row is $\equiv 3\pmod{11}$.
+\end{itemize}
+Given $\operatorname{char}\F=p$ odd (or $0$), choose a row whose coefficient is not divisible by $p$ (or any row) and apply Lemma~\ref{lem:enc}. Translate first to get $0\in A$ for pinned rows. For pinned rows the degree condition $\deg Q=\sum t_i=(n-1)(n-2)-1$ holds by the count above. For unpinned rows $\sum t_i=n(n-2)$; for example $6\cdot5-6=24$ at $n=6$, and $11\cdot10+9+1=120$ at $n=12$.
+\end{proof}
+
+\paragraph{Computation and independent recomputation.} The coefficients were computed with the coefficient formula on the grids $C_i=\{0,\dots,t_i\}$, where $\phi_i'(c)=\pm c!\,(t_i-c)!$. Since $|\phi'|\ge1$, the bound $|[y^t]f|\le\#\text{grid}\cdot\max|f|$ is rigorous. We evaluated modulo several primes $>2^{61}$ and recovered the exact integers by CRT (\fpath{compute/poly/coeffmod.c}, \fpath{driver.py}). The independent verifier used no shared code:
+\begin{enumerate}
+\item it expanded the product of linear forms directly (no coefficient formula) for all pinned monomials with $n\le7$ and for the $n=6$ unpinned row;
+\item it ran its own C implementation of the coefficient formula on \emph{random} integer grids, modulo random 62-bit primes, with CRT under a rigorous bound (\fpath{verification_compute/poly/}).
+\end{enumerate}
+Every value in Table~\ref{tab:cert} was reproduced exactly, signs included. The $n=12$ unpinned value had previously been known only mod~$11$ (computed in $\mathrm{GF}(121)$ by \fpath{coeffgf.c}); the verifier computed it exactly. For this write-up we also re-expanded $Q$ symbolically for $n=4,5,6$ (\fpath{compute/writeup_check/cn_small.py}) and re-factored every coefficient. Brute force over $\Z_3^2,\Z_3^3,\Z_5^2,\Z_7^2$ and $\Z_p$ for $p\le 23$, in the ranges listed in \S\ref{sec:ver}, found no counterexample.
+
+\paragraph{Structural remarks (not needed for the theorem).} The pinned coefficients are antisymmetric under reversing the cycle about $x_1$: $Q\circ\rho'=-Q$, so $[\mu_m]Q=-[\mu_{n+2-m}]Q$. For the fully symmetric encoding $V(x)V(s)$, the coefficient of $\prod x_i^{n-1}$ vanishes for every even $n$ (by a reversal sign) and is divisible by $p$ when $n=p^k$ (by a translation-orbit argument). This is why the symmetry has to be broken by pinning.
+
+\paragraph{Limitation.} The argument needs a field structure on $G$. Groups such as $\Z_9$, $\Z_{15}$ or $\Z_3\times\Z_9$ are not covered for $10\le n\le 12$. A Galois-ring version of the coefficient formula reaches only sets whose pairwise differences are units, i.e.\ ``$p$-separated'' sets. The multiplicative (Dasgupta--Károlyi--Serra--Szegedy/Arsovski) encoding fails here: its admissible coefficient at $n=5$ is $0$, and the even-$n$ obstruction $A=\Z_n$ rules out any certificate.
+
+\section{Theorem C: arithmetic progressions}
+
+\begin{theorem}\label{thm:C}
+Let $G$ be a finite abelian group of odd order, let $x,d\in G$ with $m=\operatorname{ord}(d)$, and let $3\le L\le m$. Then $A=\{x+kd:0\le k<L\}$ has a good cyclic ordering.
+\end{theorem}
+
+\paragraph{Reduction.} By Lemma~\ref{lem:affine} we may translate by $-x$, after which $A\subseteq\langle d\rangle\cong\Z_m$ via $kd\mapsto k$. The order $m$ divides $|G|$, so $m$ is odd, and $L\le m$ ensures the $L$ elements are distinct. Since $kd+jd=(k+j)d$, it suffices to order $I_L=\{0,\dots,L-1\}\subseteq\Z_m$ so that the \emph{integer} adjacent sums are distinct mod $m$.
+
+\begin{lemma}[parity criterion]\label{lem:parity}
+Let $(c_1,\dots,c_L)$ be a cyclic ordering of $\{0,\dots,L-1\}$. Let $O$ and $E$ be the multisets of odd and even integer adjacent sums. Suppose the $L$ integer sums are pairwise distinct and $|o-e|\le L-1$ for all $o\in O$ and $e\in E$. Then the ordering is good in $\Z_m$ for \emph{every} odd $m\ge L$.
+\end{lemma}
+\begin{proof}
+Every integer sum lies in $[1,2L-3]$, so two of them differ by at most $2L-4<2m$. Two distinct ones congruent mod $m$ must therefore differ by exactly $m$, which is odd, so they have opposite parity. Then they are some $o\in O$ and $e\in E$ with $|o-e|=m\ge L$, contradicting the hypothesis.
+\end{proof}
+
+\paragraph{Odd $L$.} Take the natural order $0,1,\dots,L-1$. The sums are $O=\{1,3,\dots,2L-3\}$ (from $i+(i+1)$) and $E=\{L-1\}$ (the wrap $(L-1)+0$, even). They are distinct, and $|o-(L-1)|\le L-2$.
+
+\paragraph{Even $L$.} We build cyclic orderings $C_L$ of $\{0,\dots,L-1\}$, $L=4,6,8,\dots$, satisfying three invariants:
+\begin{itemize}
+\item[(I1)] the even sums are exactly $E=\{2,4,\dots,2L-4\}$, each once;
+\item[(I2)] the odd sums are exactly $O=\{L-3,L+1\}$, each once;
+\item[(I3)] $C_L$ contains the edges $\{0,L-2\}$ and $\{1,L-1\}$.
+\end{itemize}
+Note $|E|+|O|=(L-2)+2=L$.
+
+\emph{Base.} $C_4=(0,2,3,1)$ has sums $2,5,4,1$. So $E=\{2,4\}$ and $O=\{1,5\}=\{L-3,L+1\}$, and the edges $\{0,2\},\{1,3\}$ are present.
+
+\emph{Step $N\to L=N+2$} ($N\ge4$ even, so $L\ge6$).
+\begin{enumerate}
+\item Add $1$ to every entry of $C_N$. This gives a cyclic ordering of $\{1,\dots,L-2\}$ with even sums $\{4,\dots,2L-6\}$, odd sums $\{N-1,N+3\}=\{L-3,L+1\}$, and, by (I3), the edges $\{1,L-3\}$ and $\{2,L-2\}$. These two edges are distinct because $L\ge6$.
+\item Insert $0$ into the edge $\{2,L-2\}$. This removes the sum $L$ and adds the sums $2$ and $L-2$.
+\item Insert $L-1$ into the edge $\{1,L-3\}$. This removes the sum $L-2$ and adds $L$ and $2L-4$.
+\end{enumerate}
+Both removed sums were even sums in $\{4,\dots,2L-6\}$; that needs $4\le L-2$ and $L\le 2L-6$, which hold for $L\ge 6$. The net change to the even sums is to add $2$ and $2L-4$, so (I1) holds. The odd sums are unchanged, so (I2) holds. The new edges $\{0,L-2\}$ and $\{1,L-1\}$ give (I3). For example $C_{10}=(3,1,9,7,5,6,8,0,2,4)$.
+
+By (I1) and (I2) the sums of $C_L$ are distinct integers. For $o\in\{L-3,L+1\}$ and $e\in[2,2L-4]$ we have $|o-e|\le\max\{(L+1)-2,(2L-4)-(L-3)\}=L-1$. Lemma~\ref{lem:parity} then shows that $C_L$ is good in $\Z_m$ for every odd $m\ge L$. Together with the odd case, this proves Theorem~\ref{thm:C}. \qed
+
+\paragraph{Checks.} The family was checked by computer for all even $L\le 120$ and odd $m\in[L+1,3L+1]$, by the round-1 critic for all odd $m\le201$ and $3\le L\le m$, and again for this write-up for even $L<80$ (\fpath{compute/writeup_check/check.py}). An alternative family of four explicit cases (natural order with a middle swap for even $L\le m-3$, and special constructions for $L=m-1$) was found independently and verified for odd $m\le 401$.
+
+\paragraph{What is new, credited honestly.} Several ranges of $L$ were already covered:
+\begin{itemize}
+\item $L\le(m+1)/2$: no wrap-around occurs, and the zigzag (Lemma~\ref{lem:zigzag}) applies directly;
+\item odd $L$: the one-line parity argument above;
+\item $L=m$ and $L=m-1$: Beals--Gallian--Headley--Jungreis \cite{BGHJ};
+\item $L=m-2,m-3,m-4$: Shimizu's deletion theorems \cite{Shim}, applied inside $\langle d\rangle$;
+\item $L\ge m-\sqrt m$ with $m$ large: Müyesser--Pokrovskiy \cite{MP}.
+\end{itemize}
+The genuinely new range is \emph{even $L$ with $(m+1)/2<L\le m-5$}, unless $m$ is large and $L\ge m-\sqrt m$. A further new feature is that a single ordering $C_L$ works for all odd moduli $m\ge L$ at once.
+
+\section{Further lemmas}
+
+\subsection{Zigzag and Freiman transfer}
+
+\begin{lemma}[zigzag; folklore, cf.\ \cite{Sun13}]\label{lem:zigzag}
+Let $(\Gamma,<)$ be a totally ordered abelian group and $y_1<\dots<y_n$ in $\Gamma$, $n\ge3$. The cyclic order $y_1,y_3,y_5,\dots$ (odd indices increasing) followed by the even indices decreasing $\dots,y_4,y_2$ has pairwise distinct adjacent sums.
+\end{lemma}
+\begin{proof}
+The edges are $\{y_1,y_2\}$, $\{y_i,y_{i+2}\}$ for $1\le i\le n-2$, and $\{y_{n-1},y_n\}$; that is $n$ edges. Their sums satisfy
+\[y_1+y_2<y_1+y_3<y_2+y_4<\dots<y_{n-2}+y_n<y_{n-1}+y_n.\]
+The first inequality is $y_2<y_3$, the last is $y_{n-2}<y_{n-1}$, and each middle one adds $y_i<y_{i+1}$ to $y_{i+2}<y_{i+3}$.
+\end{proof}
+
+\begin{corollary}[Freiman transfer]
+Suppose $\varphi:A\to\Gamma$ is injective, where $\Gamma$ is ordered, and $a+b=c+d$ in $G$ implies $\varphi(a)+\varphi(b)=\varphi(c)+\varphi(d)$. Then $A$ has a good ordering: pull back the zigzag of $\varphi(A)$. In particular, this holds for every $A\subseteq\Z_p$ with $p>4^{|A|-1}$.
+\end{corollary}
+\begin{proof}
+The first claim: a collision in $G$ would map to a collision in $\Gamma$.
+
+For $\Z_p$, translate so that $0\in A$, and put $n=|A|$. Consider the $p$ vectors $(\{\lambda a/p\})_{a\in A\setminus0}\in[0,1)^{n-1}$ for $\lambda\in\{0,\dots,p-1\}$, and split $[0,1)^{n-1}$ into $4^{n-1}$ boxes of side $1/4$. Since $p>4^{n-1}$, two values $\lambda\ne\lambda'$ fall into the same box. Put $\mu=\lambda-\lambda'\not\equiv0$. Then $\mu a\equiv r_a\pmod p$ with $|r_a|<p/4$ for every $a\in A$ (and $r_0=0$). The map $a\mapsto r_a$ is injective because $\mu$ is a unit. If $a+b=c+d$, then $r_a+r_b-r_c-r_d\equiv0$ and $|r_a+r_b-r_c-r_d|<p$, so it is $0$. So $a\mapsto r_a\in\Z$ is a Freiman transfer.
+\end{proof}
+
+The same Bohr-set argument gives every $A$ whose nonzero differences all have order $>4^{|A|-1}$ in an arbitrary odd-order $G$. This is a routine consequence of Bilu--Lev--Ruzsa rectification \cite{BLR} together with Sun's torsion-free remark, and we do not claim it as new.
+
+\subsection{Union bound}
+Let $q(A)$ be the number of unordered pairs of disjoint edges with equal sums. Each such pair lies in exactly $2(n-3)!$ of the $(n-1)!/2$ Hamilton cycles: contract the two edges to blocks, which gives $(n-3)!/2$ cyclic arrangements, and multiply by $2^2$ orientations. So if $q(A)<(n-1)(n-2)/4$, some cycle is good. This is folklore and covers near-Sidon sets.
+
+\subsection{The insertion-induction obstruction}
+Let $C'$ be a good cycle of $A'=A\setminus\{x\}$ with sum set $S'$. Inserting $x$ between consecutive $u,w$ gives a good cycle if and only if $u+x\notin S'$ and $w+x\notin S'$, because the two new sums differ from each other and from the removed sum $u+w$. Read in reverse: a good cycle $C$ of $A$ arises from a good cycle of $A\setminus\{x\}$ by insertion if and only if the ``shortcut sum'' $u+w$ of the neighbours $u,w$ of $x$ is not a sum of $C$.
+
+\begin{proposition}
+If $A=a+H$ is a coset of a subgroup with $|H|=n$, then no good cycle of $A$ arises by inserting any $x$ into a good cycle of $A\setminus\{x\}$.
+\end{proposition}
+\begin{proof}
+We have $|A+A|=|2a+H|=n$, so every good cycle $C$ uses all of $A+A$ as its sum set. Every shortcut sum lies in $A+A$, hence in the sum set of $C$.
+\end{proof}
+
+Exhaustive search over $\Z_9,\Z_{11},\Z_{13},\Z_{15},\Z_{17},\Z_3^2$ and $4\le n\le8$ finds exactly two kinds of sets not reachable by insertion: the coset $\{0,3,6,9,12\}\subseteq\Z_{15}$, and all nine sets $\Z_3^2\setminus\{\mathrm{pt}\}$. Any inductive proof must therefore handle cosets and some near-cosets separately.
+
+\subsection{Computation for $|G|\le 39$ and near-coset hardness}
+The program \fpath{compute/sun.c} (C/OpenMP) tested every subset with $|A|\ge3$ of every odd-order abelian group of order $\le39$, up to translations (and affine maps for cyclic groups). This covers $103{,}197{,}487$ affine orbits in $\Z_{37}$ and $587{,}635{,}671$ in $\Z_{39}$; both counts equal the Burnside counts. Every success is certified by recomputing the sums in coordinates, and no failure occurred. So \emph{the conjecture holds for all odd-order abelian groups of order at most $39$}. The decision procedure was cross-validated by a brute-force enumerator of all $(n-1)!$ orders on all small groups, including even-order groups, where it produced 285 correct ``no'' answers.
+
+For $41\le|G|\le53$ only sampling was done: all $|A|\le 9$ or $10$, all $|G\setminus A|\le8$, about $3$--$5\cdot10^7$ random sets per cyclic group, and structured families. No failure was found.
+
+Search cost behaves as follows:
+\begin{itemize}
+\item it is negligible for $|A|\le|G|/2$ and peaks at $|A|=|G|-1$;
+\item it shows a strong parity effect: $|G\setminus A|$ odd is hard, even is easy;
+\item it is $10$--$20\times$ higher in $\Z_7^2$ than in $\Z_{47}$ or $\Z_{49}$ for $44\le|A|\le46$.
+\end{itemize}
+The minimum number of good cycles over $k$-sets is attained by APs or by dense pieces of small subgroups or cosets. It equals $1$ only for $k=3$, $k=4$, and $\Z_7\setminus\{\mathrm{pt}\}$ (inside any group with an element of order 7).
+
+\section{What blocks the full conjecture}
+
+The difficult sets are those with a \emph{popular sum}, i.e.\ colour classes $M_s$ of size close to $n/2$. Examples are near-cosets, dense subsets of coset progressions, and long APs.
+\begin{itemize}
+\item \emph{General rainbow theorems do not apply.} Theorems for bounded colour classes, such as Albert--Frieze--Reed \cite{AFR}, need classes of size at most $cn$ with $c$ well below $1/2$. Properly coloured $K_n$ with classes near $n/2$ need not contain a rainbow Hamilton cycle at all \cite{MM}. So the group structure must be used.
+\item \emph{Explicit constructions are too rigid.} Theorem~\ref{thm:C} and the harmonious constructions handle the \emph{complete} structured object, not proper dense subsets of it.
+\item \emph{Insertion fails.} The obstruction above shows it fails exactly on cosets and near-cosets.
+\item \emph{Pósa rotation is uncontrolled.} The set of usable edges depends on the current colour set.
+\item \emph{The certificates do not scale.} The pattern count grows by a factor of about $100$--$400$ per step: the estimate for $n=10$ is about $10^7$ orbits. The Nullstellensatz certificates show no closed form (they have large irregular prime factors) and need a field.
+\end{itemize}
+A plausible route is structure-versus-randomness: find a structured piece via Balog--Szemerédi--Gowers, handle the pseudorandom remainder with an absorption argument of Müyesser--Pokrovskiy type, and glue. The gluing step is the crux, and we did not carry it out.
+
+\section{Verification and novelty records}\label{sec:ver}
+
+\paragraph{Round-1 critic (attempts on rainbow cycles and induction/construction).}
+\begin{itemize}
+\item Redid the hand proofs for $n\le5$; confirmed by brute force that the minimum of $2$ at $n=5$ is attained.
+\item Re-implemented the pattern enumeration (own HNF; BFS), matching $8{,}901$ patterns at $n=6$; re-ran $n=7$.
+\item Brute-forced all $6$- and $7$-subsets of $\Z_m$ ($m\le25$ odd), $\Z_3\times\Z_9$, $\Z_3^3$ and $\Z_5^2$.
+\item Re-implemented both AP families from the prose and checked $20{,}000$ cases for odd $m\le201$.
+\item Found one presentational error: the four-case AP construction's prose is wrong at $L=4$; the actual ordering there is $0,1,3,2$. That family is not used in this paper.
+\item Verdict: CORRECT.
+\end{itemize}
+
+\paragraph{Verifier for Theorem B.}
+\begin{itemize}
+\item Checked line by line: translation, pinning, the observation that adjacent sums need no factor, the degree count, and the application of the Nullstellensatz.
+\item Reproduced every certificate coefficient by independent code (direct expansion for $n\le7$; own coefficient-formula code on random grids for $n\le12$), and computed the $n=12$ unpinned value exactly.
+\item Ran brute force over $\Z_3^2$ ($n\le9$), $\Z_3^3$ and $\Z_5^2$ ($n\le12$), $\Z_7^2$ ($n\le6$), and $\Z_p$ ($p\le 23$; $n\le9$ for $p\ge17$).
+\item Verdict: CORRECT (fields only).
+\end{itemize}
+
+\paragraph{Verifier for the $n=8,9$ patterns.}
+\begin{itemize}
+\item Re-derived the reduction and proved Lemma~\ref{lem:realise} independently.
+\item Wrote a full independent enumeration that matches orbit by orbit for $n\le9$, including $|\mathrm{Aut}|$, maximality and good-cycle counts. This also closes the round-1 caveat that $n=7$ had only one enumeration.
+\item Ran group brute force over $15$ groups for $n=8$ and $16$ for $n=9$.
+\item Verdict: CORRECT (computer-assisted).
+\end{itemize}
+
+\paragraph{Fourth reading (this write-up).} We rechecked by hand the $n=5$ argument, Lemma~\ref{lem:realise}, Theorem~\ref{thm:C} and the degree count, and found no error. We also recomputed the extremal counts, the factorizations, and the small coefficients.
+
+\paragraph{Novelty.}
+\begin{itemize}
+\item We found no prior uniform result for $n=6,\dots,9$.
+\item Shimizu's repository stops at $n=5$ and contains neither APs nor Nullstellensatz arguments.
+\item We found no polynomial-method treatment of cyclic adjacent sums. The related Nullstellensatz literature (Hicks--Ollis--Schmitt \cite{HOS} and successors) treats partial sums only. The method is standard; the novelty is in the results and the certificates.
+\item The harmonious-group literature (Ollis's survey \cite{Ollis}; Javaheri--de~Wolf \cite{JdW}, whose ``harmonious subset'' is a different, stronger notion) contains no result on proper subsets of fixed size or on APs.
+\item For APs, the new range is as stated in \S5.
+\end{itemize}
+Sources not accessible: Google Scholar, zbMATH, and MathOverflow directly (MathOverflow was reached only via web search); forward citations of arXiv:1811.10503 (HTTP 429). The Albert--Frieze--Reed constant was quoted from memory; it is used only in the discussion. There is active AI-assisted work on this problem (Shimizu, October 2026), so the novelty claims should be rechecked before any release.
+
+\appendix
+\sloppy
+\section{Reproduction}
+Paths are relative to \fpath{problems/kourovka-21-130-sun-distinct-cyclic-sums/}, and \texttt{PY} denotes \fpath{.venv/bin/python} at the repository root.
+
+\begin{itemize}
+\item \textbf{Theorem A, patterns} (\fpath{compute/patterns8/}; see \fpath{commands.txt}):
+\begin{itemize}
+\item build with \fpath{gcc -O2 -march=native -fopenmp -o enum enum.c}, then run \fpath{./enum n out_n<n> 12} for $n=4,\dots,9$ ($n=9$: about $6$ minutes);
+\item \fpath{$PY realise.py out_n<n>.orbits.txt} realises every orbit;
+\item \fpath{indep_bfs.py} is the independent enumeration for $n\le8$; \fpath{bf.c} and \fpath{run_bf.sh} do the group brute force.
+\end{itemize}
+Verifier: \fpath{verification_compute/patterns89/} (\fpath{clos.c}, \fpath{enum_mine.py}, \fpath{cyc.c}, \fpath{grp.c}, \fpath{compare.py}; \fpath{commands.txt}). Earlier $n\le7$ code: \fpath{compute/induction/patterns.c}.
+\item \textbf{Theorem B} (\fpath{compute/poly/}):
+\begin{itemize}
+\item \fpath{coeffmod.c} with \fpath{driver.py cyc0 n} writes \fpath{res_cyc0_n.json};
+\item \fpath{certificates.py} selects the rows;
+\item \fpath{coeffgf.c} and \fpath{run12mod11.sh} compute in $\mathrm{GF}(p^2)$; \fpath{crosscheck_gf.sh} cross-checks mod $13,17,19,23$.
+\end{itemize}
+Verifier: \fpath{verification_compute/poly/} (\fpath{expand.py}, \fpath{vcoef.c}, \fpath{vdriver.py}, outputs \fpath{runall.out}, \fpath{run12.out}).
+\item \textbf{Theorem C}: \fpath{compute/induction/ap_verify.py}, \fpath{compute/rainbow/ap_construction.py}, \fpath{compute/writeup_check/check.py}.
+\item \textbf{$|G|\le39$}: \fpath{compute/sun.c} (\fpath{gcc -O3 -march=native -fopenmp}), \fpath{run_le35.sh}, \fpath{run_exh_ext.sh}; outputs \fpath{le35.out}, \fpath{exh_Z37.out}, \fpath{exh_Z39.out}; validation \fpath{brute_validate.py}.
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rl}
+\toprule
+$n$ & $[\mu_m]Q$ for $m=n,n-1,\dots$ (the remaining values follow from $[\mu_m]Q=-[\mu_{n+2-m}]Q$)\\
+\midrule
+4 & $-4,\ 0,\ 4$\\
+5 & $32,\ 24,\ -24,\ -32$\\
+6 & $520,\ 730,\ 0,\dots$\\
+7 & $-17042,\ -36058,\ -16756,\dots$\\
+8 & $-1104264,\ -3409056,\ -2501352,\ 0,\dots$\\
+9 & $137176976,\ 643751872,\ 583274652,\ 229104212,\dots$\\
+10 & $30955393332,\ 245676510948,\ 253828689882,\ 151934760144,\ 0,\dots$\\
+11 & $-11098103614834,\ -189427196282499,\ -218316821501112,$\\
+   & $\ -154629160807119,\ -57741547347212,\dots$\\
+12 & $-2675124111304469,\ -293208158990595090,\ -381117960294483071,$\\
+   & $\ -286808045286641461,\ -167036084528172288,\ 0,\dots$\\
+\bottomrule
+\end{tabular}
+\caption{All pinned coefficients (from \fpath{compute/poly/res_cyc0_n.json}). Their gcds are $4$, $8$, $10$, $2$, $2^3\cdot3^2\cdot7$, $4$, $6$, $1$ and $11$ for $n=4,\dots,12$. The unpinned rows of Table~\ref{tab:cert} cover the primes $5$ ($n=6$), $3,7$ ($n=8$), $3$ ($n=10$) and $11$ ($n=12$).}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{AFR} M.~Albert, A.~Frieze, B.~Reed, Multicoloured Hamilton cycles, \emph{Electron.\ J.\ Combin.} 2 (1995) R10.
+\bibitem{Alon} N.~Alon, Combinatorial Nullstellensatz, \emph{Combin.\ Probab.\ Comput.} 8 (1999) 7--29.
+\bibitem{BGHJ} R.~Beals, J.~A.~Gallian, P.~Headley, D.~Jungreis, Harmonious groups, \emph{J.\ Combin.\ Theory Ser.~A} 56 (1991) 223--238.
+\bibitem{BLR} Y.~Bilu, V.~F.~Lev, I.~Z.~Ruzsa, Rectification principles in additive number theory, \emph{Discrete Comput.\ Geom.} 19 (1998) 343--353.
+\bibitem{HOS} J.~Hicks, M.~A.~Ollis, J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, arXiv:1809.02684.
+\bibitem{JdW} M.~Javaheri and coauthor (de~Wolf), on harmonious subsets of abelian groups (sum multiset equal to the set), arXiv:2408.16207.
+\bibitem{KP} R.~N.~Karasev, F.~V.~Petrov, Partitions of nonzero elements of a finite field into pairs, \emph{Israel J.\ Math.} 192 (2012) 143--156.
+\bibitem{Kour} E.~I.~Khukhro, V.~D.~Mazurov (eds.), \emph{Unsolved Problems in Group Theory. The Kourovka Notebook}, No.~21, arXiv:1401.0300v50 (2026), Problem 21.130.
+\bibitem{Lason} M.~Lasoń, A generalization of Combinatorial Nullstellensatz, \emph{Electron.\ J.\ Combin.} 17 (2010) N32.
+\bibitem{MM} M.~Maamoun, H.~Meyniel, On a problem of G.~Hahn about coloured Hamiltonian paths in $K_{2^t}$, \emph{Discrete Math.} 51 (1984) 213--214.
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism, II, \emph{J.\ Symbolic Comput.} 60 (2014) 94--112.
+\bibitem{MP} R.~Müyesser, A.~Pokrovskiy, A random Hall--Paige conjecture, \emph{Invent.\ Math.} 240 (2025) 779--867.
+\bibitem{Ollis} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} Dynamic Survey DS10 (v3, 2025).
+\bibitem{Shim} H.~Shimizu, \texttt{sun-adjacent-sums-deletion}, GitHub repository \url{https://github.com/yygotm/sun-adjacent-sums-deletion} (October 2026; AI-written, unrefereed).
+\bibitem{Sun13} Z.-W.~Sun, Some new problems in additive combinatorics, arXiv:1309.1679 (v9, 2020), Conjecture~3.3.
+\bibitem{Sun18} Z.-W.~Sun, On permutations of $\{1,\dots,n\}$ and related topics, \emph{J.\ Algebraic Combin.}; arXiv:1811.10503v6, \S4.
+\end{thebibliography}
+\end{document}
