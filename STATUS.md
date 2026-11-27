@@ -1,19 +1,20 @@
-# STATUS — regenerated 2026-11-27T21:27+00:00
+# STATUS — regenerated 2026-11-27T21:29+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
 | SOLVED_FORMAL | 1 |
-| PARTIAL | 6 |
-| UNVERIFIED | 2 |
+| PARTIAL | 7 |
+| UNVERIFIED | 1 |
 | IN_PROGRESS | 4 |
 | OPEN | 12 |
-| CANDIDATE | 132 |
+| CANDIDATE | 124 |
 | STALLED | 4 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
+| LITCHECK | 8 |
 | POLICY | 1 |
 
 ## Results (SOLVED_* / PARTIAL)
@@ -21,6 +22,7 @@
 - **[SOLVED_FORMAL] lattice-sensitivity-zd-colorings** — PROVED (exactly as stated): Boppana arXiv:1207.1824 Conjecture 1 (attributed to Aaronson) -- there exist constants c, k such that every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) satisfies d <= c s(C)^k -- holds with c = 2, k = 4; equivalently s(C) >= r(C) >= (d/2)^{1/4} where r(C) = max number of axes with a differently coloured neighbour. Two independent derivations (corner function + Nisan-Szegedy + telescoping + Huang; and the dual). Exact small cases: min s = 2 for d <= 6, >= 3 for d >= 11, >= 4 for d >= 48 (tight for the degree method); d = 7..10 open. NOT proved: the k*sqrt(d) example from MO 31482, which is conditionally FALSE given the 2026 superquadratic bs/s separation. True exponent in [1/4, 1/alpha]. (verification: 6.1 fidelity: Boppana Conj 1 quoted verbatim and matched; 6.2 novelty NEW (med-high); 6.3 three independent adversarial verifiers + two further readers, two independent derivations; 6.4 LEAN COMPLETE: lattice_sensitivity_lower_bound (exists x, d <= 3 * sens C x ^ 4), 0 sorry, axioms propext/Classical.choice/Quot.sound, Huang byte-identical to Mathlib Archive, Nisan-Szegedy variant proved in Lean; Lean statement fidelity FAITHFUL (separate verifier, 97%). Constant 2 informal only, constant 3 formal. STILL recommend human expert review of novelty before announcement.) — `problems/lattice-sensitivity-zd-colorings/`
 - **[PARTIAL] behague-hypercube-connected-1-factorization-r-d** — r(d) = 3 for every 3 <= d <= 54 (previously known only for d = 3, 4, 6): there is a 1-factorization of Q_d in which every 3 perfect matchings have connected union. Certificates are 1-factorizations invariant under a subgroup ker L, lifted from 1-factorizations of Cayley graphs Cay(F_2^m, {L e_i}) on 32-256 vertices, checked via the standard voltage-graph covering criterion (components of the lifted union = sum over base components of 2^{(d-m)-rank of cycle voltages}). Also: a reduction of the full question (is r(d) bounded?) to well-mixed 1-factorizations of poly(d)-vertex Cayley bases; obstruction lemmas for product/doubling constructions. The general question remains open. (verification: 6.1 fidelity CORRECT (Behague Q5 as stated); 6.2 novelty: values and lift-based attack NEW, covering lemma = standard Gross-Tucker (attributed); 6.3: certificate verifier (independent reimplementation: explicit all-triples check d<=20, covering criterion d<=54, d=22 sampled) + two independent lemma verifiers CORRECT (~95%) + second solver independently reproduced d<=24; 6.4 Lean formalization in progress) — `problems/behague-hypercube-connected-1-factorization-r-d/`
 - **[PARTIAL] kardos-strong-6-edge-colouring-truncated-cubic** — Kardos question (chi_s(T(G)) = 6 for every simple cubic G): verified for all 7,875,918 connected simple cubic G with n <= 22 and all bridged G with n <= 24 (previously: bases <= 4 vertices). Cut reductions for simple graphs (bridge lemma = standard; 2-edge-cut reduction via 12 boundary-state kinds, rung operator, w-gadget). Conditional on our 1-pole computation (k <= 19): a minimum counterexample to (C) is 3-edge-connected with >= 24 vertices or not 3-edge-connected with >= 42; to (B): 3-edge-connected >= 24 or P + bridge + Z5 with >= 26. Question open in both versions. (verification: 6.1 fidelity: reductions stated for simple G (PARTIAL by design); 6.2 novelty: computation NEW, ladder/rung analysis NEW, bridge lemma and gadget ROUTINE/KNOWN (credited); 6.3: one independent verifier recomputed every finite fact (state kinds, closure operator, witnesses, 1-poles k<=13) CORRECT ~90%; three computational pipelines agree on samples; 6.4 not attempted (certificates = colourings regenerable by tcol -a)) — `problems/kardos-strong-6-edge-colouring-truncated-cubic/`
+- **[PARTIAL] hahn-rainbow-connection-dirac-rc2** — Caro-Lev-Roditty-Tuza-Yuster Problem 4.3 / Hahn: every non-complete graph with delta >= ceil(n/2) has rc = 2 for all n <= 12 (exhaustive; n <= 11 independently re-verified by a second exact solver; n = 12 (495,369,039 graphs) by one pipeline with in-program certificate checks, 4.7% + all 6-regular graphs independently replicated); all n=13 graphs with degrees in {7,8}; ~205k structured graphs to n=32. Below the threshold (delta = ceil(n/2)-1, diameter 2) graphs with rc >= 3 exist for every n = 5..11 (counts 1,3,1,22,4,195,5; independently confirmed, DRAT for n=9..11), including n = 7 and 11, so extremal examples are not only the circulants C_{4k+1}^k. Question remains open. (verification: 6.1 fidelity MATCHES (arXiv:2411.10046 Problem 4.1 = CLRTY Problem 4.3; reduction to 2-path colouring condition verified); 6.2 novelty: lit-check found no exhaustive small-n search in print (BBF 2026 mention only small Cayley experiments); 6.3: independent exact solver confirms n<=11 exhaustively and all below-threshold examples (brute force n<=9, DRAT n=9..11); n=12 partially replicated; 6.4: not applicable beyond DRAT for the rc>=3 examples) — `problems/hahn-rainbow-connection-dirac-rc2/`
 - **[PARTIAL] barat-non-nested-matching-ordered-ramsey** — Barat-Gyarfas-Toth Conjecture 2.5 (R(n) = 3n-1 for monochromatic non-nested n-matchings in 2-coloured ordered K_m) verified for n = 4, 5, 6, 7: R(4)=11, R(5)=14, R(6)=17, R(7)=20, each with an explicit lower-bound colouring of K_{3n-2} and a DRAT-certified UNSAT proof at K_{3n-1} (n=7 via an exhaustive 4-way case split). First public certified values beyond n=3 (a Hungarian group privately checked up to 5 or 6; n=7 new beyond any claim). Extremal colourings: Cockayne-Lorimer with the (n-1)^2 edges between the first n-1 and last n-1 vertices (which nest over the middle block) coloured freely -- a mild order-based relaxation, >= 2^{(n-1)^2} extremal colourings. R(8): only the general bound >= 23; upper bound unfinished. (verification: 6.1 fidelity MATCHES (BGT arXiv:2210.10135 definitions, Conj 2.5, Thms 2.9/2.10); 6.2 novelty: NEW as public certified values (med-high), n=7 new beyond any claim; 6.3: independent verifier -- own DP checker (cross-checked vs brute force) on all lower bounds, clause-by-clause validation of all 18 certificate CNFs against the definition, all 17 DRAT proofs re-run (VERIFIED), own complete formulas for n<=6 UNSAT in kissat with own DRAT; 6.4: DRAT proofs = formal certificates (Lean not attempted)) — `problems/barat-non-nested-matching-ordered-ramsey/`
 - **[PARTIAL] kourovka-21-130-sun-distinct-cyclic-sums** — Sun conjecture (Kourovka 21.130) proved in new cases: (R1) all |A| <= 9 in every finite abelian group of odd order (exhaustive universal relation-pattern certificate up to S_n symmetry: 5,096 orbits at n=8, 212,775 at n=9; realisability lemma makes the certificate exact; n<=5 was known); (R2) all |A| <= 12 in every elementary abelian group Z_p^k, p odd (Combinatorial Nullstellensatz certificates); (R3) every arithmetic progression of every length in every odd-order abelian group (new range: even L with (m+1)/2 < L <= m-5). Extremal data: fewest good cycles at n=8 is Z_3^2 minus a point (6), at n=9 is Z_9 (180); hardest sets are near-cosets. Exhaustive group verification extended to |G| <= 39. Full conjecture open. (verification: 6.1 fidelity: verbatim Kourovka v50 = Sun Conj 3.3(i); 6.2 novelty NEW for R1 (n=6..9), R2, R3 middle range; 6.3: R1 n<=9 -- two fully independent enumerations (different closure algorithms and canonical encodings) agree on every orbit, |Aut| and good-cycle count; realisability lemma proved independently; group brute force over 16 groups; R2 -- all certificate coefficients independently recomputed; R3 -- independently re-implemented; 6.4 Lean: not attempted (R2 certificates and R3 orderings formalizable)) — `problems/kourovka-21-130-sun-distinct-cyclic-sums/`
 - **[PARTIAL] intersecting-triangulations-ekr** — Kalai-Meagher conjecture holds for N = 10: every intersecting family of triangulations of a convex 10-gon has at most C_7 = 429 members, and the only maximum families are the 10 ear-stars (Ellis uniqueness version). Independently certified by two different exact pipelines (CP-SAT+RC2; fresh CaDiCaL encoding with DRAT proofs accepted by drat-trim). Previously known: N <= 9. N = 11 (alpha = 1430, uniqueness) is CLAIMED by a single RC2 run with no certificate; independent CaDiCaL runs in progress. (verification: 6.1 fidelity MATCHES; 6.2 novelty NEW (med-high: OSSS one-sentence computation covers N<=9 only, no data; no other source has small-N values); 6.3 independent reimplementation with DRAT certificates (drat-trim VERIFIED) for size bound and uniqueness at N<=10; HiGHS MIP agrees N<=9; 6.4: DRAT = formal certificate (Lean not attempted). N=11 uncertified.) — `problems/intersecting-triangulations-ekr/`
@@ -30,7 +32,6 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| hahn-rainbow-connection-dirac-rc2 | UNVERIFIED | 3 | 0.25 | 0.75 | hahn-rainbow-connection-dirac-rc2 | arXiv workshop open problem session (Cycles and Colourings 2 |
 | kourovka-20-37-hooshmand-subset-factorization | IN_PROGRESS | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | meunier-stable-kneser-chromatic-number | UNVERIFIED | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
@@ -54,7 +55,6 @@
 | slug | status | title | note |
 |---|---|---|---|
 | agrawal-conjecture-counterexample | CANDIDATE | agrawal-conjecture-counterexample | discovered by scout |
-| avoidability-index-6-pattern | CANDIDATE | avoidability-index-6-pattern | discovered by scout |
 | barbeau-prime-reciprocal-product | CANDIDATE | barbeau-prime-reciprocal-product | discovered by scout |
 | berge-fulkerson | CANDIDATE | berge-fulkerson | discovered by scout |
 | binomial-least-prime-factor-exceptions | CANDIDATE | binomial-least-prime-factor-exceptions | discovered by scout |
@@ -107,19 +107,15 @@
 | green-72-no-three-in-line-2n | CANDIDATE | green-72-no-three-in-line-2n | discovered by scout |
 | green-75-kupitz-perles-balanced-line | CANDIDATE | green-75-kupitz-perles-balanced-line | discovered by scout |
 | guy-d21-perfect-triangle | CANDIDATE | guy-d21-perfect-triangle | discovered by scout |
-| gyarfas-3-colour-6-chromatic-monochromatic-p3 | CANDIDATE | gyarfas-3-colour-6-chromatic-monochromatic-P3 | discovered by scout |
 | haxell-cycles-plus-k4s-4-colourable | CANDIDATE | haxell-cycles-plus-K4s-4-colourable | discovered by scout |
 | heesch-number-7 | CANDIDATE | heesch-number-7 | discovered by scout |
 | herzog-schonheim-nonsolvable | CANDIDATE | herzog-schonheim-nonsolvable | discovered by scout |
-| horak-rosa-extended-petersen-class-1 | CANDIDATE | horak-rosa-extended-petersen-class-1 | discovered by scout |
 | independence-sequence-trees-unimodal | CANDIDATE | independence-sequence-trees-unimodal | discovered by scout |
 | intersecting-ap-families | CANDIDATE | intersecting-ap-families | discovered by scout |
 | johnson-graph-j2k-k-chromatic | CANDIDATE | johnson-graph-J2k-k-chromatic | discovered by scout |
-| kamatchi-arumugam-distance-antimagic | CANDIDATE | kamatchi-arumugam-distance-antimagic | discovered by scout |
 | kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
 | kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | discovered by scout |
 | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | discovered by scout |
-| kourovka-14-74-pyber-class-number-sylow-product | CANDIDATE | kourovka-14-74-pyber-class-number-sylow-product | discovered by scout |
 | kourovka-15-99-number-of-groups-of-order-n-surjective | CANDIDATE | kourovka-15-99-number-of-groups-of-order-n-surjective | discovered by scout |
 | kourovka-16-3-arad-distinct-class-sizes | CANDIDATE | kourovka-16-3-arad-distinct-class-sizes | discovered by scout |
 | kourovka-16-4-arad-product-of-classes-simple | CANDIDATE | kourovka-16-4-arad-product-of-classes-simple | discovered by scout |
@@ -127,8 +123,6 @@
 | kourovka-18-56-cutolo-2-groups-core-index | CANDIDATE | kourovka-18-56-cutolo-2-groups-core-index | discovered by scout |
 | kourovka-19-108-wilde-p-group-character-zero | CANDIDATE | kourovka-19-108-wilde-p-group-character-zero | discovered by scout |
 | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | CANDIDATE | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | discovered by scout |
-| kourovka-20-115-wilde-character-zero-order | CANDIDATE | kourovka-20-115-wilde-character-zero-order | discovered by scout |
-| kourovka-20-21-verret-normal-subgroups-index-12 | CANDIDATE | kourovka-20-21-verret-normal-subgroups-index-12 | discovered by scout |
 | kourovka-20-49-lucchini-2-generated-exponent | CANDIDATE | kourovka-20-49-lucchini-2-generated-exponent | discovered by scout |
 | kourovka-20-78-qian-codegree-element-order | CANDIDATE | kourovka-20-78-qian-codegree-element-order | discovered by scout |
 | kourovka-20-99-sun-disjoint-cosets-gcd | CANDIDATE | kourovka-20-99-sun-disjoint-cosets-gcd | discovered by scout |
@@ -158,7 +152,6 @@
 | pierce-expansion-length-shallit | CANDIDATE | pierce-expansion-length-shallit | discovered by scout |
 | pointed-pseudotriangulations-vs-triangulations | CANDIDATE | pointed-pseudotriangulations-vs-triangulations | discovered by scout |
 | product-of-linear-polynomials-nlogn | CANDIDATE | product-of-linear-polynomials-nlogn | discovered by scout |
-| propp-benzel-type-013-existence | CANDIDATE | propp-benzel-type-013-existence | discovered by scout |
 | quartic-rationally-derived-polynomial | CANDIDATE | quartic-rationally-derived-polynomial | discovered by scout |
 | rajnik-half-flow-pair-conjecture | CANDIDATE | rajnik-half-flow-pair-conjecture | discovered by scout |
 | ramsey-c4-star | CANDIDATE | ramsey-c4-star | discovered by scout |
@@ -204,3 +197,11 @@
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
 | _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
+| avoidability-index-6-pattern | LITCHECK | avoidability-index-6-pattern | lit-check batch 4 dispatched |
+| gyarfas-3-colour-6-chromatic-monochromatic-p3 | LITCHECK | gyarfas-3-colour-6-chromatic-monochromatic-P3 | lit-check batch 4 dispatched |
+| horak-rosa-extended-petersen-class-1 | LITCHECK | horak-rosa-extended-petersen-class-1 | lit-check batch 4 dispatched |
+| kamatchi-arumugam-distance-antimagic | LITCHECK | kamatchi-arumugam-distance-antimagic | lit-check batch 4 dispatched |
+| kourovka-14-74-pyber-class-number-sylow-product | LITCHECK | kourovka-14-74-pyber-class-number-sylow-product | lit-check batch 4 dispatched |
+| kourovka-20-115-wilde-character-zero-order | LITCHECK | kourovka-20-115-wilde-character-zero-order | lit-check batch 4 dispatched |
+| kourovka-20-21-verret-normal-subgroups-index-12 | LITCHECK | kourovka-20-21-verret-normal-subgroups-index-12 | lit-check batch 4 dispatched |
+| propp-benzel-type-013-existence | LITCHECK | propp-benzel-type-013-existence | lit-check batch 4 dispatched |
