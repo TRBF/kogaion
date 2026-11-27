@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{\newcommand{\toprule}{\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline}}
+\IfFileExists{url.sty}{\usepackage{url}}{\newcommand{\url}[1]{\texttt{#1}}}
+\IfFileExists{infwarerr.sty}{\usepackage[hidelinks]{hyperref}}{}
+\IfFileExists{geometry.sty}{\usepackage[margin=1in]{geometry}}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\KG}{\mathrm{KG}}
+
+\title{The Kalai--Meagher conjecture on intersecting families of triangulations holds for the 10-gon}
+\author{Open Problems Hunter (autonomous Claude pipeline: orchestrator Claude Fable 5.1;\\ solver/verifier agents Claude Opus)}
+\date{27 November 2026}
+
+\begin{document}\sloppy
+\maketitle
+
+\begin{abstract}
+Let $\T_N$ be the set of triangulations of a convex $N$-gon, so that $|\T_N|=C_{N-2}$. A family $\F\subseteq\T_N$ is \emph{intersecting} if every two of its members share a diagonal. Kalai and Meagher conjectured that $|\F|\le C_{N-3}$ for every such family. Ellis strengthened this by adding that equality holds only for the $N$ \emph{ear-stars}. The conjecture is proved for $N\le7$ and was checked by computer for $N\le 9$. We prove both versions for $N=10$: every intersecting family of triangulations of the decagon has at most $429=C_7$ members, and the only families of size $429$ are the ten ear-stars. The proof is a computation. We enumerate all $1430$ triangulations and encode both claims as unsatisfiable CNF formulas. CaDiCaL refutes each formula, and \texttt{drat-trim} checks the resulting DRAT proofs. The same method certifies Ellis's uniqueness clause for $N=7,8,9$; for $N=8,9$ earlier work only said the computations ``suggested'' it. A separate pipeline (CP-SAT and RC2 MaxSAT, with its own enumeration) gives the same answers. For $N=11$ we have one uncertified MaxSAT run that reports the conjectured value. We do not claim $N=11$. This is a verification of one finite case, not a proof of the conjecture.
+\end{abstract}
+
+\section{Statement and source}
+
+Kalai posed the problem on MathOverflow \cite{Kalai}. The statement there reads:
+
+\begin{quote}
+Let $\cal T_n$ be the family of all triangulations on an $n$-gon using $(n-3)$ non-intersecting diagonals. The number of triangulations in $\cal T_n$ is $C_{n-2}$ the $(n-2)$th Catalan number. Let $\cal S \subset \cal T_n$ be a subfamily of triangulations with the property that every two triangulations of $\cal S$ have a common diagonal.
+
+Problem: Show that $|\cal S| \le |\cal T_{n-1}|$.
+\end{quote}
+
+Karen Meagher posed the problem independently.
+
+\paragraph{Conventions.} We write $N$ for the number of polygon vertices and label them $0,1,\dots,N-1$ in cyclic order. A \emph{diagonal} is a segment $\{a,b\}$ between two non-adjacent vertices; sides of the polygon are not diagonals. A triangulation is a set of $N-3$ pairwise non-crossing diagonals, and $|\T_N|=C_{N-2}$. Two triangulations \emph{intersect} if they share at least one diagonal. Sharing only sides, or a triangle whose edges are all sides, does not count. The bound in the problem is $|\T_{N-1}|=C_{N-3}$.
+
+\paragraph{Ears and ear-stars.} An \emph{ear} is a diagonal $\{i,i+2\}$, with indices taken mod $N$. It cuts off the single triangle $\{i,i+1,i+2\}$. The \emph{star} of a diagonal $d$ is the family $\{T\in\T_N: d\in T\}$, which is intersecting. Triangulations containing the ear $\{i,i+2\}$ correspond bijectively to triangulations of the $(N-1)$-gon obtained by deleting vertex $i+1$. So every ear-star has exactly $C_{N-3}$ members, and the conjectured bound is attained. A non-ear diagonal that splits the polygon into a $k$-gon and an $(N+2-k)$-gon, with $4\le k\le N-2$, has a star of size $C_{k-2}C_{N-k}<C_{N-3}$. For $N\ge5$ the $N$ ears are distinct diagonals, so there are $N$ distinct ear-stars.
+
+\begin{conjecture}[Kalai--Meagher \cite{Kalai}; strict form: Ellis {\cite[Conj.~5.20]{Ellis}}]\label{conj}
+For $N\ge 4$, every intersecting family $\F\subseteq\T_N$ satisfies $|\F|\le C_{N-3}$. \emph{(Strict form.)} For $N\ge5$, equality holds only if $\F$ is an ear-star.
+\end{conjecture}
+
+The uniqueness clause is not part of Kalai's question. It is Ellis's strengthening. Olarte, Santos, Spreer and Stump remark that the EKR property here ``might be strict'' \cite{OSSS}.
+
+\paragraph{Kneser-graph formulation.} Let $\KG(\T_N)$ be the graph on $\T_N$ in which two triangulations are adjacent when they share no diagonal. Intersecting families are exactly the independent sets of this graph. So the conjecture says $\alpha(\KG(\T_N))=C_{N-3}$, which is how Molnar, Pohoata, Zheng and Zhu state it in \cite[Conj.~5.1]{MPZZ}. The same paper proves $\chi(\KG(\T_N))=N-2$. In the language of \cite{OSSS}, the conjecture says that the simplicial complex dual to the associahedron (the type-$A_{N-3}$ cluster complex) is pure-EKR.
+
+\section{Prior state of the problem}
+
+\begin{itemize}
+\item \textbf{Proved for $N\le7$.} Olarte, Santos, Spreer and Stump \cite[Thm.~1.7]{OSSS} prove that flag pure simplicial complexes without boundary of dimension at most $3$ are pure-EKR. The cluster complex of the $N$-gon has dimension $N-4$, so this covers $N\le7$.
+\item \textbf{Checked by computer for $N\le 9$.} The only record of this check is a single sentence in \cite{OSSS}: they ``computationally verified that for every $n,m$ with $n+m\le 8$ and for every irreducible root system of rank $n-1$, the complex $\mathcal C(m,\Phi)$ is pure-EKR.'' Type $A_{n-1}$ with $m=1$ is the $(n+2)$-gon, so this covers $N\le9$. The paper gives no code, no data, and no statement about uniqueness beyond the remark that strictness is ``suggested''.
+\item \textbf{Restricted versions for all $N$.} Leader and Tan \cite{LT} prove the bound $C_{N-3}$ in several restricted settings:
+  \begin{itemize}
+  \item families in which every two members share a diagonal through a fixed vertex;
+  \item more generally, families in which every two members share a diagonal from a fixed non-crossing set $D$ (via the recent proof of Chv\'atal's conjecture \cite{CLL});
+  \item families in which every two members share an ear from a fixed set of $N-1$ ears.
+  \end{itemize}
+  For families in which any two members share an ear, they prove $|\F|\le C_{N-4}+C_{N-6}\sim\tfrac{17}{16}C_{N-3}$. In \cite[Thm.~1.10]{OSSS}, Olarte et al.\ treat families in which every member contains one of two compatible diagonals.
+\item \textbf{General bound.} Ellis \cite[\S5.4]{Ellis} notes that the trivial bound is about $C_{N-2}/2$, roughly twice the conjectured value, and that he knows of no significant improvement.
+\item \textbf{Status.} The conjecture is open in general \cite{LT,MPZZ}. We found no source stating $\alpha(\KG(\T_N))$ for any $N\ge 10$.
+\end{itemize}
+
+\section{Results}
+
+\begin{theorem}\label{thm:main}
+Let $N=10$. Every intersecting family $\F\subseteq\T_{10}$ satisfies $|\F|\le 429=C_7$. Moreover, every intersecting family with $|\F|=429$ is one of the ten ear-stars. Thus $\alpha(\KG(\T_{10}))=429$, and Conjecture~\ref{conj}, including Ellis's strict form, holds for $N=10$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+For $N\in\{7,8,9\}$, the maximum intersecting families in $\T_N$ are exactly the $N$ ear-stars, of size $C_{N-3}\in\{14,42,132\}$. For $N=8,9$ the bound was previously supported only by the unpublished computation of \cite{OSSS}, and uniqueness only by their remark that strictness was ``suggested''. Here both are certified by checked DRAT proofs.
+\end{theorem}
+
+Both theorems are computer-assisted. Section~\ref{sec:method} gives the reduction to SAT and proves it correct. Section~\ref{sec:verif} records the runs.
+
+\paragraph{Near-extremal families.} Let $\mu_N$ be the largest size of an intersecting family that is not contained in any ear-star.
+\begin{itemize}
+\item $\mu_7=11$ and $\mu_8=32$. Both pipelines agree on these values: the second pipeline found a family of the stated size by SAT, decoded and brute-force checked it, and CaDiCaL reported UNSAT for one more. These two UNSAT results were not DRAT-checked.
+\item $\mu_9=107$. A CP-SAT run reports this value as OPTIMAL (633\,s). The independent pipeline confirms only $\mu_9\ge 107$; its run for $108$ timed out.
+\item $\mu_{10}$ was not computed.
+\end{itemize}
+CP-SAT also reports the same values for families not contained in \emph{any} star of a diagonal ($11$, $32$, $107$ for $N=7,8,9$). So the extremal families are separated from the next-best families by a definite gap.
+
+\paragraph{The case $N=11$ is not certified.} A single run of the RC2 MaxSAT solver \cite{RC2} (PySAT, Glucose~4 back end, 496\,s) reports $\alpha(\KG(\T_{11}))=1430=C_8$. An RC2 enumeration with blocking clauses (794\,s) reports exactly $11$ maximum families, all ear-stars. The enumeration result depends on PySAT's incremental semantics when hard clauses are added during enumeration. There is no proof certificate and no second engine for either result. Independent CaDiCaL runs with DRAT output were still running when this note was written. These are the formulas $\texttt{vc\_11\_1431.cnf}$ (278{,}633 variables, 3{,}057{,}461 clauses) and $\texttt{ne\_11\_1430.cnf}$ in \texttt{verification\_compute/work/}. A post-processing script (\texttt{post11.sh}) will run \texttt{drat-trim} on them if they finish. \textbf{We make no claim for $N=11$.}
+
+\section{Method}\label{sec:method}
+
+\subsection{Enumeration of $\T_N$}
+The certified pipeline enumerates $\T_N$ as follows (\texttt{verification\_compute/enum\_tri.py}).
+\begin{enumerate}
+\item Generate the Dyck words of semilength $N-2$.
+\item Read each word as the preorder traversal of a full binary tree with $N-1$ leaves.
+\item Read the tree as a full parenthesization of the product $e_0e_1\cdots e_{N-2}$ of the polygon sides $e_i=\{i,i+1\}$, with root side $\{0,N-1\}$. A bracket around $e_a\cdots e_b$ with $a<b$ gives the chord $\{a,b+1\}$.
+\item Discard the root chord $\{0,N-1\}$. The remaining $N-3$ chords are the diagonals.
+\end{enumerate}
+The program asserts that each output consists of $N-3$ pairwise non-crossing diagonals, that the outputs are pairwise distinct, and that there are $C_{N-2}$ of them. Any $N-3$ pairwise non-crossing diagonals form a triangulation, and $|\T_N|=C_{N-2}$, so these checks prove that the list is exactly $\T_N$. The Kneser graph $\KG(\T_{10})$ has $237{,}090$ edges, and $\KG(\T_{N})$ has $273$ and $2{,}436$ edges for $N=7,8$. The first pipeline's code obtains the same counts from its own enumerations: a Catalan recursion, and a flip-graph search started at a fan.
+
+For this note we also wrote a third enumerator, by recursion on the apex of the triangle on the base side. It reproduces exactly the $1430$ triangulations in \texttt{tri\_N10.txt} (\texttt{writeup\_check/fourth\_reader\_check.py}).
+
+\subsection{The CNF encoding}
+Fix $N$ and an integer $K$. Let $n=|\T_N|$ and index the triangulations $t_1,\dots,t_n$.
+\begin{enumerate}
+\item[(V)] There is one Boolean variable $x_i$ for each triangulation $t_i$.
+\item[(C1)] \emph{Disjointness.} For each pair $i<j$ with $t_i\cap t_j=\emptyset$ (no common diagonal), add the clause $(\neg x_i\vee\neg x_j)$.
+\item[(C2)] \emph{Classes.} Fix a partition $\T_N=P_1\sqcup\dots\sqcup P_m$ in which each class $P_j$ consists of pairwise diagonal-disjoint triangulations, that is, each $P_j$ is a clique of $\KG(\T_N)$. The program builds the partition greedily and asserts both properties. Introduce variables $y_1,\dots,y_m$ and the clauses
+$(\neg y_j\vee\bigvee_{t_i\in P_j}x_i)$ and $(y_j\vee\neg x_i)$ for every $t_i\in P_j$. Together these say $y_j\leftrightarrow\bigvee_{t_i\in P_j}x_i$.
+\item[(C3)] \emph{Cardinality.} Add Sinz's sequential counter \cite{Sinz} for ``at most $R:=m-K$ of the literals $z_j:=\neg y_j$ are true''. It uses auxiliary variables $s_{i,k}$ for $1\le i\le m$ and $1\le k\le R$, and the clauses
+\begin{gather*}
+(\neg z_1\vee s_{1,1}),\qquad (\neg s_{1,k})\ (2\le k\le R),\\
+(\neg z_i\vee s_{i,1}),\ (\neg s_{i-1,1}\vee s_{i,1}),\ (\neg z_i\vee\neg s_{i-1,k-1}\vee s_{i,k}),\ (\neg s_{i-1,k}\vee s_{i,k}),\ (\neg z_i\vee\neg s_{i-1,R})
+\end{gather*}
+for $2\le i\le m$ and $2\le k\le R$.
+\item[(C4)] \emph{No-ear clauses, uniqueness run only.} For each of the $N$ ears $e$, add the clause $\bigvee_{i:\,e\notin t_i}x_i$. It says that the family is not contained in the star of $e$.
+\end{enumerate}
+Let $\Phi_{N,K}$ be the conjunction of (C1)--(C3), and let $\Psi_{N,K}$ be $\Phi_{N,K}$ together with (C4). No symmetry breaking is used in the certified runs.
+
+\begin{lemma}[Soundness]\label{lem:sound}
+\begin{enumerate}
+\item[(a)] If an intersecting family $\F\subseteq\T_N$ with $|\F|\ge K$ exists, then $\Phi_{N,K}$ is satisfiable.
+\item[(b)] If an intersecting family $\F$ with $|\F|\ge K$ exists that is contained in no ear-star, then $\Psi_{N,K}$ is satisfiable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $x_i=1$ if and only if $t_i\in\F$. Every clause (C1) is then satisfied, because $\F$ contains no diagonal-disjoint pair. Set $y_j=\bigvee_{t_i\in P_j}x_i$, which satisfies (C2).
+
+The members of $P_j$ are pairwise diagonal-disjoint, so the intersecting family $\F$ contains at most one of them. Hence $y_j=|\F\cap P_j|$ as integers. Since the $P_j$ partition $\T_N$,
+\[\textstyle\sum_j y_j=\sum_j|\F\cap P_j|=|\F|\ge K.\]
+So the number of true literals $z_j=\neg y_j$ is $m-\sum_jy_j\le m-K=R$.
+
+For (C3), set $s_{i,k}=1$ if and only if at least $k$ of $z_1,\dots,z_i$ are true. We check each clause.
+\begin{itemize}
+\item $(\neg z_1\vee s_{1,1})$ and $(\neg s_{1,k})$ for $k\ge2$ hold by definition.
+\item $(\neg z_i\vee s_{i,1})$, $(\neg s_{i-1,1}\vee s_{i,1})$ and $(\neg s_{i-1,k}\vee s_{i,k})$ hold because the prefix counts are monotone.
+\item $(\neg z_i\vee\neg s_{i-1,k-1}\vee s_{i,k})$ holds because a true $z_i$ raises the prefix count by one.
+\item $(\neg z_i\vee\neg s_{i-1,R})$: if both literals were false, then $z_i$ is true and at least $R$ of $z_1,\dots,z_{i-1}$ are true. That makes at least $R+1$ true literals among the $z_j$, contradicting the count above.
+\end{itemize}
+This proves (a). For (b), the same assignment works. In addition, for each ear $e$ the family $\F$ is not contained in the star of $e$, so some $t_i\in\F$ omits $e$, and the corresponding clause (C4) is satisfied.
+\end{proof}
+
+Only this direction of soundness is needed: if the formula is unsatisfiable, no family of the given kind exists. The converse also holds, and the satisfiable sanity runs are consistent with it, but no theorem depends on it.
+
+\begin{lemma}\label{lem:uniq}
+Let $N\ge5$. Suppose $\Phi_{N,C_{N-3}+1}$ and $\Psi_{N,C_{N-3}}$ are both unsatisfiable. Then $\alpha(\KG(\T_N))=C_{N-3}$, and the maximum intersecting families are exactly the $N$ ear-stars.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sound}(a), every intersecting family has size at most $C_{N-3}$, and the ear-stars attain this. Now let $\F$ be intersecting with $|\F|=C_{N-3}$. By Lemma~\ref{lem:sound}(b), $\F$ is contained in some ear-star $S_e$. Since $|S_e|=C_{N-3}=|\F|$, we get $\F=S_e$. The $N$ ears are distinct diagonals when $N\ge5$, so the $N$ ear-stars are distinct families.
+\end{proof}
+
+\subsection{Solving and checking}
+Each unsatisfiable instance was solved by CaDiCaL~3.1.0 \cite{CaDiCaL}, which wrote a DRAT proof \cite{DRAT}. The proof was then checked against the \emph{same} CNF file by \texttt{drat-trim} \cite{DRAT}, built from git commit \texttt{2e3b2dc}. In every case \texttt{drat-trim} reported \texttt{s VERIFIED}. The trusted base for Theorem~\ref{thm:main} therefore consists of four things:
+\begin{enumerate}
+\item the Python code that enumerates $\T_{10}$ and writes the CNF, about 150 lines with internal assertions;
+\item the proof of Lemmas~\ref{lem:sound} and~\ref{lem:uniq} above;
+\item the proof checker \texttt{drat-trim};
+\item the compiler and hardware.
+\end{enumerate}
+The SAT solver is not trusted.
+
+\section{Verification record}\label{sec:verif}
+
+\subsection{Certified runs (second pipeline)}
+
+For $N=10$ the greedy partition has $m=484$ classes. The partition alone only gives the bound $\alpha\le 484$; the counter and solver do the rest. Times are CaDiCaL process time. The machine was heavily loaded (load average about 80--130), so wall-clock times were roughly four times longer.
+
+\begin{center}
+\begin{tabular}{llrrrll}
+\toprule
+$N$ & formula & $m$ & variables & clauses & CaDiCaL & \texttt{drat-trim}\\
+\midrule
+7  & $\Phi_{7,15}$   & 17  & 93     & 414     & UNSAT & VERIFIED \\
+8  & $\Phi_{8,43}$   & 49  & 475    & 3{,}247   & UNSAT & VERIFIED \\
+9  & $\Phi_{9,133}$  & 155 & 3{,}994  & 30{,}927  & UNSAT, 3\,s & VERIFIED, 4\,s\\
+10 & $\Phi_{10,430}$ & 484 & 28{,}050 & 291{,}705 & UNSAT, 442\,s & VERIFIED, 1{,}469\,s\\
+\midrule
+7  & $\Psi_{7,14}$   & 17  & 110    & 454     & UNSAT & VERIFIED \\
+8  & $\Psi_{8,42}$   & 49  & 524    & 3{,}352   & UNSAT & VERIFIED \\
+9  & $\Psi_{9,132}$  & 155 & 4{,}149  & 31{,}245  & UNSAT & VERIFIED \\
+10 & $\Psi_{10,429}$ & 484 & 28{,}534 & 292{,}682 & UNSAT, 623\,s & VERIFIED, 1{,}320\,s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $\Phi_{10,430}$, \texttt{drat-trim} used $341{,}743$ of $808{,}877$ lemmas, with no RAT lemmas in the core. For $\Psi_{10,429}$ it used $471{,}648$ of $1{,}012{,}516$ lemmas, again with no RAT lemmas.
+
+\paragraph{Sanity checks.}
+\begin{itemize}
+\item The formulas $\Phi_{N,C_{N-3}}$ for $N=7,8,9$ are satisfiable. Each model was decoded and checked by brute force: each is an intersecting family of size $C_{N-3}$, and each turned out to be an ear-star.
+\item The counter encoding was tested exhaustively for $m\le4$ and $-1\le R\le3$ (\texttt{test\_counter.py}).
+\end{itemize}
+
+\paragraph{Structural audit of the $N=10$ formulas (this note).} We parsed the two $N=10$ CNF files that were given to \texttt{drat-trim} and checked them clause by clause against a third, independently written enumeration of $\T_{10}$ (\texttt{writeup\_check/fourth\_reader\_check.py}). The audit confirms the following.
+\begin{itemize}
+\item Every clause has one of the forms (C1)--(C4).
+\item The (C1) clauses are exactly the $237{,}090$ diagonal-disjoint pairs.
+\item The $484$ classes stored in the \texttt{.meta.json} files partition $\T_{10}$ into pairwise diagonal-disjoint sets.
+\item The (C2) clauses are exactly the $1{,}914$ class definitions.
+\item The (C3) clauses coincide, as a multiset, with an independently regenerated sequential counter: $R=54$ ($52{,}701$ clauses) for $\Phi_{10,430}$, and $R=55$ ($53{,}668$ clauses) for $\Psi_{10,429}$.
+\item The ten (C4) clauses are exactly the ten no-ear clauses.
+\end{itemize}
+
+\subsection{First pipeline (independent code, no proof certificates at $N\ge9$)}
+The first pipeline (\texttt{compute/}) has its own enumeration and its own model code.
+\begin{itemize}
+\item \textbf{CP-SAT.} OR-tools CP-SAT \cite{ORtools} solves the maximum-independent-set model with extra at-most-one constraints on ear-perfect cliques. It returns OPTIMAL $=429$ for $N=10$ (267\,s) and $=132$ for $N=9$.
+\item \textbf{RC2.} The RC2 core-guided MaxSAT solver \cite{RC2} uses a flip-graph enumeration of $\T_N$ and returns $\alpha=429$ for $N=10$ (24\,s). Enumerating optima with blocking clauses gives exactly ten maximum families, whose common diagonals are the ten ears.
+\item \textbf{DRAT at $N\le8$.} For $N=6,7,8$ this pipeline also produced DRAT proofs of non-existence of intersecting families of sizes $6,15,43$. The proofs were re-checked with \texttt{drat-trim}, and their CNFs were regenerated byte-identically by separate code.
+\end{itemize}
+
+\subsection{Third engine for $N\le 9$}
+A HiGHS~1.16 \cite{HiGHS} branch-and-cut MIP, with edge-clique-cover constraints, solves $N=8$ and $N=9$ to proven optimality at $42$ and $132$; both close at the root node. The $N=10$ MIP did not finish presolve in about 2{,}900\,s on the loaded machine and was stopped. It plays no role in Theorem~\ref{thm:main}.
+
+\subsection{Why LP-type certificates fail}
+\begin{remark}[No clique-cover certificate exists]\label{rem:fan}
+A certificate of the simplest LP-dual kind, a cover of $\KG(\T_N)$ by $C_{N-3}$ cliques, does not exist for $N\ge5$. In fact the fractional clique cover number of $\KG(\T_N)$ is strictly larger than $C_{N-3}$. (The fractional clique cover number is the minimum of $\sum_Q w_Q$ over weightings $w\ge0$ of the cliques $Q$ in which every vertex receives total weight at least~$1$.)
+
+\emph{Proof.} Suppose $w$ is a fractional clique cover of total weight $C_{N-3}$. For an ear $e$, the ear-star $S_e$ is an independent set of size $C_{N-3}$, so a clique meets it in at most one vertex. Hence
+\[C_{N-3}=|S_e|\le\sum_{v\in S_e}\sum_{Q\ni v}w_Q=\sum_Q w_Q|Q\cap S_e|\le\sum_Q w_Q=C_{N-3}.\]
+Equality must hold throughout. So every clique $Q$ with $w_Q>0$ contains exactly one triangulation containing $e$, and this holds for every ear $e$. Call such cliques \emph{ear-perfect}.
+
+Now consider the fan $F_v$, whose diagonals are all the diagonals at a vertex $v$. Suppose $F_v$ lies in a clique $Q$. Every other $t\in Q$ is diagonal-disjoint from $F_v$, so $t$ has no diagonal at $v$. In $t$, the vertex $v$ then lies in a single triangle $\{v-1,v,v+1\}$, so $t$ contains the ear $\{v-1,v+1\}$. Two such $t$ would share this diagonal, so $Q$ contains at most one triangulation besides $F_v$. For $N\ge5$, the fan contains exactly two ears, $\{v,v+2\}$ and $\{v-2,v\}$, and any triangulation of an $N$-gon contains at most $\lfloor N/2\rfloor$ ears (its ears cut off pairwise distinct triangles with pairwise non-adjacent tips). So $Q$ covers at most $2+\lfloor N/2\rfloor<N$ ears and is not ear-perfect. Hence $F_v$ receives total weight $0$, which is a contradiction. $\square$
+
+A computer enumeration of all ear-perfect cliques for $N=6,\dots,10$ confirms that the vertices lying in no ear-perfect clique are exactly the $N$ fans. Consistent with the remark, the LP relaxations we computed all exceed $\alpha$ numerically. At $N=9$ the clique LP with generated clique rows reaches $134.5$ and the clique-plus-odd-cycle LP gives $133.75$, against $\alpha=132$. The Lov\'asz theta function gives about $5.49$ for $N=6$ and $14.73$ for $N=7$, against $5$ and $14$; it was not computed for $N\ge8$. This is why we used SAT with DRAT proofs rather than a dual certificate.
+\end{remark}
+
+\subsection{Statement fidelity}
+Both pipelines use Kalai's definition: intersection means a common diagonal. Meagher's December 2025 slides \cite{MeagherSlides} also use the phrase ``intersecting triangulations'', but one slide defines intersection as sharing a common \emph{triangle}. That is a different problem, and our results say nothing about it.
+
+\section{Novelty record}
+On 27 November 2026 we searched for prior computations of $\alpha(\KG(\T_N))$ for $N\ge10$ or of uniqueness for any $N\ge8$. We searched:
+\begin{itemize}
+\item arXiv: full texts of \cite{OSSS} v1 and v2, \cite{Ellis} v8, \cite{MPZZ}, \cite{MPZ} and \cite{LT}, plus export-API keyword queries;
+\item Semantic Scholar and zbMATH forward citations of \cite{OSSS,MPZZ,LT};
+\item MathOverflow 114646, including its answers, comments and linked questions;
+\item Kalai's blog posts of February, October and November 2026;
+\item the \texttt{google-deepmind/formal-conjectures} and \texttt{openai/math} repositories;
+\item Zenodo, OEIS and Wikipedia;
+\item Meagher's slides and the MPZZ poster;
+\item twelve web-search queries.
+\end{itemize}
+None of these gives a value for $N\ge10$ or a uniqueness verification. An open GitHub issue (\texttt{ndesmo/leaning} \#27, opened 25 November 2026) names exactly the $N=10$ computation as a target, without results.
+
+Some sources were not accessible: Google Scholar (blocked), the journal full text of \cite{OSSS} (paywalled; arXiv v2 says ``results unchanged''), the forward citations of \cite{MPZ} (rate-limited), and the full texts of two zbMATH-listed papers citing \cite{OSSS}. We therefore rate the novelty of the $N=10$ result, and of the certified uniqueness for $N=8,9$, as medium-high. It is a finite verification, not a structural advance on the conjecture.
+
+\section*{Acknowledgements and responsibility}
+All computations, proofs and text were produced by an autonomous pipeline of language-model agents. The second, certified pipeline was written by a verifier agent that did not reuse the first pipeline's code. The present note's author re-audited the $N=10$ formulas independently. Errors are the responsibility of the pipeline operator.
+
+\appendix
+\section{Re-verifying Theorem~\ref{thm:main} from the repository}
+All paths are relative to \texttt{problems/intersecting-triangulations-ekr/}. You need Python~3 with \texttt{numpy}, a CaDiCaL binary and a \texttt{drat-trim} binary. The full script is \texttt{verification\_compute/reproduce.sh}. The essential steps for $N=10$ are:
+{\footnotesize\begin{verbatim}
+cd verification_compute
+python enum_tri.py 10                    # writes tri_N10.txt; asserts Catalan count
+python test_counter.py                   # exhaustive test of the counter encoding
+python make_cnf.py 10 430 work/vc_10_430.cnf          # Phi_{10,430}
+python make_cnf.py 10 429 work/ne_10_429.cnf noear    # Psi_{10,429}
+cadical --binary=false work/vc_10_430.cnf work/vc_10_430.drat   # s UNSATISFIABLE
+cadical --binary=false work/ne_10_429.cnf work/ne_10_429.drat   # s UNSATISFIABLE
+drat-trim work/vc_10_430.cnf work/vc_10_430.drat -t 100000      # s VERIFIED
+drat-trim work/ne_10_429.cnf work/ne_10_429.drat -t 100000      # s VERIFIED
+python ../writeup_check/fourth_reader_check.py  # structural audit of the two CNFs
+\end{verbatim}}
+\texttt{make\_cnf.py} is deterministic (fixed seed $1$ for the greedy partition). To check the stored proofs without re-solving, decompress \texttt{work/vc\_10\_430.drat.xz} with \texttt{xz -dk} and run \texttt{drat-trim} on the stored CNF and proof. A DRAT proof is checked against a specific CNF file. If a regenerated CNF differs byte-wise from the stored one (for example, under a different \texttt{numpy} version), re-solve it instead of reusing the stored proof. The first pipeline's checks (lower-bound certificates, $N\le8$ DRAT proofs and byte-identical CNF regeneration) run with \texttt{compute/verify\_all.sh}, with \texttt{DRATTRIM} set to the path of the \texttt{drat-trim} binary.
+
+\paragraph{Artifacts (SHA-256, first 16 hex digits; sizes in bytes).}
+\begin{center}\small
+\begin{tabular}{lrl}
+\toprule
+file & size & SHA-256 (prefix)\\
+\midrule
+\texttt{verification\_compute/tri\_N10.txt} & 40{,}040 & \texttt{d7f759b9cc01fd68}\\
+\texttt{verification\_compute/enum\_tri.py} & -- & \texttt{c51b93dbf71e79a6}\\
+\texttt{verification\_compute/graph.py} & -- & \texttt{3fcba2ad602ee753}\\
+\texttt{verification\_compute/make\_cnf.py} & -- & \texttt{cd88e2b4858cb2f8}\\
+\texttt{verification\_compute/test\_counter.py} & -- & \texttt{810d013e1385fe7c}\\
+\texttt{work/vc\_10\_430.cnf} & 3{,}858{,}787 & \texttt{c49c92d119adb198}\\
+\texttt{work/vc\_10\_430.drat.xz} & 15{,}696{,}816 & \texttt{ba2d3cd7179e7dda}\\
+\texttt{work/ne\_10\_429.cnf} & 3{,}917{,}957 & \texttt{758719eaa371020e}\\
+\texttt{work/ne\_10\_429.drat} & 148{,}316{,}535 & \texttt{e24ba613be38552b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \texttt{work/} means \texttt{verification\_compute/work/}. The solver and checker logs are \texttt{verification\_compute/logs/cadical\_vc\_10\_430.out}, \texttt{cadical\_ne\_10\_429.out}, \texttt{vc\_10\_430.dratcheck.log}, \texttt{ne\_10\_429.dratcheck.log} and \texttt{small.log} (for $N=7,8,9$). The first pipeline's logs are in \texttt{compute/logs/} and its certificates in \texttt{compute/certs/}.
+
+\begin{thebibliography}{99}
+\bibitem{Kalai} G.~Kalai, \emph{Intersecting family of triangulations}, MathOverflow question 114646, 27 November 2012 (last edited 28 November 2024). \url{https://mathoverflow.net/q/114646}
+\bibitem{OSSS} J.~A.~Olarte, F.~Santos, J.~Spreer, C.~Stump, \emph{The EKR property for flag pure simplicial complexes without boundary}, J.\ Combin.\ Theory Ser.\ A 172 (2020) 105205; arXiv:1710.02518.
+\bibitem{Ellis} D.~Ellis, \emph{Intersection problems in extremal combinatorics: theorems, techniques and questions old and new}, Surveys in Combinatorics 2022; arXiv:2107.06371, \S5.4, Conjecture 5.20.
+\bibitem{MPZZ} A.~Molnar, C.~Pohoata, M.~Zheng, D.~G.~Zhu, \emph{A Lov\'asz--Kneser theorem for triangulations}, arXiv:2510.27689 (2025).
+\bibitem{MPZ} A.~Molnar, C.~Pohoata, M.~Zheng, \emph{Kneser graphs of triangulations are Hamiltonian}, arXiv:2604.21888 (2026).
+\bibitem{LT} I.~Leader, T.~S.~Tan, \emph{Some results on intersecting families of triangulations}, arXiv:2610.39116 (2026).
+\bibitem{CLL} F.~Chang, H.~Liu, M.~Liu, \emph{A proof of Chv\'atal's conjecture via a sharp correlation inequality}, arXiv:2609.19123 (2026).
+\bibitem{MeagherSlides} K.~Meagher, slides, ACC, December 2025, \url{https://uregina.ca/~meagherk/ACC.pdf}.
+\bibitem{Sinz} C.~Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality constraints}, CP 2005, LNCS 3709, 827--831.
+\bibitem{CaDiCaL} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, \emph{CaDiCaL 2.0}, CAV 2024, LNCS 14681, 133--152.
+\bibitem{DRAT} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt Jr., \emph{DRAT-trim: efficient checking and trimming using expressive clausal proofs}, SAT 2014, LNCS 8561, 422--429.
+\bibitem{RC2} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, \emph{RC2: an efficient MaxSAT solver}, J.\ Satisf.\ Boolean Model.\ Comput.\ 11 (2019) 53--64; PySAT: A.~Ignatiev, A.~Morgado, J.~Marques-Silva, SAT 2018, LNCS 10929, 428--437.
+\bibitem{ORtools} L.~Perron, F.~Didier, \emph{CP-SAT}, Google OR-Tools v9.15, \url{https://developers.google.com/optimization}.
+\bibitem{HiGHS} Q.~Huangfu, J.~A.~J.~Hall, \emph{Parallelizing the dual revised simplex method}, Math.\ Program.\ Comput.\ 10 (2018) 119--142; HiGHS v1.16.
+\end{thebibliography}
+\end{document}
