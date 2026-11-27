@@ -1,0 +1,4 @@
+m=6 d=16 N=64 initial score 21280
+it 0 score 20564 T 1.999
+it 200 score 6 T 1.821
+FOUND

@@ -1,0 +1,6 @@
+n=10 lam=2 mode=nat sym=True: SAT  trans=9 rounds=3 0.0s mem=34MB
+n=20 lam=2 mode=nat sym=True: UNSAT  forced=110 trans=188 rounds=7 0.0s mem=34MB
+n=20 lam=3 mode=nat sym=True: SAT  trans=156 rounds=6 0.0s mem=34MB
+n=40 lam=3 mode=nat sym=True: SAT  trans=1950 rounds=11 0.2s mem=35MB
+n=80 lam=3 mode=nat sym=True: SAT  trans=13196 rounds=19 1.3s mem=44MB
+n=120 lam=3 mode=nat sym=True: SAT  trans=52628 rounds=69 123.2s mem=66MB

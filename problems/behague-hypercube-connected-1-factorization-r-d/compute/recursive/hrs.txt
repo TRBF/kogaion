@@ -1,0 +1,742 @@
+Connecting hypercube 1-factors
+Lawrence Hollom∗
+
+Benedict Randall Shaw∗
+
+arXiv:2508.15698v1 [math.CO] 21 Aug 2025
+
+Abstract
+A 1-factorisation of a regular graph G is a partition of its edge set E(G) into
+perfect matchings of G. Behague asked for the minimal r = r(d) such that some
+1-factorisation of the d-dimensional hypercube Qd has the property that the union of
+any r of its 1-factors is connected. Previous work by Laufer on perfect 1-factorisations
+ 
+implied that r is at least three, and Behague gave a construction with r = d2 + 1.
+We improve this upper bound, giving a random construction with r = O(log d). In
+other words, we prove the existence of a 1-factorisation M = {M1 , . . . , Md } of the
+S
+hypercube Qd such that every N ⊆ M of size Ω(log d) is such that N is connected.
+
+1
+
+Introduction
+
+A 1-factorisation of a graph G is a partition M = {M1 , . . . , Mk } of its edge-set into perfect
+S
+matchings. That is, each Mi is a perfect matching of G and E(G) = ki=1 Mi . Of particular
+interest are perfect 1-factorisations—those where, for every pair of matchings Mi , Mj ∈ M,
+their union Mi ∪ Mj forms a Hamilton cycle. Indeed, it is a long-standing conjecture of
+Kotzig [7] that the complete graph K2n always has a perfect 1-factorisation. This is known
+when n or 2n − 1 are prime [1, 7], as well as for finitely many other values of n (see [10]
+and the references therein). In particular, cases as small as K64 remain open.
+1-factorisations of the hypercube Qd have also received significant attention. However,
+it is known that a 1-factorisation of Qd cannot be perfect, as shown by Laufer [9]. One
+may note that a 1-factorisation is perfect if and only if the union of any two of its 1-factors
+is connected. This led Behague [3] to ask the following question, later repeated in the
+collection [2].
+Question 1.1 ([3]). For each d ∈ N with d ≥ 3, let r = r(d) be the minimal positive
+integer such that there exists a 1-factorization M of Qd where the union of any r distinct
+1-factors is connected. What is the value of r(d)?
+The best known upper bound on r(d) was ⌈d/2⌉ + 1, proven by Behague [3]. Our main
+result is the following theorem, which significantly improves the upper bound on r(d).
+Theorem 1.2. The value r(d) is bounded above by O(log d). More precisely, there are
+constants d0 and c such that the following holds. For every d ∈ N with d ≥ d0 , there is a
+S
+1-factorisation M of Qd such that, for any N ⊆ M with |N | ≥ c log2 d, the union N is
+connected. In fact, we can take d0 = 3000 and c = 45.
+∗
+
+lh569@cam.ac.uk and bwr26@cam.ac.uk respectively. Department of Pure Mathematics and Mathematical Statistics (DPMMS), University of Cambridge, Wilberforce Road, Cambridge, CB3 0WA, United
+Kingdom
+
+1
+
+We note in particular that our proof gives a polynomial time randomised algorithm for
+constructing (with high probability) such a 1-factorisation.
+The lack of a perfect 1-factorisation of Qd has led to the study of which weaker conditions we can insist that M satisfies. In fact, Laufer also showed a more detailed result—
+that, if H is the graph on M formed by connecting Mi and Mj iff Mi ∪ Mj is a Hamilton
+cycle, then H is bipartite. A 1-factorisation M is called semi-perfect if some matching M1
+has the property that M1 ∪ Mi is a Hamilton cycle for all other Mi —or equivalently, if H
+is the star graph of order n. Craft1 conjectured that, for d ≥ 2, the hypercube Qd has a
+semi-perfect 1-factorisation. Královič and Královič [8] and Gochev and Gotchev [6] each
+proved this for odd d, and Chitra and Muthusamy [4] proved the full conjecture.
+Gochev and Gotchev also introduced the notion of k-semi-perfect 1-factorisations, those
+for which the graph H is Kk,d−k , and proved these exist for k, d even. Behague [3] went further, proving that for each k < d, the hypercube Qd admits a k-semi-perfect 1-factorisation.
+ 
+Setting k = d2 gives a 1-factorisation in which any ⌈d/2⌉ + 1 matchings must contain two
+whose union is connected, giving the previous upper bound on r(d).
+In Section 1.1, we outline our proof of Theorem 1.2. In Section 1.2, we collect some
+preliminary results on the Chernoff bound and on Hamming codes, both of which we will
+use in Section 2, in which we present our proof of Theorem 1.2. Finally, in Section 3
+we give some concluding remarks and conjecture the value of r for the uniform random
+1-factorisation of Qd .
+
+1.1
+
+Proof outline
+
+Consider the 1-factorisation given by the directional matchings: the set of matchings of
+the form Mx , where Mx is the set of edges in direction x. We can see that the union of any
+two directional matchings is a disjoint union of 4-cycles, and likewise that the union of any
+r directional matchings is a disjoint union of ‘small cubes’—copies of Qr . In particular,
+for r < d, this is certainly not connected.
+Our aim will be to make a large number of random local perturbations to these directional matchings in such a way that the union of any r matchings is connected with
+
+very high probability—indeed, high enough probability to beat a union bound over all dr
+possible sets of r matchings. We begin by choosing a large number of points of Qd around
+which to make these small perturbations—in fact we will take most points of a particular
+Hamming code C on Qd (reserving some space to later make larger perturbations). This
+gives a well-behaved, fairly dense set of vertices. Our perturbation at each vertex will simply swap the edges of a random square around that vertex between two matchings. The
+fact that any two vertices in the code are at distance at least 3 will be enough to guarantee
+that usually these perturbations are compatible—if not, we will ignore the perturbation.
+We will also make some larger perturbations, swapping within a 6-cube instead, at an
+exponentially small proportion of vertices—these will be few enough that we can simply
+choose not to make any other swaps near them.
+1
+
+Previous papers on this problem [3, 6] attribute this conjecture to Craft, citing a webpage of Archdeacon
+titled “Problems in Topological Graph Theory,” of which no surviving copy containing a reference to the
+conjecture on semi-perfect 1-factorisations could be found.
+
+2
+
+In fact each ‘small cube’ is quite well connected, as it is a copy of Qr . Our first step will
+be to show that it is sufficiently well-connected that, even after our perturbations, each
+small cube is still connected in the union of our r perturbed matchings. Indeed, we show
+that all small cubes are still connected with extremely high probability. We then show that
+so long as a small cube contains some vertex of the code C, it contains a large number of
+vertices in the code, and therefore has enough small perturbations that it is connected to
+all adjacent small cubes.
+For many choices of r matchings, all small cubes will contain such vertices, and thus
+the entire cube will already be connected. However, the nature of the Hamming code is
+such that some sets of r matchings will not yet be connected. Here we show that our small
+perturbations are enough to connect small cubes into very large components of the graph.
+These will then be large enough to contain many larger perturbations, which will allow us
+to bridge the gap between these components and connect the entire cube. Finally, a simple
+computation will show that we have beaten the union bound, and thus have constructed
+a 1-factorisation such that the union of any r matchings is connected.
+
+1.2
+
+Preliminary results
+
+We will make use of the following form of Chernoff’s inequality. (See e.g. [5, Section 28.4]
+for a thorough summary of this style of concentration inequality.)
+Theorem 1.3. Let X be a binomial random variable with mean µ. Then
+ 2
+t
+.
+P(|X − µ| > t) ≤ 2 exp −
+3µ
+We will also make considerable use of Hamming codes in our proofs; we now introduce
+some relevant notation and then define these codes in the context in which we will use them.
+The definition of the Hamming code requires us to identify the directions of the hypercube
+with elements of some set X ⊆ Fk2 \ {0} with |X| = d. As is standard, F2 is the finite
+field with two elements, 0 and 1. As we will often use the details of this identification,
+we will fix a set X, subject to some further conditions, and index the directions of the
+hypercube not with [d] but with X. We call this hypercube QX , with vertex set FX
+2 and
+edges between points differing in only one position.
+Both the hypercube QX and the set X ⊆ Fk2 have a notion of addition, and these
+notions are not directly compatible. Since we will use both, we must be careful to specify
+whether our objects are in X or QX . We therefore write b : X → QX for the map that
+sends x ∈ X to the basis element of QX = FX
+2 in direction x.
+In particular, X and QX are both vector spaces over F2 . It will therefore be important
+to keep explicit which space we are working in. Throughout the paper, we will use the
+variables u, v, w to refer to vertices of the hypercube QX , and the variables x, y, z to refer
+to elements of X.
+Given a subset X ⊆ Fk2 \ {0}, define the function φ : QX → Fk2 as
+X
+φ(u) :=
+ux x.
+x∈X
+
+3
+
+The Hamming code C = CX is then the subset of the d-dimensional hypercube QX defined
+as follows.
+
+C = CX := u ∈ V (QX ) : φ(u) = 0 in Fk2 ,
+where ux ∈ F2 is the component of u ∈ FX
+2 in direction x.
+We will in practise choose k = ⌈log2 (d + 1)⌉ (i.e. as large as possible). Note that any
+two points of C are at distance at least 3. Moreover, note that φ is a group homomorphism
+k
+(considering QX = FX
+2 and F2 as groups under addition), and thus |C| = |QX |/|im(φ)|.
+In particular, if φ is surjective then |C| = 2k−d .
+Note that the set X is not specified in the above definition. Indeed, when d is not one
+less than a power of 2 we have the freedom to choose X. We now fix a particular set X for
+each d, and refer to the corresponding set CX as the Hamming code on QX . For reasons
+which will become clear in Section 2.4, we will choose X carefully. Let F ⊆ Fk2 be the
+subset of odd elements of Fk2 \ {0}: those elements with an odd number of 1s. Noting that
+|F | = 2k−1 ≤ d, we insist that F ⊆ X; the other elements of X may be chosen arbitrarily.
+We call elements of Fk2 which are in X active, and other elements of Fk2 inactive. Note that
+for this choice of X, the function φ is surjective, and so |C| = 2d−k .
+We will abuse notation when indexing the set of directions, and, if x ∈ Fk2 \ X, then
+we let ux = 0. Note that this is consistent with the natural embedding QX ⊆ QFk \{0} .
+2
+
+2
+2.1
+
+Proof of main theorem
+
+Constructing the 1-factorisation
+
+Let C be the Hamming code discussed in Section 1.2.
+Let G′ ⊆ C be sampled randomly by taking each element of C independently with
+probability 2−d/10 . Then, let G ⊆ G′ be formed by removing all points of G′ which
+are within distance 14 of another point of G′ (i.e. if two points are close, then both are
+removed). Note that we expect points of G′ to mostly be pairwise far apart, and so it is
+likely that only a small proportion of G′ is removed to form G.
+Let H ⊆ C be formed by removing those points which are within distance 10 of a point
+of G′ . Noting that we expect G′ to cover only an exponentially small proportion of C, we
+may see that it is likely that almost every vertex of C is in H.
+We construct our 1-factorisation M by starting with M = (Mx : x ∈ X), where My is
+the set of edges in direction y, and then randomly perturbing these matchings. We note
+that, even after all of these perturbations, most of the edges in My will still be in direction
+y.
+Assign to each vertex u ∈ C two distinct directions pu and qu , and to each v ∈ G a set
+(1)
+(6)
+{rv , . . . , rv } of six distinct directions, all chosen uniformly at random and independently
+of all other choices.
+For each u ∈ H, we will swap the edges between Mpu and Mqu on the square {u, u +
+b(pu ), u + b(qu ), u + b(pu ) + b(qu )} as long as this does not interfere with other such swaps.
+To be precise, if u + b(pu ) + b(qu ) is adjacent to an element of C, then let this element be w.
+If w exists and w+b(pw )+b(qw ) is adjacent to u in QX , then no swaps are performed around
+
+4
+
+u (or around w). Otherwise, move edges {u, u + b(pu )} and {u + b(qu ), u + b(pu ) + b(qu )}
+from Mpu to Mqu , and conversely with the other two edges of the square.
+Note that here we have actually chosen distinguished directions for all elements of C,
+not just those in H. This makes very little difference to the construction and its proof,
+except that it will give us slightly more independence later on for Claim 2.5.
+(1)
+(6)
+For v ∈ G, we will permute edges in the directions {rv , . . . , rv } around v on a
+cube of dimension six. Indeed, let R be the 6-cube containing v with edges in directions
+(1)
+(6)
+(i)
+rv , . . . , rv . For each i ∈ [6], move the edges in direction rv from Mr(i) to Mr(i+1) (where
+v
+v
+indices are interpreted mod 6). Note that, as elements of G are pairwise far apart, and also
+far from all elements of H, these 6-cubes share no edges with any other 6-cubes or squares
+on which the above operations were carried out. Thus, once this process is complete, we
+have a randomised 1-factorisation M of QX .
+For the rest of the proof of Theorem 1.2, we now fix an arbitrary subset N ⊆ M of our
+S
+matchings of size ck for constant c. We will prove that N is connected with probability
+
+d −1
+strictly greater than 1 − ck
+. This allows us to apply a union bound to prove that
+S
+N is, with positive probability, connected for every choice of N . The above bound will
+therefore suffice to prove Theorem 1.2.
+Let D ⊆ X be the set of directions such that N = {Mx : x ∈ D} and note that |D| = ck.
+We prove connectivity in three stages: by finding some small components (“small cubes”)
+which are connected, joining these up into larger components, and then showing that all
+of these larger components are connected to each other. First of all, we define these small
+components.
+Definition 2.1. A small cube is a connected subgraph of QX isomorphic to Qck with edges
+in directions in D. Let SN be the set of all 2d−ck small cubes, and let Su ∈ S be the small
+cube containing the vertex u ∈ QX .
+Note that the set of small cubes depends on the choice of N .
+
+2.2
+
+Small cubes are connected
+
+In this section we prove that, for any N ⊆ M of size ck, all small cubes (as defined in
+Definition 2.1) are connected. We in fact prove a stronger result, without referring to
+the set N . To cleanly state this result, we call an edge e ∈ E(Qd ) untouched if it is in
+direction x and e ∈ Mx , i.e. e was not swapped between factors during the construction of
+the 1-factorisation M.
+Lemma 2.2. Given an edge e = {u, v} of QX with u ∈ C, and d ≥ d0 , the following holds
+
+with probability at least 1 − exp −d log2 d . All but at most 3 log2 d of the d − 1 paths of
+the form u, u + b(x), v + b(x), v consist of only untouched edges.
+Proof. First, note that due to the fact that vertices of G must be pairwise far apart, if any
+edges in the paths in question are swapped due to proximity to some vertex of G, then all
+other paths are untouched, at the result follows immediately. Thus assume that the only
+swaps are due to vertices in H.
+First we treat the case that one of the paths in question is broken by some system of
+swaps around a vertex of G. Then u, v must both be within distance 7 of that vertex of
+5
+
+G. So certainly no vertices of H are within distance 3 of u or v, and none of the paths in
+question are disrupted by swaps due to H.
+Indeed, there are no other vertices of G within distance 7 of u or v. Hence no other
+vertex of G is within distance 6 of any point on one of the paths in question, so no other
+vertex of G disrupts any of the paths in question. But then only one system of swaps
+affects these paths.
+In particular, that 6-cube of swaps can only affect edges in some 6 directions R =
+(1)
+{r , . . . , r(6) }. If R does not contain the direction of e, then these swaps only affect the 6
+paths for which x ∈ R. If R does contain the direction of e, then these swaps may be able
+to affect the 5 paths in which x ∈ R, as well as any paths such that {u + b(x), v + b(x)} is
+contained in the 6-cube. If this holds for any path with x ∈
+/ R, then the 6-cube is disjoint
+from all the other paths.
+Thus if some system of swaps around a vertex of G breaks one of the paths in question,
+then at most 6 paths are broken in total. Since we assume d ≥ d0 , this is less than 3 log2 d,
+as desired. Hence we may assume that the only swaps are due to vertices in H.
+As u ∈ C, we know that at most two of the paths in question can be disturbed due
+to swaps around u. Recalling that C is a distance-3 code, the only other swaps which
+could interfere with these paths are those around vertices in the code adjacent to v + b(x)
+for some direction x. Indeed, as each vertex of QX is either in C or adjacent to at most
+one vertex from C, there are m ≤ d vertices w1 , . . . , wm ∈ C which could lead to swaps
+interfering with the paths in question. However, for a swap around wj ∈ C to interfere
+with one path, the two directions chosen at wj must be among the three directions from
+wj to u. Call this event Aj , and note that these events are independent, and each happens
+with probability 6/d(d − 1).
+The probability in question is thus bounded above by
+m
+X
+
+1−P
+1[Aj ] > 3 log2 d − 2 .
+j=1
+
+A simple application of Chernoff’s inequality gives us that this is in turn at least
+
+
+−(3 log2 d − 3)2 d(d − 1)
+≥ 1 − exp(−d log2 d),
+1 − 2 exp
+18m
+
+We may now deduce the following corollary by a union bound.
+Corollary 2.3. For d ≥ d0 , the probability that all small cubes S are connected by edges
+of N is at least 1 − exp(−d(log2 d − 1)).
+Proof. Firstly, note that there are at most 2d edges of QX with one end in C, and so by
+a union bound, the conclusion of Lemma 2.2 fails for some such edge with probability at
+most exp(−d(log2 d − 1)). Thus assume for the rest of this proof that the conclusion of
+Lemma 2.2 holds deterministically.
+S
+Consider some small cube S, and some edge e = {u, v} ∈ E(S) which is not in N .
+S
+First suppose e was removed from N by a system of swaps around a vertex of G. Then
+6
+
+choose some direction x ∈ D which was not one of the six directions affected by that system
+of swaps. Now the distance conditions on G and H imply that the path u, u+b(x), v+b(x), v
+is untouched, and so u and v are connected.
+S
+Hence we may assume e was removed from N by a swap around a vertex w ∈ H. If
+e is in direction y, then there is a direction z to which it was moved, i.e. both {u, u + b(z)}
+S
+and {v, v + b(z)}are in N . Let f be the edge {u + b(z), v + b(z)}. Note that w must be an
+endpoint of one of e and f , and so assume without loss of generality that w = u. But this
+means that the edge e satisfies the conditions of Lemma 2.2, which we have assumed holds
+deterministically. Therefore, as ck > 3 log2 d, there must be a path of three untouched
+edges from u to v, and thus these vertices are connected, as required.
+Hence S is indeed connected, as required.
+We note that the edges used in connecting S in the above argument need not all be in
+S. Indeed, if we connected the ends of e via an adjacent edge f , then it is possible that
+f (and the path connecting the ends of f ) is in an adjacent small cube. Nevertheless, the
+small cubes are in any case connected.
+
+2.3
+
+When adjacent small cubes are connected
+
+We will prove that, if a small cube S has non-empty intersection with C, then in fact S
+has a large intersection with C. Moreover, we will prove that, with high probability, such
+a small cube S has large intersection with H, and so there are edges of N connecting S
+to all the neighbouring small cubes. Before proving this lemma, we give some definitions
+which will be used both in the proof and in later sections.
+Recall that D is the set of directions spanned by small cubes, and so D ⊆ X ⊆ Fk2 \{0}.
+Thus we may take the subspace W ≤ Fk2 to be the linear span of D, and note that W ∼
+= Fℓ2
+for some ℓ ≤ k. Let E ⊆ D be a basis of W , and note that |E| = ℓ.
+Lemma 2.4. Let S ∈ SN be a small cube such that S ∩ C ̸= ∅. Then |S ∩ C| = 2ck−ℓ holds
+
+deterministically, and the following both hold with probability at least 1 − exp −2ck/3 :
+• |S ∩ H| ≥ 2ck/2 , and
+• for every small cube S ′ adjacent to S, there is an edge of N between S and S ′ .
+Proof. Assume that there is some point u ∈ S ∩ C. Unfolding definitions, this is equivalent
+P
+to φ(u) = x∈X ux x = 0 in Fk2 .
+We know that the vertices of S are sent by φ to some coset φ[S] = z + W of the
+subspace W ⊆ Fk2 of dimension ℓ spanned by the directions of S. As 0 ∈ z + W , we know
+that z + W = W . Thus, to choose a point v ∈ S ∩ C, we may first choose vx arbitrarily
+for directions x outside the basis E of W , and we know that there will be a unique choice
+of vy for each y ∈ E such that v ∈ C. Thus we see that |S ∩ C| = 2ck−ℓ deterministically,
+as required.
+For the final two points of the lemma, we will find a large subset of S ∩ C such that the
+events of these points being in H and the directions in which edges are swapped around
+them are totally independent.
+
+7
+
+Claim 2.5. Let C ′ ⊆ C have the property that any two points of C ′ are at distance at least
+21. Then the events that u ∈ H and that edges in directions (pu , qu ) = (x, y) are swapped
+around u are independent over all choices of u ∈ C ′ and x, y ∈ X.
+Proof. These events for some fixed u depend on membership of G′ for vertices within
+distance 10 of u, and on pv , qv for points v within distance 3 of u.
+Membership of G′ and choice of directions pv , qv are independent, and so, if C ′ has
+all pairwise distances at least 21, then the events in question are entirely determined by
+disjoint sets of independent events, and so are independent.
+We now set L = 21 for notational convenience. Noting that there are at most dL points
+of C within distance L of some given point, we may greedily choose a subset C ′ ⊆ C with
+|C ′ | ≥ 2ck−ℓ d−L with all points of C ′ at pairwise distance at least L.
+Each point u ∈ C ′ may (independently) fail to be in H if it is too close to a point of
+′
+G . This event occurs with probability at most 1 − d10 2−d/10 ≥ 1 − O(d−2 ). Moreover, no
+edges will be swapped around u if the directions pu , qu interfere with the directions from
+another point. This can only happen if the directions chosen at v, the point of C adjacent
+to u + pu + qu (if it exists and is in H) are both amongst the three directions between u
+and v. This has probability 1 − O(d−2 ).
+Thus, noting that |C ′ | ≥ 2(c−1−L)k , the probability that a particular set of 2(c−1−L)k−1
+(c−1−L)k
+of these points fail to be in H is O(d−2
+). Taking a union bound over at most
+(c−1−L)k
+(c−1−L)k
+2
+2
+choices of this set of points, we see that with probability at least 1−O(d−2
+),
+we have
+|S ∩ H| ≥ 2(c−1−L)k−1 ≥ 2ck/2 ,
+where we have used that c = 45 = 2L + 3 in the above bound.
+Let S ′ be the small cube adjacent to S in direction x. The directions chosen at the
+points of C ′ are independent, and the probability that a given point swaps a direction
+within the small cube for x is at least d−2 . This only needs to happen at one point of C ′
+to connect S and S ′ . The probability that no vertex of S ∩ H connects S and S ′ is thus
+at most
+
+
+(1 − d−2 )|S∩H| ≤ exp −d−2 2ck/2 ≤ exp −2ck/3 ,
+as required.
+
+2.4
+
+Connected components are large
+
+Now that we know that every small cube is connected, we work to combine these into larger
+connected components. Recall that W ≤ FK
+2 is the linear span of D, the set of directions
+spanned by small cubes. We will show that each coset of W is connected.
+Of course, for many choices of D, the space W will be the whole of Fk2 . In this case,
+any small cube S is sent by φ to φ[S] = W , which certainly contains 0. But then every
+small cube intersects C, so almost certainly any two adjacent small cubes are connected
+by an edge of N .
+We have to work more carefully to treat those D for which W is a proper subspace
+of Fk2 . In particular, we will have to track when exactly we do have 0 ∈ φ[S] in order to
+8
+
+connect the small cubes together. Let U = W ⊥ ∼
+be the orthogonal complement of
+= Fk−ℓ
+2
+k
+k
+W in F2 . So now viewing U as F2 /W , we see that the result of Lemma 2.4 holds exactly
+when φ[S] = 0 ∈ U . We will check this formally later.
+In the proof that follows, we will track the behaviour of the special case where D spans
+k
+F2 as a kind of worked example.
+For s ∈ U , define the set Ls ⊆ Fk2 as follows.
+
+Ls := (x, t) ∈ W × U ∼
+= Fk2 : t = s .
+So viewing U, W as subspaces of Fk2 , this is just saying that Ls is the coset s + W . When
+D spans the whole of Fk2 , this is just the whole of Fk2 = W .
+We will build our large components out of some intermediate sets, which we define
+U \{0}
+after introducing some more notation. Let QU ∗ := F2
+be the hypercube with directions
+∗
+k
+indexed by U = U \ {0}. When D spans the whole of F2 , these are rather trivial notions:
+U ∗ is the empty set, and so QU ∗ has only one vertex.
+In much the same way as we can think of elements of QX as functions from X to F2 ,
+or as vectors indexed by X, we can think of an element f ∈ QU ∗ as either a function
+f : U ∗ → F2 , or as a vector indexed by U ∗ . Similarly to the definition of φ, we can define
+the function ψ : QU ∗ → U ∼
+as
+= Fk−ℓ
+2
+X
+X
+ψ(f ) :=
+ft t =
+ft t.
+t∈U ∗
+
+t∈U
+
+Our large connected components will be built out of the following sets. For each f ∈ QU ∗ ,
+define
+o
+n
+X
+uz = ft in F2 .
+Tf := u ∈ V (QX ) : ∀t ∈ U ∗ ,
+z∈Lt
+
+So for those sets D that span the whole of Fk2 , Tf is the whole of V (QX ). Note that in
+∗
+general, the sets Tf partition QX into 2|U | sets. In particular, this is small compared to
+the size of QX , and so we expect these sets Tf to be large.
+We now prove that each Tf is connected, assuming that the conclusions of Corollary 2.3
+and Lemma 2.4 hold deterministically. It will in fact follow from our proof that we can
+group the sets Tf together into slightly larger connected components, but we do not pursue
+this as the sets Tf are already large enough for the results of Section 2.5 to deal with.
+Before proceeding, we make the following observation, which follows from the fact that,
+if u varies over the vertices of S, then uz is constant for fixed z ∈ Lt for t ∈ U ∗ .
+Observation 2.6. For a given small cube S ∈ SN , there is a unique f ∈ QU ∗ such that
+S ⊆ Tf .
+This is to say, the partition SN of the vertices of QX into small cubes is a refinement
+of the partition into Tf . We now prove a result concerning when small cubes intersect the
+Hamming code.
+Lemma 2.7. For any small cube S ∈ SN , we have φ[S] = ψ(f ) + W , and moreover S ∩ C
+is non-empty if and only if ψ(f ) = 0.
+
+9
+
+Proof. Note first that U, W ≤ Fk2 allows the sum ψ(f ) + W to be interpreted in Fk2 .
+Take some u ∈ S ⊆ Tf . We have that (under the interpretation ux = 0 for x ∈ Fk2 \ X),
+ X  
+X
+XX
+X X
+φ(u) =
+ux x =
+ux x =
+ux x|W +
+ux t
+x∈X
+
+t∈U x∈Lt
+
+t∈U
+
+x∈Lt
+
+x∈Lt
+
+X
+X
+=
+(yt + ft t) = ψ(f ) +
+yt ,
+t∈U
+
+t∈U
+
+for yt = x∈Lt ux x|W ∈ W , which implies that φ(u) ∈ ψ(f ) + W , and so φ[S] is indeed
+equal to ψ(f ) + W . Thus S intersects the Hamming code C if and only if 0 ∈ ψ(f ) + W ,
+i.e. if and only if ψ(f ) = 0, as required.
+P
+
+We will abuse notation, and write ψ(u) for ψ(f ), where f ∈ QU ∗ is the unique value
+such that u ∈ Tf . Recall that, due to Lemma 2.4, if S intersects C in a point, then the
+intersection is in fact large.
+Lemma 2.8. Assume that the conclusions of Corollary 2.3 and Lemma 2.4 hold determinS
+istically. Then Tf is connected by edges of N .
+Proof. Given two points u, v ∈ Tf , we prove that there is a path between them using
+S
+edges of N , assuming only that all small cubes are connected, and that two adjacent
+small cubes are connected provided that one of them has non-empty intersection with the
+Hamming code C.
+As small cubes are connected, we may assume that u and v agree on directions in D,
+so it suffices to find a path covering the other directions. We will construct a sequence of
+points u = u0 , u1 , . . . , um−1 , um = v, where there is a path from each ui to ui+1 , and for
+all 1 ≤ i ≤ m − 1 we have ψ(ui ) = 0.
+If ψ(f ) = 0, then by Lemma 2.7 every small cube in Tf intersects C, and thus by
+assumption is connected to every adjacent small cube; in this case we will take u1 = u0 = u
+and um−1 = um = v.
+If ψ(f ) ̸= 0, then we first claim that Su is adjacent to a small cube Su1 , where ψ(u1 ) = 0.
+Indeed, we know in this case that ψ(f ) ∈ U ∗ . Due to the definition of the Hamming code
+C, and in particular the fact that the set F of odd elements of Fk2 has F ⊆ X, there are
+active elements of Fk2 in Ls for every s ∈ U . Thus, in particular, we can fix some active
+x ∈ Lψ(f ) ∩ X, and let u1 = u0 + b(x) (recalling that b is the map that sends x ∈ X to the
+basis element of QX = FX
+2 in direction x), so ψ(u1 ) = ψ(u0 ) + x|U = 0, as required.
+Now, given ui , we construct ui+1 , which will differ from ui in exactly one or two
+directions. Take some direction y ∈ X with y ̸= x in which ui and v differ, noting that if
+this direction does not exist then we are done.
+If y ∈ W , then let ui+1 = ui + b(y) and note that ψ(ui+1 ) = ψ(ui ) + y|U = 0. The
+S
+small cubes Sui and Sui+1 are thus connected to each other, and so there is a path in N
+from ui to ui+1 , as required.
+Otherwise, y ∈
+/ W , and note that, due to parity considerations, there must be some
+other direction z ̸= x with z + W = y + W in which ui and v differ. Let ui+1 = ui + b(y) +
+b(z), and note that
+ψ(ui+1 ) = ψ(ui ) + y|U + z|U = ψ(ui ) = 0.
+10
+
+Thus both Sui and Sui+1 are connected to all neighbouring small cubes; in particular, they
+are both connected to Sui +b(y) . Therefore there are paths from ui and ui+1 to ui + b(y),
+and thus there is a path from ui to ui+1 , as required.
+Finally, we can use direction x again if necessary to find a path from um−1 to v.
+Connecting these paths together in sequence produces a path connecting u and v, and
+proving that Tf is connected, as required.
+Finally, we note that the sets Tf are indeed large.
+Lemma 2.9. For all f ∈ QU ∗ , we have
+|Tf | ≥ 2d(1−2/ log2 d) .
+Proof. By symmetry, we know that
+|Tf | =
+
+2d
+k−ℓ
+= 2d−2 +1 ≥ 2d−2(d+1)/ log2 d+1 ≥ 2d(1−2/ log2 d) ,
+|QU ∗ |
+
+as required.
+
+2.5
+
+Connecting the large components
+
+We prove the following lemma.
+Lemma 2.10. If f ∈ QU ∗ is such that Tf ∩ C ̸= ∅, then with probability at least 1 −
+
+exp −2d/2 , for every g ∈ QU ∗ within a distance 3 of f , Tf is connected to Tg .
+Proof. First note that if Tf ∩ C is nonempty, then every small cube S ⊆ Tf has |S ∩ C| =
+2ck−ℓ ≥ 2(c−1)k . This implies that
+|Tf ∩ C| ≥ 2−k |Tf | ≥ 2d(1−2/ log2 d)−k .
+In particular, following similar lines to the proof of Lemma 2.4, for any constant L there
+is a subset C ′ ⊆ Tf ∩ C with points at pairwise distance at least L and
+|C ′ | ≥ 2d(1−2/ log2 d)−k−L log2 d > 23d/4 .
+For sufficiently large L, the events of points of C ′ being in G and the directions in which
+they swap edges are all independent. In particular, L = 15 suffices, and noting that
+k < 2 log2 d, we find that the above inequality holds for all d ≥ 2.
+For v ∈ C ′ , let Bv be the event that v ∈ G and the swapping of edges around v results
+in a path from Tf to Tg (noting that every element of Tf is within distance 3 of some
+point of Tg ). Recall that a point v ∈ C is in G if it is selected to be in G′ (which happens
+with probability 2−d/20 ), and no point other within distance 10 of v is selected to be in
+G′ . Given that v ∈ G, we see that the connection of Tf and Tg occurs with probability at
+least d−6 . The event Bv thus occurs with probability
+10
+
+1−d/20 d10 −6 log
+
+P(Bv ) ≥ 2−d/20 (1 − 2−d/20 )d d−6 ≥ 2−d/20−2
+
+11
+
+2d
+
+> 2−d/10 ,
+
+where we have assumed that d is sufficiently large. In particular, 21−d/20 d9 < 1/40 for
+d ≥ 2115, and 6 log2 d < d/40 for d ≥ 2741, so d ≥ 3000 suffices. Moreover, these events
+are independent, and so the probability that none of them occur is at most
+3d/4
+
+(1 − 2−d/10 )2
+
+3d/4
+
+< exp(−2−d/10 )2
+
+
+< exp −2d/2 ,
+
+from which the required result follows immediately.
+
+Corollary 2.11. With probability at least 1 − exp −2d/4 , for any f, g ∈ QU ∗ there is a
+path from Tf to Tg , under the assumption that each Th is connected.
+Proof. By a simple union bound, we have that the conclusion of Lemma 2.10 holds for
+every f with probability at least 1 − 2d exp(−2d/2 ) > 1 − exp(−2d/4 ), so we now assume
+that this holds deterministically.
+Fix f, g ∈ QU ∗ . We can find a path from f to g in QU ∗ by first stepping to some h1
+such that Th1 ∩ C ̸= ∅, noting that, as in the proof of Lemma 2.8, each small cube either
+intersects C or is adjacent to a small cube which intersects C. Then by assumption, Tf
+is connected to Th1 . Then we may find a sequence h1 , h2 , . . . , ht such that for each i the
+distance from hi to hi+1 is exactly 3, Thi ∩ C is non-empty, and either ht = g or ht is
+adjacent to g. Then our assumption tells us that Thi is connected to Thi+1 for every i, and
+Tht is connected to Tg .
+
+2.6
+
+Deducing the result
+
+Finally, we may put the above ingredients together finish the proof.
+Proof of Theorem 1.2. By a union bound, the conclusions of Corollary 2.3, Lemma 2.4,
+and Corollary 2.11 hold simultaneously with probability at least
+
+
+1 − exp(−d(log2 d − 1)) − exp −2ck/3 − exp −2d/4 .
+Indeed, exp(−d(log2 d − 1)) and exp(−2d/4 ) are both bounded above by 2−d−2 for
+d ≥ 14. We also have exp(−2ck/3 ) < 2−d−2 if and only if 2ck/3 > (d + 2) ln 2, and as
+k > log2 d and c > 6, we have 2ck/3 > d2 > (d + 2) ln 2 for d ≥ 3. Therefore these three
+
+d −1
+results all hold with probability at least 1 − 2−d > 1 − ck
+, the required value for our
+union bound over all choices of N .
+In the case that all three of these results hold, we know by Lemma 2.8 that every set
+Tf is connected, and by Corollary 2.11 that any Tf and Tg are connected to each other by
+edges of N . Thus the whole of Qd is connected by edges of N , as required.
+
+3
+
+Concluding remarks
+
+We have found a randomised 1-factorisation of the hypercube Qd for d ≥ 3000 such that,
+with high probability, any subset of 45 log2 d of these matchings connects the whole hypercube. This leaves the state of the art (for large d) at
+3 ≤ r(d) ≤ 45 log2 d.
+12
+
+There is still a significant gap between these two bounds, and it is not at all clear
+what the true growth rate of r(d) should be—it is entirely plausible that there is in fact
+a constant upper bound. Pushing the upper bound below log2 d seems to be beyond
+the reach of random constructions such as that considered here, at least without some
+significant new idea. However, based on the intuition that the limiting factor in such
+random constructions should be relatively small-scale obstructions to connectivity, we make
+the following conjecture.
+Conjecture 3.1. Let M be a 1-factorisation of Qd sampled uniformly at random from
+the set of all such 1-factorisations, and let r(M) be the minimal integer r ≥ 1 such that
+the union of any r distinct 1-factors of M is connected. Then, with high probability,
+r(M) = (1 + o(1)) log2 d.
+Any improvement of the lower bound, even to a larger constant, would also be of great
+interest.
+
+4
+
+Acknowledgements
+
+Both authors are funded by the Internal Graduate Studentship of Trinity College, Cambridge.
+
+References
+[1] B. A. Anderson. Finite topologies and Hamiltonian paths. Journal of Combinatorial
+Theory, Series B, 14(1):87–93, 1973.
+[2] R. Baber, N. Behague, A. Calbet, D. Ellis, J. Erde, R. Gray, M.-R. Ivan, B. Janzer,
+R. Johnson, L. Milićević, J. Talbot, T. S. Tan, and B. Wickes. A collection
+of open problems in celebration of Imre Leader’s 60th birthday. arXiv preprint
+arXiv:2310.18163, 2023.
+[3] N. Behague. Semi-perfect 1-factorizations of the hypercube. Discrete Mathematics,
+342(6):1696–1702, 2019.
+[4] V. Chitra and A. Muthusamy. A note on semi-perfect 1-factorization and craft’s
+conjecture. Graph Theory Notes NY, 64:58–62, 2013.
+[5] A. Frieze and M. Karoński. Introduction to random graphs. Cambridge University
+Press, 2015. Updated draft: https://www.math.cmu.edu/~af1p/BOOK.pdf.
+[6] V. Gochev and I. Gotchev. On k-semi-perfect 1-factorizations of Qn and Craft’s
+conjecture. Graph Theory Notes of New York, 58:36–41, 01 2010.
+[7] A. Kotzig. Hamilton graphs and Hamilton circuits. In Theory of Graphs and its
+Applications, Proceedings of the Symposium of Smolenice, pages 63–82, 1963.
+
+13
+
+[8] R. Královič and R. Královič. On semi-perfect 1-factorizations. In A. Pelc and M. Raynal, editors, Structural Information and Communication Complexity, pages 216–230,
+Berlin, Heidelberg, 2005. Springer Berlin Heidelberg. ISBN 978-3-540-32073-9.
+[9] P. Laufer. On strongly Hamiltonian complete bipartite graphs. Ars Combin, 9:43–46,
+1980.
+[10] D. A. Pike. A perfect one-factorisation of K56 . Journal of Combinatorial Designs, 27
+(6):386–390, 2019.
+
+14
+
+

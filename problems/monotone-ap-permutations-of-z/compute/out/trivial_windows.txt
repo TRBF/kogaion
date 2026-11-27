@@ -1,0 +1,2 @@
+binary order is 3-AP-free on [-m,m] for m<60 and m in 100,200,400,600; on all [-a,b], 0<=a,b<40.  9.5s
+example [-5,5]: [0, 4, -4, 2, -2, 1, 5, -3, 3, -5, -1]

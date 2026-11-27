@@ -1,0 +1,5 @@
+field m15 J 2 z o0r1 (0.875+0.4841229182759271j) shape [0.5, 1.0, 1.0]
+ k=2 pts=136 edges=216 e/v=1.59 3core=0/0 3col=SAT 2col=SAT t=0.2
+ k=3 pts=811 edges=2016 e/v=2.49 3core=700/1806 3col=SAT 2col=SAT t=0.6
+ k=4 pts=3796 edges=12990 e/v=3.42 3core=3691/12792 3col=SAT 2col=SAT t=3.7
+ k=5 pts=14824 edges=64944 e/v=4.38 3core=14710/64728 3col=SAT 2col=SAT t=32.3

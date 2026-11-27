@@ -1,0 +1,3 @@
+m=5 d=6 N=32 initial score 260
+it 0 score 212 T 1.999
+FOUND

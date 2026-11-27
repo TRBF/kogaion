@@ -1,0 +1,3 @@
+m=6 d=12 N=64 initial score 7480
+it 0 score 7132 T 1.999
+FOUND

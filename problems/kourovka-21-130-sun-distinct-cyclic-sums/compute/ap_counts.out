@@ -1,0 +1,11 @@
+AP_k=3 N=7 7 n=3 dec=1 cycles=1
+AP_k=4 N=9 f n=4 dec=1 cycles=1
+AP_k=5 N=11 1f n=5 dec=1 cycles=3
+AP_k=6 N=13 3f n=6 dec=1 cycles=8
+AP_k=7 N=15 7f n=7 dec=1 cycles=46
+AP_k=8 N=17 ff n=8 dec=1 cycles=176
+AP_k=9 N=19 1ff n=9 dec=1 cycles=955
+AP_k=10 N=21 3ff n=10 dec=1 cycles=5446
+AP_k=11 N=23 7ff n=11 dec=1 cycles=36122
+AP_k=12 N=25 fff n=12 dec=1 cycles=259084
+AP_k=13 N=27 1fff n=13 dec=1 cycles=2043944

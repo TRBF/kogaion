@@ -1,0 +1,5 @@
+field moser J 2 z o0r1 (0.8333333333333334+0.5527707983925666j) shape [0.5774, 1.0, 1.0]
+ k=2 pts=136 edges=216 e/v=1.59 3core=0/0 3col=SAT 2col=SAT t=0.4
+ k=3 pts=811 edges=2016 e/v=2.49 3core=700/1806 3col=SAT 2col=SAT t=0.6
+ k=4 pts=3796 edges=12990 e/v=3.42 3core=3682/12774 3col=SAT 2col=SAT t=5.7
+ k=5 pts=14824 edges=65076 e/v=4.39 3core=14710/64860 3col=SAT 2col=SAT t=26.4

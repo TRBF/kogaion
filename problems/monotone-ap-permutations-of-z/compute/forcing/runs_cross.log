@@ -1,0 +1,13 @@
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+/bin/bash: Zeile 1: /usr/bin/time: Datei oder Verzeichnis nicht gefunden
+N=50 R=8/5 K=1 mode=cross vars=5050 clauses=671425 4APs=1650 lagunits=1525 -> UNSAT
+N=70 R=8/5 K=1 mode=cross vars=9870 clauses=1838737 4APs=3243 lagunits=3011 -> UNSAT
+N=50 R=5/3 K=1 mode=cross vars=5050 clauses=671361 4APs=1650 lagunits=1461 -> UNSAT
+N=70 R=5/3 K=1 mode=cross vars=9870 clauses=1838611 4APs=3243 lagunits=2885 -> UNSAT
+N=50 R=7/4 K=1 mode=cross vars=5050 clauses=671293 4APs=1650 lagunits=1393 -> SAT

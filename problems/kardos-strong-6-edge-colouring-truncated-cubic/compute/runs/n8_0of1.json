@@ -1,0 +1,1 @@
+{"n": 8, "tag": "0", "N": 5, "secs": 0.12703347206115723, "counts": {"bridgeless|bip|claw|6": 1, "bridgeless|nonbip|claw|6": 3, "bridgeless|nonbip|clawfree|6": 1}, "unsat": [], "conflict_hist": {"(False, 45)": 1, "(False, 67)": 1, "(False, 48)": 1, "(False, 89)": 1, "(False, 86)": 1}, "bridged": []}

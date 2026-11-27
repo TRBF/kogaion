@@ -1,15 +1,15 @@
-# STATUS — regenerated 2026-11-27T15:07+00:00
+# STATUS — regenerated 2026-11-27T15:31+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| OPEN | 9 |
+| IN_PROGRESS | 6 |
+| OPEN | 13 |
 | CANDIDATE | 142 |
-| ALREADY_SOLVED | 1 |
-| AMBIGUOUS | 1 |
+| ALREADY_SOLVED | 2 |
+| AMBIGUOUS | 2 |
 | SKIPPED | 10 |
-| LITCHECK | 12 |
 
 ## Results (SOLVED_* / PARTIAL)
 
@@ -19,15 +19,25 @@ _none yet_
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| rectangle-free-grid-5-coloring | IN_PROGRESS | 3 | 0.3 | 0.9 | rectangle-free-grid-5-coloring | TCS SE question 791 (open-problem tag) |
+| kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | OPEN | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
-| kourovka-21-130-sun-distinct-cyclic-sums | OPEN | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
+| behague-hypercube-connected-1-factorization-r-d | IN_PROGRESS | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
+| kourovka-21-130-sun-distinct-cyclic-sums | IN_PROGRESS | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
+| rainbow-multiples-coloring-n-smooth | IN_PROGRESS | 3 | 0.2 | 0.6 | rainbow-multiples-coloring-n-smooth | MO question 26358 |
 | graham-3-coloring-plane-avoid-triangle | OPEN | 3 | 0.2 | 0.6 | graham-3-coloring-plane-avoid-triangle | TOPP Problem 58 |
 | intersecting-triangulations-ekr | OPEN | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
+| monotone-ap-permutations-of-z | IN_PROGRESS | 3 | 0.15 | 0.45 | monotone-ap-permutations-of-Z | erdosproblems.com #195 |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
 | kourovka-21-27-derangement-products | OPEN | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
+| kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
+| covering-system-moduli-p-minus-1 | OPEN | 3 | 0.05 | 0.15 | covering-system-moduli-p-minus-1 | erdosproblems.com #273 |
 | factor-difference-sets-intersection | OPEN | 3 | 0.05 | 0.15 | factor-difference-sets-intersection | erdosproblems.com #885 |
+| johnson-wickes-six-permutations-shatter-triples | OPEN | 2 | 0.05 | 0.1 | johnson-wickes-six-permutations-shatter-triples | BCC30 problem session (arXiv), Problem 30.14 |
+| kourovka-20-51-machale-odd-order-class-number | OPEN | 2 | 0.05 | 0.1 | kourovka-20-51-machale-odd-order-class-number | Kourovka 20.51 (D. MacHale) |
+| triangle-into-n-congruent-triangles | OPEN | 3 | 0.03 | 0.09 | triangle-into-n-congruent-triangles | erdosproblems.com #634 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -175,7 +185,9 @@ _none yet_
 | union-closed-sets | CANDIDATE | union-closed-sets | discovered by scout |
 | vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
 | word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
+| minimum-circles-small-n | ALREADY_SOLVED | minimum-circles-small-n | lit-check done: already solved. |
 | propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
+| bmp-unit-distances-u23 | AMBIGUOUS | bmp-unit-distances-u23 | lit-check done. Compute far beyond this machine (AMP: ~5000 CPU-h for n=18-19). Demoted. |
 | cfg-heilbronn-square-n10 | AMBIGUOUS | cfg-heilbronn-square-n10 | lit-check done. Effectively claimed by another group; demoted. Scout had conflated Sudermann-Merx MINLP (no Lean) with the separate Lean n=9 proof. |
 | behague-tournament-inversion-dijoin-constant | SKIPPED | behague-tournament-inversion-dijoin-constant | scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c. |
 | deb-higher-order-stirling-cycle-log-concave | SKIPPED | deb-higher-order-stirling-cycle-log-concave | scout flagged as apparently solved: SOLVED (claimed) Oct 2026, arXiv:2610.09362. |
@@ -187,15 +199,3 @@ _none yet_
 | flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
-| behague-hypercube-connected-1-factorization-r-d | LITCHECK | behague-hypercube-connected-1-factorization-r-d | lit-check batch 1 dispatched |
-| bmp-unit-distances-u23 | LITCHECK | bmp-unit-distances-u23 | lit-check batch 2 dispatched |
-| covering-system-moduli-p-minus-1 | LITCHECK | covering-system-moduli-p-minus-1 | lit-check batch 2 dispatched |
-| johnson-wickes-six-permutations-shatter-triples | LITCHECK | johnson-wickes-six-permutations-shatter-triples | lit-check batch 2 dispatched |
-| kardos-strong-6-edge-colouring-truncated-cubic | LITCHECK | kardos-strong-6-edge-colouring-truncated-cubic | lit-check batch 1 dispatched |
-| kourovka-20-51-machale-odd-order-class-number | LITCHECK | kourovka-20-51-machale-odd-order-class-number | lit-check batch 2 dispatched |
-| kourovka-20-52-machale-order-minus-classes | LITCHECK | kourovka-20-52-machale-order-minus-classes | lit-check batch 2 dispatched |
-| minimum-circles-small-n | LITCHECK | minimum-circles-small-n | lit-check batch 2 dispatched |
-| monotone-ap-permutations-of-z | LITCHECK | monotone-ap-permutations-of-Z | lit-check batch 2 dispatched |
-| rainbow-multiples-coloring-n-smooth | LITCHECK | rainbow-multiples-coloring-n-smooth | lit-check batch 1 dispatched |
-| rectangle-free-grid-5-coloring | LITCHECK | rectangle-free-grid-5-coloring | lit-check batch 2 dispatched |
-| triangle-into-n-congruent-triangles | LITCHECK | triangle-into-n-congruent-triangles | lit-check batch 2 dispatched |

@@ -1,0 +1,3 @@
+n=40 lam=9/2 mode=all sym=True: SAT  trans=17264 rounds=18 1.7s mem=46MB
+n=60 lam=9/2 mode=all sym=True: SAT  trans=65105 rounds=37 20.0s mem=86MB
+n=80 lam=9/2 mode=all sym=True: SAT  trans=137105 rounds=52 280.4s mem=107MB

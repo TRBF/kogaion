@@ -1,0 +1,12 @@
+group Z3: tested 1 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z5: tested 16 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z7: tested 99 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z9: tested 465 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z3xZ3: tested 465 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z11: tested 1914 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z13: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z15: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z5xZ5: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z3xZ9: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z3xZ3xZ3: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z21: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0

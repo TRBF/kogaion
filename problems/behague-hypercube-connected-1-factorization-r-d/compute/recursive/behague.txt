@@ -1,0 +1,669 @@
+Semi-perfect 1-Factorizations of the
+Hypercube
+arXiv:1811.06389v1 [math.CO] 15 Nov 2018
+
+Natalie C. Behague ∗
+School of Mathematical Sciences,
+Queen Mary University of London,
+London E1 4NS, UK
+
+November 16, 2018
+
+A 1-factorization M = {M1 , M2 , . . . , Mn } of a graph G is called perfect
+if the union of any pair of 1-factors Mi , Mj with i 6= j is a Hamilton cycle.
+It is called k-semi-perfect if the union of any pair of 1-factors Mi , Mj with
+1 ≤ i ≤ k and k + 1 ≤ j ≤ n is a Hamilton cycle.
+We consider 1-factorizations of the discrete cube Qd . There is no perfect 1factorization of Qd , but it was previously shown that there is a 1-semi-perfect
+1-factorization of Qd for all d. Our main result is to prove that there is a
+k-semi-perfect 1-factorization of Qd for all k and all d, except for one possible
+exception when k = 3 and d = 6. This is, in some sense, best possible.
+We conclude with some questions concerning other generalisations of perfect 1-factorizations.
+Mathematics Subject Classification: 05C70.
+Keywords: Factorization; Hypercube; Semi-perfect; Hamilton cycles.
+
+1 Introduction
+A 1-factorization of a graph H is a partition of the edges of H into disjoint perfect
+matchings {M1 , M2 , . . . , Mn }, also known as 1-factors. Let M = {M1 , M2 , . . . , Mn } be
+such a 1-factorization. We say that M is a perfect factorization if every pair Mi ∪ Mj
+with i, j distinct forms a Hamilton cycle. A 1-factorization M is called semi-perfect if
+M1 ∪ Mi forms a Hamilton cycle for all i 6= 1.
+Kotzig [Kot64] conjectured that the complete graph K2n has a perfect 1-factorization
+for all n ≥ 2. This has long been outstanding and has so far only been shown to hold for
+∗
+
+Supported by an EPSRC doctoral studentship.
+
+1
+
+n prime and 2n − 1 prime (independently by Anderson and Nakamura [And73, Nak75]),
+as well as certain other small values of n (see [Wal97] for references).
+The existence or non-existence of perfect or semi-perfect 1-factorizations has been
+studied for various other families of graphs, in particular for the hypercube Qd , for
+d ≥ 2. The hypercube graph Qd has vertices the subsets of {1, 2, . . . , d} and two vertices
+joined by an edge if they differ in a single element.
+We say a vertex of Qd is even if the set contains an even number of elements, and odd
+if not. Note that every edge of Qd goes from an odd vertex to an even vertex and so Qd
+is bipartite with one vertex class of odd vertices and one vertex class of even vertices,
+each of size 2d−1 .
+We say an edge is in direction i if its two endpoints differ in element i. This allows
+us to define some natural 1-factors of Qd , called the directional matchings: for each
+direction i = 1, . . . , d let Di be all edges in direction i. The collection of all directional
+matchings is a 1-factorization of Qd , and note that the union of any pair Di ∪Dj , with i, j
+distinct, is a disjoint union of 4-cycles. Thus any perfect or semi-perfect 1-factorization
+of Qd must be in some sense far from this.
+Craft [Arc95] conjectured that for every integer d ≥ 2 there is a semi-perfect 1factorization of Qd . This was proved independently by Gochev and Gotchev [GG10] and
+by Královič and Královič [KK05] in the case where d is odd, and settled for d even by
+Chitra and Muthusamy [CM13].
+Gochev and Gotchev in fact went further and defined M to be k-semi-perfect if Mi ∪Mj
+forms a Hamilton cycle for every 1 ≤ i ≤ k and k + 1 ≤ j ≤ d. They proved that there
+is a k-semi-perfect factorization of Qd whenever k and d are both even with k < d.
+This leads us to wonder how close to a perfect factorization we can get. Is there a
+k-semi-perfect factorization of Qd for all k < d? Is there a perfect factorization of Qd ? If
+not, what is the maximal number of pairs of 1-factors whose union is a Hamilton cycle?
+Let us introduce some definitions.
+For a 1-factorization M = {M1 , M2 , . . . , Md } of Qd , we define a graph G[M] with
+vertices labelled M1 , . . . , Md and an edge between Mi and Mj if Mi ∪ Mj is a Hamilton
+cycle on H. Note that the definitions above can be easily restated using G[M]: M is
+perfect if G[M] is complete, M is semi-perfect if G[M] contains K1,d−1 as a subgraph,
+and M is k semi-perfect if G[M] contains Kk,d−k as a subgraph.
+With this new notation, we can rephrase our questions and ask what is the maximal
+number of edges that G[M] can contain if M is a 1-factorization of Qd ? Which graphs
+can G[M] be isomorphic to? It is in fact not possible for G[M] to be complete when
+d > 2 (i.e. M cannot be perfect). More than this, we can show that G[M] must be
+bipartite.
+Theorem 1 ([Lau80]). Let H be a bipartite graph on two vertex classes each of size n,
+where n is even. Let M be a partition of H into perfect matchings. Then G[M] must
+be bipartite.
+A version of Theorem 1 with the weaker conclusion that G[M] is not complete has
+been, according to Bryant, Maenhaut and Wanless [BMW02] proved many times, including by Laufer in 1980 [Lau80]. We re-prove it here for a few reasons, the main one
+
+2
+
+being that we extend the argument slightly to show that G[M] is bipartite. The proof
+also introduces ideas that we will be using later (in Theorem 8).
+In addition, it is hard to find the theorem and its proof in the literature – in particular,
+when making the conjecture that there is a semi-perfect 1-factorization of Qd , Craft also
+asked whether a perfect 1-factorization of Qd could be found. Theorem 1 is not mentioned
+in any of the papers that proved Craft’s semi-perfect conjecture.
+Proof. Let X and Y be the vertex classes of H. A perfect matching M naturally induces
+a function M : X → Y , where (x, M (x)) is an edge of M .
+For two perfect matchings Mi and Mj , let πj,i be the permutation Mj−1 Mi on X. Note
+−1
+that πi,i = id, πi,j = πj,i
+and πk,j πj,i = πk,i . Note further that if Mi Mj is an edge of
+G[M] then Mi ∪ Mj is a Hamilton cycle and so πj,i is a cycle of length n on X.
+Suppose for a contradiction that G[M] contains a odd cycle and let Mi1 , Mi2 , . . .,
+Mik , Mi1 be such a cycle. The permutations πi2 ,i1 , πi3 ,i2 , . . . , πik ,ik−1 , πi1 ,ik are all cycles
+of length n. Since n is even, all of these are odd permutations. Now,
+1 = sgn(πi1 ,i1 ) = sgn(πi1 ,ik πik ,ik−1 πik−1 ,ik−2 . . . πi3 ,i2 πi2 ,i1 )
+= sgn(πi1 ,ik ) sgn(πik ,ik−1 ) . . . sgn(πi3 ,i2 ) sgn(πi2 ,i1 )
+= (−1)k = −1
+We have a contradiction, hence G[M] contains no odd cycles.
+In the light of Theorem 1, the only remaining question is whether for any k, d there is
+a 1-factorization M of Qd such that G[M] is isomorphic to the complete bipartite graph
+Kk,d−k . (Equivalently, whether there is a k-semi-perfect 1-factorization of Qd for every
+k and d, in the language of Gochev and Gotchev.) Section 2 of this paper fully resolves
+this problem, except for whether G[M] can be isomorphic to K3,3 .
+We also explain, in section 3, why the K3,3 case cannot be resolved with our methods.
+In particular, the 1-factorizations we construct in the proof of the main theorem have a
+direction respecting property. We show that any 1-factorization M of Q6 satisfying this
+direction respecting property cannot have G[M] is isomorphic to K3,3 .
+We finish with some open questions.
+
+2 Main Theorem
+Theorem 2. For k, l ∈ N not both equal to 3, there is a 1-factorization M of the
+hypercube Qk+l such that G[M] is isomorphic to the complete bipartite graph Kk,l .
+To prove the theorem, we will use the following result due to Stong, which concerns
+←
+→
+the symmetric directed hypercube Qd , obtained from Qd by replacing each edge with
+two directed edges, one in each direction.
+←
+→
+Theorem 3 ([Sto06]). For d 6= 3, the symmetric directed hypercube Qd can be partitioned
+into d directed Hamilton cycles.
+
+3
+
+Stong’s result applies to directed cubes, but the following corollary allows us to use it
+for undirected cubes.
+Corollary 4. For d 6= 3, the cube Qd can be partitioned into 1-factors A1 , A2 , . . . , Ad
+and also partitioned into 1-factors B1 , B2 , . . . , Bd such that Ai ∪ Bi is a Hamilton cycle
+for all i = 1, 2, . . . , d.
+←
+→
+Proof. Using Theorem 3, partition Qd into directed Hamilton cycles H1 , H2 , . . . , Hd . Let
+←
+→
+←
+→
+E be the even vertices of Qd and O the odd vertices, so that Qd is bipartite with respect
+to the vertex classes E and O. For each Hi , we define Ai to be the edges of Hi that go
+from E to O, and Bi to be the edges that go from O to E.
+←
+→
+Since H1 , H2 , . . . , Hd partition Qd , every edge from E to O is in a unique Ai and
+every edge from O to E is in a unique Bj . If we now ignore the directions on the edges,
+every edge of Qd is in a unique Ai and a unique Bj . It is clear that Ai and Bi are perfect
+matchings and Ai ∪ Bi is a Hamilton cycle by construction.
+Note that we have slightly abused notation in the case d = 1, since A1 = B1 = Q1
+and so A1 ∪ B1 is a single edge rather than a cycle. This will not matter in the cases
+k 6= 3, l = 1, and we will consider the case k = 3, l = 1 separately.
+Corollary 4 together with a theorem of Gochev and Gotchev [GG10, Theorem 3.1]
+is enough to show that it is possible to have G[M] isomorphic to Kk,n−k for all k 6= 3
+and all even n − k. We will improve on their arguments to deal with all but one of the
+remaining cases.
+We will split the theorem for three different cases and prove each separately. Before
+we do so, let us outline the ideas involved.
+We can view the hypercube Qk+l as a k-dimensional hypercube whose ‘vertices’ are
+copies of Ql (i.e. as the Cartesian product of Qk and Ql ). Let us formalise this idea:
+Label the vertices of Qk as subsets of {1, 2, . . . , k} in the usual way. For each vertex u
+of Qk , we define a different copy of Ql within Ql+k : let Qul be the induced subgraph of
+Qk+l on all vertices w where w ∩ {1, 2, . . . , k} = u.
+Conversely, we can view Qk+l as a l-dimensional hypercube whose ‘vertices’ are copies
+of Qk . This time, label the vertices of Ql as subsets of {k + 1, k + 2, . . . , k + l} in the
+natural way. For each vertex v of Ql , we define a different copy of Qk within Ql+k : let
+Qvk be the induced subgraph of Qk+l on all vertices x with x ∩ {k + 1, k + 2, . . . k + l} = v.
+The most straightforward case of the theorem is when neither k nor l is equal to 3,
+proved in Proposition 5. To prove this we use a generalisation of Gochev and Gotchev’s
+construction [GG10].
+The idea of the proof is as follows: first, we construct k disjoint matchings that use
+only edges in directions 1, . . . k. The matchings used within the Qvk s are those obtained
+from applying Corollary 4 to Qk . Next we construct l disjoint matchings that use only
+edges in directions k + 1, . . . , k + l. Similarly, the matchings used within the Qul s are
+those obtained from applying Corollary 4 to Ql . We then prove that taking the union of
+a matching of the first kind and a matching of the second kind gives a Hamilton cycle.
+The second case of the theorem is when k = 3 and l is not equal to 1 or 3, proved in
+Proposition 6. We use a similar construction to the first case, the only difference being
+
+4
+
+that while we can use Corollary 4 on Ql , we cannot apply it to Q3 . We will instead take
+directional matchings on the copies of Q3 ; it turns out this can be made to work here.
+Finally, we are left with two cases: (k, l) = (3, 1) and (k, l) = (3, 3). The first of these
+is proved in Proposition 7 by means of an explicit example. The case (k, l) = (3, 3) is
+left unsolved. The difficulty of these final two cases is discussed in the section 3.
+The following useful notation is common to the proofs of propositions 5 and 6. For
+a perfect matching M and a vertex v, we define M (v) to be the other endpoint of the
+edge containing v in M . (Note that this clashes slightly with our notation in Theorem
+1: by that notation we are here conflating M and M −1 .)
+Proposition 5. When neither k nor l is equal to 3, there is a 1-factorization M of the
+hypercube Qk+l such that G[M] is isomorphic to the complete bipartite graph Kk,l .
+Proof. Using Corollary 4 partition Qk into matchings A1 , A2 , . . . , Ak and matchings
+B1 , B2 , . . . , Bk such that Ai ∪ Bi is a Hamilton cycle for all i.
+For i = 1, 2, . . . , k define Mi to be the matching on Qk+l defined by taking the following
+edges:
+(
+Ai on Q∅k
+Bi on Qvk for v 6= ∅
+Note that the Mi are all disjoint, and they only use edges in directions 1, 2, . . . , k.
+Also partition Ql into matchings X1 , X2 , . . . , Xl and matchings Y1 , Y2 , . . . , Yl such that
+Xj ∪ Yj is a Hamilton cycle for all j.
+For j = 1, 2, . . . , l define Nj to be the matching on Qk+l defined by taking the following
+edges:
+(
+Xj on Qul for u even
+Yj
+on Qul for u odd
+Another way to think of Nj is as containing edges between copies of Qvk . From an even
+X (v)
+
+vertex in Qvk we add an edge to the corresponding vertex in Qk j
+
+, and from an odd
+
+Y (v)
+vertex in Qvk we add an edge to the corresponding vertex in Qk j .
+Note that the Nj are all disjoint, and they only use edges in directions k + 1, k +
+2, . . . , k + l. Thus the matchings {Mi }ki=1 ∪ {Nj }lj=1 are all disjoint and form a 1-
+
+factorization of Qk+l .
+All that is left is to show that Mi ∪ Nj is a Hamilton cycle for all i, j. Consider
+following the cycle starting at a vertex u that lies in Q∅k and alternating between edges
+first in Nj and then in Mi .
+Every time we travel along an edge in Mi the parity of the vertex in Qvk switches,
+and so we will alternate using edges from Xj and edges from Yj in Nj . As Xj ∪ Yj is
+a Hamilton cycle, the first time the cycle returns to Q∅k we will have travelled through
+each other Qvk exactly once.
+Each time we travel through a different Qvk we use an edge from Bi within it. After
+passing through 2l − 1 copies of Qvk we will have bounced between u and Bi (u) an odd
+number of times, so the first vertex we encounter in our return to Q∅k is Bi (u). The next
+vertex would then be Ai (Bi (u)).
+
+5
+
+Bi
+Xj
+Bi
+
+Bi
+Bi
+
+Bi
+Bi
+
+Bi
+Bi
+
+Bi
+
+Bi
+
+Bi
+
+Yj
+Xj
+
+Bi
+
+Yj
+
+Bi
+
+Bi
+
+Bi
+
+Ai
+
+(a) Mi
+
+(b) Nj
+
+Figure 1: An example when k = 2 and l = 4
+After passing through 2(2l ) distinct vertices (two in each Qvk ) we have moved from u
+to Ai (Bi (u)), i.e. made two steps of the Hamilton cycle Ai ∪ Bi within Q∅k . Thus the
+first time we will return to u ∪ ∅ is after passing through 2k 2l vertices, which is the total
+number of vertices in the graph. Hence we have a Hamilton cycle.
+Proposition 6. For l not equal to 1 or 3, there is a 1-factorization M of the hypercube
+Q3+l such that G[M] is isomorphic to the complete bipartite graph K3,l .
+Proof. Using Corollary 4, partition Ql into matchings A1 , A2 , . . . , Al and B1 , B2 , . . . , Bl
+such that Ai ∪Bi is a Hamilton cycle for all j. Let X1 , X2 and X3 be the three directional
+matchings of Q3 – that is, Xj contains all edges in direction j.
+For i = 1, 2, . . . , l define Mi to be the matching on Q3+l defined by taking the following
+edges:
+(
+{1,2,3}
+{2,3}
+{1,3}
+{1,2}
+and Ql
+, Ql
+, Ql
+Ai on Q∅l , Ql
+Bi
+
+{1}
+
+{2}
+
+on Ql , Ql
+
+{3}
+
+and Ql
+
+For j = 1, 2, 3 define Nj to be the matching on Q3+l defined by taking the following
+edges, where the subscripts for the Xs are taken modulo 3:
+
+
+on Qv3 for v odd
+Xj
+Xj+1 on Qv3 for v even and v 6= ∅
+
+
+Xj+2 on Q∅3
+
+Now {Mi }li=1 ∪ {Nj }3j=1 is a set of 3 + l disjoint perfect matchings. It remains to show
+that Mi ∪ Nj is a Hamilton cycle for any i and j.
+Note that {Mi } is invariant under the permutation that cycles directions 1,2 and 3.
+Since N2 and N3 are obtained from N1 by such cyclic permutations, we can without loss
+of generality assume that j = 1.
+Consider Mi ∪ N1 with the edges in Q∅3 removed; that is, the edges ∅{3}, {1}{1, 3},
+{2}{2, 3} and {1, 2}{1, 2, 3}. We will show that the resulting graph comprises four paths,
+from ∅ to {2}, from {2, 3} to {1, 2, 3}, from {1, 2} to {1} and from {1, 3} to {3}. Thus
+
+6
+
+Ai
+
+Ai
+
+X1
+X2
+
+Ai
+
+Bi
+
+{3}
+
+Ai
+
+Bi
+
+{2, 3}
+
+X1
+
+X3
+
+Ai
+
+{1, 2, 3}
+
+{1, 3}
+
+{2}
+
+{1, 2}
+
+Bi
+∅
+
+(a) Mi
+
+(b) N1
+
+{1}
+
+(c) Sketch of cycle Mi ∪ N1
+
+Figure 2: An example when l = 2
+when we add back the four edges in direction 3, we get a Hamilton cycle. See figure 2c
+for an example.
+View Q3+l as an l-dimensional hypercube whose ‘vertices’ are copies of Q3 . Starting
+at a vertex in Q∅3 and following the path from it, we will not return to Q∅3 until we have
+made 2l steps around Ai ∪ Bi .
+A path starting at ∅ will move in directions according to Ai then X1 then Bi then X2
+and then repeat this pattern. It will return to Q∅3 after 2l moves from Ai ∪ Bi and 2l − 1
+moves from X1 ∪ X2 . Since l ≥ 2, this means we end at the vertex {2}, and the path
+contains 2(2l ) vertices.
+The same argument works to show that there is a path from {1, 2} to {1} containing
+2(2l ) vertices.
+A path starting at {2, 3} will move in directions according to Ai then X1 then Ai ,
+ending at the vertex {1, 2, 3} and containing 4 vertices.
+A path starting at {1, 3} will move in directions according to Ai , X1 , Bi , X2 , Ai , X1 , Ai , X2 ,
+and then repeat this pattern. It will return to Q∅3 after 2(2l ) − 2 moves from Ai ∪ Bi and
+2(2l ) − 3 moves from X1 ∪ X2 . Thus we end at the vertex {3}, and the path contains
+4(2l ) − 4 vertices.
+The sum of the lengths of these paths is 8(2l ), and so every vertex is contained in one
+of these paths.
+Proposition 7. There is a 1-factorization M of the hypercube Q4 such that G[M] is
+isomorphic to the complete bipartite graph K3,1 .
+Proof. The four matchings are shown in figure 3. It is easy to check that the top matching
+forms a Hamilton cycle with any of the three bottom matchings (in fact, by symmetry
+you need only check one pair).
+Proof of Theorem 2. Combine the results of Propositions 5, 6 and 7.
+
+7
+
+Figure 3: The matchings for k = 1 and l = 3
+
+3 Direction Respecting 1-Factorizations
+The only case not covered by Theorem 2 is whether G[M] can be isomorphic to K3,3 .
+This case cannot be resolved with our methods alone. To explain why, we will introduce
+a notion of direction respecting 1-factorizations.
+Fix k and l and let M = M1 , M2 , . . . Mk+l be a 1-factorization of Qk+l . We call the
+1-factorization M direction respecting if M1 , M2 , . . . , Mk only use edges in directions
+1, . . . , k and Mk+1 , Mk+2 , . . . Mk+l only use edges in directions k + 1, . . . k + l.
+Note that the matchings constructed in Propositions 5 and 6 were direction respecting
+for the appropriate k and l. However, the 1-factorisation given in the proof of proposition
+7 was not direction respecting. We shall prove that there is no direction respecting 1factorization M with G[M] isomorphic to K3,3 or K3,1 .
+Theorem 8. There is a direction respecting 1-factorization M of Qk+l with G[M] =
+Kk,l if and only if k, l are not 3, 1 or 3, 3.
+Proof. First note that the proof of Theorem 2 shows that such a 1-factorization exists
+when k, l are not 1, 3 or 3, 3.
+Let d = 3 + l where l is 3 or 1. For M a perfect matching on Qd , think of M as a
+bijection from the odd vertices of Qd to the even vertices (as in Theorem 1). If M and
+N are perfect matchings then M N −1 is a permutation on the even vertices of Qd . We
+define the sign of a 1-factorization {Mi }di=1 of Qd to be the product of the signs of the
+permutations Mi Mj−1 for all i < j. That is,
+
+
+Y
+sgn(M) =
+sgn Mi Mj−1 .
+i<j
+
+(d)
+
+(d)
+
+Let D (d) = {Di }ni=1 be the directional matchings of Qd , where Di contains all edges
+
+
+(d) −1
+(d)
+consists of 2d−2 disjoint 4-cycles.
+Dj
+in direction i. For i 6= j the permutation Di
+
+
+
+
+d−2
+(d) −1
+(d)
+= 1 for all i, j, and so sgn(D (d) ) = 1.
+= (−1)2
+Dj
+Thus sgn Di
+
+Suppose M = {Mi }3i=1 ∪{Nj }lj=1 is a 1-factorization of Qd where Mi ∪Nj is a Hamilton
+cycle for all i, j. The permutation Mi Nj−1 is a cycle of length 2d−1 and so has sign −1.
+
+8
+
+
+
+
+
+Note that sgn Mi Ms−1 = sgn Mi Nj−1 (Ms Nj−1 )−1 = (−1)(−1) = 1, and similarly
+
+sgn(Nj Nt−1 ) = 1. Thus sgn(M) = (−1)3l = −1 for any M with G[M] = K3,l .
+We will define a switching operation on 1-factorizations that preserves their sign. We
+will further show that any direction respecting 1-factorization M can be obtained from
+D (d) using a series of switches. Since the sign of D (d) is 1, this is enough to show that
+G[M] 6= K3,l .
+Let M = {Mi }di=1 be a 1-factorization of Qd . Take a 4-cycle x, y, v, w in Qd and
+suppose that the edges xy and vw are in matching Ms and vy and xw are in matching
+Mt . A switch on w, v, y, w replaces M by the 1-factorization M′ = {Mi′ }ni=1 where
+Ms′ = Ms ∪ {vy, xw} \ {xy, vw}, Mt′ = Mt ∪ {xy, vw} \ {vy, xw}, and Mi′ = Mi for
+i 6= s, t.
+Viewing the 1-factors Mi as bijections from the even vertices to the odd vertices, we
+have composed Ms and Mt with the function swapping x and v, where x and v are
+the even vertices of x, y, v, w. Therefore the permutations Ms Mi−1 and Ms′ Mi−1 , where
+i 6= s, t, differ from each other by the transposition (a, c) and so have opposite sign.
+Similarly Mt Mi−1 and Mt′ Mi−1 have opposite sign.
+From this second interpretation of the switch it is clear that:
+Y
+
+sgn(M′ ) =
+sgn Mi′ (Mj′ )−1 )
+i<j
+
+=
+
+Y
+
+exactly one of
+i, j is s or t
+
+
+
+− sgn Mi Mj−1
+
+Y
+
+neither or both of
+i, j is s or t
+
+
+
+sgn Mi Mj−1
+
+= (−1)2(d−2) sgn(M) = sgn(M)
+All that is left to show is that a 1-factorization satisfying the conditions of the theorem
+can be obtained from D (d) by a series of switches. We will use the following claim.
+(3)
+
+(3)
+
+(3)
+
+Claim. Let D1 , D2 , D3 be the directional matchings on Q3 and let A1 , A2 , A3 be
+(3)
+another 1-factorization of Q3 . Then there are a series of switches that transform D1 ,
+(3)
+(3)
+D2 , D3 into A1 , A2 , A3 , respecting the ordering.
+Proof of Claim. It is easy to check that there are only 4 ways to partition Q3 into
+perfect matchings, up to ordering – one way uses three directional matchings and the
+other three ways each use one directional matching. Without loss of generality say that
+A1 is a directional matching.
+(3)
+(3)
+(3)
+(3)
+(3)
+Note that we can use switches to re-order D1 , D2 , D3 . To swap Di and Dj
+switch on ∅, {i}, {j}, {i, j} and on {k}, {i, k}, {j, k}, {i, j, k}, where i, j, k is 1, 2, 3 in some
+(3)
+order. Thus we can assume without loss of generality that A1 = D1 .
+If A2 and A3 are also directional matchings then we are done. If not, then we can
+switch on ∅, {2}, {2, 3}, {3} to make them both directional matchings.
+Let M = {Mi }3i=1 ∪ {Nj }lj=1 be a 1-factorization of Qd satisfying the conditions of
+the theorem.
+
+9
+
+As in Theorem 2, we can view Q3+l as an l dimensional hypercube whose ‘vertices’
+are copies of Q3 . For v ⊂ {3 + 1, . . . , 3 + l} let Qv3 be the induced subgraph of Q3+l on
+vertices of the form u ∪ v for all u ⊂ {1, 2, 3}. For each v in turn, apply the claim to Qv3
+and M1 , M2 , M3 restricted to Qv3 . In this way we obtain a series of switches that turns
+(d)
+(d)
+(d)
+D1 , D2 , D3 into M1 , M2 , M3 .
+(n)
+If l = 1, N1 = D4 and we are done. If l = 3, apply an analagous process to above
+(d)
+(d)
+(d)
+to find switches that turn D4 , D5 , D6 into N1 , N2 , N3 . Note that these switches will
+be only on edges in directions 4,5,6 and so will not interfere with M1 , M2 , M3 in any
+way.
+
+4 Open Questions
+The most obvious question is the missing case from Theorem 2.
+Question 1. Is it possible to find a 1-factorization M of Q6 such that G[M] = K3,3 ?
+Theorem 8 and its proof show that any such matching M cannot be obtained from
+applying a series of switches to the directional matchings. However, there is an example
+where G[M] = K3,1 , and computer checking suggests that in 4 or 5 dimensions there
+are many other ways to 1-factorize Qd and get complete bipartite graphs than the way
+shown in this paper.
+We know from Theorem 1 that we cannot have a perfect 1-factorization of Qd for
+d > 2. In fact, the j k
+maximum possible number of pairs of 1-factors whose union forms
+2
+a Hamilton cycle is d4 , obtained when G[M] = K⌊d/2⌋,⌈d/2⌉ . What can be said about
+the other pairs – can their union be close to a Hamilton cycle in some way?
+Question 2. Let M = {Mi }di=1 be a 1-factorization of Qd . Is it possible for Mi ∪ Mj
+to contain a cycle of length (1 − o(1))2d for every i 6= j?
+Question 3. Let M = {Mi }di=1 be a 1-factorization of Qd . Is it possible for Mi ∪ Mj
+to consist of at most 2 cycles for every i 6= j?
+Computer checking shows that for n ≤ 5 the answer to the latter question is ‘yes’ and
+in dimensions 4 and 5 there are actually several different 1-factorizations that work.
+One could also phrase more general versions of these questions in terms of finding
+bounds on an appropriate minimax or maximin function. For example,
+Question 4. For a 1-factorization M = {Mi }di=1 of Qd , let ci,j be the length of the
+longest cycle in Mi ∪ Mj and let f (M) = mini6=j (ci,j ). Can one find bounds on
+maxM (f (M)) in terms of d?
+We can prove that maxM (f (M)) is non-decreasing with d. We suspect that it grows
+exponentially in d, but we cannot yet prove it is even better than constant.
+A different way of thinking of Hamilton cycles is as connected 2-factors. Thus a
+different generalisation of the problem would be to ask about the connectivity of other
+r-factors. For example,
+
+10
+
+Question 5. For each d, let r = r(d) be minimal subject to there existing a 1-factorization
+M of Qd where the union of any r distinct 1-factors is connected. What is the value of
+r(d)?
+Theorem 1 shows that r(d) is greater than
+ d 2 for d > 2. The 1-factorization given by
+d
+Theorem 2 in the case k = 2 and l = 2 has the property that the union of any
+
+d
+d
+2 + 1 1-factors is connected, hence r(d) ≤ 2 + 1 for d 6= 6. It seems possible that
+r is constant and it could be even as small as 3.
+
+References
+[And73]
+
+B. A. Anderson. Finite topologies and Hamiltonian paths. J. Combinatorial
+Theory Ser. B, 14:87–93, 1973.
+
+[Arc95]
+
+Dan Archdeacon.
+Problems in topological graph theory.
+http://www.cems.uvm.edu/TopologicalGraphTheoryProblems/perfectq.htm,
+1995. [Online; accessed 27-July-2018].
+
+[BMW02] Darryn Bryant, Barbara M. Maenhaut, and Ian M. Wanless. A family of
+perfect factorisations of complete bipartite graphs. J. Combin. Theory Ser.
+A, 98(2):328–342, 2002.
+[CM13]
+
+Vaithiyalingam Chitra and Appu Muthusamy. A note on semi-perfect 1factorization and Craft’s conjecture. Graph Theory Notes N. Y., 64:58–62,
+2013.
+
+[GG10]
+
+Vasil S. Gochev and Ivan S. Gotchev. On k-semiperfect 1-factorizations of
+Qn and Craft’s conjecture. Graph Theory Notes N. Y., 58:36–41, 2010.
+
+[KK05]
+
+Rastislav Královič and Richard Královič. On semi-perfect 1-factorizations. In
+Structural information and communication complexity, volume 3499 of Lecture
+Notes in Comput. Sci., pages 216–230. Springer, Berlin, 2005.
+
+[KL78]
+
+Anton Kotzig and Jacques Labelle. Strongly Hamiltonian graphs. Utilitas
+Math., 14:99–116, 1978.
+
+[Kot64]
+
+A. Kotzig. Hamilton graphs and Hamilton circuits. In Theory of Graphs and
+its Applications (Proc. Sympos. Smolenice, 1963), pages 63–82. Publ. House
+Czechoslovak Acad. Sci., Prague, 1964.
+
+[Lau80]
+
+P. J. Laufer. On strongly Hamiltonian complete bipartite graphs. Ars Combin., 9:43–46, 1980.
+
+[Nak75]
+
+G. Nakamura. Dudeney’s round table problem for the cases of n = p + 1 and
+n = 2p. Sugaku Sem., 159:24–29, 1975. [in Japanese].
+
+[Sto06]
+
+Richard Stong. Hamilton decompositions of directed cubes and products.
+Discrete Math., 306(18):2186–2204, 2006.
+
+11
+
+[Wal97]
+
+W. D. Wallis. One-factorizations, volume 390 of Mathematics and its Applications. Kluwer Academic Publishers Group, Dordrecht, 1997.
+
+12
+
+
