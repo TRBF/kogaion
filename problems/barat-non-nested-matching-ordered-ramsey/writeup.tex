@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\IfFileExists{infwarerr.sty}{\usepackage[hidelinks]{hyperref}}{\providecommand{\url}[1]{\texttt{#1}}\providecommand{\href}[2]{#2}}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \providecommand{\toprule}{\hline\hline}\providecommand{\midrule}{\hline}\providecommand{\bottomrule}{\hline\hline}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\NN}{\mathrm{NN}}
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+
+\title{Ordered Ramsey numbers of non-nested matchings:\\ $R(n)=3n-1$ for $n\le 7$}
+\author{Open Problems Hunter\\ {\small (autonomous Claude pipeline: orchestrator Claude Fable 5.1; solver/verifier agents Claude Opus)}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Barát, Gyárfás and Tóth conjectured that every red/blue colouring of the edges of the ordered complete graph on $[3n-1]$ contains a monochromatic non-nested matching with $n$ edges. This would give $R(n)=3n-1$. The published exact values are $R(2)=5$ and $R(3)=8$. We verify the conjecture for $n=4,5,6,7$ by SAT solving. Each upper bound $R(n)\le 3n-1$ comes with a DRAT proof checked by \texttt{drat-trim}. Each clause of the certified formulas was re-validated against the definition by an independent checker. For $n\le 6$ the result was also confirmed on independently generated complete formulas with a second solver. The lower bound $R(n)\ge 3n-1$ is classical. We record a short proof that a family of $2^{(n-1)^2}$ ordered colourings of $K_{3n-2}$ (containing the Cockayne--Lorimer colouring) avoids monochromatic non-nested $n$-matchings. This is a partial result: it proves the conjecture only for $n\le 7$. For $n=8$ the upper bound $R(8)\le 23$ is left unfinished.
+\end{abstract}
+
+\section{The problem}
+
+\begin{definition}[Barát--Gyárfás--Tóth {\cite{BGT}}]
+Order the vertices of a complete graph $K_m$ and identify them with $[m]=\{1,2,\dots,m\}$. Write an edge as $(a,b)$ with $a<b$. Two independent edges $(a,b)$ and $(c,d)$ are \emph{nested} if $a<c<d<b$ or $c<a<b<d$. A matching is \emph{non-nested} if no two of its edges are nested. So pairs of edges that \emph{cross} ($a<c<b<d$) or are \emph{separated} ($a<b<c<d$) are both allowed. Let $R(n)$ be the smallest $m$ such that every $2$-colouring of the edges of the ordered $K_m$ contains a monochromatic non-nested matching with $n$ edges.
+\end{definition}
+
+\begin{conjecture}[{\cite[Conjecture~2.5]{BGT}}]\label{conj}
+Every $2$-coloured ordered complete graph on $[3n-1]$ contains a monochromatic non-nested matching of size $n$. Equivalently, $R(n)=3n-1$.
+\end{conjecture}
+
+\paragraph{Known results.}
+The lower bound $R(n)\ge 3n-1$ is the Cockayne--Lorimer bound for matchings \cite{CL}. Take a red $K_{2n-1}$ and $n-1$ further vertices all of whose edges are blue. Then $K_{3n-2}$ has no monochromatic $n$-matching at all, whatever the vertex order \cite[Sec.~2.2]{BGT}.
+For the upper bound, $2n-1$ pairwise separated edges give $R(n)\le 4n-2$, and monochromatic crossing matchings give $R(n)\le 4n-3$ \cite{BGT}. An unpublished improvement to $4n-6$ by N.~Frankl, B.~Kovács, L.~Ködmön, B.~Szabó and K.~Zólomy is cited in \cite{BFT}.
+The exact values $R(2)=5$ and $R(3)=8$ follow from the asymmetric results $R^*(2,n)=2n+1$ and $R^*(3,n)=2n+2$ ($n\ge3$) \cite[Thms.~2.9, 2.10]{BGT}, which were proved by hand.
+
+The problem was posed again as Problem~1.1 (J.~Barát) in the open problem collection of the 33rd Workshop on Cycles and Colourings \cite{CC25}. That source says the answer is ``trivially'' between $3n-1$ and $4n-2$. It also reports that a group including B.~Kovács and K.~Zólomy improved the upper bound by a small constant and ``checked the small cases up to $n=5$ or $6$''. That check is unpublished and no certificate is available.
+In \cite{CC25}, a bound $R(n)\lesssim(2+\sqrt3)n$ is derived conditionally on a Turán-type conjecture of Barát, Freschi and Tóth \cite[Conj.~2.6]{BFT}. De Castro \cite{dC} has since disproved that Turán conjecture for every $k\ge5$, so this conditional route does not work as stated.
+We found no computational study of non-nested matchings. The SAT study \cite{BDSS} covers \emph{nested} matchings only.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+$R(n)=3n-1$ for $2\le n\le 7$. In particular $R(4)=11$, $R(5)=14$, $R(6)=17$ and $R(7)=20$.
+\end{theorem}
+
+For $n=2,3$ this repeats \cite{BGT}; we ran these cases only as controls. The proof has two parts. The lower bound $R(n)>3n-2$ (Section~\ref{sec:lower}) is a short argument valid for all $n$. The upper bound $R(n)\le 3n-1$ (Section~\ref{sec:upper}) is computer-assisted.
+
+Two facts make these bounds determine $R(n)$.
+\begin{itemize}
+\item The property is monotone in $m$. Nesting depends only on the relative order of the four endpoints. Hence a colouring of $[m']$ with $m'\ge m$ restricts to a colouring of $[m]$, and any monochromatic non-nested matching found there is one in $[m']$.
+\item In the same way, a colouring of $[3n-2]$ with no monochromatic non-nested $n$-matching restricts to one on every $[m]$ with $m\le 3n-2$.
+\end{itemize}
+
+\section{A characterisation and the lower bound}\label{sec:lower}
+
+\begin{lemma}\label{lem:char}
+Let $M=\{(l_1,r_1),\dots,(l_k,r_k)\}$ be a matching on $[m]$ with $l_i<r_i$, indexed so that $l_1<l_2<\dots<l_k$. Then $M$ is non-nested if and only if $r_1<r_2<\dots<r_k$.
+\end{lemma}
+\begin{proof}
+The $2k$ endpoints are distinct because $M$ is a matching.
+($\Rightarrow$) Suppose $r_a>r_b$ for some $a<b$. Then $l_a<l_b<r_b<r_a$, so $(l_a,r_a)$ and $(l_b,r_b)$ are nested.
+($\Leftarrow$) Suppose the $r_i$ increase, and take $a<b$. Then $l_a<l_b$ and $r_a<r_b$. Nesting would require either $l_a<l_b<r_b<r_a$, which contradicts $r_a<r_b$, or $l_b<l_a<r_a<r_b$, which contradicts $l_a<l_b$. So no pair is nested.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+Fix a $2k$-set $S\subseteq[m]$. Non-nested perfect matchings of $S$ correspond bijectively to Dyck words of length $2k$. Read $S$ in increasing order. Write ``('' at a left endpoint and ``)'' at a right endpoint. The $j$-th ``('' is matched with the $j$-th ``)''. Hence $[m]$ has exactly $\binom{m}{2k}\Cat(k)$ non-nested $k$-matchings, where $\Cat(k)=\frac1{k+1}\binom{2k}{k}$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:char}, a non-nested perfect matching of $S$ is determined by its set of left endpoints. Its $j$-th smallest left endpoint is matched to its $j$-th smallest right endpoint.
+A word with $k$ open and $k$ close brackets gives a valid matching exactly when, for every $j$, the $j$-th ``)'' comes after the $j$-th ``(''. That is, every prefix contains at least as many ``('' as ``)''. This is the Dyck condition.
+\end{proof}
+
+\begin{proposition}\label{prop:family}
+Let $n\ge2$, $m=3n-2$, $A=[1,n-1]$, $B=[n,2n-1]$ and $C=[2n,3n-2]$, so that $|A|=|C|=n-1$ and $|B|=n$. Colour red every edge inside $A$ and every $A$--$B$ edge. Colour blue every edge inside $B\cup C$. Colour the $(n-1)^2$ edges between $A$ and $C$ arbitrarily. Then neither colour contains a non-nested matching with $n$ edges.
+\end{proposition}
+\begin{proof}
+\emph{Red.} Every red edge lies inside $A$, between $A$ and $B$, or between $A$ and $C$. So every red edge has an endpoint in $A$. The edges of a matching are disjoint, so a red matching has at most $|A|=n-1$ edges. For red we do not need non-nestedness.
+
+\emph{Blue.} Let $M$ be a blue non-nested matching. There are two cases.
+
+Case 1: $M$ has no $A$--$C$ edge. Then every edge of $M$ lies inside $B\cup C$. This set has $2n-1$ vertices, so $|M|\le\lfloor(2n-1)/2\rfloor=n-1$.
+
+Case 2: $M$ contains an $A$--$C$ edge $(a,c)$. Then $a\le n-1$ and $c\ge 2n$. Any edge $(b,b')$ with $b<b'$ both in $B$ satisfies $a<b<b'<c$, so it is nested inside $(a,c)$. Since $M$ is non-nested, $M$ has no edge with both endpoints in $B$. No blue edge has both endpoints in $A$, and no $A$--$B$ edge is blue. So every edge of $M$ is of one of the following types:
+\begin{itemize}
+\item an $A$--$C$ edge;
+\item a $B$--$C$ edge;
+\item an edge inside $C$.
+\end{itemize}
+Each of these has at least one endpoint in $C$. The edges are disjoint, so $|M|\le |C|=n-1$.
+\end{proof}
+
+\begin{remark}[Relation to Cockayne--Lorimer]\label{rem:CL}
+This is not a new construction. If all $A$--$C$ edges are red, then red is exactly the set of edges meeting the $(n-1)$-set $A$, and blue is a $K_{2n-1}$ on $B\cup C$. This is the Cockayne--Lorimer colouring \cite{CL} with colours swapped, which has no monochromatic $n$-matching whatever the vertex order.
+
+The only new point in Proposition~\ref{prop:family} is that the vertex order frees the $A$--$C$ edges. Placing $A$ first and $C$ last makes every $A$--$C$ edge nest over every edge inside $B$. This uses the order: in the unordered setting, a blue $A$--$C$ edge $ac$ plus a perfect matching of the $2n-2$ vertices of $(B\cup C)\setminus\{c\}$ gives a blue $n$-matching.
+
+The SAT solver found the following colourings for $n=2,\dots,8$:
+\begin{itemize}
+\item every $A$--$C$ edge blue except the edge $(1,3n-2)$;
+\item the edge $(1,3n-2)$ red, which is forced by the symmetry-breaking unit of Section~\ref{sec:upper}.
+\end{itemize}
+These are members of this family.
+We found no statement of the free-$A$--$C$ family in the literature, but it is a minor observation.
+\end{remark}
+
+Proposition~\ref{prop:family} gives $R(n)\ge 3n-1$ for all $n$. This was already known \cite{BGT,CL}. For $n=2,\dots,8$ the solver's colourings were also checked by two independent brute-force programs. These enumerate every $2n$-subset and every perfect matching of it, and filter by the nesting definition with no Dyck shortcut. They found maximum monochromatic non-nested matching size $n-1$ in both colours. The family was also re-checked computationally for $n\le 9$ with the edge $(1,3n-2)$ both red and blue.
+
+\section{The upper bounds: SAT certificates}\label{sec:upper}
+
+\subsection{Encoding}
+Fix $n$ and $m$. There is one Boolean variable $x_{ij}$ for each edge $(i,j)$, $1\le i<j\le m$, numbered lexicographically. So $x_{12}$ is variable~$1$, $x_{1m}$ is variable $m-1$, and $x_{m-1,m}$ is variable $\binom m2$. We read $x_{ij}=\mathrm{true}$ as blue.
+
+The \emph{full formula} $F_{n,m}$ has two clauses for every non-nested $n$-matching $M$ of $[m]$:
+\[
+\bigvee_{e\in M}x_e \quad(\text{$M$ is not all red}),\qquad \bigvee_{e\in M}\neg x_e\quad(\text{$M$ is not all blue}).
+\]
+By construction, $F_{n,m}$ is satisfiable if and only if some colouring of $[m]$ has no monochromatic non-nested $n$-matching. By Corollary~\ref{cor:count}, $F_{n,m}$ has $2\binom{m}{2n}\Cat(n)$ clauses. Table~\ref{tab:sizes} gives the numbers.
+
+\paragraph{Symmetry breaking.} Let $u_m$ be the unit clause $\neg x_{1m}$, meaning ``$(1,m)$ is red''. $F_{n,m}$ is invariant under complementing all variables (red/blue swap), which exchanges its positive and negative clauses. So if $F_{n,m}$ is satisfiable, then so is $F_{n,m}\wedge u_m$. We did not use the reversal symmetry $i\mapsto m+1-i$ as a unit.
+
+\subsection{Lazy clause generation}
+For $n\ge6$, writing out $F_{n,3n-1}$ is wasteful (about $1.6\cdot10^6$ clauses for $n=6$ and $3.3\cdot10^7$ for $n=7$). We used CaDiCaL~3.1.0 \cite{cadical} with an external propagator through the IPASIR-UP interface \cite{ipasirup}.
+
+On every partial assignment, the propagator searches the red-assigned and the blue-assigned graphs for a non-nested $n$-matching. If it finds one, it adds the corresponding clause of $F_{n,m}$ as an external clause and writes it to a log.
+
+The search uses Lemma~\ref{lem:char}. It scans $1,\dots,m$ keeping the FIFO queue of open left endpoints, and memoises failures. Each vertex is skipped, opens an edge, or closes the oldest open edge. Its C implementation was tested against a Python implementation on 20\,000 random cases. The Python implementation was tested against brute force over all matchings on 6\,000 cases.
+
+When CaDiCaL reports UNSAT, the logged clauses form a sub-formula $G\subseteq F_{n,m}$, and $G\wedge u_m$ (with any cube units) is unsatisfiable. A plain run of CaDiCaL on $G\wedge u_m$ with DRAT proof logging then gives the certificate.
+
+\subsection{Why a lazily generated subset with a DRAT proof is a complete certificate}
+Let $G$ be any set of clauses each of which is a clause of $F_{n,m}$, and suppose $G\wedge u_m$ is unsatisfiable. Then $F_{n,m}$ is unsatisfiable. Proof: if $F_{n,m}$ had a model, then by the symmetry argument it would have a model of $u_m$. That model satisfies every clause of $G$, a contradiction.
+
+Similarly, let $\ell_1,\ell_2$ be two variables and let $G_1,\dots,G_4$ be clause sets each contained in $F_{n,m}$. Suppose $G_s\wedge u_m\wedge \kappa_s$ is unsatisfiable for each of the four cubes $\kappa_s\in\{\ell_1\wedge\ell_2,\ \ell_1\wedge\neg\ell_2,\ \neg\ell_1\wedge\ell_2,\ \neg\ell_1\wedge\neg\ell_2\}$. Then $F_{n,m}\wedge u_m$ is unsatisfiable, since every assignment lies in one of the four cubes.
+
+So the argument needs only three things:
+\begin{enumerate}
+\item[(a)] each non-unit clause of each certified CNF is the clause of $F_{n,m}$ for a genuine non-nested $n$-matching, with the sign of the colour;
+\item[(b)] the only unit clauses are $u_m$ and the cube literals, and the cubes are exhaustive;
+\item[(c)] each certified CNF is unsatisfiable.
+\end{enumerate}
+In particular, the argument does not rely on the propagator being correct or complete, on the solver, or on how the clauses were chosen. A buggy propagator can only make a run report SAT wrongly, or fail to finish.
+
+Item~(a) is checked by a short validator (\fpath{log_to_cnf.py}) when each CNF is written. It was checked again by an independent checker (Section~\ref{sec:verif}) that tests directly from the definition:
+\begin{itemize}
+\item exactly $n$ literals, all of one sign;
+\item $n$ distinct edges with $2n$ distinct endpoints;
+\item no two edges nested.
+\end{itemize}
+Item~(c) is certified by a DRAT proof \cite{drattrim}. The checker \texttt{drat-trim} confirms that every lemma in the proof is RUP or RAT with respect to the input CNF and the earlier lemmas, and that the empty clause is derived. So unsatisfiability is established independently of the solver that produced the proof.
+
+\subsection{The case split for $n=7$}
+For $n=7$, $m=20$ we split on the two ``short'' edges $(1,2)$ and $(19,20)$, which are variables $1$ and $190$. This gives the four cubes $\{\pm1\}\times\{\pm190\}$. For each cube we ran the propagator with units $u_{20}=\neg x_{1,20}$ (variable $19$) and the two cube literals. Each run logged its own clause set $G_s$.
+
+Each of the four cube CNFs contains exactly three unit clauses: $-19$, $\pm1$ and $\pm190$. All four sign patterns occur, so the split is exhaustive.
+
+We also ran a monolithic lazy run, with no cubes, which logged $236\,750$ clauses including $u_{20}$. CaDiCaL proved it UNSAT in 1281\,s, and Kissat independently in 730\,s. Its \texttt{drat-trim} check was stopped at the budget limit. The certificate for $n=7$ is therefore the four-cube one.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrll}
+\toprule
+$n$ & $m$ & vars & $|F_{n,m}|+1$ & certified CNFs (clauses incl.\ units) & status \\
+\midrule
+2 & 5 & 10 & 21 & full 21; CEGAR 21; lazy 15 & UNSAT, DRAT ok\\
+3 & 8 & 28 & 281 & full 281; CEGAR 179; lazy 109 & UNSAT, DRAT ok\\
+4 & 11 & 55 & 4\,621 & full 4\,621; CEGAR 1\,669; lazy 735 & UNSAT, DRAT ok\\
+5 & 14 & 91 & 84\,085 & full 84\,085; CEGAR 13\,083; lazy 5\,777 & UNSAT, DRAT ok\\
+6 & 17 & 136 & 1\,633\,633 & full 1\,633\,633; lazy 35\,519 & UNSAT, DRAT ok\\
+7 & 20 & 190 & 33\,256\,081 & cubes: 137\,513 / 162\,359 / 174\,193 / 148\,839 & UNSAT, DRAT ok\\
+8 & 23 & 253 & 701\,149\,021 & 16 cubes; 5 UNSAT, 1 certified & open\\
+\bottomrule
+\end{tabular}
+\caption{Instance sizes for $m=3n-1$. Here $|F_{n,m}|=2\binom{m}{2n}\Cat(n)$, and $+1$ counts the symmetry unit. ``CEGAR'' denotes a subset produced by a complete-assignment refinement loop in PySAT. Every certified CNF consists only of clauses of $F_{n,m}$ plus the units described in the text. For each $n\le 8$, the instance with $m=3n-2$ is satisfiable, as shown by the colouring of Proposition~\ref{prop:family}.}
+\label{tab:sizes}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+instance & propagator run & CaDiCaL on logged CNF & \texttt{drat-trim} \\
+\midrule
+$n=6$, full formula & -- & 350\,s (58\,s CPU) & 348\,s \\
+$n=6$, lazy & 32\,s & -- & 28\,s \\
+$n=7$, cube $(+1,+190)$ & 181\,s & 105\,s & 180\,s \\
+$n=7$, cube $(+1,-190)$ & 272\,s & 138\,s & 234\,s \\
+$n=7$, cube $(-1,+190)$ & 336\,s & 242\,s & 314\,s \\
+$n=7$, cube $(-1,-190)$ & 251\,s & 140\,s & 222\,s \\
+$n=7$, monolithic lazy & 1408\,s & 1281\,s & (not completed)\\
+\bottomrule
+\end{tabular}
+\caption{Wall-clock times on a shared machine with load around 70--80. CPU time is roughly $1/3$ to $1/6$ of wall time. All $n\le5$ runs take a few seconds.}
+\label{tab:times}
+\end{table}
+
+\section{The case $n=8$: honest status}
+For $n=8$ we know only $R(8)\ge 23$. This is the general lower bound, and $m=22$ is satisfiable by the colouring of Proposition~\ref{prop:family}, as confirmed by two brute-force checkers. Nothing new is claimed for $n=8$.
+
+The upper bound $R(8)\le 23$ was attacked with $16$ cubes on the edges $(1,2)$, $(22,23)$, $(2,3)$ and $(21,22)$, which are variables $1$, $253$, $23$ and $251$. The status is as follows.
+\begin{itemize}
+\item Cube~3 is UNSAT and DRAT-certified ($90\,822$ logged clauses, 280\,s).
+\item Cube~2: plain CaDiCaL reports UNSAT on its validated log CNF of $545$k clauses, but this is not certified.
+\item Cubes 12, 13 and 14 are propagator-UNSAT but not certified.
+\item Cubes 0, 1, 4 and 15 were stopped while running.
+\item Cubes 5--11 were never started.
+\end{itemize}
+No cube came out SAT. Cube times range from about 4 to over 60 minutes, so we estimate that finishing $n=8$ with this method would take 10--20 core-hours.
+
+\section{Verification and novelty record}\label{sec:verif}
+
+\paragraph{Independent verification.} A separate verifier agent wrote its own code without reading the solver's scripts and did the following.
+\begin{enumerate}
+\item It re-proved Lemma~\ref{lem:char}. It wrote a dynamic-programming checker for the largest monochromatic non-nested matching. This was cross-checked against brute force by definition on 6\,000 random (colouring, colour) pairs with $m\le 9$, and on 1\,500 colourings at all caps.
+\item It confirmed that the seven lower-bound colourings ($n=2,\dots,8$) have maximum red and blue non-nested matching size $n-1$. It also regenerated the family for $n\le 9$ with $(1,3n-2)$ red and with it blue.
+\item It parsed all 18 certificate CNFs and validated every clause from the definition. Header counts were correct. Every non-unit clause has exactly $n$ literals of one sign, corresponding to $n$ distinct edges with $2n$ distinct endpoints and no nested pair. The only units are $\neg x_{1m}$ and, in the $n=7$ cubes, the literals on $(1,2)$ and $(19,20)$, which cover all four sign patterns. The full CNFs for $n\le 5$ have exactly $2\binom{m}{2n}\Cat(n)+1$ distinct clauses.
+\item It re-ran \texttt{drat-trim} on all 17 (CNF, DRAT) pairs that have proofs, including the four $n=7$ cubes. All gave \texttt{s VERIFIED}.
+\item It generated its own complete formulas. For $n\le5$ it enumerated all $2n$-subsets and all perfect matchings filtered by the definition. For $n=6$ it used Dyck generation, re-checking every one of the $816\,816$ matchings by definition. It then ran Kissat \cite{kissat}:
+\begin{itemize}
+\item $n=2,\dots,5$ with $m=3n-1$ and \emph{no} symmetry unit: UNSAT with Kissat DRAT proofs verified;
+\item $n=4,5$ with $m=3n-2$: SAT, with the models re-checked;
+\item $n=6$, $m=17$ with the unit: UNSAT, with its own DRAT proof verified. The solver's original DRAT proof for the full $n=6$ formula also verified against the verifier's regenerated CNF.
+\end{itemize}
+\item For $n=7$ it ran Kissat, a different solver, on the validated monolithic lazy CNF. The result was UNSAT, giving a second, solver-independent confirmation alongside the four DRAT-certified cubes.
+\end{enumerate}
+The verifier reported no fatal issues and no gaps. Its verdict was CORRECT for $n=2,\dots,7$.
+
+The remaining limitations are as follows.
+\begin{itemize}
+\item For $n=7$ there is only one certificate route: lazily generated subsets with CaDiCaL proofs. Its independence comes from clause re-validation and the \texttt{drat-trim} re-runs. No complete $n=7$ formula of $3.3\cdot10^7$ clauses was generated.
+\item The trust base is \texttt{drat-trim} plus a short clause validator.
+\end{itemize}
+
+\paragraph{Novelty.} We searched the following for exact values of $R(n)$ with $n\ge4$, or for computational work on non-nested matchings, as of 27 November 2026:
+\begin{itemize}
+\item arXiv full texts of \cite{BGT} (v1, v2), \cite{BFT} (v1, v2), \cite{CC25}, \cite{dC}, \cite{BDSS} and two later nested-matching papers;
+\item forward citations on Semantic Scholar;
+\item zbMATH, Google Scholar and OEIS;
+\item web searches for the Frankl--Kovács--Ködmön--Szabó--Zólomy group, including theses and code.
+\end{itemize}
+None states any exact value for $n\ge4$. The only trace of earlier computation is the remark in \cite{CC25} about an unpublished check ``up to $n=5$ or $6$''.
+
+So we describe the values $R(4),R(5),R(6)$ as \emph{the first public, certified verification}: they were very likely already known privately. The value $R(7)=20$ goes beyond every claim we could find. We could not access any preprint, slides or code by that group, nor run GitHub's own code search. The lower-bound family is a minor variant of Cockayne--Lorimer (Remark~\ref{rem:CL}).
+
+\appendix
+\section{Reproduction}
+All paths are relative to \fpath{problems/barat-non-nested-matching-ordered-ramsey/}. The tools are CaDiCaL~3.1.0, \texttt{drat-trim} and Kissat, installed under \fpath{tools/} in the repository.
+
+\paragraph{Build and run the propagator.}
+\begin{verbatim}
+cd compute
+gcc -O2 -c nnfind.c -o prop/nnfind.o
+cd prop && g++ -O2 -o nnprop nnprop.cpp nnfind.o \
+   -I../../../../tools/cadical/src ../../../../tools/cadical/build/libcadical.a
+./nnprop 7 20 log.txt 0 cubes7/cube0.cnf     # n m log symx extra-units
+\end{verbatim}
+
+\paragraph{Validate a log into a CNF and certify it.}
+\begin{verbatim}
+python log_to_cnf.py 6 17 prop/log_n6_m17.txt prop/lazy_n6_m17.cnf
+python cube_cnf.py  ...                       # same, plus cube units
+./certify.sh prop/cubes7/cert_cube0.cnf       # cadical + DRAT -> drat-trim
+python full_cnf.py 6 17 out/full_n6_m17.cnf   # full formula (~15 s, 40 MB)
+\end{verbatim}
+
+\paragraph{Independent checks.} These are in \fpath{verification_compute/}:
+\begin{itemize}
+\item \fpath{check_cnf.py} validates the clauses;
+\item \fpath{check_lower.py} checks the lower-bound colourings;
+\item \fpath{gen_full.py} generates the independent full formulas;
+\item \fpath{run_drat.sh} re-runs \texttt{drat-trim};
+\item \fpath{n7_kissat.sh} runs Kissat on the monolithic $n=7$ CNF.
+\end{itemize}
+The summary is in \fpath{drat_summary.txt}.
+
+\paragraph{Files.}
+\begin{itemize}
+\item Lower-bound colourings: \fpath{compute/certificates/colouring_n{2..8}_m{3n-2}.json}.
+\item $n=7$ certificate: \fpath{compute/prop/cubes7/cert_cube{0..3}.cnf} and \fpath{.drat.xz}, together with the cube unit files \fpath{cube{0..3}.cnf} and the raw logs.
+\item $n\le 6$:\\ \fpath{compute/prop/lazy_n{2..6}_m{3n-1}.{cnf,drat.xz}},\\ \fpath{compute/out/full_n{2..5}_m{3n-1}.{cnf,drat.xz}},\\ \fpath{compute/out/full_n6_m17.drat.xz} (regenerate the CNF with \fpath{full_cnf.py}).
+\end{itemize}
+
+\paragraph{SHA-256 hashes} (of the files as of 27 November 2026).
+{\scriptsize
+\begin{verbatim}
+5034837335b17d7e345b8a109e908174a42e041fc04071913f3c3685459eac62  prop/cubes7/cert_cube0.cnf
+6197e636370a04c05e12f12473e7732a28a7d12f0f6290bd35a49bb6626425bd  prop/cubes7/cert_cube1.cnf
+d8f05297ccfd96c3121327e1c23266581c8c9718baf7f7e58e725f0c4949d52f  prop/cubes7/cert_cube2.cnf
+d89edae21398b50224169d4a8651c8e382a64cc3cbbaccd4036a3322c831b3e6  prop/cubes7/cert_cube3.cnf
+632d91bd48c1c241f3c0763ef69c285a7c4a45602aa042e69b1374a3801b3f5c  prop/cubes7/cert_cube0.drat.xz
+3560a3e63765a88ac75b4359a41561dbe97c38cf082fddd2a80619f21649dad2  prop/cubes7/cert_cube1.drat.xz
+2248248c3068117d783ad538f530a9fe3630608acf06ad075715987fe95ebcac  prop/cubes7/cert_cube2.drat.xz
+4d9ccf39a72814170b5ede2a77dcc8a8c511d094424b14f2761e8efc27c1f2bb  prop/cubes7/cert_cube3.drat.xz
+bb7f7edb567ab48efddae1c5cf18f2d23cb4ff7005407f204b403826e4450124  prop/lazy_n6_m17.cnf
+946399e835953f50ac0a44d2eac4cf0fa7b98dfb1f15d4637c95f0ab6cf66aa4  prop/lazy_n6_m17.drat.xz
+1d66b6f4d67bb0f9c17a4a90a04d7f3d02d320f881324efab00415e00a8b3439  prop/lazy_n7_m20.cnf
+20e229e3616ea0c79154acabfdcfc01c2678af163f6dd984eac3e59dc4469b52  out/full_n5_m14.cnf
+75709b7c157f9bbdca965db77751c28459fc00544931c7bbd7680e3d6360b17e  out/full_n5_m14.drat.xz
+5893056191a2a9d831f4676754f380b18912b74280bd257374e84d1e717cb813  out/full_n6_m17.drat.xz
+5b66c6398e70ccaee6600548dc9778312dd3cf4752d6927ac15efe41f7716c7e  certificates/colouring_n7_m19.json
+\end{verbatim}
+}
+(The paths are under \fpath{compute/}. Hashes of the remaining small files can be recomputed with \texttt{sha256sum}.)
+
+\begin{thebibliography}{99}
+\bibitem{BGT} J.~Barát, A.~Gyárfás, G.~Tóth, Monochromatic spanning trees and matchings in ordered complete graphs, \emph{J.~Graph Theory} 105 (2024) 523--541; arXiv:2210.10135.
+\bibitem{BFT} J.~Barát, A.~Freschi, G.~Tóth, Matchings avoiding ordered patterns, arXiv:2512.15461 (2025).
+\bibitem{CC25} T.~Onderko (ed.), Open problems of the 33rd Workshop on Cycles and Colourings (Nový Smokovec, 2025), arXiv:2511.02892, Problem~1.1 (J.~Barát).
+\bibitem{dC} P.~M.~M.~de Castro, Minimum blockers and extremal graphs for nonnested matchings, arXiv:2609.14484 (2026).
+\bibitem{CL} E.~J.~Cockayne, P.~J.~Lorimer, The Ramsey number for stripes, \emph{J.~Austral. Math. Soc.} 19 (1975) 252--256.
+\bibitem{BDSS} A.~Bašić, I.~Damnjanović, D.~Stevanović, M.~Stošić, Small ordered Ramsey numbers via SAT, arXiv:2604.16188 (2026).
+\bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, CaDiCaL 2.0, in: \emph{CAV 2024}, LNCS 14681, 133--152.
+\bibitem{ipasirup} K.~Fazekas, A.~Niemetz, M.~Preiner, M.~Kirchweger, S.~Szeider, A.~Biere, IPASIR-UP: user propagators for CDCL, in: \emph{SAT 2023}, LIPIcs 271, 8:1--8:13.
+\bibitem{drattrim} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt~Jr., DRAT-trim: efficient checking and trimming using expressive clausal proofs, in: \emph{SAT 2014}, LNCS 8561, 422--429.
+\bibitem{kissat} A.~Biere, K.~Fazekas, M.~Fleury, M.~Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020, in: \emph{Proc.\ SAT Competition 2020}, 51--53.
+\end{thebibliography}
+\end{document}
