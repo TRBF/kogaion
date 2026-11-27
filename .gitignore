@@ -1,0 +1,5 @@
+.venv/
+lean/OpenProblems/.lake/
+lean/install.log
+__pycache__/
+*.pyc
