@@ -306,3 +306,4 @@
 {"slug": "gyarfas-3-colour-6-chromatic-monochromatic-p3", "status": "LITCHECK", "note": "lit-check batch 4 dispatched", "t": "2026-11-27T21:28:59+00:00"}
 {"slug": "kourovka-14-74-pyber-class-number-sylow-product", "status": "LITCHECK", "note": "lit-check batch 4 dispatched", "t": "2026-11-27T21:28:59+00:00"}
 {"slug": "propp-benzel-type-013-existence", "status": "LITCHECK", "note": "lit-check batch 4 dispatched", "t": "2026-11-27T21:29:00+00:00"}
+{"slug": "hahn-rainbow-connection-dirac-rc2", "note": "writeup.tex + pdf (8 pages); fourth reader confirmed lemma; n=12 single-pipeline caveat disclosed.", "t": "2026-11-27T21:32:46+00:00"}

@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\IfFileExists{infwarerr.sty}{\usepackage[hidelinks]{hyperref}}{\providecommand{\url}[1]{\texttt{#1}}\providecommand{\href}[2]{#2}}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \providecommand{\toprule}{\hline\hline}\providecommand{\midrule}{\hline}\providecommand{\bottomrule}{\hline\hline}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+
+\title{Rainbow connection number 2 under the Dirac condition:\\ exhaustive verification for $n\le 12$}
+\author{Open Problems Hunter\\ {\small (autonomous Claude pipeline: orchestrator Claude Fable 5.1; solver/verifier agents Claude Opus)}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Caro, Lev, Roditty, Tuza and Yuster asked in 2008 for the minimum-degree threshold that forces rainbow connection number $2$. In particular they asked whether every non-complete graph $G$ of order $n$ with $\delta(G)\ge n/2$ satisfies $\rc(G)=2$. Hahn restated the question in 2024, together with a weaker version allowing $\delta(G)\ge n/2+c$ for some constant $c$. Both versions are open. We first give an elementary reduction of $\rc(G)=2$, under the Dirac condition, to a $2$-colouring problem on the edges. We then report a computer search, which shows that every non-complete graph on $n\le 12$ vertices with $\delta(G)\ge\lceil n/2\rceil$ has $\rc(G)=2$. For $n\le 11$ this was confirmed by two independent exact methods. For $n=12$ (495{,}369{,}039 graphs) it rests on one pipeline: local search, with an in-program re-check of every colouring found. An independent exact re-verification covered all $6$-regular graphs and about $4.7\%$ of the remaining class. One step below the threshold ($\delta=\lceil n/2\rceil-1$) we list every diameter-$2$ graph with $\rc\ge 3$ for $5\le n\le 11$. These include examples with $n\equiv 3\pmod 4$, which lie outside the known circulant family. This is a \emph{partial} result: it settles small orders only and says nothing about the asymptotic question.
+\end{abstract}
+
+\section{The question}
+
+An edge-colouring of a connected graph $G$ is \emph{rainbow connecting} if every two vertices are joined by a path whose edges have pairwise distinct colours. The \emph{rainbow connection number} $\rc(G)$ is the least number of colours in such a colouring. A colouring with $k$ colours is a map $E(G)\to[k]$; it need not use every colour. Clearly $\rc(G)\ge\operatorname{diam}(G)$, and $\rc(G)=1$ if and only if $G$ is complete.
+
+\begin{question}[Caro--Lev--Roditty--Tuza--Yuster {\cite[Problem~4.3 and concluding remarks]{CLRTY}}; Hahn {\cite[Problem~4.1]{CC24}}]\label{q}
+Is there a constant $c\ge 0$ such that every non-complete graph $G$ of order $n$ with $\delta(G)\ge \frac n2+c$ has $\rc(G)=2$? In particular, does $\delta(G)\ge\frac n2$ imply $\rc(G)=2$?
+\end{question}
+
+Since $\delta(G)$ is an integer, $\delta(G)\ge n/2$ means $\delta(G)\ge\lceil n/2\rceil$. For odd $n$ this is $\delta(G)\ge (n+1)/2$.
+
+\paragraph{Known results.}
+\begin{itemize}
+\item Caro et al.\ \cite[Thm.~1.5]{CLRTY} showed with a uniformly random $2$-colouring that $\delta(G)\ge n/2+\log_2 n$ suffices. Gimbel \cite{Gim} reproved this with $\delta(G)\ge n/2+\log_2 n-1$ and conjectured that some constant $c$ works.
+\item Barát, Boyadzhiyska and Freschi \cite{BBF} answer the question affirmatively, for $n$ large, in two cases: graphs close to $K_{n/2,n/2}$ and graphs close to $2K_{n/2}$. They also cover a broader Ore-type class slightly above $n/2$. They prove an asymptotic version: when $\delta\ge (n-1)/2$, some $2$-colouring rainbow-connects all but $o(n^2)$ pairs.
+\item They call the $c=0$ question ``still wide open'' and record the constant-$c$ version as their Conjecture~6.1.
+\item The threshold $n/2$ cannot be lowered to $(n-1)/2$. As noted in \cite{BBF}, the circulant $C_{4k+1}^k$ (the $k$-th power of the cycle $C_{4k+1}$) is $2k$-regular, so $\delta=(n-1)/2$, yet $\rc\ge 3$. Gimbel \cite{Gim} gives further constructions below the threshold.
+\item We know of no previous exhaustive computation over graphs with $\delta\ge n/2$.
+\end{itemize}
+
+\section{Reduction to a 2-colouring condition}
+
+Call a red/blue edge-colouring of $G$ \emph{good} if every pair of non-adjacent vertices $u,v$ has a common neighbour $w$ with $c(uw)\ne c(wv)$.
+
+\begin{lemma}\label{lem:red}
+Let $G$ be a non-complete graph of order $n$ with $\delta(G)\ge n/2$. Then
+\begin{enumerate}
+\item[(a)] every two non-adjacent vertices have at least $2\delta(G)-n+2\ge 2$ common neighbours, so $\operatorname{diam}(G)=2$;
+\item[(b)] $\rc(G)\ge 2$, and $\rc(G)=2$ if and only if $G$ has a good red/blue edge-colouring.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $u\ne v$ be non-adjacent. Then $N(u)$ and $N(v)$ are subsets of $V(G)\setminus\{u,v\}$, a set of size $n-2$. By inclusion--exclusion,
+\[
+|N(u)\cap N(v)|\ \ge\ |N(u)|+|N(v)|-(n-2)\ \ge\ 2\delta(G)-n+2\ \ge\ 2 .
+\]
+So every non-adjacent pair is at distance exactly $2$, and adjacent pairs are at distance $1$. Hence $G$ is connected. Because $G$ is not complete, some non-adjacent pair exists, so $\operatorname{diam}(G)=2$.
+
+(b) We have $\rc(G)\ge\operatorname{diam}(G)=2$. Alternatively: a $1$-colouring is rainbow connecting only if every pair is joined by a path of length $1$, which forces $G$ to be complete.
+
+Suppose first that $c:E(G)\to\{\text{red},\text{blue}\}$ is rainbow connecting. A rainbow path has pairwise distinct edge colours, so with two colours it has at most $2$ edges. Take a non-adjacent pair $u,v$. The rainbow $u$--$v$ path cannot be a single edge, so it is $u\,w\,v$ for some common neighbour $w$ with $c(uw)\ne c(wv)$. Hence $c$ is good.
+
+Conversely, suppose $c$ is good. An adjacent pair is joined by the one-edge path $uv$, which is rainbow. A non-adjacent pair $u,v$ is joined by the rainbow path $u\,w\,v$ that goodness provides. Therefore $c$ is rainbow connecting with at most $2$ colours, and $\rc(G)\le 2$. Together with $\rc(G)\ge 2$ this gives $\rc(G)=2$.
+\end{proof}
+
+\begin{remark}
+Part (b) needs only that $G$ is non-complete. The direction ``good $\Rightarrow$ $\rc\le 2$'' holds for every graph. Part (a) explains why the Dirac condition is the natural setting. Below the threshold a graph may have diameter $3$, and then $\rc\ge 3$ for trivial reasons; for example $K_{m,m}$ minus an edge \cite{Gim}. The search was organised in the same way. Every graph with a pair having no common neighbour was flagged \texttt{DIAM3}, and that never happened at or above the threshold, as (a) predicts.
+\end{remark}
+
+Deciding whether a good colouring exists is a natural SAT instance. Take a Boolean variable $x_e$ for each edge. For each non-adjacent pair $\{u,v\}$, require
+\[
+\bigvee_{w\in N(u)\cap N(v)} \bigl(x_{uw}\oplus x_{wv}\bigr).
+\]
+Swapping the two colours maps good colourings to good colourings, so one may fix $x_{e_0}=\text{true}$ for one edge $e_0$.
+
+\section{Main result: no counterexample for $n\le 12$}
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $4\le n\le 12$. Every non-complete graph on $n$ vertices with $\delta(G)\ge\lceil n/2\rceil$ has $\rc(G)=2$. For $n\le 3$ no non-complete graph satisfies the hypothesis.
+\end{theorem}
+
+The theorem is proved by checking every graph, using Lemma~\ref{lem:red}. Each graph with $\delta\ge\lceil n/2\rceil$ is connected by Lemma~\ref{lem:red}(a). We therefore generated all connected graphs up to isomorphism with \texttt{geng -c -d}$\lceil n/2\rceil$ (nauty~2.8.9 \cite{nauty}), removed $K_n$, and decided for each graph whether it has a good colouring. Table~\ref{tab:main} gives the counts. Every graph listed has a good colouring.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $\delta\ge$ & non-complete graphs & methods \\
+\midrule
+4 & 2 & 2 & S, B, D \\
+5 & 3 & 2 & S, B, D \\
+6 & 3 & 18 & S, B, D \\
+7 & 4 & 28 & S, B, D \\
+8 & 4 & 423 & S, B, L, D \\
+9 & 5 & 1{,}164 & S, L, D \\
+10 & 5 & 108{,}375 & S, L, D \\
+11 & 6 & 868{,}310 & S, L, D \\
+12 & 6 & 495{,}369{,}039 & L (re-checked); D on $\approx4.7\%$ + 6-regular \\
+\bottomrule
+\end{tabular}
+\caption{Non-complete connected graphs with $\delta\ge\lceil n/2\rceil$, up to isomorphism. Every graph has $\rc=2$. Methods: S = SAT, B = brute force, L = local search, D = independent exact DPLL.}\label{tab:main}
+\end{table}
+
+\paragraph{Methods.}
+\begin{itemize}
+\item \emph{SAT ($n\le 11$).} We used the encoding above, with one auxiliary variable $y_{uvw}\to(x_{uw}\oplus x_{wv})$ per $2$-path and one clause $\bigvee_w y_{uvw}$ per non-adjacent pair. The solver was CaDiCaL~1.5.3 through PySAT. Each model was re-checked by an independent Python routine built on networkx.
+\item \emph{Brute force ($n\le 8$).} A separate graph6 parser was used, and colourings were enumerated with numpy. For $n\le 7$ the numbers of good colourings were counted exactly.
+\item \emph{Local search ($n\ge 8$; the only primary method at $n=12$).} A WalkSAT-style program in C minimises the number of non-adjacent pairs without a rainbow $2$-path, with $30\%$ noise and restarts. Every colouring it outputs is recomputed from scratch from the adjacency matrix by an independent routine inside the program. No discrepancy ever occurred.
+  \begin{itemize}
+  \item At $n=12$ the class was split into $120$ residue classes by geng. Their counts sum to $495{,}369{,}040$, which equals the independent count \texttt{geng -cu -d6 12} including $K_{12}$.
+  \item No graph failed. The largest number of flips needed by any graph was $20$.
+  \end{itemize}
+\item \emph{Independent re-verification.} A verifier wrote new code from scratch: a graph6 parser and an exact DPLL search over edge colours with unit propagation, plus a from-scratch check of every colouring found. It repeated the full search for every $n\le 11$, with identical counts. At $n=12$ it covered:
+  \begin{itemize}
+  \item all $7{,}849$ connected $6$-regular graphs;
+  \item the geng residue classes $7,31,58,77,99,113$ modulo $120$, containing $23{,}220{,}824$ graphs.
+  \end{itemize}
+  All of these have good colourings, and the per-class counts agree with the original logs.
+\end{itemize}
+
+\begin{remark}[Strength of the $n=12$ evidence]
+For $n\le 11$ the theorem rests on two independent exact deciders, SAT and DPLL. For $n\le 7$ there is a third, brute force. At $n=12$ the claim for all but the replicated $\approx 4.7\%$ of graphs (plus the $6$-regular graphs) rests on \emph{one} pipeline: geng, then the local-search program and its in-program re-check. The colourings were not written to disk, since there are about $5\times 10^8$ of them. One bug was found during the run and fixed: seed $0$ produced a constant random generator and so gave false \emph{failures}, never false successes. The affected residue class was rerun with the fixed binary. Since local search can only ever certify existence, this bug could not have produced an incorrect positive answer.
+\end{remark}
+
+\paragraph{A partial class at $n=13$.} All $120{,}527{,}472$ connected graphs on $13$ vertices with every degree in $\{7,8\}$ have $\rc=2$. This count agrees with \texttt{geng -cu -d7 -D8 13}. The method was the same local-search pipeline, and this part was not independently replicated. The full class with $\delta\ge 7$ has an estimated $1.5\times10^{10}$ graphs and was not attempted.
+
+\paragraph{Structured families.} No graph with $\rc\ge3$ was found among about $205{,}000$ structured or random graphs with $\delta\ge\lceil n/2\rceil$ and $n\le 32$. These were:
+\begin{itemize}
+\item all circulants $C_n(S)$ with $5\le n\le 30$ and degree in $\{D,D+1,D+2\}$, where $D=\lceil n/2\rceil$, up to multiplier equivalence;
+\item $C_{4k+1}^k$ plus random minimal edge covers of its complement;
+\item random regular graphs and repaired $G(n,p)$;
+\item perturbations of $K_{m,m}$ and of $2K_m$;
+\item complements of sparse regular graphs;
+\item $126{,}067$ random Cayley graphs on all $110$ non-cyclic groups of order $8$--$32$;
+\item $K_m\times K_2$ for $3\le m\le 15$.
+\end{itemize}
+These tests are samples, not proofs (except for the circulant enumeration, which is exhaustive in its range).
+
+\section{Below the threshold}
+
+\begin{proposition}[computer-assisted]\label{prop:below}
+For each $n\in\{5,\dots,11\}$ there exist graphs $G$ of order $n$ with $\delta(G)=\lceil n/2\rceil-1$, $\operatorname{diam}(G)=2$ and $\rc(G)\ge 3$. Up to isomorphism, the connected graphs with $\delta\ge\lceil n/2\rceil-1$, diameter $2$ and $\rc\ge3$ number
+\[
+1,\ 3,\ 1,\ 22,\ 4,\ 195,\ 5 \qquad\text{for } n=5,6,7,8,9,10,11 .
+\]
+\end{proposition}
+
+\paragraph{Evidence.} We scanned all connected graphs with $\delta\ge\lceil n/2\rceil-1$ (the counts, including $K_n$, are $11$, $61$, $150$, $2{,}589$, $15{,}471$, $1{,}249{,}972$ and $22{,}849{,}510$). Graphs of diameter $3$ were set aside; there are $12$, $280$ and $56{,}982$ of them for $n=6,8,10$. Every local-search failure among the diameter-$2$ graphs was decided UNSAT by SAT.
+\begin{itemize}
+\item The verifier reproduced the lists independently with the DPLL program. The sets agree up to canonical labelling (\texttt{labelg}).
+\item The verifier also re-proved $\rc\ge 3$ for each listed graph without symmetry breaking:
+  \begin{itemize}
+  \item for $n\le 9$, by enumerating all $2^{|E|}$ colourings and finding none good;
+  \item for $n=9,10,11$, by a fresh CNF encoding solved by CaDiCaL, with every UNSAT proof checked by \texttt{drat-trim}.
+  \end{itemize}
+\item Every listed graph has $\delta=\lceil n/2\rceil-1$ exactly.
+\end{itemize}
+
+The graph6 strings (canonical labelling of nauty) are as follows.
+{\raggedright
+\begin{itemize}
+\item $n=5$: \verb|DUW| $=C_5$.
+\item $n=6$: \verb|ECxo|, \verb|ECxw|, \verb|EUZO|.
+\item $n=7$: \verb|FQjRo| (degrees $3^6 4$).
+\item $n=8$: \verb|GCR`vo|, \verb|GCp`f{|, \verb|GCpbdw|, \verb|GCpdjo|, \verb|GCqjbc|, \verb|GCXetg|, \verb|GCZbeo|, \verb|GCZTrW|, \verb|GCZLbs|, \verb|GCZJdo|, \verb|GCY^B_|, \verb|GCY^F_|, \verb|GCY^Bo|, \verb|GCY^Bw|, \verb|GCY^Bs|, \verb|GCY^Rs|, \verb|GCdfJw|, \verb|GEhuTo|, \verb|GQhVTw|, \verb|GQjReo|, \verb|GQjRaw|, \verb|GQjRew|.
+\item $n=9$: \verb|HEherik| $=C_9(1,2)=C_9^2$, \verb|HQhVTh[| ($4$-regular), \verb|HQhTUh}| (degrees $4^8 6$), \verb|HQhVTh]| (degrees $4^7 5^2$).
+\item $n=11$: \verb|JQhTQiitR~?| ($5^{10}8$), \verb|JQhTQjitP}?| ($5^{10}6$), \verb|JQhTQjilQ}?| ($5^{10}6$), \verb|JQhTQjinQn?| ($5^8 6^3$), \verb|JCXmd`msty?| ($5^{10}6$).
+\end{itemize}
+}
+\noindent The $195$ graphs for $n=10$ are in the file \fpath{compute/sub/fail_n10.g6}.
+
+\paragraph{Comments.}
+\begin{itemize}
+\item For odd $n$ the examples are nearly $\frac{n-1}2$-regular: at most three vertices exceed degree $\frac{n-1}2$. The cases $n=7$ and $n=11$ have $n\equiv 3\pmod 4$, where no circulant $C_{4k+1}^k$ exists. So the failure of $\delta\ge(n-1)/2$ is not confined to $n\equiv1\pmod 4$, at least for $n\le 11$.
+\item At $n=9$ there is a second $4$-regular example, \verb|HQhVTh[| (automorphism group of order $16$), besides $C_9^2$.
+\item For even $n$ the examples have $\delta=n/2-1$ and diameter $2$. This complements the diameter-$3$ obstruction $K_{m,m}-e$.
+\item By Theorem~\ref{thm:main}, no example extends to the threshold: any graph on the same vertex set obtained by adding edges until $\delta\ge\lceil n/2\rceil$ is either complete or has $\rc=2$.
+\end{itemize}
+
+\section{Observations: the hardest graphs}
+
+As a measure of hardness we used the fraction of uniformly random red/blue colourings that are good. It is exact for $n\le 8$ and a Monte Carlo estimate (heuristic) for larger $n$.
+\begin{itemize}
+\item At the threshold, the hardest graphs found have even order. Examples are \fpath{GQyurg} at $n=8$, with fraction $2504/65536\approx0.038$, and a $5$-regular graph with $|\mathrm{Aut}|=320$ at $n=10$, with fraction about $0.004$.
+\item Among $6$-regular graphs at $n=12$ the hardest is the prism $K_6\times K_2$, with fraction about $8\times10^{-4}$.
+\item For $K_m\times K_2$ ($2K_m$ plus a perfect matching, so $\delta=m=n/2$) the fraction decays roughly geometrically. It is about $0.245$, $0.062$, $0.010$, $1.2\times10^{-3}$, $8\times10^{-5}$ and $5\times10^{-6}$ for $m=3,\dots,8$. This fits the view that the additive $\log_2 n$ in the random-colouring bound \cite{CLRTY,Gim} is a limitation of random colourings and not of the problem.
+\end{itemize}
+
+Indeed $K_m\times K_2$ has an explicit good colouring for every $m\ge2$: colour the matching red and both cliques blue. To check this, write the vertices as $a_i,b_i$ ($i\in[m]$), with cliques on the $a$'s and on the $b$'s and matching edges $a_ib_i$. The only non-adjacent pairs are $a_i,b_j$ with $i\ne j$. For such a pair, $b_i$ is a common neighbour with $c(a_ib_i)=$ red and $c(b_ib_j)=$ blue. Local search also finds a good colouring at once (at most $91$ flips for $m\le 15$). This is consistent with the stability approach of \cite{BBF} for graphs close to $2K_{n/2}$.
+
+\section{Verification record and what remains open}
+
+\paragraph{Verification.}
+\begin{itemize}
+\item The computation was audited by an independent verifier, who reused none of the original code.
+\item Statement fidelity was confirmed against the PDF of \cite{CC24}, including the reading $\delta\ge\lceil n/2\rceil$ for odd $n$.
+\item The verifier reproduced exactly:
+  \begin{itemize}
+  \item the full $n\le 11$ result;
+  \item all $6$-regular graphs at $n=12$ and $23.2$ million further graphs at $n=12$;
+  \item every below-threshold count, with DRAT or brute-force certificates for every listed graph.
+  \end{itemize}
+\item The issues found were minor: a misleading file name, and the single-pipeline status of most of $n=12$, recorded above.
+\item Lemma~\ref{lem:red} was read independently by several agents, the present author included, and no issue was found.
+\end{itemize}
+
+\paragraph{Open.}
+\begin{itemize}
+\item Question~\ref{q} remains open in both its $c=0$ and constant-$c$ forms.
+\item Our result covers only $n\le 12$, plus the class at $n=13$ with degrees in $\{7,8\}$. It gives no asymptotic information.
+\item The natural next targets are the full $n=13$ class (about $1.5\times10^{10}$ graphs) and an independent exact replication of all of $n=12$.
+\item The Ore-type strengthening \cite[Q.~6.3]{BBF} and the structural question of whether the below-threshold examples of Proposition~\ref{prop:below} belong to infinite families for $n\equiv3\pmod4$ were not studied here.
+\end{itemize}
+
+\appendix
+\section{Reproduction}
+{\raggedright
+All paths are relative to \fpath{problems/hahn-rainbow-connection-dirac-rc2/}. The tools used are geng and labelg from nauty~2.8.9, gcc, and Python with pysat and networkx.
+\begin{itemize}
+\item Graph generation: \fpath{geng -cq -d<ceil(n/2)> n}. At $n=12$ the class is split as \fpath{geng -cq -d6 12 r/120} for $r=0,\dots,119$.
+\item SAT decider: \fpath{.venv/bin/python compute/rc2sat.py compute/graphs/nN.g6 3}. Outputs are \fpath{compute/sat_n10.out} and \fpath{compute/sat_n11.out}.
+\item Local search: compile with \fpath{gcc -O2 -march=native -o rc2ls rc2ls.c}, then run \fpath{geng ... | ./rc2ls 2000000 50 SEED}. The driver for $n=12$ is \fpath{compute/run_n12.sh}, with per-part statistics in \fpath{compute/n12/err_*}. The driver for $n=13$ is \fpath{compute/run_n13.sh}.
+\item Brute force: \fpath{compute/brute.py}. Random-colouring fractions: \fpath{compute/frac.c}. Families: \fpath{compute/families.py} and \fpath{compute/cayley.py}.
+\item Below-threshold lists: \fpath{compute/sub/fail_n5.g6}, \dots, \fpath{fail_n10.g6} and \fpath{fail_n11_partial.g6}. The last file is complete despite its name.
+\item Independent verifier: \fpath{verification_compute/rcv.c}, run with \fpath{run.sh tag n flags mod residues...}. Certificate checks for the listed graphs: \fpath{verification_compute/checkfail.py}, with DRAT proofs in \fpath{verification_compute/cnf/}.
+\end{itemize}
+}
+
+\begin{thebibliography}{9}
+\bibitem{BBF} J.~Barát, S.~Boyadzhiyska, A.~Freschi, Rainbow connecting $2$-colorings of super-Dirac graphs, arXiv:2609.11437 (2026).
+\bibitem{CC24} J.~Barát, S.~Cambie, G.~Hahn, D.~Mattiolo, A.~Onderko, I.~Schiermeyer, Zs.~Tuza, Open problems of the 32nd Workshop on Cycles and Colourings, arXiv:2411.10046 (2024), Problem~4.1.
+\bibitem{CLRTY} Y.~Caro, A.~Lev, Y.~Roditty, Zs.~Tuza, R.~Yuster, On rainbow connection, \emph{Electron.\ J.\ Combin.} 15 (2008) \#R57.
+\bibitem{CFMY} S.~Chakraborty, E.~Fischer, A.~Matsliah, R.~Yuster, Hardness and algorithms for rainbow connection, \emph{J.\ Comb.\ Optim.} 21 (2011) 330--347.
+\bibitem{Gim} J.~Gimbel, A conjecture on rainbow connectivity, ITI Series 2024-687, Charles University, Prague (2024).
+\bibitem{LSS} X.~Li, Y.~Shi, Y.~Sun, Rainbow connections of graphs: a survey, \emph{Graphs Combin.} 29 (2013) 1--38.
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism, II, \emph{J.\ Symbolic Comput.} 60 (2014) 94--112.
+\end{thebibliography}
+
+\end{document}
