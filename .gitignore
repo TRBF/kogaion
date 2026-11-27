@@ -3,3 +3,8 @@ lean/OpenProblems/.lake/
 lean/install.log
 __pycache__/
 *.pyc
+tools/cadical/
+tools/drat-trim/
+tools/kissat/
+tools/nauty*/
+tools/*.tar.gz

@@ -174,3 +174,6 @@ Starting search at 7.05s with 12 workers.
 #Bound 105.83s best:107   next:[108,109]  bool_core (num_cores=80 [size:1 mw:1] a=1 d=15 fixed=8/1355 clauses=45'184)
 #Bound 221.97s best:107   next:[108,108]  bool_core (num_cores=81 [size:1 mw:1] a=1 d=15 fixed=10/1379 clauses=62'505)
 #Model 434.77s var:423/425 constraints:11014/11016
+#Done  458.77s core
+#Done  458.77s default_lp
+#Done  458.80s quick_restart

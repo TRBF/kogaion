@@ -10,3 +10,9 @@ group Z5xZ5: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets w
 group Z3xZ9: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
 group Z3xZ3xZ3: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
 group Z21: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z35: tested 400 subsets (random with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=0
+group Z4: tested 5 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=1
+group Z6: tested 42 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=4
+group Z8: tested 219 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=7
+group Z2xZ4: tested 219 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=34
+group Z2xZ2xZ2: tested 219 subsets (all with 3<=|A|<=8); mismatches=0; subsets with NO arrangement=99
