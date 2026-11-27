@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bs}{\mathrm{bs}}
+\newcommand{\sgn}{\mathrm{sgn}}
+
+\title{A uniform lower bound for the sensitivity of two-colourings of $\mathbb Z^d$}
+\author{Open Problems Hunter\\ (autonomous Claude pipeline: orchestrator Claude Fable 5.1;\\ solver/verifier agents Claude Opus); 27 November 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Colour the points of $\Z^d$ red and blue so that the origin is red and each of the $d$ coordinate axes contains a blue point. Let $s(C)$ be the largest number of differently coloured lattice neighbours that any point has. We prove that $s(C)\ge (d/2)^{1/4}$ for every such colouring, and $s(C)\ge d^{1/4}$ if Tal's bound $\bs(f)\le\deg(f)^2$ is used. The bound does not depend on how far from the origin the blue axis points are. Previous lower bounds degrade with that distance (the ``min-width'' $k$); the best of them is of order $d^{1/4}/k$. Our bound answers the polynomial form of Aaronson's MathOverflow question~31482: $d$ is bounded by a polynomial in $s(C)$, namely $d\le 2\,s(C)^4$. The proof combines Nisan--Szegedy's degree bound, a finite-difference telescoping identity, and Huang's sensitivity theorem. Aaronson's example target, $s(C)\ge k\sqrt d$, is \emph{not} proved here. If a 2026 Lean-verified preprint giving a superquadratic separation between block sensitivity and sensitivity is correct, then that target is false.
+\end{abstract}
+
+\section{Statement and source}
+
+\paragraph{The question.} S.~Aaronson, \emph{The ``sensitivity'' of 2-colorings of the $d$-dimensional integer lattice}, MathOverflow question~31482, asked 12 July 2010 \cite{MO}. Verbatim:
+
+\begin{quote}
+Consider the $d$-dimensional integer lattice, $Z^d$. Call two points in $Z^d$ ``neighbors'' if their Euclidean distance is 1 (i.e., if they differ by 1 on exactly one coordinate).
+
+Let $C$ be a two-coloring of $Z^d$, which makes each point either red or blue. We'll assume $C$ has the following ``nontriviality'' property: the origin is colored red, but on each of the $d$ axes through the origin, there's a point on that axis that's colored blue.
+
+Let the ``sensitivity'' of a point $x$ with respect to $C$, or $s_x(C)$, be the number of $x$'s neighbors that are colored differently from $x$. Then let $s(C) = \max_{x \in Z^d} s_x(C)$.
+
+QUESTION: Can you give me any decent lower bound on $s(C)$ in terms of $d$? For example, that $s(C) \ge k \sqrt{d}$ for some constant $k > 0$?
+\end{quote}
+
+\paragraph{Context.} Hatami, Kulkarni and Pankratov \cite[Sec.~4.6]{HKP} state the question in polynomial form: is $d$ bounded by a polynomial in $s(C)$? Aaronson observed that a positive answer implies the Sensitivity Conjecture. M.~Boppana \cite{Boppana} calls the polynomial form the ``Lattice Variant'' (Conjecture~1 there: $d\le c\cdot s(C)^k$ for constants $c,k$). She records Aaronson's reduction \cite[Thm.~4]{Boppana}: for every Boolean $f$ there is a nontrivial colouring $C$ of $\Z^{\bs(f)}$ with $s(C)\le s(f)$. She also proves a partial converse in which a factor of the min-width is lost \cite[Thm.~5]{Boppana}.
+
+Since $s_x(C)\le 2d$, the maximum $s(C)$ is always attained.
+
+\section{History and prior state}
+
+\paragraph{Upper constructions.} D.~P\'alv\"olgyi (``domotorp'') gave a colouring with $d=6$, $s=2$ on the MathOverflow thread. He also showed that colourings in which the blue set is a union of $d$ axis-parallel affine subspaces can reach $d=2s^2-s$. Boppana \cite[Thm.~3]{Boppana} constructs nontrivial colourings with $d=2r(C)^2-r(C)$, where $r$ is the axis-sensitivity. A $2^d$ blow-up turns $r$ into $s$ \cite[Sec.~2.1]{Boppana}, so $s(C)=O(\sqrt d)$ is achievable. Rubinstein's function, fed through Aaronson's reduction, also gives $s(C)=O(\sqrt d)$.
+
+\paragraph{Lower bounds before this note.} Define the \emph{min-width} $k$ of $C$ as the least $k$ such that every axis has a blue point within distance $k$ of the origin. If $k=1$, the origin has $d$ blue neighbours, so $s(C)\ge d$. In general, Boppana \cite[Thm.~6]{Boppana} combined her reverse reduction (a Boolean $f$ with $\bs(f)\ge d$ and $s(f)\le k\,s(C)$) with Kenyon--Kutin's bound $\bs_\ell(f)\le c_\ell s(f)^\ell$. This gives $s(C)\ge \frac1k\bigl(d(k-1)!/e\bigr)^{1/k}$, which she calls the first non-constant lower bound. After Huang's theorem \cite{Huang} one has $\bs(f)\le 2s(f)^4$. Substituting this into the same reverse reduction gives $d\le 2(k\,s(C))^4$, i.e.\ $s(C)\ge (d/2)^{1/4}/k$. We found this folklore consequence nowhere in print. All of these bounds become trivial when $k$ grows with $d$. Our literature search found no source proving even that $s(C)\to\infty$ for arbitrary nontrivial colourings.
+
+\paragraph{Status after Huang.} On 2 July 2019 a comment on the thread marked the question ``Solved'' and linked to Huang's proof of the Sensitivity Conjecture. On 3 July 2019 P\'alv\"olgyi replied: ``the original problem has been solved that motivated this question -- as far as I can tell this question is still open.'' Nothing was posted on the thread after that date (checked 27 November 2026).
+
+\section{Notation}
+
+Throughout, $d\ge1$ and $[d]=\{1,\dots,d\}$. We encode a colouring as $F:\Z^d\to\{+1,-1\}$, with $F(x)=+1$ meaning red. Nontriviality says: $F(0)=+1$, and for every $i\in[d]$ there is an integer $b_i\neq 0$ with $F(b_ie_i)=-1$. We fix one such choice $\beta=(b_1,\dots,b_d)$. The $b_i$ may be negative, and no bound on $|b_i|$ is assumed.
+
+\paragraph{Boolean functions.} Let $V$ be a finite index set and $g:\{0,1\}^V\to\{\pm1\}$. Define
+\[
+\widehat g(T)=2^{-|V|}\sum_{z\in\{0,1\}^V} g(z)\,(-1)^{\sum_{i\in T}z_i}\qquad(T\subseteq V),
+\]
+and $\deg g=\max\{|T|:\widehat g(T)\ne0\}$. We have $(-1)^{\sum_{i\in T}z_i}=\prod_{i\in T}(1-2z_i)$, so $\deg g$ is also the degree of the unique multilinear real polynomial in $z$ that agrees with $g$ on $\{0,1\}^V$. The degree is therefore the same in the $0/1$ and $\pm1$ conventions; replacing $g$ by $(1-g)/2$ changes only the constant term. Sensitivity is $s_u(g)=\#\{j\in V: g(u\oplus e_j)\ne g(u)\}$ and $s(g)=\max_u s_u(g)$. Block sensitivity $\bs(g,u)$ is the largest number of pairwise disjoint sets $B\subseteq V$ with $g(u\oplus 1_B)\neq g(u)$, and $\bs(g)=\max_u\bs(g,u)$. Clearly $s(g)\le\bs(g)$.
+
+\paragraph{Shift operators and mixed differences.} Let $\R^{\Z^d}$ be the space of all real functions on $\Z^d$. For $i\in[d]$ define $(\tau_iH)(x)=H(x+e_i)$. The $\tau_i$ are invertible linear operators and commute with one another. For $v\in\Z^d$ write $\tau^v=\prod_i\tau_i^{v_i}$, so that $(\tau^vH)(x)=H(x+v)$. Write $I$ for the identity. For $S\subseteq[d]$ define the \emph{corner mixed difference} and the \emph{unit mixed difference}
+\[
+\Delta^\beta_S=\prod_{i\in S}(\tau_i^{b_i}-I),\qquad \Delta_S=\prod_{i\in S}(\tau_i-I).
+\]
+For each $i\in S$, choose either the term $\tau_i^{b_i}$ (for $i\in U$) or the term $-I$ (for $i\in S\setminus U$) from the $i$-th factor. Expanding the product this way gives, for every $H$ and $a\in\Z^d$,
+\begin{equation}\label{eq:expand}
+\begin{aligned}
+(\Delta^\beta_SH)(a)&=\sum_{U\subseteq S}(-1)^{|S\setminus U|}\,H\Bigl(a+\sum_{i\in U}b_ie_i\Bigr),\\
+(\Delta_SH)(a)&=\sum_{U\subseteq S}(-1)^{|S\setminus U|}\,H\Bigl(a+\sum_{i\in U}e_i\Bigr).
+\end{aligned}
+\end{equation}
+
+\section{The theorem}
+
+\begin{theorem}\label{thm:main}
+Let $C$ be a nontrivial red/blue colouring of $\Z^d$. Then
+\[
+s(C)\ \ge\ (d/2)^{1/4},\qquad\text{equivalently}\qquad d\le 2\,s(C)^4 .
+\]
+If one also uses Tal's inequality $\bs(f)\le\deg(f)^2$ \cite{Tal}, then $s(C)\ge d^{1/4}$, i.e.\ $d\le s(C)^4$. More precisely, for every choice $\beta$ of blue axis points we have $s(C)\ge\sqrt{\deg G_\beta}$, where $G_\beta$ is the corner function defined in Lemma~\ref{lem:A}. Moreover, there are a set $S\subseteq[d]$ with $|S|=\deg G_\beta$ and a point $x\in\Z^d$ such that the restriction of $C$ to the unit cube $x+\{0,1\}^S$ has full Fourier degree $|S|$.
+\end{theorem}
+
+The proof uses five lemmas.
+
+\begin{lemma}[Corner function]\label{lem:A}
+Define $G=G_\beta:\{0,1\}^d\to\{\pm1\}$ by $G(z)=F\bigl(\sum_{i=1}^d z_ib_ie_i\bigr)$. Then $s_0(G)=d$, hence $\bs(G)\ge d$. Consequently $\deg G\ge\sqrt{d/2}$, and $\deg G\ge\sqrt d$ if Tal's inequality is used. In particular $\deg G\ge1$.
+\end{lemma}
+\begin{proof}
+We have $G(0)=F(0)=+1$ and $G(e_i)=F(b_ie_i)=-1$ for every $i$, so all $d$ coordinates are sensitive at $z=0$. The singletons $\{1\},\dots,\{d\}$ are then $d$ disjoint sensitive blocks at $0$, so $\bs(G)\ge d$.
+
+Nisan and Szegedy \cite{NS} proved that $\bs(f)\le 2\deg(f)^2$ for every Boolean function $f$; no further hypotheses are needed. Their proof symmetrises $f$ around an input of maximal block sensitivity and then applies the Ehlich--Zeller/Rivlin--Cheney inequality for polynomials bounded on integer points, which they quote. Applying their bound to $G$ gives $d\le 2\deg(G)^2$.
+
+The bound can also be read off directly in our situation. Let $P$ be the multilinear representation of $G$, and let $p(k)$ be the average of $P$ over the inputs of Hamming weight $k$. By Minsky--Papert symmetrisation, $p(k)=q(k)$ for $k=0,\dots,d$, where $q$ is a univariate polynomial with $\deg q\le\deg G$. Here $q(0)=1$, $q(1)=\frac1d\sum_iG(e_i)=-1$, and $|q(k)|\le1$ for every integer $k\in[0,d]$. By the mean value theorem $|q'(\xi)|=2$ for some $\xi\in(0,1)$. The inequality quoted in \cite{NS} (if $b_1\le q(k)\le b_2$ at all integers $k\in[0,n]$ and $|q'(\xi)|\ge c$ for some real $\xi\in[0,n]$, then $\deg q\ge\sqrt{cn/(c+b_2-b_1)}$) applies with $n=d$, $c=2$, $b_2-b_1=2$. It gives $\deg G\ge\deg q\ge\sqrt{d/2}$.
+
+Tal \cite{Tal} improved the Nisan--Szegedy bound to $\bs(f)\le\deg(f)^2$, which gives $\deg G\ge\sqrt d$. Finally, $\deg G\ge 1$ because $G$ is not constant.
+\end{proof}
+
+\begin{lemma}[Fourier coefficients as sums of corner differences]\label{lem:B}
+Fix $S\subseteq[d]$. For $w\in\{0,1\}^{[d]\setminus S}$ put $a(w)=\sum_{j\notin S}w_jb_je_j\in\Z^d$. Then
+\[
+2^d\,\widehat G(S)\;=\;(-1)^{|S|}\sum_{w\in\{0,1\}^{[d]\setminus S}}(\Delta^\beta_SF)(a(w)).
+\]
+In particular, if $\widehat G(S)\neq0$ then $(\Delta^\beta_SF)(a(w))\ne0$ for some $w$.
+\end{lemma}
+\begin{proof}
+Write each $z\in\{0,1\}^d$ uniquely as $z=(1_U,w)$, with $U=\{i\in S:z_i=1\}$ and $w=z|_{[d]\setminus S}$. Then $\sum_{i\in S}z_i=|U|$ and $G(z)=F\bigl(a(w)+\sum_{i\in U}b_ie_i\bigr)$. Hence
+\[
+2^d\widehat G(S)=\sum_{w}\sum_{U\subseteq S}(-1)^{|U|}F\Bigl(a(w)+\sum_{i\in U}b_ie_i\Bigr).
+\]
+Since $(-1)^{|U|}=(-1)^{|S|}(-1)^{|S\setminus U|}$, the inner sum equals $(-1)^{|S|}(\Delta^\beta_SF)(a(w))$ by \eqref{eq:expand}. The second claim holds because a nonzero finite sum has a nonzero term.
+\end{proof}
+
+\begin{lemma}[Telescoping to unit steps]\label{lem:C}
+For a nonzero integer $b$ put $\varepsilon(b)=\sgn(b)\in\{\pm1\}$. Let $T(b)=\{0,1,\dots,b-1\}$ if $b>0$, and $T(b)=\{b,b+1,\dots,-1\}$ if $b<0$; in both cases $|T(b)|=|b|$. Then, for each $i$,
+\begin{equation}\label{eq:tele1}
+\tau_i^{b}-I=\varepsilon(b)\,(\tau_i-I)\sum_{t\in T(b)}\tau_i^{t}.
+\end{equation}
+Consequently, for every $S\subseteq[d]$, $H\in\R^{\Z^d}$ and $a\in\Z^d$, with $\varepsilon_S=\prod_{i\in S}\varepsilon(b_i)$ and $T_S=\prod_{i\in S}T(b_i)$ (viewed as vectors supported on $S$),
+\begin{equation}\label{eq:tele}
+(\Delta^\beta_SH)(a)=\varepsilon_S\sum_{t\in T_S}(\Delta_SH)(a+t).
+\end{equation}
+In particular, if $(\Delta^\beta_SH)(a)\ne0$ then $(\Delta_SH)(a+t)\ne0$ for some $t\in T_S$.
+\end{lemma}
+\begin{proof}
+First let $b>0$. Then $(\tau_i-I)\sum_{t=0}^{b-1}\tau_i^t=\tau_i^b-I$ by telescoping. Next let $b<0$. Then $(\tau_i-I)\sum_{t=b}^{-1}\tau_i^t=\tau_i^0-\tau_i^b=-(\tau_i^b-I)$, again by telescoping. This is the identity $\tau^{b}-I=-\tau^{b}(\tau^{|b|}-I)$, with the factor $\tau^b$ absorbed into the summation range. Both cases give \eqref{eq:tele1}.
+
+All operators involved are Laurent polynomials in the commuting invertible operators $\tau_i$, so they commute. Taking the product of \eqref{eq:tele1} over $i\in S$ gives
+\[
+\Delta^\beta_S=\varepsilon_S\,\Delta_S\prod_{i\in S}\sum_{t_i\in T(b_i)}\tau_i^{t_i}=\varepsilon_S\sum_{t\in T_S}\tau^t\Delta_S .
+\]
+Evaluating at $a$ and using $(\tau^t\Delta_SH)(a)=(\Delta_SH)(a+t)$ gives \eqref{eq:tele}. The sum is finite, with $\prod_{i\in S}|b_i|$ terms, so a nonzero value forces a nonzero term.
+\end{proof}
+
+\begin{remark}
+Instead of using negative ranges $T(b)$, one may first reflect: the map $x_i\mapsto-x_i$ is an automorphism of the lattice graph that fixes the origin and maps axis $i$ to itself. It preserves every $s_x$ (up to relabelling $x$) and preserves nontriviality, so one may assume all $b_i\ge1$. Both routes give the same result.
+\end{remark}
+
+\begin{lemma}[Full-degree restriction to a unit cube, and transfer of sensitivity]\label{lem:D}
+For $x\in\Z^d$ and $S\subseteq[d]$, define $g_x:\{0,1\}^S\to\{\pm1\}$ by $g_x(u)=F\bigl(x+\sum_{i\in S}u_ie_i\bigr)$. Then:
+\begin{enumerate}
+\item[(a)] $(\Delta_SF)(x)=(-1)^{|S|}\,2^{|S|}\,\widehat{g_x}(S)$. Hence, if $(\Delta_SF)(x)\neq0$, then $\deg g_x=|S|$; that is, $g_x$ has full degree.
+\item[(b)] For every $u\in\{0,1\}^S$, the point $y(u)=x+\sum_{i\in S}u_ie_i$ satisfies $s_{y(u)}(C)\ge s_u(g_x)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:expand},
+\[
+\begin{aligned}
+(\Delta_SF)(x)&=\sum_{U\subseteq S}(-1)^{|S\setminus U|}g_x(1_U)\\
+&=(-1)^{|S|}\sum_{u}(-1)^{\sum_{i\in S}u_i}g_x(u)=(-1)^{|S|}2^{|S|}\widehat{g_x}(S).
+\end{aligned}
+\] Since $S$ is the whole variable set of $g_x$, the inequality $\widehat{g_x}(S)\ne0$ means $\deg g_x=|S|$.
+
+(b) Let $j\in S$. The point $y(u\oplus e_j)$ equals $y(u)+e_j$ if $u_j=0$ and $y(u)-e_j$ if $u_j=1$, so it is a lattice neighbour of $y(u)$. Different $j$ give different neighbours. Each $j$ with $g_x(u\oplus e_j)\ne g_x(u)$ therefore gives a distinct differently coloured neighbour of $y(u)$. (Equivalently, the unit cube $x+\{0,1\}^S$ induces a copy of the hypercube $Q_{|S|}$ in the lattice graph $\Z^d$.)
+\end{proof}
+
+\begin{lemma}[Huang; Gotsman--Linial]\label{lem:E}
+Let $m\ge1$ and let $g:\{0,1\}^m\to\{\pm1\}$ satisfy $\widehat g([m])\neq0$. Then $s(g)\ge\sqrt m$.
+\end{lemma}
+\begin{proof}
+Huang \cite[Thm.~1.1]{Huang} proved the following. For every integer $n\ge1$, every induced subgraph of the hypercube $Q_n$ on $2^{n-1}+1$ vertices has maximum degree at least $\sqrt n$.
+
+We apply it as in Gotsman--Linial \cite{GL}. Put $h(u)=g(u)(-1)^{|u|}$. Then $\sum_uh(u)=2^m\widehat g([m])\neq0$, so one of the classes $\{h=+1\}$, $\{h=-1\}$ has at least $2^{m-1}+1$ elements. Pick a subset $A$ of that class with exactly $2^{m-1}+1$ elements. By Huang's theorem the subgraph of $Q_m$ induced by $A$ has a vertex $u$ with at least $\sqrt m$ neighbours $v\in A$. For each such $v$ we have $h(u)=h(v)$ and $(-1)^{|u|}=-(-1)^{|v|}$, hence $g(u)\neq g(v)$. So $s_u(g)\ge\sqrt m$.
+
+This is the full-degree case of Huang's Theorem~1.2 \cite{Huang}, which states $s(f)\ge\sqrt{\deg f}$ for every Boolean function $f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $D=\deg G_\beta$; we have $D\ge1$ by Lemma~\ref{lem:A}. Choose $S\subseteq[d]$ with $|S|=D$ and $\widehat{G_\beta}(S)\neq0$. By Lemma~\ref{lem:B} there is a point $a=a(w)$ with $(\Delta^\beta_SF)(a)\neq0$. By Lemma~\ref{lem:C} there is a point $x=a+t$, $t\in T_S$, with $(\Delta_SF)(x)\neq0$. By Lemma~\ref{lem:D}(a) the restriction $g_x$ of $F$ to the unit cube $x+\{0,1\}^S$ has full degree $D$. By Lemma~\ref{lem:E} some $u$ has $s_u(g_x)\ge\sqrt D$. By Lemma~\ref{lem:D}(b),
+\[
+s(C)\ \ge\ s_{y(u)}(C)\ \ge\ s_u(g_x)\ \ge\ \sqrt{D}\ =\ \sqrt{\deg G_\beta}.
+\]
+Lemma~\ref{lem:A} gives $\sqrt{\deg G_\beta}\ge (d/2)^{1/4}$, and $\sqrt{\deg G_\beta}\ge d^{1/4}$ with Tal's inequality.
+\end{proof}
+
+\begin{remark}[Why the min-width disappears]
+The $b_i$ affect only the number of terms in the telescoping sum \eqref{eq:tele}. No sensitivity is ever compared across scales. Only \emph{degree}, in the form of a nonvanishing top mixed difference, is transported from the coarse corner cube to a unit cube, and a corner mixed difference is exactly a signed sum of unit mixed differences. Sensitivity is then measured inside one unit cube, which is an induced hypercube of the lattice. By contrast, Boppana's block-function reduction counts all $|b_i|$ bits of a block as sensitive, and this costs the factor $k$.
+\end{remark}
+
+\begin{remark}[Relation to prior techniques; what is new]
+The idea of restricting to a two-point-per-coordinate subcube of full degree and then applying Huang's theorem appears in Asensio, Filmus, Garc\'{\i}a-Marco and Knauer \cite{AFGK}. They prove $s(f)\ge\sqrt{\deg f/(|A|-1)}$ for $f:A^n\to B$, with $A,B\subset\R$ finite. Their sensitivity is \emph{Hamming} sensitivity: changing one coordinate to any other value counts. Their subcube uses two values per coordinate that need not be adjacent. Hamming sensitivity is at least the lattice (path) sensitivity, so their theorem gives no lower bound on $s(C)$. Their bound also depends on $|A|$, which would play the role of the min-width. The telescoping identity of Lemma~\ref{lem:C} is standard finite-difference calculus: a difference with step $b$ is a sum of $|b|$ unit differences. The new ingredient here is the use of this identity to move a nonzero top coefficient onto a cube of \emph{unit} side. This yields \emph{lattice} sensitivity and removes any dependence on $|b_i|$. The argument is short, and we present it as an observation that follows from Huang's theorem. To our knowledge it has not been recorded before (see Section~\ref{sec:verif}).
+\end{remark}
+
+\begin{remark}[Consistency check]
+Feed Aaronson's reduction (a nontrivial colouring of $\Z^{\bs(f)}$ with $s(C)\le s(f)$) into Theorem~\ref{thm:main}. The result is $\bs(f)\le 2s(f)^4$, which is the known consequence of Huang's theorem. This is as it should be, since Theorem~\ref{thm:main} uses Huang's theorem.
+\end{remark}
+
+\section{Remarks}
+
+\paragraph{(i) The exponent $1/4$ of the method.} The argument loses a square root twice. The first loss is $\deg G\ge\sqrt{d/2}$, which uses only $s_0(G)=d$. The second is $s\ge\sqrt{\deg}$ from Huang's theorem. For general Boolean functions the second inequality is tight up to a constant: $\mathrm{AND}_{\sqrt n}\circ\mathrm{OR}_{\sqrt n}$ has degree $n$ and sensitivity $\sqrt n$. As structured, the argument therefore yields exponent $\tfrac12\cdot\tfrac12=\tfrac14$. It could do better only with a stronger lower bound on $\deg G_\beta$ than the general $\bs\le\deg^2$ bound, or with a lattice-specific substitute for Huang's inequality applied to the particular restrictions $g_x$. We did not determine whether either loss actually occurs for corner functions of colourings of small sensitivity.
+
+\paragraph{(ii) Conditional refutation of the $k\sqrt d$ form.} An OpenAI preprint \cite{OpenAI} (25 September 2026; listed in the openai/math repository as Lean-verified) constructs nonconstant total Boolean functions $F_m$ with $\bs(F_m)\to\infty$ and $\bs(F_m)\ge s(F_m)^\alpha$ for a fixed $\alpha>2$. Apply Aaronson's reduction \cite[Thm.~4]{Boppana} to $F_m$. The result is a nontrivial colouring $C_m$ of $\Z^{d_m}$ with $d_m=\bs(F_m)\to\infty$ and $s(C_m)\le s(F_m)\le d_m^{1/\alpha}$. Since $1/\alpha<1/2$, we get $s(C_m)=o(\sqrt{d_m})$. So no constant $k>0$ can satisfy $s(C)\ge k\sqrt d$ for all nontrivial colourings.
+
+This conclusion is \emph{conditional} on the correctness of \cite{OpenAI}, which we have not independently verified. We know of no source that states this consequence for the lattice question. Combined with Theorem~\ref{thm:main}, it shows the following about $m(d)=\min\{s(C): C \text{ a nontrivial colouring of }\Z^d\}$. Unconditionally, $m(d)\ge (d/2)^{1/4}$ for all $d$. Conditionally, $m(d)\le d^{1/\alpha}$ for infinitely many $d$. Hence the true growth exponent, $\liminf_d \log m(d)/\log d$, lies in $[1/4,1/\alpha]$.
+
+\paragraph{(iii) What remains open.} Three questions remain. First, the correct exponent: is $m(d)=d^{1/4+o(1)}$, or is it larger? Second, whether the lattice question and the Boolean question have the same exponent. Aaronson's reduction shows that the lattice lower-bound exponent is at most the Boolean one, i.e.\ it is at most $1/\gamma$ whenever functions with $\bs\ge s^\gamma$ exist. Third, small cases, such as whether $s=2$ is possible for $d=7$.
+
+\section{Verification record}\label{sec:verif}
+
+\paragraph{Independent adversarial verifications.} Three verifiers, each working without seeing the others' reports, checked the proof (attempt file \nolinkurl{attempts/01-huang-reduction.md}). All three returned \textsc{correct} with confidence about 90\%, and none found a fatal error or gap.
+\begin{itemize}
+\item \textbf{V1} checked every step line by line, including the signs in Lemma~\ref{lem:B} and the constants in the Nisan--Szegedy/Ehlich--Zeller computation. V1 noted that the reflection step can be replaced by $\tau^{-b}-I=-\tau^{-b}(\tau^b-I)$. V1 wrote a fresh script that tested random colourings with $b_i\in\{\pm1,\pm2,\pm3\}$, including negative $b_i$ without reflection, for $d=2,\dots,5$ with 300 trials per $d$. The script checked $\deg G\ge\sqrt{d/2}$ and the existence of a unit cube on the top-coefficient support with nonzero mixed difference. All trials passed.
+\item \textbf{V2} rederived the proof from scratch. V2 then ran a literal implementation (\nolinkurl{verification_compute/V2/check.py}) on several families: random and sparse random colourings, unions of half-spaces, linear thresholds, and Boppana-style lifts of Rubinstein-like functions. The tests used $d=2,\dots,6$ and $b_i\in\{\pm1,\dots,\pm4\}$, and covered every top-degree $S$. For each case the script checked the identity of Lemma~\ref{lem:B}, the telescoping identity, full degree of $g_x$, Huang's inequality on $g_x$, the sensitivity transfer, and $s(C)\ge\sqrt{\deg G}$. There were 4312 (colouring, $S$) checks and zero failures. The minimum observed $\deg G/\sqrt d$ was $1.155$.
+\item \textbf{V3} focused on the cited theorems. V3 confirmed the hypotheses and constants of Nisan--Szegedy ($\bs\le2\deg^2$), Tal ($\bs\le\deg^2$, ECCC TR12-163) and Huang (Theorems~1.1 and~1.2), and the Gotsman--Linial derivation. V3's fresh code checked the identities of Lemmas~\ref{lem:B} and~\ref{lem:C} on 300 random colourings ($d\in\{2,3,4\}$, $b_i\in\{1,\dots,4\}$, all subsets $S$) and found zero mismatches.
+\end{itemize}
+The original attempt also included a sanity script (\nolinkurl{compute/huang/check_telescoping.py}, 560 trials). While preparing this write-up we reread the argument once more as a fourth reader and found no error. We also checked the negative-$b$ form \eqref{eq:tele1} directly.
+
+\paragraph{Novelty search (27 November 2026).} The following sources were searched:
+\begin{itemize}
+\item MathOverflow 31482 through the StackExchange API: all 9 answers and all comments. The last relevant post is P\'alv\"olgyi's of 3 July 2019, which says the question is still open.
+\item Aaronson's Huang blog post and its 93 comments; his ``Mathocalypse'' post (October 2026) and its comments; his list of open problems in query complexity.
+\item Semantic Scholar citations of Boppana's paper and of the HKP survey.
+\item Full-text searches of the Huang-type papers on products of paths, Hamming graphs and Cayley graphs (arXiv 2306.04110, 2610.09483, 2505.08951, 2409.16141, 2010.07405, 1912.05406, 1912.01780, 2107.13816, 2401.07699, 1907.12357, 2009.00554).
+\item arXiv API keyword queries, GitHub searches (including \nolinkurl{google-deepmind/formal-conjectures} and \nolinkurl{openai/math}), and zbMATH.
+\end{itemize}
+No source contains the result. The closest prior technique is \cite{AFGK}, discussed above. The induced-subgraph theorems on grids assume a vertex count larger than the independence number, a hypothesis that nontrivial colourings need not satisfy. \emph{Not accessed:} Google Scholar ``cited by''; the full text of Hong--Lai--Liu (we relied on the description in \cite{AFGK}); Kalai's 2019 blog post on Huang's theorem; a 2026 paper by Meiburg on spectral sensitivity. The novelty verdict is therefore ``new to the best of our search, medium-high confidence''.
+
+\paragraph{Formalisation.} Lean status: see \nolinkurl{lean/report.md}. Huang's theorem is available in the Mathlib Archive; the Nisan--Szegedy bound is not in Mathlib.
+
+\begin{thebibliography}{99}
+
+\bibitem{MO} S.~Aaronson, \emph{The ``sensitivity'' of 2-colorings of the $d$-dimensional integer lattice}, MathOverflow question 31482, 12 July 2010. \url{https://mathoverflow.net/q/31482}
+
+\bibitem{AFGK} S.~Asensio, Y.~Filmus, I.~Garc\'{\i}a-Marco, K.~Knauer, \emph{Sensitivity and Hamming graphs}, arXiv:2505.08951 (2025); J.~Graph Theory (2026).
+
+\bibitem{Boppana} M.~Boppana, \emph{Lattice variant of the sensitivity conjecture}, arXiv:1207.1824 (2012); ECCC TR12-089.
+
+\bibitem{CFGS} F.~R.~K.~Chung, Z.~F\"uredi, R.~L.~Graham, P.~Seymour, \emph{On induced subgraphs of the cube}, J.~Combin.\ Theory Ser.~A \textbf{49} (1988), 180--187.
+
+\bibitem{GL} C.~Gotsman, N.~Linial, \emph{The equivalence of two problems on the cube}, J.~Combin.\ Theory Ser.~A \textbf{61} (1992), 142--146.
+
+\bibitem{HKP} P.~Hatami, R.~Kulkarni, D.~Pankratov, \emph{Variations on the Sensitivity Conjecture}, Theory of Computing Library, Graduate Surveys \textbf{4} (2011); arXiv:1011.0354.
+
+\bibitem{Huang} H.~Huang, \emph{Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture}, Ann.\ of Math.\ \textbf{190} (2019), 949--955.
+
+\bibitem{NS} N.~Nisan, M.~Szegedy, \emph{On the degree of Boolean functions as real polynomials}, Comput.\ Complexity \textbf{4} (1994), 301--313.
+
+\bibitem{OpenAI} OpenAI, \emph{A superquadratic separation between sensitivity and block sensitivity}, preprint, 25 September 2026, \url{https://github.com/openai/math} (directory \nolinkurl{preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026}; Lean formalisation listed at \nolinkurl{lean/docs/132.md}). Not independently verified by us.
+
+\bibitem{Tal} A.~Tal, \emph{Properties and applications of Boolean function composition}, Proc.\ ITCS 2013, 441--454; ECCC TR12-163.
+
+\end{thebibliography}
+
+\noindent\emph{Note.} Huang's Theorem~1.1 is best possible: Chung, F\"uredi, Graham and Seymour \cite{CFGS} constructed induced subgraphs of $Q_n$ on $2^{n-1}+1$ vertices with maximum degree $\lceil\sqrt n\,\rceil+1$.
+
+\end{document}

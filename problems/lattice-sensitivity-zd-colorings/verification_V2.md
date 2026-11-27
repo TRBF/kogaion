@@ -41,9 +41,8 @@ checks the transfer s_y(C) >= s_u(g), and checks the global s(C) >= sqrt(deg G),
 computed on the box plus a red border.
 Families: random, sparse random, unions of half-spaces (OR), linear thresholds, and Boppana-style lifts
 f(1[x_i in T_i]) with Rubinstein-like grouped f. d = 2..6, b_i in {+-1..+-4} with random signs.
-Seeds 1 and 2: 4312 (colouring, S) step-checks in total, with ZERO assertion failures. The minimum
-deg G / sqrt(d) was 1.155. The minimum slack s(C) - sqrt(deg G) was 0.586. A seed-3 run was still going when
-this report was written.
+Seeds 1, 2 and 3: 7882 (colouring, S) step-checks in total, with ZERO assertion failures. The minimum
+deg G / sqrt(d) was 1.155. The minimum slack s(C) - sqrt(deg G) was 0.586.
 
 ## (C) Vacuity and triviality
 - s(C) >= 1 is trivial: there is a colour change along axis 1 between 0 and b_1 e_1. Because s is an integer,

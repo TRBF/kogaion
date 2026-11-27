@@ -1,12 +1,12 @@
-# STATUS — regenerated 2026-11-27T18:38+00:00
+# STATUS — regenerated 2026-11-27T18:50+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| PARTIAL | 2 |
-| UNVERIFIED | 3 |
-| IN_PROGRESS | 6 |
+| PARTIAL | 4 |
+| UNVERIFIED | 2 |
+| IN_PROGRESS | 5 |
 | OPEN | 15 |
 | CANDIDATE | 132 |
 | STALLED | 3 |
@@ -16,6 +16,8 @@
 
 ## Results (SOLVED_* / PARTIAL)
 
+- **[PARTIAL] behague-hypercube-connected-1-factorization-r-d** — r(d) = 3 for every 3 <= d <= 54 (previously known only for d = 3, 4, 6): there is a 1-factorization of Q_d in which every 3 perfect matchings have connected union. Certificates are 1-factorizations invariant under a subgroup ker L, lifted from 1-factorizations of Cayley graphs Cay(F_2^m, {L e_i}) on 32-256 vertices, checked via the standard voltage-graph covering criterion (components of the lifted union = sum over base components of 2^{(d-m)-rank of cycle voltages}). Also: a reduction of the full question (is r(d) bounded?) to well-mixed 1-factorizations of poly(d)-vertex Cayley bases; obstruction lemmas for product/doubling constructions. The general question remains open. (verification: 6.1 fidelity CORRECT (Behague Q5 as stated); 6.2 novelty: values and lift-based attack NEW, covering lemma = standard Gross-Tucker (attributed); 6.3: certificate verifier (independent reimplementation: explicit all-triples check d<=20, covering criterion d<=54, d=22 sampled) + two independent lemma verifiers CORRECT (~95%) + second solver independently reproduced d<=24; 6.4 Lean formalization in progress) — `problems/behague-hypercube-connected-1-factorization-r-d/`
+- **[PARTIAL] kourovka-21-130-sun-distinct-cyclic-sums** — Sun conjecture (Kourovka 21.130) proved in new cases: (R1) all |A| <= 7 in every finite abelian group of odd order (exhaustive universal relation-pattern certificate; n<=5 was known); (R2) all |A| <= 12 in every elementary abelian group Z_p^k, p odd (Combinatorial Nullstellensatz, explicit integer certificates with no common odd prime factor); (R3) every arithmetic progression of every length in every odd-order abelian group via one explicit recursive ordering (new range: even L with (m+1)/2 < L <= m-5). Also exhaustive computer verification extended from |G|<=35 to |G|<=39. Full conjecture open. (verification: 6.1 fidelity: statement verbatim from Kourovka v50 = Sun 1309.1679 Conj 3.3(i); 6.2 novelty: NEW for R1 (n=6,7), R2, R3 middle range (med-high; Google Scholar/zbMATH not accessed); 6.3: R2 verified by independent recomputation of all certificate coefficients + brute force; R1/R3 verified by critic with independent re-enumeration (n=6) and re-implementation (APs, odd m<=201); n=7 enumeration logic audited but not independently re-enumerated; 6.4 Lean: not attempted yet) — `problems/kourovka-21-130-sun-distinct-cyclic-sums/`
 - **[PARTIAL] rectangle-free-grid-5-coloring** — Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes) are new members of OBS_5. Remaining open cells: 11x39, 16-20x31, 16x32-33, 17x32, 26x26-29, 27x27-29. (verification: explicit finite certificates; 6.1 fidelity CORRECT (verifier, FGGP definitions); 6.2 novelty NEW (med-high; Gasarch-Kruskal chapter and Cui et al. 2017 not accessible); 6.3: three independent checkers (computer agent x2, orchestrator, verifier 3-way) + exact counting optimum for 12x37/13x36; 6.4 Lean formalization pending) — `problems/rectangle-free-grid-5-coloring/`
 - **[PARTIAL] lattice-sensitivity-zd-colorings** — Uniform lower bound s(C) >= (d/2)^{1/4} (and >= d^{1/4} via Tal) for every nontrivial 2-colouring of Z^d (origin red, a blue point on each axis), independent of how far out the blue axis points are. First k-free bound tending to infinity; answers the polynomial form of Aaronson MO 31482. The suggested k*sqrt(d) target is NOT proved and is conditionally false (OpenAI 2026 superquadratic bs/s separation + Boppana s4 reduction give colourings with s(C)=o(sqrt d)). Proof: corner-cube function + Nisan-Szegedy + telescoping to a unit cube + Huang. (verification: 6.1 fidelity: MATCHES setup, PARTIAL vs sqrt(d) example (3 verifiers agree); 6.2 novelty: NEW (med-high; must cite Asensio-Filmus-Garcia-Marco-Knauer 2505.08951 as closest technique); 6.3: three independent adversarial verifiers CORRECT (~90% each), identities re-derived and numerically tested by fresh code; 6.4 Lean: attempt dispatched (Huang is in Mathlib Archive; Nisan-Szegedy not)) — `problems/lattice-sensitivity-zd-colorings/`
 
@@ -26,12 +28,10 @@
 | salia-double-hall-cycle-covering-a | IN_PROGRESS | 3 | 0.3 | 0.9 | salia-double-hall-cycle-covering-A | BCC30 problem session (arXiv), Problem 30.19 |
 | hahn-rainbow-connection-dirac-rc2 | IN_PROGRESS | 3 | 0.25 | 0.75 | hahn-rainbow-connection-dirac-rc2 | arXiv workshop open problem session (Cycles and Colourings 2 |
 | kourovka-20-37-hooshmand-subset-factorization | OPEN | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
-| kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
+| kardos-strong-6-edge-colouring-truncated-cubic | UNVERIFIED | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | barat-non-nested-matching-ordered-ramsey | IN_PROGRESS | 2 | 0.35 | 0.7 | barat-non-nested-matching-ordered-ramsey | arXiv workshop open problem session (Cycles and Colourings 2 |
-| behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
 | meunier-stable-kneser-chromatic-number | IN_PROGRESS | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
-| kourovka-21-130-sun-distinct-cyclic-sums | UNVERIFIED | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
 | intersecting-triangulations-ekr | UNVERIFIED | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
