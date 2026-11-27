@@ -1,0 +1,2 @@
+{"shape_index": 0, "shape": [3, [3]], "rep_edges": [[0, 1], [0, 3], [1, 2]], "result": "NONE", "time": 0.0, "nodes": 1, "lp": 6, "ilp": 0, "cuts": 0, "maxdepth": 0}
+{"shape_index": 1, "shape": [4, ["C"]], "rep_edges": [[0, 1], [0, 3], [1, 2], [2, 3]], "result": "NONE", "time": 0.0, "nodes": 1, "lp": 4, "ilp": 0, "cuts": 4, "maxdepth": 0}

@@ -1,0 +1,7 @@
+{'s': 3, 'k': 7, 'n': 23, 'V': 92, 'expectedV': 92, 'star': 28, 'status': 'OPTIMAL', 'h': 27.0, 'bound': 27.0, 'target': 27, 't': 0.2}
+{'s': 5, 'k': 7, 'n': 37, 'V': 148, 'expectedV': 148, 'star': 28, 'status': 'OPTIMAL', 'h': 27.0, 'bound': 27.0, 'target': 27, 't': 0.3}
+{'s': 9, 'k': 7, 'n': 65, 'V': 260, 'expectedV': 260, 'star': 28, 'status': 'OPTIMAL', 'h': 27.0, 'bound': 27.0, 'target': 27, 't': 1.1}
+{'s': 20, 'k': 7, 'n': 142, 'V': 568, 'expectedV': 568, 'star': 28, 'status': 'OPTIMAL', 'h': 27.0, 'bound': 27.0, 'target': 27, 't': 11.3}
+{'s': 21, 'k': 7, 'n': 149, 'V': 596, 'expectedV': 596, 'star': 28, 'status': 'OPTIMAL', 'h': 27.0, 'bound': 27.0, 'target': 27, 't': 14.6}
+{'s': 3, 'k': 8, 'n': 26, 'V': 117, 'expectedV': 117, 'star': 36, 'status': 'OPTIMAL', 'h': 35.0, 'bound': 35.0, 'target': 35, 't': 0.2}
+{'s': 7, 'k': 8, 'n': 58, 'V': 261, 'expectedV': 261, 'star': 36, 'status': 'OPTIMAL', 'h': 35.0, 'bound': 35.0, 'target': 35, 't': 2.5}

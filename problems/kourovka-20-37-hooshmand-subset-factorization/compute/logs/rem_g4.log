@@ -1,0 +1,4 @@
+PSL(3,4) n=20160 base=[np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)] built in 0.7s
+a=70 b=288: found via {'H': 96, 'K': 7, 'swapped': True, 'N': 30}  |A|=70 |B|=288 distinct products=20160 ok=True (7 instances, 1.5s)
+a=140 b=144: found via {'H': 72, 'K': 7, 'swapped': True, 'N': 40}  |A|=140 |B|=144 distinct products=20160 ok=True (1 instances, 0.5s)
+total 2.8s

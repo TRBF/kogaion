@@ -1,0 +1,4 @@
+  REP O8-(3) atlasrep1 (O8-(3)) deg=1066 primitive=true ambiguous_blocks=19 surviving_pi_candidates=1
+  REP O8-(3) atlasrep1 (O8-(3)) cand1 index=1066 delta=44047/85280 (~0.51649859287054412) Dclasses=[ "10B", "13A", "13B", "20A", "20B", "20C", "20D", "26A", "26B", "40A", "40B", "41A", "41B", "41C", "41D", "41E", "41F", "41G", "41H", "41I", "41J", "52A", "52B", "52C", "52D", "60A", "60B" ] BAD=[  ] VERDICT=true hardest=4C ratio=0.99707400893085119 pair1CD=10B*10B
+  REP U7(2) atlasrep1 (U7(2)) deg=2709 primitive=true ambiguous_blocks=69 surviving_pi_candidates=1
+  REP U7(2) atlasrep1 (U7(2)) cand1 index=2709 delta=583871/1340955 (~0.43541431293369276) Dclasses=[ "7A", "9G", "9H", "9M", "15I", "18Q", "18R", "21A", "21B", "33E", "33F", "33G", "33H", "33I", "33J", "43A", "43B", "43C", "43D", "43E", "43F", "45A", "45B", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=2C ratio=0.99316438232010129 pair1CD=skipped

@@ -1,0 +1,7 @@
+PSU(3,4) n=62400 base=[np.int64(0), np.int64(1), np.int64(2)] built in 3.3s
+a=52 b=1200: found via {'H': 13, 'K': 300, 'swapped': False, 'N': 16}  |A|=52 |B|=1200 distinct products=62400 ok=True (1 instances, 1.3s)
+a=78 b=800: found via {'H': 39, 'K': 50, 'swapped': False, 'N': 32}  |A|=78 |B|=800 distinct products=62400 ok=True (1 instances, 1.1s)
+a=104 b=600: found via {'H': 300, 'K': 13, 'swapped': True, 'N': 16}  |A|=104 |B|=600 distinct products=62400 ok=True (3 instances, 1.8s)
+a=156 b=400: found via {'H': 39, 'K': 50, 'swapped': False, 'N': 32}  |A|=156 |B|=400 distinct products=62400 ok=True (1 instances, 1.0s)
+a=200 b=312: found via {'H': 50, 'K': 39, 'swapped': False, 'N': 32}  |A|=200 |B|=312 distinct products=62400 ok=True (1 instances, 1.0s)
+total 11.0s

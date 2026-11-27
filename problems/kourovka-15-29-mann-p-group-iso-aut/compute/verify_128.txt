@@ -1,0 +1,16 @@
+autpgrp loaded? false
+      ok := IsBijective(iso) and ForAll(GeneratorsOfGroup(G), g -> ForAll(Gene\
+ratorsOfGroup(G),
+                                                                              \
+              ^
+             h -> Image(iso, g*h) = Image(iso, g)*Image(iso, h)));
+                        ^^^
+             h -> Image(iso, g*h) = Image(iso, g)*Image(iso, h)));
+                                          ^^^
+             h -> Image(iso, g*h) = Image(iso, g)*Image(iso, h)));
+                                                        ^^^
+[ 8, 3 ] |Aut|=8 ISO verified=true
+[ 8, 2 ] |Aut|=8 NONISO fingerprints_equal=false
+[ 128, 133 ] |Aut|=128 NONISO fingerprints_equal=false
+[ 128, 159 ] |Aut|=128 NONISO fingerprints_equal=false
+[ 128, 160 ] |Aut|=128 NONISO fingerprints_equal=false

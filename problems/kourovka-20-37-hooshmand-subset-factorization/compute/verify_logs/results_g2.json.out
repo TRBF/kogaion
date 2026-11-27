@@ -1,0 +1,29 @@
+file results_g2.json: |G|=
+14880
+  simple=true type=A(1,31) = L(2,31) ~ B(1,31) = O(3,31) ~ C(1,31) = S(2,31) ~\
+ 2A(1,31) = U(2,31)
+  a=16 b=930 verified=true
+  a=60 b=248 verified=true
+  a=62 b=240 verified=true
+  a=15 b=992 verified=true
+  a=32 b=465 verified=true
+  a=1 b=14880 verified=true
+  a=4 b=3720 verified=true
+  a=2 b=7440 verified=true
+  a=3 b=4960 verified=true
+  a=5 b=2976 verified=true
+  a=6 b=2480 verified=true
+  a=20 b=744 verified=true
+  a=24 b=620 verified=true
+  a=8 b=1860 verified=true
+  a=10 b=1488 verified=true
+  a=12 b=1240 verified=true
+  a=31 b=480 verified=true
+  a=120 b=124 verified=true
+  a=30 b=496 verified=true
+  a=40 b=372 verified=true
+  a=48 b=310 verified=true
+  a=80 b=186 verified=true
+  a=93 b=160 verified=true
+  a=96 b=155 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

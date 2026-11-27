@@ -1,0 +1,1 @@
+{'n': 6, 'm': 16, 'iterations': 17, 'num_clauses': 760, 'time_s': 1.4628877639770508, 'status': 'SAT'}

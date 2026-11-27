@@ -1,0 +1,10 @@
+gen 1: frontier 1 -> new 1, total 2, t=1s
+gen 2: frontier 1 -> new 6, total 8, t=1s
+gen 3: frontier 6 -> new 50, total 58, t=2s
+gen 4: frontier 50 -> new 607, total 665, t=3s
+gen 5: frontier 607 -> new 7123, total 7788, t=11s
+gen 6: frontier 7123 -> new 46873, total 54661, t=86s
+gen 7: frontier 46873 -> new 111099, total 165760, t=452s
+gen 8: frontier 111099 -> new 47015, total 212775, t=713s
+gen 9: frontier 47015 -> new 0, total 212775, t=722s
+mine n=9: orbits=212775 labelled=75828487475 maximal=46215 labelled_maximal=16673622804 time=732s

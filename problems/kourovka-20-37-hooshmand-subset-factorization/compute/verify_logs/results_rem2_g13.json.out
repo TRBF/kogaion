@@ -1,0 +1,3 @@
+file results_rem2_g13.json: |G|=62400 simple=true type=2A(2,4) = U(3,4)
+  a=26 b=2400 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

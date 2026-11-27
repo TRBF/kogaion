@@ -1,0 +1,7 @@
+{'s': 5, 'k': 3, 'n': 16, 'N': 16, 'h': 0, 'c': 5, 'unsat_rc': 20, 'solve_s': 0.22, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 17, 'N': 34, 'h': 5, 'c': 6, 'unsat_rc': 20, 'solve_s': 0.03, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 18, 'N': 60, 'h': 7, 'c': 7, 'unsat_rc': 20, 'solve_s': 1.03, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 19, 'N': 95, 'h': 9, 'c': 8, 'unsat_rc': 20, 'solve_s': 4.04, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 20, 'N': 140, 'h': 12, 'c': 9, 'unsat_rc': 20, 'solve_s': 20.17, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 21, 'N': 196, 'h': 15, 'c': 10, 'mode': 'exact', 'unsat_rc': 20, 'solve_s': 47.02, 'drat': 'VERIFIED', 'counting_proof': True}
+{'s': 5, 'k': 3, 'n': 22, 'N': 264, 'h': 18, 'c': 11, 'mode': 'exact', 'unsat_rc': 20, 'solve_s': 153.63, 'drat': 'VERIFIED', 'counting_proof': True}

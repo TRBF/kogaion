@@ -1,0 +1,538 @@
+swapped=false h=1 1 k=32 C8 : (C2 x C2) N=2970 feasible=true
+swapped=false h=1 1 k=32 C8 : (C2 x C2) N=2970 feasible=true
+swapped=false h=1 1 k=32 (C2 x C2 x C2) : (C2 x C2) N=2970 feasible=true
+swapped=false h=1 1 k=32 (C4 x C4) : C2 N=2970 feasible=true
+swapped=false h=1 1 k=32 (C8 : C2) : C2 N=2970 feasible=true
+swapped=false h=1 1 k=32 (C4 x C4) : C2 N=2970 feasible=true
+swapped=false h=1 1 k=32 (C4 x C4) : C2 N=2970 feasible=true
+swapped=false h=3 C3 k=11 C11 N=2880 feasible=true
+swapped=false h=3 C3 k=16 QD16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 QD16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C8 : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=16 D16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 (C4 x C2) : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=32 C8 : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=16 C8 : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=16 D16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 (C4 x C2) : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=32 C8 : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C4 x C4 N=1980 feasible=true
+swapped=false h=3 C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C8 : C2) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=5 C5 k=8 Q8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 C8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=11 C11 N=1728 feasible=true
+swapped=false h=5 C5 k=16 QD16 N=1188 feasible=true
+swapped=false h=5 C5 k=8 Q8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 C8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=16 QD16 N=1188 feasible=true
+swapped=false h=5 C5 k=8 C2 x C2 x C2 N=2376 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 C4 x C2 N=2376 feasible=true
+swapped=false h=5 C5 k=8 C4 x C2 N=2376 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=16 C8 : C2 N=1188 feasible=true
+swapped=false h=5 C5 k=16 D16 N=1188 feasible=true
+swapped=false h=5 C5 k=16 C2 x D8 N=1188 feasible=true
+swapped=false h=5 C5 k=16 (C4 x C2) : C2 N=1188 feasible=true
+swapped=false h=5 C5 k=32 C8 : (C2 x C2) N=594 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=8 D8 N=2376 feasible=true
+swapped=false h=5 C5 k=16 C8 : C2 N=1188 feasible=true
+swapped=false h=5 C5 k=16 D16 N=1188 feasible=true
+swapped=false h=5 C5 k=16 (C4 x C2) : C2 N=1188 feasible=true
+swapped=false h=5 C5 k=32 C8 : (C2 x C2) N=594 feasible=true
+swapped=false h=5 C5 k=8 C2 x C2 x C2 N=2376 feasible=true
+swapped=false h=5 C5 k=8 C2 x C2 x C2 N=2376 feasible=true
+swapped=false h=5 C5 k=16 C2 x D8 N=1188 feasible=true
+swapped=false h=5 C5 k=16 C2 x D8 N=1188 feasible=true
+swapped=false h=5 C5 k=16 C4 x C4 N=1188 feasible=true
+swapped=false h=5 C5 k=32 (C2 x C2 x C2) : (C2 x C2) N=594 feasible=true
+swapped=false h=5 C5 k=32 (C4 x C4) : C2 N=594 feasible=true
+swapped=false h=5 C5 k=32 (C8 : C2) : C2 N=594 feasible=true
+swapped=false h=5 C5 k=32 (C4 x C4) : C2 N=594 feasible=true
+swapped=false h=5 C5 k=32 (C4 x C4) : C2 N=594 feasible=true
+swapped=false h=6 S3 k=11 C11 N=1440 feasible=true
+swapped=false h=6 S3 k=11 C11 N=1440 feasible=true
+swapped=false h=6 C6 k=11 C11 N=1440 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=11 C11 N=960 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C4 x C4 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C8 : C2) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=10 D10 k=11 C11 N=864 feasible=true
+swapped=false h=18 (C3 x C3) : C2 k=11 C11 N=480 feasible=true
+swapped=false h=18 C3 x S3 k=11 C11 N=480 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=11 C11 N=960 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C4 x C4 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C8 : C2) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=18 (C3 x C3) : C2 k=11 C11 N=480 feasible=true
+swapped=false h=18 C3 x S3 k=11 C11 N=480 feasible=true
+swapped=false h=10 C10 k=11 C11 N=864 feasible=true
+swapped=false h=10 D10 k=11 C11 N=864 feasible=true
+swapped=false h=3 C3 k=11 C11 N=2880 feasible=true
+swapped=false h=3 C3 k=16 QD16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 QD16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C8 : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=16 D16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 (C4 x C2) : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=32 C8 : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=16 C8 : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=16 D16 N=1980 feasible=true
+swapped=false h=3 C3 k=16 (C4 x C2) : C2 N=1980 feasible=true
+swapped=false h=3 C3 k=32 C8 : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C2 x D8 N=1980 feasible=true
+swapped=false h=3 C3 k=16 C4 x C4 N=1980 feasible=true
+swapped=false h=3 C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C8 : C2) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=3 C3 k=32 (C4 x C4) : C2 N=990 feasible=true
+swapped=false h=6 S3 k=11 C11 N=1440 feasible=true
+swapped=false h=6 C6 k=11 C11 N=1440 feasible=true
+swapped=false h=6 S3 k=11 C11 N=1440 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=11 C11 N=960 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C4 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 Q8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 QD16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C4 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 D8 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C8 : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 D16 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 (C4 x C2) : C2 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 C8 : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=4 C2 x C2 N=2640 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=8 C2 x C2 x C2 N=1320 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C2 x D8 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=16 C4 x C4 N=660 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C8 : C2) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=9 C3 x C3 k=32 (C4 x C4) : C2 N=330 feasible=true
+swapped=false h=18 C3 x S3 k=11 C11 N=480 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=2 C2 N=1760 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C2 x C2 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C4 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 Q8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=11 C11 N=320 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 QD16 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C4 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 Q8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 QD16 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=2 C2 N=1760 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C2 x C2 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C2 x C2 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C2 x C2 x C2 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C4 x C2 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C4 x C2 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C8 : C2 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 D16 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C2 x D8 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 (C4 x C2) : C2 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 C8 : (C2 x C2) N=110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 D8 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C8 : C2 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 D16 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 (C4 x C2) : C2 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 C8 : (C2 x C2) N=110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=4 C2 x C2 N=880 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C2 x C2 x C2 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=8 C2 x C2 x C2 N=440 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C2 x D8 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C2 x D8 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=16 C4 x C4 N=220 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 (C2 x C2 x C2) : (C2 x C2) N=
+110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 (C4 x C4) : C2 N=110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 (C8 : C2) : C2 N=110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 (C4 x C4) : C2 N=110 feasible=true
+swapped=false h=27 (C3 x C3) : C3 k=32 (C4 x C4) : C2 N=110 feasible=true
+swapped=false h=54 (C3 x C3) : C6 k=1 1 N=1760 feasible=true
+swapped=false h=54 (C3 x C3) : C6 k=11 C11 N=160 feasible=true
+swapped=false h=54 (C3 x C3) : C6 k=1 1 N=1760 feasible=true
+swapped=false h=54 (C3 x C3) : C6 k=11 C11 N=160 feasible=true
+swapped=false h=54 ((C3 x C3) : C3) : C2 k=1 1 N=1760 feasible=true
+swapped=false h=54 ((C3 x C3) : C3) : C2 k=11 C11 N=160 feasible=true
+swapped=true h=1 1 k=54 (C3 x C3) : C6 N=1760 feasible=true
+swapped=true h=1 1 k=54 (C3 x C3) : C6 N=1760 feasible=true
+swapped=true h=1 1 k=54 ((C3 x C3) : C3) : C2 N=1760 feasible=true
+swapped=true h=2 C2 k=27 (C3 x C3) : C3 N=1760 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=8 Q8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 C8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=11 C11 k=3 C3 N=2880 feasible=true
+swapped=true h=11 C11 k=5 C5 N=1728 feasible=true
+swapped=true h=11 C11 k=6 S3 N=1440 feasible=true
+swapped=true h=11 C11 k=6 S3 N=1440 feasible=true
+swapped=true h=11 C11 k=6 C6 N=1440 feasible=true
+swapped=true h=11 C11 k=9 C3 x C3 N=960 feasible=true
+swapped=true h=11 C11 k=10 D10 N=864 feasible=true
+swapped=true h=11 C11 k=18 (C3 x C3) : C2 N=480 feasible=true
+swapped=true h=11 C11 k=18 C3 x S3 N=480 feasible=true
+swapped=true h=11 C11 k=9 C3 x C3 N=960 feasible=true
+swapped=true h=11 C11 k=18 (C3 x C3) : C2 N=480 feasible=true
+swapped=true h=11 C11 k=18 C3 x S3 N=480 feasible=true
+swapped=true h=11 C11 k=10 C10 N=864 feasible=true
+swapped=true h=11 C11 k=10 D10 N=864 feasible=true
+swapped=true h=11 C11 k=3 C3 N=2880 feasible=true
+swapped=true h=11 C11 k=6 S3 N=1440 feasible=true
+swapped=true h=11 C11 k=6 C6 N=1440 feasible=true
+swapped=true h=11 C11 k=6 S3 N=1440 feasible=true
+swapped=true h=11 C11 k=9 C3 x C3 N=960 feasible=true
+swapped=true h=11 C11 k=18 C3 x S3 N=480 feasible=true
+swapped=true h=11 C11 k=27 (C3 x C3) : C3 N=320 feasible=true
+swapped=true h=11 C11 k=54 (C3 x C3) : C6 N=160 feasible=true
+swapped=true h=11 C11 k=54 (C3 x C3) : C6 N=160 feasible=true
+swapped=true h=11 C11 k=54 ((C3 x C3) : C3) : C2 N=160 feasible=true
+swapped=true h=16 QD16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 QD16 k=5 C5 N=1188 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C4 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=8 Q8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 Q8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 C8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=16 QD16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 QD16 k=5 C5 N=1188 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 QD16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 QD16 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=2 C2 k=27 (C3 x C3) : C3 N=1760 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 C4 x C2 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 C4 x C2 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C4 x C2 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=16 C8 : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C8 : C2 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 D16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 D16 k=5 C5 N=1188 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=5 C5 N=1188 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=1 1 N=2970 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=5 C5 N=594 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=27 (C3 x C3) : C3 N=110 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 D8 k=5 C5 N=2376 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 D8 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=16 C8 : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C8 : C2 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C8 : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C8 : C2 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 D16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 D16 k=5 C5 N=1188 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=3 C3 N=1980 feasible=true
+swapped=true h=16 D16 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 D16 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=5 C5 N=1188 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=3 C3 N=1980 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 (C4 x C2) : C2 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=1 1 N=2970 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=5 C5 N=594 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 C8 : (C2 x C2) k=27 (C3 x C3) : C3 N=110 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=9 C3 x C3 N=2640 feasible=true
+swapped=true h=4 C2 x C2 k=27 (C3 x C3) : C3 N=880 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=5 C5 N=2376 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=9 C3 x C3 N=1320 feasible=true
+swapped=true h=8 C2 x C2 x C2 k=27 (C3 x C3) : C3 N=440 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C2 x D8 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C2 x D8 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=16 C4 x C4 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C4 x C4 k=5 C5 N=1188 feasible=true
+swapped=true h=16 C4 x C4 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C4 x C4 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C4 x C4 k=3 C3 N=1980 feasible=true
+swapped=true h=16 C4 x C4 k=9 C3 x C3 N=660 feasible=true
+swapped=true h=16 C4 x C4 k=27 (C3 x C3) : C3 N=220 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=1 1 N=2970 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=5 C5 N=594 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=3 C3 N=990 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C2 x C2 x C2) : (C2 x C2) k=27 (C3 x C3) : C3 N=
+110 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=1 1 N=2970 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=5 C5 N=594 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=27 (C3 x C3) : C3 N=110 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=1 1 N=2970 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=5 C5 N=594 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C8 : C2) : C2 k=27 (C3 x C3) : C3 N=110 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=1 1 N=2970 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=5 C5 N=594 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=27 (C3 x C3) : C3 N=110 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=1 1 N=2970 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=5 C5 N=594 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=3 C3 N=990 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=9 C3 x C3 N=330 feasible=true
+swapped=true h=32 (C4 x C4) : C2 k=27 (C3 x C3) : C3 N=110 feasible=true

@@ -1,0 +1,146 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c Armin Biere, Mathias Fleury, Nils Froleyks, Katalin Fazekas
+c Florian Pollitt, Tobias Faller, Emil Landbeck
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.1.0 e4d9bd93af444c6575a908a24da2c4130cb2a1c7
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG
+c Fri Nov 27 16:23:53 CET 2026 Linux millenniumfalcon 7.2.9-arch1-1 x86_64
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'out/full_n6_m17.cnf'
+c opening file to read 'out/full_n6_m17.cnf'
+c found 'p cnf 136 1633633' header
+c parsed 1633633 clauses in 2.50 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reduction conflicts       size tier2        variables
+c          MB    restarts   redundant    glue  trail         remaining
+c           level     rate       size/glu tier1   irredundant
+c 
+c *  2.50 112  0 0   0  0    0    0 0.0 0 0 2 6  0% 1633632 121 99%
+c {  3.53 208  0 0   0  0    0    0 0.0 0 0 2 6  0% 1633632 121 99%
+c -  6.03 217 18 1   1  1  301   91 1.4 15 11 2 6 59% 1633632 121 99%
+c }  9.66 203 11 1   1  1 1002  514 1.5 12 8 2 6 50% 1633632 121 99%
+c [  9.66 203  0 1   1  0 1002  514 0.0 0 0 2 6  0% 1633632 121 99%
+c O  9.74 204  8 1   1  9 1003  515 2.5 10 4 2 6 68% 1633632 121 99%
+c - 12.38 297  8 2   1  1 1259  433 1.5 10 7 2 6 53% 1633632 121 99%
+c ] 14.62 305  9 2   1  1 1913  876 1.6 11 7 2 6 50% 1633632 121 99%
+c { 14.62 305 11 2   1  1 1913  876 1.5 12 8 2 6 50% 1633632 121 99%
+c F 20.22 278  9 2   1  1 3006 1393 1.5 10 7 2 6 48% 1633632 121 99%
+c - 23.05 232  9 3  38  1 3222 1110 1.5 10 7 2 6 48% 1633632 121 99%
+c } 36.23 159  8 3  59  1 4762 1917 1.5 10 7 2 6 48% 1633632 121 99%
+c [ 36.23 160  9 3  59  1 4762 1917 1.6 11 7 2 6 50% 1633632 121 99%
+c I 43.63 161  8 3  61  1 6007 2619 1.5 10 6 6 7 48% 1633632 121 99%
+c - 46.56 206  8 4  61  1 6364 2033 1.5 10 6 6 7 48% 1633632 121 99%
+c i 57.36 159  7 4  62  1 8032 2934 1.5 9 6 6 7 49% 1633632 120 98%
+c ] 58.25 155  7 4  62  1 8123 2987 1.5 9 6 6 7 49% 1633632 120 98%
+c { 58.25 155  8 4  62  1 8123 2987 1.5 10 7 2 6 48% 1633632 120 98%
+c i 64.55 153  8 4  62  1 9044 3431 1.5 10 6 2 6 48% 1633632 119 98%
+c i 69.49 153  8 4  62  1 9751 3813 1.5 9 6 6 7 48% 1633632 118 97%
+c 
+c  seconds   reduction conflicts       size tier2        variables
+c          MB    restarts   redundant    glue  trail         remaining
+c           level     rate       size/glu tier1   irredundant
+c 
+c i 70.39 158  8 4  62  1 9888 3878 1.5 9 6 6 7 48% 1633632 117 96%
+c i 70.74 159  8 4  62  1 9945 3905 1.5 9 6 6 7 48% 1633632 116 95%
+c # 71.17 158  7 4  62  1 10008 3944 1.5 9 6 6 7 48% 1633632 116 95%
+c i 71.26 158  7 4  62  1 10026 3948 1.5 9 6 6 7 48% 1633632 114 93%
+c i 71.28 159  7 4  62  1 10030 3949 1.5 9 6 6 7 48% 1633632 113 93%
+c i 71.29 159  7 4  62  1 10033 3950 1.5 9 6 6 7 48% 1633632 112 92%
+c i 71.32 159  7 4  62  1 10038 3953 1.5 9 6 6 7 48% 1633632  91 75%
+c } 71.33 159  7 4  62  1 10040 3953 1.5 9 6 6 7 48% 1633632  54 44%
+c 0 71.33 159  7 4  62  1 10040 3953 1.5 9 6 6 7 48% 1633632  54 44%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time and ticks taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c       ticks  percent     rate         real   solve
+c 
+c     8.6e+08   98.69%  1.3e+07        67.65   98.30% search              
+c     8.5e+08   97.69%  1.3e+07        66.62   96.80% unstable            
+c     0.0e+00    0.00%  0.0e+00         2.50    3.64% parse               
+c     1.1e+07    1.31%  9.7e+06         1.17    1.70% simplify            
+c     8.8e+06    1.01%  8.5e+06         1.03    1.49% lucky               
+c     5.7e+06    0.65%  9.7e+06         0.58    0.85% sweep               
+c     1.0e+00    0.00%  4.5e+00         0.22    0.32% congruence          
+c     5.3e+06    0.61%  3.2e+07         0.17    0.24% probe               
+c     4.1e+05    0.05%  1.6e+09         0.00    0.00% backbone            
+c   ====================================================================
+c     8.7e+08  100.00%  1.3e+07        68.82   96.49% solve               
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c backbone_phases:                     4     2510.00     interval             
+c clauses:                       1643385
+c collections:                         4     2510.00     interval             
+c conflicts:                       10040      145.88 per second               
+c congruence_rounds:                   1    10040.00     interval             
+c decisions:                       10626      154.39 per second               
+c decompositions:                      2     5020.00     interval             
+c deduplications:                      6     1673.33     interval             
+c eager_subsumed:                   4259       99.86 %   subsumed             
+c inprobingphases:                     2     5020.00     interval             
+c otfs_strengthened:                 147        1.46 %   conflicts            
+c otfs_subsumed:                       3        0.03 %   conflicts            
+c probed:                              3        2.46 %   vars                 
+c propagations:                   159257        0.00 M   per second           
+c recomputed_tiers:                   12      836.67     interval             
+c reduced:                          1538       15.75 %   learned_clauses      
+c reductions:                          4     2510.00     interval             
+c rephased:                            4     2510.00     interval             
+c restart:                            62      161.94     interval             
+c reused:                             56        0.90 per restart              
+c searches:                            1
+c shrunken:                        26314       22.22 %   learned_literals     
+c shrunken_minimize:                2537        2.14 %   learned_literals     
+c stable_phases_total:                 2     5020.00     interval             
+c strengthened:                      147        0.01 %   clauses              
+c subsumed:                         4265        0.26 %   clauses              
+c sweepings:                           1    10040.00     interval             
+c ticks:                       871222709       12.66 M   per second           
+c transitive_rounds:                   2     5020.00     interval             
+c variables_original:                122      100.00 %   vars                 
+c vars:                              122
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ glue usage ] ---------------------------------------------------------
+c 
+c focused glue 6 used 1138 clauses 18.06% accumulated 66.10% tier1
+c focused glue 7 used 907 clauses 14.39% accumulated 80.49% tier2
+c 
+c stable glue 6 used 928 clauses 20.38% accumulated 63.73% tier1
+c stable glue 7 used 753 clauses 16.53% accumulated 80.27% tier2
+c 
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:        71.34    seconds
+c total real time since initialization:          391.65    seconds
+c maximum resident set size of process:          307.65    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

@@ -1,0 +1,2 @@
+cube_s5_k4_n26_c10_d2_nostar: vertices=546 vars=7620 clauses=826998 split=[[0, 5, 10, 21], [0, 5, 16, 21]] leaves=30 UP-closed=25
+cube_s5_k4_n26_c10_d2_nostar: all 30 leaves UNSAT+DRAT-verified = False; max leaf solve 2801.06s; sum solve 4767s; sum drat 1289s; wall 2803s; rc counts {124: 1, 20: 29}

@@ -1,0 +1,12 @@
+{'s': 11, 'k': 3, 'n': 34, 'N': 34, 'h': 3, 'c': 11, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.1, 'drat': 'VERIFIED', 'counting_proof': True} wall=2s
+{'s': 11, 'k': 3, 'n': 35, 'N': 70, 'h': 5, 'c': 12, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.08, 'drat': 'VERIFIED', 'counting_proof': True} wall=3s
+{'s': 11, 'k': 3, 'n': 36, 'N': 120, 'h': 9, 'c': 13, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.07, 'drat': 'VERIFIED', 'counting_proof': True} wall=1s
+{'s': 11, 'k': 3, 'n': 37, 'N': 185, 'h': 13, 'c': 14, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 7.0, 'drat': 'VERIFIED', 'counting_proof': True} wall=14s
+{'s': 11, 'k': 3, 'n': 38, 'N': 266, 'h': 17, 'c': 15, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 1.58, 'drat': 'VERIFIED', 'counting_proof': True} wall=7s
+{'s': 11, 'k': 3, 'n': 39, 'N': 364, 'h': 22, 'c': 16, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 4.71, 'drat': 'VERIFIED', 'counting_proof': True} wall=12s
+{'s': 11, 'k': 3, 'n': 40, 'N': 480, 'h': 28, 'c': 17, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 12.81, 'drat': 'VERIFIED', 'counting_proof': True} wall=45s
+{'s': 11, 'k': 3, 'n': 41, 'N': 615, 'h': 34, 'c': 18, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 51.87, 'drat': 'VERIFIED', 'counting_proof': True} wall=126s
+{'s': 11, 'k': 3, 'n': 42, 'N': 770, 'h': 40, 'c': 19, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 111.92, 'drat': 'VERIFIED', 'counting_proof': True} wall=251s
+{'s': 11, 'k': 3, 'n': 43, 'N': 946, 'h': 47, 'c': 20, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 143.41, 'drat': 'VERIFIED', 'counting_proof': True} wall=376s
+{'s': 11, 'k': 3, 'n': 44, 'N': 1144, 'h': 54, 'c': 21, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 193.46, 'drat': 'VERIFIED', 'counting_proof': True} wall=752s
+{'s': 11, 'k': 3, 'n': 45, 'N': 1365, 'h': 62, 'c': 22, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 325.1, 'drat': 'VERIFIED', 'counting_proof': True} wall=1487s

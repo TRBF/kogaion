@@ -1,0 +1,14 @@
+{'s': 3, 'k': 2, 'n': 8, 'sk2_with_s_plus_1': (12, 3, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (7, 3, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 4, 'k': 2, 'n': 10, 'sk2_with_s_plus_1': (15, 4, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (9, 4, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 5, 'k': 2, 'n': 12, 'sk2_with_s_plus_1': (18, 5, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (11, 5, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 7, 'k': 2, 'n': 16, 'sk2_with_s_plus_1': (24, 7, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (15, 7, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 9, 'k': 2, 'n': 20, 'sk2_with_s_plus_1': (30, 9, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (19, 9, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.1}
+{'s': 3, 'k': 3, 'n': 11, 'sk2_with_s_plus_1': (22, 3, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (10, 3, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 4, 'k': 3, 'n': 14, 'sk2_with_s_plus_1': (28, 4, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (13, 4, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 5, 'k': 3, 'n': 17, 'sk2_with_s_plus_1': (34, 5, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (16, 5, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.0}
+{'s': 6, 'k': 3, 'n': 20, 'sk2_with_s_plus_1': (40, 6, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (19, 6, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.1}
+{'s': 7, 'k': 3, 'n': 23, 'sk2_with_s_plus_1': (46, 7, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (22, 7, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.1}
+{'s': 9, 'k': 3, 'n': 29, 'sk2_with_s_plus_1': (58, 9, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (28, 9, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.2}
+{'s': 5, 'k': 4, 'n': 22, 'sk2_with_s_plus_1': (55, 5, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (21, 5, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.1}
+{'s': 6, 'k': 4, 'n': 26, 'sk2_with_s_plus_1': (65, 6, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (25, 6, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.1}
+{'s': 7, 'k': 4, 'n': 30, 'sk2_with_s_plus_1': (75, 7, 'INFEASIBLE'), 'sk2_upper_ok': True, 'sk1_with_s': (29, 7, 'INFEASIBLE'), 'sk1_upper_ok': True, 't': 0.3}

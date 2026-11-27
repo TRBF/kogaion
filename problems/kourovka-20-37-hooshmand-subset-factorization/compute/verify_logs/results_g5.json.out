@@ -1,0 +1,23 @@
+file results_g5.json: |G|=
+25308
+  simple=true type=A(1,37) = L(2,37) ~ B(1,37) = O(3,37) ~ C(1,37) = S(2,37) ~\
+ 2A(1,37) = U(2,37)
+  a=18 b=1406 verified=true
+  a=9 b=2812 verified=true
+  a=1 b=25308 verified=true
+  a=4 b=6327 verified=true
+  a=2 b=12654 verified=true
+  a=3 b=8436 verified=true
+  a=6 b=4218 verified=true
+  a=19 b=1332 verified=true
+  a=12 b=2109 verified=true
+  a=37 b=684 verified=true
+  a=111 b=228 verified=true
+  a=114 b=222 verified=true
+  a=148 b=171 verified=true
+  a=36 b=703 verified=true
+  a=38 b=666 verified=true
+  a=57 b=444 verified=true
+  a=74 b=342 verified=true
+  a=76 b=333 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

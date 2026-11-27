@@ -1,0 +1,94 @@
+A5 on 5 points (1) |G|=60 deg=5 |Delta|=24 min_N=
+8 formula_matches_bruteforce=true
+A5 on 6 points (2) |G|=60 deg=6 |Delta|=20 min_N=
+5 formula_matches_bruteforce=true
+A5 on 10 points (3) |G|=60 deg=10 |Delta|=24 min_N=
+8 formula_matches_bruteforce=true
+L3(2) on 7 points (1) |G|=168 deg=7 |Delta|=48 min_N=
+12 formula_matches_bruteforce=true
+L3(2) on 7 points (2) |G|=168 deg=7 |Delta|=48 min_N=
+12 formula_matches_bruteforce=true
+L3(2) on 8 points (3) |G|=168 deg=8 |Delta|=63 min_N=
+21 formula_matches_bruteforce=true
+L3(2) on 14 points (4) |G|=168 deg=14 |Delta|=90 min_N=
+47 formula_matches_bruteforce=true
+L3(2) on 14 points (5) |G|=168 deg=14 |Delta|=90 min_N=
+47 formula_matches_bruteforce=true
+L3(2) on 21 points (6) |G|=168 deg=21 |Delta|=104 min_N=
+61 formula_matches_bruteforce=true
+L3(2) on 24 points (7) |G|=168 deg=24 |Delta|=119 min_N=
+82 formula_matches_bruteforce=true
+L3(2) on 28 points (8) |G|=168 deg=28 |Delta|=90 min_N=
+47 formula_matches_bruteforce=true
+L3(2) on 42 points (9) |G|=168 deg=42 |Delta|=146 min_N=
+124 formula_matches_bruteforce=true
+L3(2) on 42 points (10) |G|=168 deg=42 |Delta|=146 min_N=
+124 formula_matches_bruteforce=true
+L3(2) on 42 points (11) |G|=168 deg=42 |Delta|=104 min_N=
+61 formula_matches_bruteforce=true
+L3(2) on 56 points (12) |G|=168 deg=56 |Delta|=111 min_N=
+70 formula_matches_bruteforce=true
+L3(2) on 84 points (13) |G|=168 deg=84 |Delta|=146 min_N=
+124 formula_matches_bruteforce=true
+L3(2) on 168 points (14) |G|=168 deg=168 |Delta|=167 min_N=
+166 formula_matches_bruteforce=true
+A6 on 6 points (1) |G|=360 deg=6 |Delta|=130 min_N=
+37 formula_matches_bruteforce=true
+A6 on 6 points (2) |G|=360 deg=6 |Delta|=130 min_N=
+37 formula_matches_bruteforce=true
+A6 on 10 points (3) |G|=360 deg=10 |Delta|=144 min_N=
+53 formula_matches_bruteforce=true
+A6 on 15 points (4) |G|=360 deg=15 |Delta|=184 min_N=
+88 formula_matches_bruteforce=true
+A6 on 15 points (5) |G|=360 deg=15 |Delta|=184 min_N=
+88 formula_matches_bruteforce=true
+L2(11) on 11 points (1) |G|=660 deg=11 |Delta|=230 min_N=
+72 formula_matches_bruteforce=true
+L2(11) on 11 points (2) |G|=660 deg=11 |Delta|=230 min_N=
+72 formula_matches_bruteforce=true
+L2(11) on 12 points (3) |G|=660 deg=12 |Delta|=275 min_N=
+106 formula_matches_bruteforce=true
+L2(11) on 55 points (4) |G|=660 deg=55 |Delta|=384 min_N=
+216 formula_matches_bruteforce=true
+M11 on 11 points (1) |G|=7920 deg=11 |Delta|=2760 min_N=
+867 formula_matches_bruteforce=true
+M11 on 12 points (2) |G|=7920 deg=12 |Delta|=2970 min_N=
+1012 formula_matches_bruteforce=true
+M11 on 22 points (3) |G|=7920 deg=22 |Delta|=4740 min_N=
+2737 formula_matches_bruteforce=true
+M11 on 55 points (4) |G|=7920 deg=55 |Delta|=3024 min_N=
+1076 formula_matches_bruteforce=true
+M11 on 66 points (5) |G|=7920 deg=66 |Delta|=3420 min_N=
+1395 formula_matches_bruteforce=true
+M11 on 110 points (6) |G|=7920 deg=110 |Delta|=4344 min_N=
+2283 formula_matches_bruteforce=true
+M11 on 144 points (7) |G|=7920 deg=144 |Delta|=4895 min_N=
+2948 formula_matches_bruteforce=true
+M11 on 165 points (8) |G|=7920 deg=165 |Delta|=3024 min_N=
+1076 formula_matches_bruteforce=true
+U3(3) on 28 points (1) |G|=6048 deg=28 |Delta|=2106 min_N=
+648 formula_matches_bruteforce=true
+U3(3) on 36 points (2) |G|=6048 deg=36 |Delta|=3206 min_N=
+1468 formula_matches_bruteforce=true
+U3(3) on 63 points (3) |G|=6048 deg=63 |Delta|=2400 min_N=
+672 formula_matches_bruteforce=true
+U3(3) on 63 points (4) |G|=6048 deg=63 |Delta|=3296 min_N=
+1648 formula_matches_bruteforce=true
+L3(3) on 13 points (1) |G|=5616 deg=13 |Delta|=1728 min_N=
+505 formula_matches_bruteforce=true
+L3(3) on 13 points (2) |G|=5616 deg=13 |Delta|=1728 min_N=
+505 formula_matches_bruteforce=true
+L3(3) on 144 points (3) |G|=5616 deg=144 |Delta|=3263 min_N=
+1870 formula_matches_bruteforce=true
+U4(2) on 27 points (1) |G|=25920 deg=27 |Delta|=12800 min_N=
+5824 formula_matches_bruteforce=true
+U4(2) on 36 points (2) |G|=25920 deg=36 |Delta|=12860 min_N=
+6220 formula_matches_bruteforce=true
+U4(2) on 40 points (3) |G|=25920 deg=40 |Delta|=10854 min_N=
+4428 formula_matches_bruteforce=true
+U4(2) on 40 points (4) |G|=25920 deg=40 |Delta|=10044 min_N=
+3564 formula_matches_bruteforce=true
+U4(2) on 45 points (5) |G|=25920 deg=45 |Delta|=10944 min_N=
+4248 formula_matches_bruteforce=true
+A7 on 7 points (1) |G|=2520 deg=7 |Delta|=930 min_N=
+290 formula_matches_bruteforce=true

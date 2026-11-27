@@ -1,0 +1,214 @@
+2 (1, 2) reflection-equivariant SAT: True 0.01s
+3 (1, 2, 3) reflection-equivariant SAT: False 0.09s
+3 (1, 2, 4) reflection-equivariant SAT: False 0.05s
+3 (1, 3, 4) reflection-equivariant SAT: False 0.05s
+4 (1, 2, 3, 4) reflection-equivariant SAT: True 0.14s
+4 (1, 2, 3, 5) reflection-equivariant SAT: True 0.17s
+4 (1, 2, 3, 6) reflection-equivariant SAT: True 0.17s
+4 (1, 2, 3, 7) reflection-equivariant SAT: True 0.15s
+4 (1, 2, 3, 8) reflection-equivariant SAT: True 0.20s
+4 (1, 2, 4, 8) reflection-equivariant SAT: True 0.19s
+4 (1, 3, 4, 5) reflection-equivariant SAT: True 0.23s
+5 (1, 2, 3, 4, 5) reflection-equivariant SAT: False 0.51s
+5 (1, 2, 3, 4, 6) reflection-equivariant SAT: False 0.46s
+5 (1, 2, 3, 4, 7) reflection-equivariant SAT: False 0.59s
+5 (1, 2, 3, 4, 8) reflection-equivariant SAT: False 0.53s
+5 (1, 2, 3, 4, 9) reflection-equivariant SAT: False 0.45s
+5 (1, 2, 3, 4, 10) reflection-equivariant SAT: False 0.53s
+5 (1, 2, 3, 5, 6) reflection-equivariant SAT: False 0.35s
+5 (1, 2, 3, 5, 7) reflection-equivariant SAT: False 0.41s
+5 (1, 2, 3, 5, 8) reflection-equivariant SAT: False 0.35s
+5 (1, 2, 3, 5, 9) reflection-equivariant SAT: False 0.65s
+5 (1, 2, 3, 5, 10) reflection-equivariant SAT: False 0.51s
+5 (1, 2, 3, 6, 8) reflection-equivariant SAT: False 0.26s
+5 (1, 2, 3, 6, 9) reflection-equivariant SAT: False 0.13s
+5 (1, 2, 3, 8, 10) reflection-equivariant SAT: False 0.19s
+5 (1, 2, 4, 5, 7) reflection-equivariant SAT: False 0.09s
+5 (1, 2, 4, 5, 8) reflection-equivariant SAT: False 0.14s
+5 (1, 2, 4, 5, 9) reflection-equivariant SAT: False 0.41s
+5 (1, 2, 5, 6, 8) reflection-equivariant SAT: False 0.49s
+5 (1, 2, 5, 6, 9) reflection-equivariant SAT: False 0.41s
+5 (1, 2, 5, 7, 8) reflection-equivariant SAT: False 0.53s
+5 (1, 2, 5, 7, 9) reflection-equivariant SAT: False 0.59s
+5 (1, 2, 5, 8, 9) reflection-equivariant SAT: False 0.56s
+5 (1, 3, 4, 5, 6) reflection-equivariant SAT: False 0.52s
+6 (1, 2, 3, 4, 5, 6) reflection-equivariant SAT: True 0.76s
+6 (1, 2, 3, 4, 5, 7) reflection-equivariant SAT: True 0.58s
+6 (1, 2, 3, 4, 5, 8) reflection-equivariant SAT: True 0.81s
+6 (1, 2, 3, 4, 5, 9) reflection-equivariant SAT: True 0.99s
+6 (1, 2, 3, 4, 5, 10) reflection-equivariant SAT: True 0.66s
+6 (1, 2, 3, 4, 5, 11) reflection-equivariant SAT: True 0.65s
+6 (1, 2, 3, 4, 5, 12) reflection-equivariant SAT: True 0.90s
+6 (1, 2, 3, 4, 6, 7) reflection-equivariant SAT: True 0.67s
+6 (1, 2, 3, 4, 6, 8) reflection-equivariant SAT: True 0.63s
+6 (1, 2, 3, 4, 6, 9) reflection-equivariant SAT: True 1.01s
+6 (1, 2, 3, 4, 6, 10) reflection-equivariant SAT: True 3.36s
+6 (1, 2, 3, 4, 6, 11) reflection-equivariant SAT: True 0.63s
+6 (1, 2, 3, 4, 6, 12) reflection-equivariant SAT: True 0.73s
+6 (1, 2, 3, 4, 7, 8) reflection-equivariant SAT: True 0.93s
+6 (1, 2, 3, 4, 7, 9) reflection-equivariant SAT: True 1.19s
+6 (1, 2, 3, 4, 7, 10) reflection-equivariant SAT: True 0.93s
+6 (1, 2, 3, 4, 7, 11) reflection-equivariant SAT: True 0.89s
+6 (1, 2, 3, 4, 7, 12) reflection-equivariant SAT: True 0.92s
+6 (1, 2, 3, 4, 8, 9) reflection-equivariant SAT: True 0.67s
+6 (1, 2, 3, 4, 8, 10) reflection-equivariant SAT: True 0.97s
+6 (1, 2, 3, 4, 8, 11) reflection-equivariant SAT: True 1.31s
+6 (1, 2, 3, 4, 8, 12) reflection-equivariant SAT: True 1.03s
+6 (1, 2, 3, 4, 9, 10) reflection-equivariant SAT: True 0.93s
+6 (1, 2, 3, 4, 9, 11) reflection-equivariant SAT: True 1.53s
+6 (1, 2, 3, 4, 9, 12) reflection-equivariant SAT: True 1.29s
+6 (1, 2, 3, 4, 10, 11) reflection-equivariant SAT: True 0.96s
+6 (1, 2, 3, 4, 10, 12) reflection-equivariant SAT: True 0.98s
+6 (1, 2, 3, 5, 6, 8) reflection-equivariant SAT: True 0.82s
+6 (1, 2, 3, 5, 6, 9) reflection-equivariant SAT: True 0.52s
+6 (1, 2, 3, 5, 6, 12) reflection-equivariant SAT: True 2.15s
+6 (1, 2, 3, 5, 7, 8) reflection-equivariant SAT: True 0.95s
+6 (1, 2, 3, 5, 7, 9) reflection-equivariant SAT: True 0.61s
+6 (1, 2, 3, 5, 7, 12) reflection-equivariant SAT: True 0.76s
+6 (1, 2, 3, 5, 8, 9) reflection-equivariant SAT: True 1.06s
+6 (1, 2, 3, 5, 8, 10) reflection-equivariant SAT: True 1.12s
+6 (1, 2, 3, 5, 8, 12) reflection-equivariant SAT: True 1.45s
+6 (1, 2, 3, 5, 9, 10) reflection-equivariant SAT: True 1.30s
+6 (1, 2, 3, 5, 9, 11) reflection-equivariant SAT: True 1.31s
+6 (1, 2, 3, 5, 10, 12) reflection-equivariant SAT: True 1.10s
+6 (1, 2, 3, 6, 7, 8) reflection-equivariant SAT: True 0.96s
+6 (1, 2, 3, 6, 8, 10) reflection-equivariant SAT: True 0.58s
+6 (1, 2, 3, 6, 10, 12) reflection-equivariant SAT: True 0.66s
+6 (1, 2, 3, 7, 8, 10) reflection-equivariant SAT: True 0.84s
+6 (1, 2, 3, 7, 8, 11) reflection-equivariant SAT: True 0.88s
+6 (1, 2, 3, 7, 8, 12) reflection-equivariant SAT: True 1.41s
+6 (1, 2, 3, 7, 10, 12) reflection-equivariant SAT: True 1.09s
+6 (1, 2, 3, 8, 10, 12) reflection-equivariant SAT: True 1.30s
+6 (1, 2, 5, 6, 7, 8) reflection-equivariant SAT: True 1.26s
+6 (1, 2, 5, 6, 8, 11) reflection-equivariant SAT: True 1.16s
+6 (1, 2, 6, 7, 8, 11) reflection-equivariant SAT: True 1.36s
+6 (1, 4, 5, 6, 9, 11) reflection-equivariant SAT: True 0.97s
+6 (1, 4, 6, 9, 10, 11) reflection-equivariant SAT: True 1.18s
+7 (1, 2, 3, 4, 5, 6, 7) reflection-equivariant SAT: False 2.60s
+7 (1, 2, 3, 4, 5, 6, 8) reflection-equivariant SAT: False 1.80s
+7 (1, 2, 3, 4, 5, 6, 9) reflection-equivariant SAT: False 1.56s
+7 (1, 2, 3, 4, 5, 6, 10) reflection-equivariant SAT: False 5.74s
+7 (1, 2, 3, 4, 5, 6, 11) reflection-equivariant SAT: False 1.35s
+7 (1, 2, 3, 4, 5, 6, 12) reflection-equivariant SAT: False 1.43s
+7 (1, 2, 3, 4, 5, 6, 13) reflection-equivariant SAT: False 1.25s
+7 (1, 2, 3, 4, 5, 6, 14) reflection-equivariant SAT: False 1.50s
+7 (1, 2, 3, 4, 5, 7, 8) reflection-equivariant SAT: False 1.77s
+7 (1, 2, 3, 4, 5, 7, 9) reflection-equivariant SAT: False 0.48s
+7 (1, 2, 3, 4, 5, 7, 10) reflection-equivariant SAT: False 0.96s
+7 (1, 2, 3, 4, 5, 7, 11) reflection-equivariant SAT: False 16.36s
+7 (1, 2, 3, 4, 5, 7, 12) reflection-equivariant SAT: False 2.97s
+7 (1, 2, 3, 4, 5, 7, 13) reflection-equivariant SAT: False 2.75s
+7 (1, 2, 3, 4, 5, 7, 14) reflection-equivariant SAT: False 4.65s
+7 (1, 2, 3, 4, 5, 8, 9) reflection-equivariant SAT: False 1.48s
+7 (1, 2, 3, 4, 5, 8, 10) reflection-equivariant SAT: False 1.45s
+7 (1, 2, 3, 4, 5, 8, 11) reflection-equivariant SAT: False 1.58s
+7 (1, 2, 3, 4, 5, 8, 12) reflection-equivariant SAT: False 1.46s
+7 (1, 2, 3, 4, 5, 8, 13) reflection-equivariant SAT: False 1.65s
+7 (1, 2, 3, 4, 5, 8, 14) reflection-equivariant SAT: False 8.71s
+7 (1, 2, 3, 4, 5, 9, 10) reflection-equivariant SAT: False 2.20s
+7 (1, 2, 3, 4, 5, 9, 11) reflection-equivariant SAT: False 1.61s
+7 (1, 2, 3, 4, 5, 9, 12) reflection-equivariant SAT: False 2.44s
+7 (1, 2, 3, 4, 5, 9, 13) reflection-equivariant SAT: False 2.52s
+7 (1, 2, 3, 4, 5, 9, 14) reflection-equivariant SAT: False 1.62s
+7 (1, 2, 3, 4, 5, 10, 11) reflection-equivariant SAT: False 2.75s
+7 (1, 2, 3, 4, 5, 10, 12) reflection-equivariant SAT: False 1.33s
+7 (1, 2, 3, 4, 5, 10, 13) reflection-equivariant SAT: False 1.60s
+7 (1, 2, 3, 4, 5, 10, 14) reflection-equivariant SAT: False 1.81s
+7 (1, 2, 3, 4, 5, 11, 12) reflection-equivariant SAT: False 2.50s
+7 (1, 2, 3, 4, 5, 11, 13) reflection-equivariant SAT: False 8.32s
+7 (1, 2, 3, 4, 5, 11, 14) reflection-equivariant SAT: False 12.58s
+7 (1, 2, 3, 4, 5, 12, 13) reflection-equivariant SAT: False 1.90s
+7 (1, 2, 3, 4, 5, 12, 14) reflection-equivariant SAT: False 1.03s
+7 (1, 2, 3, 4, 5, 13, 14) reflection-equivariant SAT: False 1.19s
+7 (1, 2, 3, 4, 6, 7, 8) reflection-equivariant SAT: False 1.70s
+7 (1, 2, 3, 4, 6, 7, 9) reflection-equivariant SAT: False 0.98s
+7 (1, 2, 3, 4, 6, 7, 10) reflection-equivariant SAT: False 1.32s
+7 (1, 2, 3, 4, 6, 7, 11) reflection-equivariant SAT: False 1.83s
+7 (1, 2, 3, 4, 6, 7, 12) reflection-equivariant SAT: False 2.50s
+7 (1, 2, 3, 4, 6, 7, 13) reflection-equivariant SAT: False 0.54s
+7 (1, 2, 3, 4, 6, 7, 14) reflection-equivariant SAT: False 0.49s
+7 (1, 2, 3, 4, 6, 8, 9) reflection-equivariant SAT: False 5.37s
+7 (1, 2, 3, 4, 6, 8, 11) reflection-equivariant SAT: False 2.24s
+7 (1, 2, 3, 4, 6, 8, 12) reflection-equivariant SAT: False 2.11s
+7 (1, 2, 3, 4, 6, 8, 13) reflection-equivariant SAT: False 2.31s
+7 (1, 2, 3, 4, 6, 8, 14) reflection-equivariant SAT: False 1.44s
+7 (1, 2, 3, 4, 6, 9, 10) reflection-equivariant SAT: False 1.70s
+7 (1, 2, 3, 4, 6, 9, 11) reflection-equivariant SAT: False 2.30s
+7 (1, 2, 3, 4, 6, 9, 12) reflection-equivariant SAT: False 1.26s
+7 (1, 2, 3, 4, 6, 9, 13) reflection-equivariant SAT: False 2.87s
+7 (1, 2, 3, 4, 6, 9, 14) reflection-equivariant SAT: False 1.13s
+7 (1, 2, 3, 4, 6, 10, 11) reflection-equivariant SAT: False 1.60s
+7 (1, 2, 3, 4, 6, 10, 12) reflection-equivariant SAT: False 1.70s
+7 (1, 2, 3, 4, 6, 10, 13) reflection-equivariant SAT: False 1.56s
+7 (1, 2, 3, 4, 6, 10, 14) reflection-equivariant SAT: False 1.42s
+7 (1, 2, 3, 4, 6, 11, 12) reflection-equivariant SAT: False 1.25s
+7 (1, 2, 3, 4, 6, 11, 14) reflection-equivariant SAT: False 2.15s
+7 (1, 2, 3, 4, 6, 12, 13) reflection-equivariant SAT: False 2.26s
+7 (1, 2, 3, 4, 6, 12, 14) reflection-equivariant SAT: False 2.45s
+7 (1, 2, 3, 4, 7, 8, 9) reflection-equivariant SAT: False 1.39s
+7 (1, 2, 3, 4, 7, 8, 10) reflection-equivariant SAT: False 2.87s
+7 (1, 2, 3, 4, 7, 8, 11) reflection-equivariant SAT: False 7.86s
+7 (1, 2, 3, 4, 7, 8, 13) reflection-equivariant SAT: False 0.55s
+7 (1, 2, 3, 4, 7, 9, 10) reflection-equivariant SAT: False 0.59s
+7 (1, 2, 3, 4, 7, 9, 12) reflection-equivariant SAT: False 1.18s
+7 (1, 2, 3, 4, 7, 9, 13) reflection-equivariant SAT: False 0.97s
+7 (1, 2, 3, 4, 7, 10, 11) reflection-equivariant SAT: False 2.03s
+7 (1, 2, 3, 4, 7, 10, 12) reflection-equivariant SAT: False 0.94s
+7 (1, 2, 3, 4, 7, 10, 13) reflection-equivariant SAT: False 0.63s
+7 (1, 2, 3, 4, 7, 10, 14) reflection-equivariant SAT: False 0.52s
+7 (1, 2, 3, 4, 7, 12, 14) reflection-equivariant SAT: False 0.47s
+7 (1, 2, 3, 4, 8, 9, 12) reflection-equivariant SAT: False 1.74s
+7 (1, 2, 3, 4, 8, 10, 11) reflection-equivariant SAT: False 4.17s
+7 (1, 2, 3, 4, 8, 10, 12) reflection-equivariant SAT: False 1.99s
+7 (1, 2, 3, 4, 8, 11, 14) reflection-equivariant SAT: False 0.53s
+7 (1, 2, 3, 4, 8, 12, 14) reflection-equivariant SAT: False 2.52s
+7 (1, 2, 3, 4, 9, 10, 12) reflection-equivariant SAT: False 1.30s
+7 (1, 2, 3, 4, 9, 11, 12) reflection-equivariant SAT: False 5.51s
+7 (1, 2, 3, 4, 9, 11, 14) reflection-equivariant SAT: False 1.62s
+7 (1, 2, 3, 4, 9, 12, 13) reflection-equivariant SAT: False 1.04s
+7 (1, 2, 3, 4, 9, 12, 14) reflection-equivariant SAT: False 1.46s
+7 (1, 2, 3, 4, 10, 11, 12) reflection-equivariant SAT: False 1.47s
+7 (1, 2, 3, 4, 10, 11, 13) reflection-equivariant SAT: False 1.99s
+7 (1, 2, 3, 4, 10, 11, 14) reflection-equivariant SAT: False 1.19s
+7 (1, 2, 3, 4, 10, 12, 13) reflection-equivariant SAT: False 2.26s
+7 (1, 2, 3, 4, 10, 12, 14) reflection-equivariant SAT: False 0.93s
+7 (1, 2, 3, 4, 11, 12, 14) reflection-equivariant SAT: False 2.25s
+7 (1, 2, 3, 5, 6, 7, 8) reflection-equivariant SAT: False 1.98s
+7 (1, 2, 3, 5, 6, 7, 12) reflection-equivariant SAT: False 1.71s
+7 (1, 2, 3, 5, 6, 7, 13) reflection-equivariant SAT: False 1.28s
+7 (1, 2, 3, 5, 6, 8, 11) reflection-equivariant SAT: False 1.63s
+7 (1, 2, 3, 5, 6, 8, 14) reflection-equivariant SAT: False 1.40s
+7 (1, 2, 3, 5, 6, 11, 13) reflection-equivariant SAT: False 1.13s
+7 (1, 2, 3, 5, 6, 12, 14) reflection-equivariant SAT: False 0.77s
+7 (1, 2, 3, 5, 7, 8, 9) reflection-equivariant SAT: False 1.08s
+7 (1, 2, 3, 5, 7, 8, 10) reflection-equivariant SAT: False 3.36s
+7 (1, 2, 3, 5, 7, 8, 11) reflection-equivariant SAT: False 2.08s
+7 (1, 2, 3, 5, 7, 8, 12) reflection-equivariant SAT: False 0.57s
+7 (1, 2, 3, 5, 7, 9, 13) reflection-equivariant SAT: False 1.02s
+7 (1, 2, 3, 5, 7, 10, 13) reflection-equivariant SAT: False 10.88s
+7 (1, 2, 3, 5, 7, 11, 12) reflection-equivariant SAT: False 0.79s
+7 (1, 2, 3, 5, 7, 11, 13) reflection-equivariant SAT: False 0.82s
+7 (1, 2, 3, 5, 8, 9, 11) reflection-equivariant SAT: False 1.41s
+7 (1, 2, 3, 5, 8, 9, 14) reflection-equivariant SAT: False 1.87s
+7 (1, 2, 3, 5, 8, 10, 11) reflection-equivariant SAT: False 2.21s
+7 (1, 2, 3, 5, 8, 10, 14) reflection-equivariant SAT: False 1.35s
+7 (1, 2, 3, 5, 8, 11, 12) reflection-equivariant SAT: False 1.77s
+7 (1, 2, 3, 5, 8, 11, 14) reflection-equivariant SAT: False 1.26s
+7 (1, 2, 3, 5, 8, 12, 14) reflection-equivariant SAT: False 0.90s
+7 (1, 2, 3, 5, 9, 12, 14) reflection-equivariant SAT: False 3.48s
+7 (1, 2, 3, 5, 10, 12, 14) reflection-equivariant SAT: False 1.92s
+7 (1, 2, 3, 5, 11, 12, 14) reflection-equivariant SAT: False 1.14s
+7 (1, 2, 3, 6, 7, 8, 10) reflection-equivariant SAT: False 1.93s
+7 (1, 2, 3, 6, 8, 10, 11) reflection-equivariant SAT: False 2.51s
+7 (1, 2, 3, 6, 8, 10, 14) reflection-equivariant SAT: False 2.57s
+7 (1, 2, 3, 6, 8, 12, 14) reflection-equivariant SAT: False 1.65s
+7 (1, 2, 3, 7, 8, 10, 11) reflection-equivariant SAT: False 2.56s
+7 (1, 2, 3, 7, 8, 10, 12) reflection-equivariant SAT: False 1.76s
+7 (1, 2, 3, 7, 10, 11, 12) reflection-equivariant SAT: False 1.82s
+7 (1, 2, 3, 8, 10, 11, 12) reflection-equivariant SAT: False 2.70s
+7 (1, 2, 3, 8, 10, 11, 14) reflection-equivariant SAT: False 1.55s
+7 (1, 2, 3, 8, 10, 12, 14) reflection-equivariant SAT: False 2.07s
+7 (1, 2, 3, 8, 11, 12, 14) reflection-equivariant SAT: False 1.55s
+7 (1, 2, 5, 6, 7, 8, 10) reflection-equivariant SAT: False 1.70s
+7 (1, 2, 6, 7, 8, 10, 11) reflection-equivariant SAT: False 3.10s
+7 (1, 4, 5, 6, 7, 9, 13) reflection-equivariant SAT: False 2.46s

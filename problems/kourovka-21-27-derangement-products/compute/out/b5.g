@@ -1,0 +1,2 @@
+NAMES := ["L3(3)","L3(4)","L3(5)","L3(7)","L3(8)","L3(9)","L3(11)","U3(3)","U3(4)","U3(5)","U3(7)","U3(8)","U3(9)","U3(11)","Sz(8)","Sz(32)","L2(8)","L2(13)","L2(17)","L2(19)","L2(23)","L2(25)","L2(27)","L2(29)","L2(31)","L2(109)","L2(113)","L2(121)","L2(125)","A6","A7","A8","A9","A10","A11","A12","A13"];; OUTFILE := "/data/code/conjecturesgobrr/problems/kourovka-21-27-derangement-products/compute/out/b5.txt";; PrintTo(OUTFILE, "");;
+Read("/data/code/conjecturesgobrr/problems/kourovka-21-27-derangement-products/compute/derange.g");

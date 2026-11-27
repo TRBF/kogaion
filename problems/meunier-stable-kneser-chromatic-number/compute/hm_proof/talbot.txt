@@ -1,0 +1,1006 @@
+arXiv:math/0211314v1 [math.CO] 20 Nov 2002
+                                                      Intersecting Families of Separated Sets
+
+                                                                             John Talbot
+                                                                            Merton College
+                                                                        University of Oxford
+                                                                    E-mail: talbot@maths.ox.ac.uk
+
+                                                                              March 10th 2002
+
+
+                                                                                    Abstract
+
+                                                       A set A ⊆ {1, 2, . . . , n} is said to be k-separated if, when considered
+                                                   on the circle, any two elements of A are separated by a gap of size at least
+                                                   k.
+                                                       We prove a conjecture due to Holroyd and Johnson [3],[4] that an
+                                                   analogue of the Erdős-Ko-Rado theorem holds for k-separated sets. In
+                                                   particular the result holds for the vertex-critical subgraph of the Kneser
+                                                   graph identified by Schrijver [7], the collection of separated sets. We also
+                                                   give a version of the Erdős-Ko-Rado theorem for weighted k-separated
+                                                   sets.
+
+
+
+                                             1     Introduction
+                                             A family of sets is intersecting if any two sets from the family meet. If [n](r) is
+                                             the collection of all r-sets from [n] = {1, 2, . . . , n} how large can an intersecting
+                                             family of sets A ⊆ [n](r) be? If n < 2r this is easy to answer since [n](r)
+                                             is intersecting. However, for n ≥ 2r this question is more difficult. It was
+                                             answered by Erdős, Ko and Rado [1].
+
+                                             Theorem 1 (Erdős, Ko and Rado [1]) Let n ≥ 2r and A ⊂ [n](r) be inter-
+                                             secting. Then |A| ≤ |A1 |, where A1 = {A ∈ [n](r) : 1 ∈ A}.
+
+                                             Mathematics Subject Classification: 05D05 Extremal Set Theory, 05C65 Hypergraphs.
+
+
+
+
+                                                                                        1
+When n ≥ 2r + 1 the above result can be extended to show that equality holds
+iff A ≃ A1 .
+Many questions concerning families of sets from [n](r) can be framed in the
+language of graphs. Consider the Kneser graph, Kn,r , with vertex set [n](r) and
+edges between any two vertices corresponding to disjoint r-sets. The Erdős-Ko-
+Rado theorem (Theorem 1) can be restated as: the largest independent set of
+vertices in Kn,r has order n−1
+                              
+                           r−1 .
+
+One of the most fundamental properties of a graph is its chromatic number.
+A longstanding conjecture due to Kneser [5] was that the chromatic number of
+Kn,r is n − 2r + 2. This was answered in the affirmative by Lovász in 1977 [6].
+Later Schrijver [7] identified a vertex-critical subgraph of Kn,r , that is a minimal
+subgraph of Kn,r with chromatic number n − 2r + 2. In order to describe this
+subgraph we require the following definition. We say that a set A ∈ [n](r) is
+separated if, when considered as a subset of [n] arranged around a circle in the
+usual ordering, A does not contain any two adjacent points. Schrijver’s vertex-
+critical subgraph of the Kneser graph is the subgraph induced by those vertices
+corresponding to the collection of all separated sets in [n](r) .
+                                                                      (r)
+Let us denote the collection of all separated sets in [n](r) by [n]∗ . Then the
+corresponding subgraph of the Kneser graph has (by Schrijver’s result) chro-
+matic number n − 2r + 2. However, the independence number of this subgraph
+was previously not known. This was a rather curious situation since generally
+determining the independence number of a graph is “easier” than determining
+its chromatic number.
+For the remainder of this paper we will consider a well-known conjecture of
+Holroyd and Johnson on this problem, namely that an analogue of the Erdős-
+Ko-Rado theorem holds for intersecting families of separated sets. In fact their
+conjecture is more general. They define for any integer k ≥ 1 the collection of
+k-separated r-sets in [n](r) to be those r-sets A = {a1 , . . . , ar } with a1 < a2 <
+· · · < ar satisfying ai+1 − ai > k for i = 1, . . . , r, where ar+1 = a1 + n. We will
+                            (r)
+denote this family by [n]k . Note that a 1-separated set is simply a separated
+set.
+
+Conjecture 1 (Holroyd and Johnson [3],[4]) Let n, k and r be positive
+                                                 (r)
+integers satisfying n ≥ (k + 1)r. Suppose A ⊆ [n]k is intersecting. Then
+                                  (r)
+|A| ≤ |A∗1 |, where A∗1 = {A ∈ [n]k : 1 ∈ A}.
+
+Our main result, Theorem 3, is a proof of this conjecture. The key idea used
+in the proof is a type of “compression”. Standard proofs using compression
+
+                                          2
+(such as the original proof of the Erdős-Ko-Rado theorem [1]) generally rely on
+certain properties of sets being preserved under this operation. Our proof is
+quite different since the property of being k-separated is not preserved under
+our compression operation.
+In the next section of this paper we prove the conjecture for separated sets (the
+case k=1). This proof is then easily generalised in the subsequent section to
+yield the full result. We also characterise the extremal families.
+In the final section of this paper we give a new version of the Erdős-Ko-Rado
+theorem for weighted k-separated sets.
+
+
+
+2    The Erdős-Ko-Rado Theorem for separated
+     sets
+                                           (r)
+Theorem 2 Let n ≥ 2r and A ⊆ [n]∗ be intersecting then |A| ≤ |A∗1 | where
+              (r)
+A∗1 = {A ∈ [n]∗ : 1 ∈ A}. Moreover, for n 6= 2r + 2 the extremal family A∗1 is
+unique up to isomorphism.
+If n = 2r + 2 then other extremal families exist. For example if d = ⌊r/2⌋ then
+for each 1 ≤ i ≤ d the following family is extremal
+                               (r)
+                Bi = {A ∈ [n]∗ : |A ∩ {1, 3, . . . , 4i + 1}| ≥ i + 1}.
+
+Before giving the proof in full we sketch the basic ideas used.
+                                                  (r)
+The proof uses induction on n, where A ⊆ [n]∗ is our intersecting family. The
+base case (n = 2r) is trivial so we may assume that n ≥ 2r + 1. We show
+                                            (r)                (r−1)
+that |A| = |A1 | + |A2 |, where A1 ⊆ [n − 1]∗ and A2 ⊆ [n − 2]∗      are both
+intersecting. Since n ≥ 2r + 1 the inductive hypothesis applies in both cases
+and this yields the desired result.
+In order to describe the families A1 and A2 we introduce a “compression” func-
+tion, f , that maps points in [n]\{1} anticlockwise by one and leaves 1 fixed.
+Then A1 consists of those sets in f (A) that are still separated (as subsets of
+                                                         (r)
+[n − 1]). Clearly A1 is an intersecting family in [n − 1]∗ .
+          (r)                        (r)
+If A ∈ [n]∗ but f (A) 6∈ [n − 1]∗ then A must either contain the pair {1, 3}
+or the pair {2, n}. So let D consist of those sets in A containing {1, 3} and
+let E consist of those sets in A containing {2, n}. Applying the compression
+to both of these families we see that each set in f (D) contains {1, 2} and each
+set in f (E) contains {1, n − 1}. We now remove the point 1 from each of these
+
+                                            3
+compressed sets to give a new family G = (f (D) − {1}) ∪ (f (E) − {1}). Clearly
+this is a disjoint union, the fact that G is also intersecting is less obvious.
+We now need to consider those cases when two distinct sets A, B ∈ A both
+compress to the same set (i.e. f (A) = f (B)). It is easy to see that this can only
+happen if A∆B = {1, 2}. Hence |D| = |f (D)| and |E| = |f (E)|. Also any set in
+A1 has at most two preimages in A. Let F consist of those sets in A1 that have
+two preimages in A then each set in F contains 1. Consider the new family
+H = (F − {1}) ∪ G. Then H is the union of disjoint families (to see this just
+check that if H ∈ H then H ∩{2, n−1} = ∅ ⇐⇒ H ∈ F −{1}). Furthermore H
+is also intersecting. Now no set in H contains 1 and so |H| = |f (H)|. Applying
+our compression function to H we define A2 = f (H). We then find that A2 is
+                                         (r−1)
+in fact an intersecting family in [n − 2]∗     .
+Finally |A| = |A1 | + |F | + |D| + |E| = |A1 | + |F | + |G| = |A1 | + |H| = |A1 | + |A2 |
+as claimed.
+In order to show the uniqueness of the extremal family (for n 6= 2r + 2) we
+note first that the result holds trivially for n = 2r and n = 2r + 1 so we may
+assume that n ≥ 2r + 3. We then proceed by induction on r. Clearly the result
+holds for r = 1 so we proceed to the inductive step. Consider the family A2
+defined above. For equality to hold we must have |A2 | = n−r−2
+                                                                      
+                                                                  r−2   and since
+n − 2 ≥ 2(r − 1) + 3 our inductive hypothesis for r − 1 implies that there
+exists i ∈ [n] such that every set in A2 contains i. Considering the different
+possibilities for i we find that either A ≃ A∗1 or there exists j ∈ [n] such that
+          (r)
+{A ∈ [n]∗ : j, j + 2 ∈ A} ⊂ A. Without loss of generality we may suppose
+that j = 1. This easily implies that every set in A must contain either 1 or
+3. Partition A as A = B1 ∪ B3 ∪ B1,3 , where B1 = {A ∈ A : 1 ∈ A, 3 6∈ A},
+B3 = {A ∈ A : 1 6∈ A, 3 ∈ A} and B1,3 = {A ∈ A : 1, 3 ∈ A} . To prove that
+A ≃ A∗1 it is sufficient to show that one of the families B1 or B3 must be empty.
+It can be shown that if n ≥ 2r + 3 and both families are non-empty then A
+contains two disjoint sets, a contradiction.
+
+Proof of Theorem 2. We proceed by induction on n. First note that the result
+is trivial for n ≤ 4 so we may suppose n ≥ 5. Also we may suppose that
+n ≥ 2r + 1 since if n = 2r then there are only two separated sets and these are
+disjoint so the result follows.
+             (r)
+Let A ⊆ [n]∗ be intersecting. Consider the following partition of A
+
+                                 A = B ∪ C ∪ D ∪ E,
+
+
+
+                                           4
+where
+
+                B   = {A ∈ A : 1 6∈ A and (2 6∈ A or n 6∈ A)},
+                C   = {A ∈ A : 1 ∈ A and 3 6∈ A},
+                D   = {A ∈ A : 1, 3 ∈ A},
+                E   = {A ∈ A : 2, n ∈ A}.
+
+Define the function f : [n] → [n − 1] by
+                                    (
+                                        1,   j=1
+                            f (j) =
+                                      j − 1, j ≥ 2.
+
+We will need to use the following results (their proofs are given later).
+
+                               (r)
+Lemma 1 If A∗1 = {A ∈ [n]∗ : 1 ∈ A} then
+                                         
+                                    n−r−1
+                          |A∗1 | =         .
+                                     r−1
+
+                         (r)
+Lemma 2 If A, B ∈ [n]∗ , A 6= B and f is as defined above then
+
+                       f (A) = f (B) =⇒ A∆B = {1, 2}.
+
+                                                                               (r)
+Lemma 3 If A ∈ B ∪ C and B, C, f are as defined above then f (A) ∈ [n − 1]∗ .
+
+Lemma 4 If I is an intersecting family of sets then so is f (I).
+
+Since no set in B contains 1 and no set in C contains 2, Lemma 2 implies that
+|f (B)| = |B| and |f (C)| = |C|. Hence
+
+          |B| + |C| = |f (B)| + |f (C)| = |f (B) ∪ f (C)| + |f (B) ∩ f (C)|.
+                                                      (r)
+Then, since B ∪ C is an intersecting family in [n]∗ , Lemmas 3 and 4 imply that
+                                                              (r)
+f (B) ∪ f (C) = f (B ∪ C) is an intersecting family in [n − 1]∗ . Hence by our
+inductive hypothesis for n − 1 ≥ 2r and Lemma 1 we have
+                                                            
+                                  n−1−r−1              n−r−2
+               |f (B) ∪ f (C)| ≤                   =              .
+                                       r−1              r−1
+
+Let
+                                     F = f (B) ∩ f (C).
+
+
+
+                                             5
+For any family of sets G let
+
+                                G − {1} = {G\{1} : G ∈ G}.
+
+Define
+                   H = (f (D) − {1}) ∪ (f (E) − {1}) ∪ (F − {1}).
+We now require the following result.
+
+Lemma 5 Let D, E, F , H and f be as defined above, then
+
+                   (r−1)
+ (a) H ⊆ [n − 1]∗          .
+
+ (b) f (D) − {1}, f (E) − {1} and F − {1} are pairwise disjoint families of sets.
+
+ (c) H is intersecting.
+                       (r−1)
+ (d) f (H) ⊆ [n − 2]∗          .
+
+Since no set in H contains 1 Lemma 2 implies that |H| = |f (H)|. Lemma 5(c)
+says that H is intersecting and so Lemma 4 implies that f (H) is also intersecting.
+                                                   (r−1)
+Moreover Lemma 5(d) tells us that f (H) ⊆ [n − 2]∗       . So using Lemma 1 and
+the inductive hypothesis for n − 2 ≥ 2(r − 1) we obtain
+                                                           
+                           n − 2 − (r − 1) − 1      n−r−2
+                  |H| ≤                         =               .
+                               (r − 1) − 1            r−2
+
+Using Lemma 2 again we also have |D| = |f (D)| and |E| = |f (E)|. Finally
+Lemma 5(b) tells us that
+
+                               |H|   = |f (D)| + |f (E)| + |F |
+                                     = |D| + |E| + |F |.
+
+Hence
+
+         |A| =       |B| + |C| + |D| + |E|
+               =     |f (B) ∪ f (C)| + |F | + |D| + |E|
+               =     |f (B) ∪ f (C)| + |H|
+                                                    
+                       n−r−2            n−r−2      n−r−1
+               ≤                    +           =          = |A∗1 |.           (1)
+                          r−1              r−2      r−1
+This completes the proof of the bound in Theorem 2.
+In order to prove that the extremal family is unique for n 6= 2r + 2 we will
+require the following results (again their proofs follow later).
+
+                                              6
+Lemma 6 If equality holds in (1) and the family f (H) defined above is isomor-
+                            (r−1)
+phic to B1∗ = {A ∈ [n − 2]∗       : 1 ∈ A} then either A ≃ A∗1 or there exists
+                   ∗                (r)
+j ∈ [n] such that Aj,j+2 = {A ∈ [n]∗ : j, j + 2 ∈ A} ⊂ A.
+
+                                                            (r)
+Lemma 7 If equality holds in (1) and A∗1,3 = {A ∈ [n]∗ : 1, 3 ∈ A} ⊂ A then
+                                                                        (r)
+every set in A meets {1, 3}. Moreover if A = {1, a2 , . . . , ar } ∈ [n]∗ satisfies
+A∩{1, 3} = {1} then exactly one of the sets A and g(A) = {3, a2 + 1, . . . , ar + 1}
+belongs to A.
+
+Suppose equality holds in (1). If n = 2r or n = 2r + 1 it is easy to deduce
+that A ≃ A∗1 so we may suppose that n ≥ 2r + 3. We will prove that A ≃ A∗1
+by induction on r. Clearly the result holds for r = 1 or 2 so suppose r ≥ 3.
+Since equality holds in (1) we must have |f (H)| = n−r−2
+                                                        
+                                                    r−2   and so our inductive
+                                                          (r−1)
+hypothesis for r implies that f (H) ≃ B1∗ = {A ∈ [n−2]∗   : 1 ∈ A}. If A 6≃ A∗1
+                                                          ∗                (r)
+then Lemma 6 implies that there exists j ∈ [n] such that Aj,j+2 = {A ∈ [n]∗ :
+j, j + 2 ∈ A} ⊂ A. Without loss of generality we may suppose that j = 1.
+By the first part of Lemma 7 we know that every set in A meets {1, 3}. Hence
+we may write A = B1 ∪ B3 ∪ B1,3 , where B1 = {A ∈ A : 1 ∈ A, 3 6∈ A},
+B3 = {A ∈ A : 3 ∈ A, 1 6∈ A} and B1,3 = {A ∈ A : 1, 3 ∈ A}. For uniqueness to
+hold we need to show that one of the families B1 or B3 must be empty. We will
+prove that if both families are non-empty then A contains two disjoint sets, a
+contradiction.
+Since we are supposing that equality holds in (1), Lemma 7 tells us that if
+                               (r)
+A = {1, a2 , . . . , ar } ∈ [n]∗ and A ∩ {1, 3} = {1} then exactly one of the sets
+A and g(A) = {3, a2 + 1, . . . , ar + 1} belong to A. We now wish to show that
+                             (r)
+if A ∈ B1 and B ∈ [n]∗ is obtained from A by shifting one vertex of A\{1}
+one place clockwise then B ∈ B1 . Suppose not, then by Lemma 7 we have
+g(B) ∈ B3 . But g(B) ∩ A = ∅, contradicting the fact that A is intersecting.
+                                    (r)
+Similarly if A ∈ B3 and B ∈ [n]∗ is obtained from A by shifting one vertex of
+A\{3} one place anti-clockwise then B ∈ B3 .
+Now suppose, for a contradiction, that both B1 and B3 are non-empty then by
+shifting points one by one we may suppose that A = {3, 5, . . . , 2r + 1} ∈ B3 and
+B = {1, n − 2r + 3, . . . , n − 3, n − 1} ∈ B1 . If n is odd these are disjoint and we
+have a contradiction. If n is even then either there is a set in B1 not containing
+n − 1 and so C = {1, n − 2r + 2, . . . , n − 4, n − 2} ∈ B1 and A ∩ C = ∅ or,
+assuming 2r + 1 ≤ n − 2, D = {1, 5, 7, . . . , 2r + 1} 6∈ A. If the latter holds then
+Lemma 7 implies that g(D) = {3, 6, 8, . . . , 2r + 2} ∈ B3 . But B ∩ g(D) = ∅.
+This contradiction completes the proof of Theorem 2.
+
+                                          7
+We now prove the lemmas. The definitions of A, B, C, D, E, F , H and f are as
+in the proof of Theorem 2.
+                                                    (r)
+Proof of Lemma 1. Let A ∈ A∗1 = {A ∈ [n]∗ : 1 ∈ A}, then A is described
+uniquely by the gaps a1 , a2 , . . . , ar ≥ 1 such that
+
+             A = {1, 2 + a1 , 3 + a1 + a2 , . . . , r + a1 + · · · + ar−1 },
+
+and ri=1 ai = n−r. So |A∗1 | is equal to the number of ways of choosing integers
+      P
+                             Pr
+b1 , b2 , . . . , br ≥ 0 with i=1 bi = n − 2r which is simply
+
+                              n − 2r + r − 1      n−r−1
+                                                         
+                                              =               .
+                                   r−1              r−1
+
+
+
+Proof of Lemma 2. If j ≥ 2 then j ∈ f (A) ⇐⇒ j +1 ∈ A. Hence f (A) = f (B)
+implies that
+                   A ∩ {3, 4, . . . , n} = B ∩ {3, 4, . . . , n}.
+                (r)
+So if A, B ∈ [n]∗ and f (A) = f (B) but A 6= B then it must be the case that
+one of them contains 1 and the other contains 2.
+
+Proof of Lemma 3. Clearly f (A) ∈ [n − 1](r) (since nothing maps to n). So
+                   (r)
+if f (A) 6∈ [n − 1]∗ then we must have either 1, 2 ∈ f (A) or 1, n − 1 ∈ f (A).
+Hence either 1, 3 ∈ A or 2, n ∈ A and so A 6∈ B ∪ C.
+
+Proof of Lemma 4. If I is an intersecting family and A, B ∈ f (I) then there
+exist C, D ∈ I such that A = f (C) and B = f (D). Then ∅ 6= f (C ∩ D) ⊆
+f (C) ∩ f (D) = A ∩ B. So f (I) is intersecting.
+                                                                               (r)
+Proof of Lemma 5(a). Each set in H comes from applying f to a set in [n]∗ .
+                                                     (r)
+The only way such a set can fail to belong to [n − 1]∗ is if it contains 1 but no
+                                        (r)
+set in H contains 1. Hence H ⊆ [n − 1]∗ .
+
+Proof of Lemma 5(b). The fact that the three families of sets f (D) − {1},
+f (E) − {1} and F − {1} are pairwise disjoint follows from considering how sets
+in these families meet the set {2, n − 1}.
+If A ∈ f (D) − {1} then 2 ∈ A and n − 1 6∈ A. If A ∈ f (E) − {1} then 2 6∈ A
+and n − 1 ∈ A. If A ∈ F − {1} then there exist B ∈ B and C ∈ C such that
+f (B) = f (C) = A ∪ {1}. Then using Lemma 2 we have C = (B\{2}) ∪ {1}. So
+
+
+
+                                           8
+n, 3 6∈ B, which implies that 2, n − 1 6∈ A. Hence the three families are pairwise
+disjoint since for any H ∈ H we have
+                                   
+                                    {2},
+                                               H ∈ f (D) − {1}
+                 H ∩ {2, n − 1} =     {n − 1}, H ∈ f (E) − {1}
+                                   
+                                          ∅,     H ∈ F − {1}.
+                                   
+
+
+
+
+Proof of Lemma 5(c). We wish to show that
+
+                   H = (f (D) − {1}) ∪ (f (E) − {1}) ∪ (F − {1}),
+
+is intersecting.
+Let A, B ∈ H, there are six cases to examine. We consider first the three cases
+when A and B belong to the same subfamily of H. If A, B ∈ f (D) − {1} then
+2 ∈ A ∩ B. Similarly if A, B ∈ f (E) − {1} then n − 1 ∈ A ∩ B.
+If A, B ∈ F − {1} then there are B1 ∈ B and C1 ∈ C such that A = f (C1 )\{1}
+and B = f (B1 )\{1}. Then C1 , B1 ∈ A =⇒ C1 ∩ B1 6= ∅. Also 1 6∈ B1 and
+2 6∈ C1 so there exists j ∈ C1 ∩ B1 with j ≥ 3. Hence f (j) ∈ (f (C1 )\{1}) ∩
+(f (B1 )\{1}) = A ∩ B.
+Now suppose A ∈ f (D) − {1} and B ∈ f (E) − {1}. Then there exist D ∈ D
+and E ∈ E such that A = f (D)\{1} and B = f (E)\{1}. Now D, E ∈ A =⇒
+D ∩ E 6= ∅. Also 2 6∈ D and 1 6∈ E so there exists j ∈ D ∩ E with j ≥ 3. Hence
+f (j) ∈ A ∩ B.
+Next suppose A ∈ f (D) − {1} and B ∈ F − {1}. Then there exist D ∈ D,
+B1 ∈ B such that A = f (D)\{1} and B = f (B1 )\{1}. Then B1 , D ∈ A =⇒
+B1 ∩ D 6= ∅. Also 1 6∈ B1 and 2 6∈ D so there exists j ∈ B1 ∩ D with j ≥ 3.
+Hence f (j) ∈ A ∩ B.
+Finally if A ∈ f (E) − {1} and B ∈ F − {1}, then there exist E ∈ E and
+C1 ∈ C such that A = f (E)\{1} and B = f (C1 )\{1}. Since C1 , E ∈ A we have
+C1 ∩ E 6= ∅. Also 2 6∈ C1 and 1 6∈ E so there exists j ∈ C1 ∩ E with j ≥ 3. Then
+f (j) ∈ A ∩ B.
+Hence H is an intersecting family.
+                                                                    (r−1)
+Proof of Lemma 5(d). We need to prove that f (H) ⊆ [n − 2]∗          . We note
+                                                            (r−1)
+first that by part (a) of this lemma we have H ⊆ [n − 1]∗         . Let H ∈ H
+and consider f (H). Clearly f (H) ∈ [n − 2](r−1) . We simply need to check that
+we do not have 1, 2 ∈ f (H) or 1, n − 2 ∈ f (H). Now since 1 6∈ H we have
+
+                                         9
+1 ∈ f (H) ⇐⇒ 2 ∈ H. But we showed during the proof of part (b) of this
+lemma that 2 ∈ H =⇒ H ∈ f (D) − {1}. In which case there is D ∈ D such
+that H = f (D). Now D ∈ D =⇒ 1, 3 ∈ D =⇒ n, 4 6∈ D =⇒ n − 1, 3 6∈
+f (D) = H =⇒ 2, n − 2 6∈ f (H) as required.
+                                                                           (r−1)
+Proof of Lemma 6. Suppose that f (H) ≃ B1∗ = {A ∈ [n − 2]∗          : 1 ∈ A}.
+We need to show that either A ≃ A1 or there exists j ∈ [n] such that A∗j,j+2 =
+                                 ∗
+         (r)
+{A ∈ [n]∗ : j, j + 2 ∈ A} ⊂ A.
+Since f (H) ≃ B1∗ there exists i ∈ [n − 2] such that f (H) = Bi∗ = {A ∈ [n −
+  (r−1)
+2]∗     : i ∈ A}. If i = 1 then every set in H contains 2 and so H = f (D) − {1}.
+Since D ⊆ A∗1,3 and this last family has size n−r−2
+                                                         
+                                                     r−2    = |f (H)| = |D| then
+        ∗                                      ∗
+D = A1,3 . Similarly if i = n − 2 then E = A2,n . So if i ∈ {1, n − 2} then there
+is j such that A∗j,j+2 ⊂ A.
+We will now show that if i ∈ {2, . . . , n − 3} then A∗1,i+2 ∪ A∗2,i+2 ⊆ A. Suppose
+A = {1, a2 , . . . , al , i + 2, al+2 , . . . , ar } ∈ A∗1,i+2 but A 6∈ A. Then since f (H) =
+Bi∗ it must be the case that B = {a2 −2, . . . , al −2, i, al+2 −2, . . . , ar −2} ∈ f (H).
+Hence C = (A\{1})∪{2} ∈ A. Now 1 ∈ A implies that n 6∈ C and so C 6∈ D ∪E.
+This implies that B ∈ f (F ) and so A ∈ A, a contradiction. Hence A∗1,i+2 ⊂ A.
+Similarly A∗2,i+2 ⊂ A.
+We can now show that every set in A must contain i + 2 and so A ≃ A∗1 .
+Suppose not, then there exists a set A = {a1 , . . . , ar } ∈ A such that i + 2 6∈ A.
+But then choosing a single point from each gap of A we may construct a set in
+A∗1,i+2 ∪ A∗2,i+2 ⊆ A, that is disjoint from A, contradicting the fact that A is
+intersecting.
+
+Proof of Lemma 7. Suppose equality holds in (1) and A∗1,3 ⊆ A. We show
+first that every set in A meets {1, 3}. Suppose not, then there is a set A =
+{a1 , . . . , ar } ∈ A such that A ∩ {1, 3} = ∅. Then a3 ≥ 6 so B = {1, 3, a3 −
+1, . . . , ar − 1} ∈ A∗1,3 ⊂ A. But A ∩ B = ∅ contradicting the fact that A is
+intersecting. Hence every set in A meets {1, 3}.
+Let B1 = {A ∈ A : 1 ∈ A, 3 6∈ A} and B3 = {A ∈ A : 1 6∈ A, 3 ∈ A}. For equality
+                                                                      (r)
+to hold in (1) we must have |B1 ∪ B3 | = n−r−2
+                                               
+                                           r−1 . Let C1 = {C ∈ [n]∗ : 1 ∈
+                                  (r)
+C, 3 6∈ C} and C3 = {C ∈ [n]∗ : 1 6∈ C, 3 ∈ C}. For A = {1, a2 , . . . , ar } ∈ C1
+define g(A) = {3, a2 + 1, . . . , ar + 1}. Clearly A ∩ g(A) = ∅ and g is a bijection
+from C1 to C3 . Then, since |C1 | = |C3 | = n−r−2
+                                                     
+                                                 r−1 , it must be the case that for
+any A ∈ C1 exactly one of the sets A and g(A) belongs to A.
+
+
+
+
+                                             10
+3    The Erdős-Ko-Rado Theorem for k-separated
+     sets
+                                                                       (r)
+Theorem 3 Let k ≥ 2, r ≥ 1, n ≥ (k + 1)r and A ⊆ [n]k be intersecting
+                                      (r)
+then |A| ≤ |A∗1 | where A∗1 = {A ∈ [n]k : 1 ∈ A}. Moreover A∗1 is the unique
+extremal family up to isomorphism.
+
+Proof. We proceed by induction on n. First note that the result is trivial for
+r ≤ 2 so we may suppose r ≥ 3. Also we may suppose that n ≥ (k + 1)r + 1
+                                                           (r)
+since if n = (k + 1)r then there are only k + 1 sets in [n]k and these are all
+pairwise disjoint so the result follows.
+            (r)
+Let A ⊆ [n]∗ be intersecting. Define the function f : [n] → [n − 1] by
+                                 (
+                                      1,    j=1
+                         f (j) =
+                                    j − 1, j ≥ 2.
+
+Consider the following partition of A
+                                              k
+                                              [
+                                A=B∪C∪              Di ,
+                                              i=0
+
+where
+                                                           (r)
+             B    =   {A ∈ A : 1 6∈ A and f (A) ∈ [n − 1]k },
+                                                           (r)
+             C    =   {A ∈ A : 1 ∈ A and f (A) ∈ [n − 1]k },
+            D0    =   {A ∈ A : 1, k + 2 ∈ A},
+            Di    =   {A ∈ A : n + 1 − i, k + 2 − i ∈ A}, (1 ≤ i ≤ k).
+                                                                 (r)
+Note that this is a partition of A since either f (A) ∈ [n−1]k and so A ∈ B∪C or
+                (r)
+f (A) 6∈ [n − 1]k . If the latter holds then 1 must lie in a gap of A of size exactly
+k or 1 must be the left endpoint of such a gap and so there exists 0 ≤ i ≤ k
+such that A ∈ Di .
+We will need to use the following results (again we defer their proofs until later).
+
+
+                              (r)
+Lemma 8 If A∗1 = {A ∈ [n]k : 1 ∈ A} then
+                                             
+                                   n − kr − 1
+                         |A∗1 | =              .
+                                     r−1
+
+
+                                         11
+                                          (r)
+Lemma 9 Suppose A, B ∈ [n]k with A 6= B and f is as defined above. If
+1 ≤ j ≤ k and f j denotes f iterated j times then
+
+          f j (A) = f j (B) =⇒ A∆B = {c, d} for 1 ≤ c < d ≤ j + 1.
+
+Since no set in B contains 1, Lemma 9 with j = 1 implies that |f (B)| = |B|.
+Similarly since no set in C contains 2 we have |f (C)| = |C|. Hence
+
+          |B| + |C| = |f (B)| + |f (C)| = |f (B) ∪ f (C)| + |f (B) ∩ f (C)|.
+
+                                                                   (r)
+Then, since B ∪ C is an intersecting family in [n]k , Lemma 4 implies that
+                                                              (r)
+f (B) ∪ f (C) = f (B ∪ C) is an intersecting family in [n − 1]k . Hence by our
+inductive hypothesis for n − 1 ≥ (k + 1)r and Lemma 8 we have
+                                                              
+                                 n − 1 − kr − 1       n − kr − 2
+              |f (B) ∪ f (C)| ≤                  =                .
+                                     r−1                r−1
+
+Let
+                                          E = f (B) ∩ f (C).
+
+For any family of sets G recall that
+
+                               G − {1} = {G\{1} : G ∈ G}.
+
+Define
+                                                      k
+                                                      [
+                    F = (f     k−1
+                                      (E) − {1}) ∪          (f k (Di ) − {1}),
+                                                      i=0
+
+where f j denotes the function f iterated j times.
+We now require the following result.
+
+Lemma 10 Let Di , E, F and f be as defined above, then
+
+                  (r−1)
+ (a) F ⊆ [n − k]k         .
+
+ (b) f k (D0 ) − {1}, f k (D1 ) − {1}, . . . , f k (Dk ) − {1} and f k−1 (E) − {1} are
+     pairwise disjoint families of sets.
+
+ (c) F is intersecting.
+                              (r−1)
+ (d) f (F ) ⊆ [n − k − 1]k            .
+
+
+
+
+                                                 12
+Since no set in F contains 1, Lemma 9 with j = 1 implies that |F | = |f (F )|.
+Lemma 10(c) says that F is intersecting and so Lemma 4 implies that f (F ) is
+                                                                      (r−1)
+also intersecting. Then Lemma 10(d) tells us that f (F ) ⊆ [n − k − 1]k     . So
+using Lemma 8 and the inductive hypothesis for n − k − 1 ≥ (k + 1)(r − 1) we
+obtain                                                      
+                       n − k − 1 − k(r − 1) − 1    n − kr − 2
+               |F | ≤                           =               .
+                             (r − 1) − 1              r−2
+If D ∈ Di then the definition of Di implies that
+                                           (
+                                                 {1},     i=0
+               D ∩ {1, 2, . . . , k + 1} =
+                                             {k + 2 − i}, i ≥ 1.
+
+Hence using Lemma 9 with j = k we obtain |Di | = |f k (Di )| for 0 ≤ i ≤ k.
+                           (r)
+If E ∈ E ⊆ f (C) ⊆ [n − 1]k−1 then E ∩ {1, 2, . . . , k} = {1}. So using Lemma 9
+with j = k − 1 we obtain |E| = |f k−1 (E)|. Finally Lemma 10(b) tells us that
+                                                      k
+                                                      X
+                       |F | = |f k−1 (E)| +                  |f k (Di )|
+                                                       i=0
+                                             k
+                                             X
+                               = |E| +             |Di |.
+                                             i=0
+
+So we obtain
+                               k
+                               X
+       |A| =     |B| + |C| +         |Di |
+                               i=0
+                                             k
+                                             X
+            =    |f (B) ∪ f (C)| + |E| +           |Di |
+                                             i=0
+            =    |f (B) ∪ f (C)| + |F |
+                                                         
+                   n − kr − 2         n − kr − 2    n − kr − 1
+            ≤                    +                =             = |A∗1 |.     (2)
+                      r−1               r−2           r−1
+This completes the proof of the bound in Theorem 3.
+We now need to show that if equality holds in (2) then A ≃ A∗1 . This follows
+in the same way as in the proof of Theorem 2 although the details are more
+involved. The only real difference is that for k ≥ 2 the extremal family is always
+unique. The following two lemmas are obvious analogues of Lemmas 6 and 7.
+
+Lemma 11 If equality holds in (2) and the family f (F ) defined above is iso-
+                                    (r−1)
+morphic to B1∗ = {A ∈ [n − k − 1]k        : 1 ∈ A} then either A ≃ A∗1 or there
+                                              (r)
+exists j ∈ [n] such that A∗j,j+k+1 = {A ∈ [n]k : j, j + k + 1 ∈ A} ⊂ A.
+
+                                             13
+                                                               (r)
+Lemma 12 If equality holds in (2) and A∗1,k+2 = {A ∈ [n]k : 1, k+2 ∈ A} ⊂ A
+                                                                                    (r)
+then every set in A meets {1, k + 2}. Moreover if A = {1, a2 , . . . , ar } ∈ [n]k
+satisfies A ∩ {1, k + 2} = {1} then exactly one of the sets A and g(A) = {k +
+2, a2 + k, . . . , ar + k} belongs to A.
+
+Now suppose equality holds in (2). If n = (k + 1)r then clearly A ≃ A∗1 so we
+may suppose that n ≥ (k + 1)r + 1. We will prove that A ≃ A∗1 by induction
+on r. Clearly the result holds for r = 1 or 2 so suppose r ≥ 3. Since equality
+holds in (2) we must have |f (F )| = n−kr−2
+                                             
+                                        r−2    and so our inductive hypothesis
+                                                     (r−1)
+for r implies that f (F ) ≃ B1∗ = {A ∈ [n − k − 1]k  : 1 ∈ A}. If A 6≃ A∗1 then
+                                                                            (r)
+Lemma 11 implies that there exists j ∈ [n] such that A∗j,j+k+1 = {A ∈ [n]k :
+j, j + k + 1 ∈ A} ⊂ A. Without loss of generality we may suppose that j = 1.
+By the first part of Lemma 12 we know that every set in A meets {1, k + 2}.
+Hence we may write A = B1 ∪Bk+2 ∪B1,k+2 , where B1 = {A ∈ A : 1 ∈ A, k +2 6∈
+A}, Bk+2 = {A ∈ A : 1 6∈ A, k + 2 ∈ A} and B1,k+2 = {A ∈ A : 1, k + 2 ∈ A}.
+For uniqueness to hold we need to show that one of the families B1 or Bk+2 must
+be empty. We will prove that if both families are non-empty then A contains
+two disjoint sets, a contradiction.
+Since we are supposing that equality holds in (2), Lemma 12 tells us that if
+                               (r)
+A = {1, a2 , . . . , ar } ∈ [n]k and A ∩ {1, k + 2} = {1} then exactly one of the sets
+A and g(A) = {k + 2, a2 + k, . . . , ar + k} belong to A. We now wish to show that
+                              (r)
+if A ∈ B1 and B ∈ [n]k is obtained from A by shifting one vertex of A\{1}
+one place clockwise then B ∈ B1 . Suppose not, then by Lemma 12 we have
+g(B) ∈ Bk+2 . But g(B) ∩ A = ∅, contradicting the fact that A is intersecting.
+                                       (r)
+Similarly if A ∈ Bk+2 and B ∈ [n]k is obtained from A by shifting one vertex
+of A\{k + 2} one place anti-clockwise then B ∈ Bk+2 .
+Now suppose, for a contradiction, that both B1 and Bk+2 are non-empty. Then,
+by shifting points one by one, we see that A = {k + 2, 2k + 3, . . . , (k + 1)r + 1}
+and B = {1, n − (k + 1)(r − 1) + 1, . . . , n − 2(k + 1) + 1, n − k} both belong to A.
+If n 6≡ 0 mod (k + 1) then these are disjoint and we have a contradiction. So
+we may suppose that n is a multiple of (k + 1) and hence n ≥ (k + 1)(r + 1) ≥
+(k + 1)r + 2. Then either there is a set in B1 not containing n − k and so
+C = {1, n − (r − 1)(k + 1), . . . , n − 2(k + 1), n − (k + 1)} ∈ A or C 6∈ A. If C ∈ A
+then we have a contradiction since A ∩ C = ∅. Otherwise Lemma 12 implies
+that g(C) = {k + 2, n − (r − 2)(k + 1) − 1, n − (r − 3)(k + 1) − 1, . . . , n − 1} ∈ A.
+                         (r)
+(Note that C, g(C) ∈ [n]k follows from n ≥ (k + 1)r + 2.) But since k ≥ 2 we
+have 1 6≡ −1 mod (k + 1) and so B ∩ g(C) = ∅. This contradiction completes
+
+
+                                          14
+the proof of Theorem 3.
+
+We now prove the lemmas. The definitions of A, B, C, D, E, F , H and f are as
+in the proof of Theorem 3.
+                                                     (r)
+Proof of Lemma 8. Let A ∈ A∗1 = {A ∈ [n]k : 1 ∈ A}, then A is described
+uniquely by the gaps a1 , a2 , . . . , ar ≥ k such that
+
+              A = {1, 2 + a1 , 3 + a1 + a2 , . . . , r + a1 + · · · + ar−1 },
+      Pr
+and i=1 ai = n−r. So |A∗1 | is equal to the number of ways of choosing integers
+                             Pr
+b1 , b2 , . . . , br ≥ 0 with i=1 bi = n − (k + 1)r which is simply
+                                                             
+                            n − (k + 1)r + r − 1     n − kr − 1
+                                                 =               .
+                                   r−1                 r−1
+
+
+                                        (r)
+Proof of Lemma 9. Let A, B ∈ [n]k and suppose f (A) = f (B) but A 6= B. If
+a ≥ 2 then a ∈ f j (A) ⇐⇒ a + j ∈ A. Hence
+
+                     A ∩ {j + 2, . . . , n} = B ∩ {j + 2, . . . , n}.
+
+So if A 6= B then there exist c, d ∈ {1, . . . , j + 1} such that c ∈ A and d ∈ B and
+c 6= d. But j ≤ k implies that A∩{1, . . . , j+1} = {c} and B∩{1, . . . , j+1} = {d}
+or vice-versa and so A∆B = {c, d} as required.
+
+Proof of Lemma 10(a). Let G ∈ f k−1 (E). Then there exists E ∈ E such that
+f k−1 (E) = G. So there exist B ∈ B and C ∈ C such that f (B) = f (C) =
+E. Now Lemma 9 with j = 1 implies that B∆C = {1, 2}. Then 1 ∈ C
+implies that C ∩ {n − k + 1, . . . , n} = ∅. Hence E ∩ {n − k, . . . , n} = ∅. So
+G ∩ {n − 2k + 1, . . . , n} = ∅. Also 2 ∈ B =⇒ E ∩ {2, . . . , k + 1} = ∅ and we
+have
+                G ∩ ({n − 2k + 1, . . . , n − k} ∪ {1, 2}) = {1}.              (3)
+                         (r−1)
+Hence G\{1} ∈ [n − k]k           .
+Now suppose G ∈ f k (D0 ). Then there exists D ∈ D0 such that G = f k (D) and
+1, k + 2 ∈ D. Hence 1 ∈ G and
+
+             G ∩ ({n − 2k + 1, . . . , n − k} ∪ {1, . . . , k + 2}) = {1, 2}     (4)
+                    (r−1)
+So G\{1} ∈ [n − k]k         .
+
+
+
+                                              15
+Finally suppose that 1 ≤ i ≤ k and G ∈ f k (Di ). Then there is D ∈ Di such
+that G = f k (D) and n + 1 − i, k + 2 − i ∈ D. Hence 1 = f k (k + 2 − i) ∈ G and
+
+ G ∩ ({n − (i + 2k) + 1, . . . , n − k} ∪ {1, . . . , k + 2 − i}) = {n + 1 − (i + k), 1} (5)
+                             (r−1)                          (r−1)
+So again G\{1} ∈ [n − k]k            . Hence F ⊆ [n − k]k           .
+
+Proof of Lemma 10(b). The fact that these families of sets are pairwise disjoint
+follows from considering how sets from these families meet the set {n − 2k +
+1, . . . , n − k} ∪ {2}.
+First suppose G ∈ f k−1 (E) − {1}. Using (3) we have
+
+                      G ∩ ({n − 2k + 1, . . . , n − k} ∪ {2}) = ∅.
+
+Now suppose G ∈ f k (D0 ) − {1}. Using (4) we have
+
+                    G ∩ ({n − 2k + 1, . . . , n − k} ∪ {2}) = {2}.
+
+Finally suppose G ∈ f k (Di ) − {1} with 1 ≤ i ≤ k. Using (5) we have
+
+             G ∩ ({n − 2k + 1, . . . , n − k} ∪ {2}) = {n + 1 − (i + k)}.
+
+Hence these families are pairwise disjoint.
+
+Proof of Lemma 10(c). We wish to show that
+                                                 k
+                                                 [
+                     F = (f k−1 (E) − {1}) ∪           (f k (Di ) − {1}),
+                                                 i=0
+
+is intersecting.
+We will consider four cases. First suppose that A, B ∈ f k (Di ) − {1}. So there
+exist D, E ∈ Di such that f k (D)\{1} = A and f k (E)\{1} = B. If i = 0 then
+k + 2 ∈ D ∩ E so 2 ∈ A ∩ B. Otherwise 1 ≤ i ≤ k and n + 1 − i ∈ D ∩ E so
+n + 1 − (i + k) ∈ A ∩ B.
+Next suppose that A, B ∈ f k−1 (E) − {1} then there exist E, F ∈ E such that
+f k−1 (E)\{1} = A and f k−1 (F )\{1} = B. Now E, F ∈ E implies that there
+exist B1 ∈ B and C1 ∈ C such that f (B1 ) = E and f (C1 ) = F . Then B1 , C1 ∈
+A =⇒ B1 ∩ C1 6= ∅ and Lemma 9 implies that 2 ∈ B1 , 1 ∈ C1 . So there exists
+j ≥ k + 3 such that j ∈ B1 ∩ C1 . Hence 3 ≤ f k (j) ∈ A ∩ B.
+For the next case suppose 0 ≤ i < j ≤ k, A ∈ f k (Di ) − {1} and B ∈ f k (Dj ) −
+{1}. Then there exist C ∈ Di and D ∈ Dj such that f k (C)\{1} = A and
+
+                                            16
+f k (D)\{1} = B. Now j ≥ 1 =⇒ D ∩ {1, . . . , k + 2} = {k + 2 − j} and
+k + 2 − j 6∈ C. But C, D ∈ A =⇒ C ∩ D 6= ∅. Hence there exists l ≥ k + 3
+such that l ∈ C ∩ D and so 3 ≤ f k (l) ∈ A ∩ B.
+For the last case suppose that A ∈ f k−1 (E) − {1} and B ∈ f k (Di ) − {1}. Then
+there exist D ∈ Di and E ∈ E such that f k (D)\{1} = B and f k−1 (E)\{1} = A.
+Furthermore there exist B1 ∈ B and C1 ∈ C such that f (B1 ) = f (C1 ) = E.
+Lemma 9 implies that 1 ∈ C1 and 2 ∈ B1 . So B1 ∩ {1, . . . , k + 2} = {2} and
+C1 ∩ {1, . . . , k + 1} = {1}. Also D ∈ Di implies that
+                                              (
+                                                 {1, k + 2},   i=0
+                  D ∩ {1, 2, . . . , k + 2} =
+                                                {k + 2 − i}, 1 ≤ i ≤ k.
+
+Now B1 , C1 , D ∈ A implies that B1 ∩ D and C1 ∩ D are both nonempty. So if
+i = 0 then there exists j ≥ k + 3 such that j ∈ B1 ∩ D and hence 3 ≤ f k (j) ∈
+A ∩ B. Otherwise 1 ≤ i ≤ k and there exists j ≥ k + 3 such that j ∈ C1 ∩ D
+and hence 3 ≤ f k (j) ∈ A ∩ B.
+Hence F is intersecting.
+                                                                            (r−1)
+Proof of Lemma 10(d). We need to prove that f (F ) ⊆ [n − k − 1]k               . We
+                                                                  (r−1)
+note first that by part (a) of this lemma we have F ⊆ [n − k]k          . Let F ∈ F
+and consider f (F ). Clearly f (F ) ∈ [n − k − 1](r−1) . We simply need to check
+that f (F ) does not contain a gap of size exactly k − 1 (as a subset of [n − k − 1]).
+This will follow if we show that F does not contain a gap of size exactly k (as
+a subset of [n − k]) around 1. More precisely we need to check that F does not
+contain any of the following pairs of points:
+
+                   (n − 2k + 1, 2), . . . , (n − k, k + 1), (1, k + 2).
+
+Since 1 6∈ F we know that the last pair in this list cannot belong to F . Also
+using (3) and (4) we know that if F ∈ f k−1 (E) − {1} or F ∈ f k (D0 ) − {1} then
+
+                         F ∩ {n − 2k + 1, . . . , n − k} = ∅.
+
+Finally using (5) we know that if F ∈ f k (Di ) − {1}, with 1 ≤ i ≤ k, then
+
+    F ∩ ({n − 2k + 1, . . . , n − k} ∪ {1, . . . , k + 2 − i}) = {n + 1 − (i + k)}.
+
+Hence if n − 2k + j ∈ F ∈ f k (Di ) − {1}, with 1 ≤ j ≤ k, then j = k + 1 − i
+and so j + 1 = k + 2 − i 6∈ F . Hence F cannot contain any of the pairs of
+points in the above list (since they are all of the form (n − 2k + j, j + 1)). So
+                    (r−1)
+f (F ) ⊆ [n − k − 1]k     as required.
+
+                                           17
+                                                                              (r−1)
+Proof of Lemma 11. Suppose that f (F ) ≃ B1∗ = {A ∈ [n − k − 1]k   :1∈
+                                           ∗
+A}. We need to show that either A ≃ A1 or there exists j ∈ [n] such that
+                    (r)
+A∗j,j+k+1 = {A ∈ [n]k : j, j + k + 1 ∈ A} ⊂ A.
+Since f (F ) ≃ B1∗ there exists i ∈ [n − k − 1] such that f (F ) = Bi∗ = {A ∈
+            (r−1)
+[n − k − 1]k          : i ∈ A}. If i = 1 then every set in F contains 2 and so
+                                                          (r)
+F = f k (D0 ) − {1}. Since D0 ⊆ A∗1,k+2 = {A ∈ [n]k : 1, k + 2 ∈ A} and this
+last family has size n−kr−2        = |f (F )| = |D0 | then D0 = A∗1,k+2 . Similarly if
+                                 
+                           r−2
+i ∈ {n − 2k, . . . , n − k − 1} then A∗j,j+k+1 ⊂ A, where j = i + k + 1.
+So suppose now that i ∈ {2, . . . , n − 2k − 1}. We will first show that A∗1,i+k+1 ∪
+A∗2,i+k+1 ⊆ A. Suppose A = {1, a2 , . . . , ar } ∈ A∗1,i+k+1 but A 6∈ A. Then since
+f (F ) = Bi∗ it must be the case that B = {a2 − (k + 1), . . . , ar − (k + 1)} ∈ f (F ).
+Hence C = (A\{1}) ∪ {j} ∈ A for some j ∈ {2, . . . , k + 1} and then 1 ∈ A
+                                                           Sk
+implies that C ∩ {n − k + 1, . . . , n} = ∅. Hence C 6∈        Di . This implies that
+                                                              i=0
+B ∈ f (f k−1 (E) − {1}) and so A ∈ A, a contradiction. Hence A∗1,i+k+1 ⊂ A.
+Similarly A∗2,i+k+1 ⊂ A.
+                         (r)
+Define Cj∗ = {A ∈ [n]k : i + k + 1, j + 1, n − k + j ∈ A}. So Dj ⊆ Ck+1−j .
+We claim that if 1 ≤ j ≤ k + 1 then Cj∗ ⊂ A. Fix j and let C ∈ Cj∗ . Consider
+B = f (f k (C)\{1}) ∈ Bi∗ . Then n − 2k + j ∈ B implies that C ∈ Dj−(k+1) ⊆ A.
+To summarise, we now know that
+                                                   k+1
+                                                   [
+                         A∗1,i+k+1 ∪ A∗2,i+k+1 ∪         Cj∗ ⊆ A.                      (6)
+                                                   j=1
+
+We can now show that every set in A must contain i + k + 1 and so A ≃ A∗1 .
+Suppose not, then there exists a set A = {a1 , . . . , ar } ∈ A such that i+k+1 6∈ A.
+We will construct a set B ∈ A such that A ∩ B = ∅.
+Suppose aj < i + k + 1 < aj+1 . We consider first the case that aj = ar and
+aj+1 = a1 . If 1 ≤ i + k + 1 < a1 then i + k + 1 ≥ k + 3. So let B = {1, i + k +
+1, a2 − 1, . . . , ar−1 − 1} ∈ A∗1,i+k+1 ⊂ A. Then A ∩ B = ∅. Otherwise we have
+i+k+1 ≤ n and hence i+k+1 ≤ n−k. So let B = {2, a2 +1, . . . , ar−1 +1, i+k+1}
+or B = {1, a2 + 1, . . . , ar−1 + 1, i + k + 1} depending on whether or not a1 = 1.
+In either case B ∈ A∗1,i+k+1 ∪ A∗2,i+k+1 ⊂ A and A ∩ B = ∅.
+We turn to the general case, i.e. aj < i + k + 1 < aj+1 for 1 ≤ j ≤ r − 1. Let
+the gap between ar and a1 be of size α ≥ k, and suppose aj + β = aj+1 − γ =
+i + k + 1. We must consider two sub-cases. First suppose that max{β, γ} ≤ k.
+Let C = {a1 + β, . . . aj−1 + β, i + k + 1, aj+2 − γ, . . . , ar − γ}. So i + k + 1 ∈ C and
+A∩C = ∅. The gap between the first and last elements of C is α+β +γ ≥ 2k+1.
+
+                                            18
+If ar − γ + k + 1 ≥ 1 let B = C ∪{ar − γ + k + 1}. Otherwise if a1 + β − (k + 1) ≤ 2
+let B = C ∪ {a1 + β − (k + 1)}. If neither holds then let B = C ∪ {1}. In each
+case A ∩ B = ∅ and (6) implies that B ∈ A as required.
+For the second sub-case we suppose max{β, γ} ≥ k + 1. Without loss of
+generality assume β ≥ k + 1. Let δ = max{k + 1 − γ, 1}. We now define
+C = {a1 − 1, . . . , aj − 1, i + k + 1, aj+1 + δ, . . . , ar−1 + δ}. Now either a1 = 1
+in which case let B = (C\{a2 − 1}) ∪ {k + 1} or a1 ≥ 2. If a1 = 2 or a1 = 3
+then let B = C ∈ A∗1,i+k+1 ∪ A∗2,i+k+1 ⊆ A and A ∩ B = ∅. So suppose a1 ≥ 4.
+In this case we construct B from C by shifting the last element of C clockwise
+and/or the first element of C anticlockwise until we obtain a set in ∪k+1        ∗
+                                                                            j=1 Cj that
+is disjoint from A. Again (6) implies that B ∈ A as required.
+Hence every set in A contains i + k + 1 and so A ≃ A∗1 .
+
+Proof of Lemma 12. Suppose equality holds in (2) and A∗1,k+2 ⊆ A. We show
+first that every set in A meets {1, k + 2}. Suppose not, then there is a set
+A = {a1 , . . . , ar } ∈ A such that A ∩ {1, k + 2} = ∅. Then a3 ≥ 2k + 4 so
+B = {1, k + 2, a3 − 1, . . . , ar − 1} ∈ A∗1,k+2 ⊂ A. But A ∩ B = ∅ contradicting
+the fact that A is intersecting. Hence every set in A meets {1, k + 2}.
+Let B1 = {A ∈ A : 1 ∈ A, k + 2 6∈ A} and Bk+2 = {A ∈ A : 1 6∈ A, k + 2 ∈ A}.
+Then for equality to hold in (2) we must have |B1 ∪ Bk+2 | = n−kr−2
+                                                                      
+                                                                 r−1    . Let
+               (r)                                            (r)
+C1 = {C ∈ [n]k : 1 ∈ C, k + 2 6∈ C} and Ck+2 = {C ∈ [n]k : 1 6∈ C, k + 2 ∈ C}.
+Then for A = {1, a2 , . . . , ar } ∈ C1 define g(A) = {k + 2, a2 + k, . . . , ar + k}.
+Clearly A ∩ g(A) = ∅ and g is a bijection from C1 to Ck+2 . Then since |C1 | =
+|Ck+2 | = n−kr−2
+                 
+            r−1    it must be the case that for any A ∈ C1 exactly one of the
+sets A and g(A) belongs to A.
+
+
+
+4     The Erdős-Ko-Rado theorem for weighted k-
+      separated sets
+We conclude this paper with a short result for suitably weighted k-separated
+sets. Unlike our other results this follows simply from the original Erdős-Ko-
+Rado theorem (Theorem 1).
+                            (r)
+For A = {a1 , . . . , ar } ∈ [n]k we define the weight of A to be
+                                    r              
+                                    Y  ai+1 − ai − 1
+                           w(A) =                         ,
+                                    i=1
+                                                k
+
+
+                                          19
+                                                                       (r)
+where ar+1 = a1 + n. So the weight of a k-separated set A ∈ [n]k is simply the
+number of different ways A may be extended to form a set B ∈ [n]((k+1)r) by
+inserting exactly k new elements into each gap in A. We then define the weight
+                           (r)
+of a family of sets A ⊆ [n]k to be
+                                       X
+                               w(A) =      w(A).
+                                           A∈A
+
+The following result says that an analogue of the Erdős-Ko-Rado theorem holds
+for weighted k-separated sets.
+                                                    (r)
+Theorem 4 Let n ≥ 2(k + 1)r. If A ⊆ [n]k                  is intersecting then w(A) ≤
+                             (r)
+w(A∗1 ), where A∗1 = {A ∈ [n]k : 1 ∈ A}.
+
+Proof. Consider the bipartite graph G = (V ∪ W, E) with vertex classes V =
+   (r)
+[n]k and W = [n]((k+1)r) . We define E as follows: let A ∈ V be adjacent to
+B ∈ W if we can construct B from A by inserting exactly k elements into each
+gap in A.
+             (r)
+Let A ⊆ [n]k be intersecting then
+
+            Γ(A) = {B ∈ [n]((k+1)r) : ∃A ∈ A such that (A, B) ∈ E}
+
+is also intersecting. Then, since Γ(A) is an intersecting family of (k + 1)r-sets
+from [n]((k+1)r) and n ≥ 2(k + 1)r, Theorem 1 implies that
+                                                  
+                                          n−1
+                            |Γ(A)| ≤                 .
+                                      (k + 1)r − 1
+For distinct A1 , A2 ∈ A we have Γ(A1 ) ∩ Γ(A2 ) = ∅. To see this, suppose we
+had B ∈ Γ(A1 ) ∩ Γ(A2 ) with B = {b1 , . . . , b(k+1)r }. Without loss of generality
+we may suppose that A1 = {b1 , bk+2 , . . . , b(k+1)r−k } and A2 = {bi , bk+i+1 , . . . ,
+b(k+1)(r−1)+i }, for some 2 ≤ i ≤ k + 1. Hence A1 ∩ A2 = ∅. This contradicts the
+fact that A is intersecting.
+Then, since |Γ(A)| = w(A), we have
+                                                           
+             X          X                          n−1
+    w(A) =       w(A) =      |Γ(A)| = |Γ(A)| ≤                = w(A∗1 ).
+                                                (k + 1)r − 1
+              A∈A            A∈A
+
+
+
+
+References
+[1] P. ERDŐS, C. KO and R. RADO, ‘Intersection theorems for systems of
+   finite sets’, Quart. J. Math. Oxford (2) 12 (1961), 313-320.
+
+                                           20
+[2] A.J.W. HILTON and E.C. MILNER,‘Some intersection theorems for systems
+   of finite sets’, Quart. J. Math. Oxford (2) 18 (1967), 369-384.
+
+[3] F.C. HOLROYD and A. JOHNSON, ‘Problem 25’, Problems from the Six-
+   teenth British Combinatorial Conference edited by P.J. Cameron (1997),
+   http://www.maths.qmw.ac.uk/∼pjc/bcc/allprobs.pdf.
+
+[4] F.C. HOLROYD, ‘Problem 338 (BCC16.25), Erdős-Ko-Rado at the court of
+   King Arthur’, Discrete Mathematics 197/198 (1999), 812.
+
+[5] M. KNESER, ‘Aufgabe 360’, Jber. Deutsch. Math.-Verein. 58 (1955/56), 2.
+   Abt. 27.
+
+[6] L. LOVÁSZ, ‘Kneser’s conjecture, chromatic number, and homotopy’, J.
+   Combinatorial Theory (A) 25 (1978), 319-324.
+
+[7] A. SCHRIJVER, ‘Vertex-critical subgraphs of Kneser graphs’, Nieuw Arch.
+   Wisk. (3) 26 (1978), 454-461.
+
+
+
+
+                                    21
+

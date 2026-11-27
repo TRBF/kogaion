@@ -1,0 +1,4 @@
+file results_rem_g4.json: |G|=20160 simple=true type=A(2,4) = L(3,4)
+  a=140 b=144 verified=true
+  a=70 b=288 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

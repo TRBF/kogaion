@@ -1,0 +1,54 @@
+cadical rc=20 time=.049576551s drat-trim: s VERIFIED  time=.321740402s 
+s=2 k=2 n=6: 9 vertices, colours used 4 <= 4, conflicts 0
+cadical rc=20 time=.118597973s drat-trim: s VERIFIED  time=.234576167s 
+s=2 k=2 n=7: 14 vertices, colours used 5 <= 5, conflicts 0
+cadical rc=20 time=.135315526s drat-trim: s VERIFIED  time=.934676978s 
+s=2 k=2 n=8: 20 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.107074921s drat-trim: s VERIFIED  time=2.050345911s 
+s=2 k=3 n=7: 7 vertices, colours used 3 <= 3, conflicts 0
+cadical rc=20 time=.018423501s drat-trim: s VERIFIED  time=.481264191s 
+s=2 k=3 n=8: 16 vertices, colours used 4 <= 4, conflicts 0
+cadical rc=20 time=.043109698s drat-trim: s VERIFIED  time=1.364070382s 
+s=2 k=3 n=9: 30 vertices, colours used 5 <= 5, conflicts 0
+cadical rc=20 time=.349201151s drat-trim: s VERIFIED  time=11.537164570s 
+s=2 k=3 n=10: 50 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=26.632597066s drat-trim: s VERIFIED  time=21.059942245s 
+s=2 k=3 n=11: 77 vertices, colours used 7 <= 7, conflicts 0
+s=2 k=3 n=12 c=7 vertices=112 edges=2562 vars=1108 clauses=19235 clique=[[0, 2, 4], [1, 3, 5], [6, 8, 10], [7, 9, 11]] cadical rc=124 time=600.301644917s 
+s=2 k=3 n=12: 112 vertices, colours used 8 <= 8, conflicts 0
+cadical rc=20 time=.025156343s drat-trim: s VERIFIED  time=.729586862s 
+s=2 k=4 n=9: 9 vertices, colours used 3 <= 3, conflicts 0
+cadical rc=20 time=.061191693s drat-trim: s VERIFIED  time=6.735453582s 
+s=2 k=4 n=10: 25 vertices, colours used 4 <= 4, conflicts 0
+cadical rc=20 time=.835093635s drat-trim: s VERIFIED  time=.759308340s 
+s=2 k=4 n=11: 55 vertices, colours used 5 <= 5, conflicts 0
+opts=[] s=2 k=4 n=12 c=5 vertices=105 edges=1170 vars=729 clauses=6670 clique=[[0, 2, 4, 6], [1, 3, 8, 10], [5, 7, 9, 11]] cadical rc=124 time=600.071442475s 
+s=2 k=4 n=12: 105 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.049981279s drat-trim: s VERIFIED  time=.632182931s 
+s=3 k=3 n=10: 10 vertices, colours used 4 <= 4, conflicts 0
+cadical rc=20 time=.045214481s drat-trim: s VERIFIED  time=.610433970s 
+s=3 k=3 n=11: 22 vertices, colours used 5 <= 5, conflicts 0
+cadical rc=20 time=.043533553s drat-trim: s VERIFIED  time=.449451563s 
+s=3 k=3 n=12: 40 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.077625051s drat-trim: s VERIFIED  time=1.401315560s 
+s=3 k=3 n=13: 65 vertices, colours used 7 <= 7, conflicts 0
+cadical rc=20 time=8.523991052s drat-trim: s VERIFIED  time=2.749164457s 
+s=3 k=3 n=14: 98 vertices, colours used 8 <= 8, conflicts 0
+cadical rc=20 time=.040680000s drat-trim: s VERIFIED  time=.763308958s 
+s=3 k=2 n=7: 7 vertices, colours used 4 <= 4, conflicts 0
+cadical rc=20 time=.035912471s drat-trim: s VERIFIED  time=.669196391s 
+s=3 k=2 n=8: 12 vertices, colours used 5 <= 5, conflicts 0
+cadical rc=20 time=.022977672s drat-trim: s VERIFIED  time=.337933664s 
+s=3 k=2 n=9: 18 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.122750578s drat-trim: s VERIFIED  time=1.037330514s 
+s=5 k=2 n=11: 11 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.018249156s drat-trim: s VERIFIED  time=.932305860s 
+s=5 k=2 n=12: 18 vertices, colours used 7 <= 7, conflicts 0
+cadical rc=20 time=.026024970s drat-trim: s VERIFIED  time=.683775494s 
+s=5 k=2 n=13: 26 vertices, colours used 8 <= 8, conflicts 0
+cadical rc=20 time=.049480540s drat-trim: s VERIFIED  time=.440591313s 
+s=4 k=3 n=13: 13 vertices, colours used 5 <= 5, conflicts 0
+cadical rc=20 time=.052763650s drat-trim: s VERIFIED  time=1.433434467s 
+s=4 k=3 n=14: 28 vertices, colours used 6 <= 6, conflicts 0
+cadical rc=20 time=.378652892s drat-trim: s VERIFIED  time=.183100856s 
+s=4 k=3 n=15: 50 vertices, colours used 7 <= 7, conflicts 0

@@ -1,0 +1,372 @@
+GROUP U4(3) via ClassicalMaximals(U,4,3) permdeg=280 nmaxes=16 ambiguous_blocks=2 setup_ms=2117
+  MAXSUB U4(3) M1 |H|=11664 index=280 surviving_pi_candidates=1
+  REP U4(3) M1 |H|=11664 cand1 index=280 delta=17/35 (~0.48571428571428571) Dclasses=[ "5A", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98679994873766497 pair1CD=5A*5A
+  MAXSUB U4(3) M2 |H|=29160 index=112 surviving_pi_candidates=1
+  REP U4(3) M2 |H|=29160 cand1 index=112 delta=113/224 (~0.5044642857142857) Dclasses=[ "4A", "7A", "7B", "8A", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.94729422820894349 pair1CD=4A*4A
+  MAXSUB U4(3) M3 |H|=6048 index=540 surviving_pi_candidates=1
+  REP U4(3) M3 |H|=6048 cand1 index=540 delta=9103/19440 (~0.468261316872428) Dclasses=[ "3B", "3C", "4B", "5A", "6B", "6C", "9A", "9B", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98336870034760993 pair1CD=3B*9A
+  MAXSUB U4(3) M4 |H|=1152 index=2835 surviving_pi_candidates=1
+  REP U4(3) M4 |H|=1152 cand1 index=2835 delta=1832/2835 (~0.64620811287477953) Dclasses=[ "3D", "5A", "7A", "7B", "9A", "9B", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.9890020749508972 pair1CD=3D*3D
+  MAXSUB U4(3) M5 |H|=25920 index=126 surviving_pi_candidates=1
+  REP U4(3) M5 |H|=25920 cand1 index=126 delta=2255/4536 (~0.49713403880070545) Dclasses=[ "3D", "7A", "7B", "8A", "9A", "9B" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.9939207771839863 pair1CD=3D*3D
+  MAXSUB U4(3) M6 |H|=25920 index=126 surviving_pi_candidates=1
+  REP U4(3) M6 |H|=25920 cand1 index=126 delta=2255/4536 (~0.49713403880070545) Dclasses=[ "3D", "7A", "7B", "8A", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.9939207771839863 pair1CD=3D*3D
+  MAXSUB U4(3) M7 |H|=720 index=4536 surviving_pi_candidates=1
+  REP U4(3) M7 |H|=720 cand1 index=4536 delta=3005/5103 (~0.58886929257299625) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99030702572805718 pair1CD=3B*9A
+  MAXSUB U4(3) M8 |H|=720 index=4536 surviving_pi_candidates=1
+  REP U4(3) M8 |H|=720 cand1 index=4536 delta=3005/5103 (~0.58886929257299625) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99030702572805718 pair1CD=3B*9A
+  MAXSUB U4(3) M9 |H|=5760 index=567 surviving_pi_candidates=2
+  REP U4(3) M9 |H|=5760 cand1 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3B", "6A", "6B", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3B*9A
+  REP U4(3) M9 |H|=5760 cand2 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3C", "6A", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3C*9C
+  MAXSUB U4(3) M10 |H|=5760 index=567 surviving_pi_candidates=2
+  REP U4(3) M10 |H|=5760 cand1 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3B", "6A", "6B", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3B*9A
+  REP U4(3) M10 |H|=5760 cand2 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3C", "6A", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3C*9C
+  MAXSUB U4(3) M11 |H|=2520 index=1296 surviving_pi_candidates=2
+  REP U4(3) M11 |H|=2520 cand1 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  REP U4(3) M11 |H|=2520 cand2 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAXSUB U4(3) M12 |H|=2520 index=1296 surviving_pi_candidates=2
+  REP U4(3) M12 |H|=2520 cand1 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  REP U4(3) M12 |H|=2520 cand2 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAXSUB U4(3) M13 |H|=2520 index=1296 surviving_pi_candidates=2
+  REP U4(3) M13 |H|=2520 cand1 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  REP U4(3) M13 |H|=2520 cand2 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAXSUB U4(3) M14 |H|=2520 index=1296 surviving_pi_candidates=2
+  REP U4(3) M14 |H|=2520 cand1 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  REP U4(3) M14 |H|=2520 cand2 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAXSUB U4(3) M15 |H|=20160 index=162 surviving_pi_candidates=1
+  REP U4(3) M15 |H|=20160 cand1 index=162 delta=2497/5832 (~0.42815500685871055) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.88214134093471241 pair1CD=3B*9A
+  MAXSUB U4(3) M16 |H|=20160 index=162 surviving_pi_candidates=1
+  REP U4(3) M16 |H|=20160 cand1 index=162 delta=2497/5832 (~0.42815500685871055) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.88214134093471241 pair1CD=3B*9A
+ENDGROUP U4(3) total_ms=7355
+GROUP S4(4) via ClassicalMaximals(S,4,4) permdeg=85 nmaxes=7 ambiguous_blocks=4 setup_ms=733
+  MAXSUB S4(4) M1 |H|=11520 index=85 surviving_pi_candidates=1
+  REP S4(4) M1 |H|=11520 cand1 index=85 delta=219/425 (~0.51529411764705879) Dclasses=[ "5C", "5D", "5E", "10C", "10D", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.98656547333597433 pair1CD=5E*15C
+  MAXSUB S4(4) M2 |H|=11520 index=85 surviving_pi_candidates=1
+  REP S4(4) M2 |H|=11520 cand1 index=85 delta=219/425 (~0.51529411764705879) Dclasses=[ "5A", "5B", "5E", "10A", "10B", "15A", "15B", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.98656547333597433 pair1CD=5E*15A
+  MAXSUB S4(4) M3 |H|=7200 index=136 surviving_pi_candidates=1
+  REP S4(4) M3 |H|=7200 cand1 index=136 delta=3263/8160 (~0.39987745098039218) Dclasses=[ "4A", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=5E ratio=0.97192408611152881 pair1CD=4A*4A
+  MAXSUB S4(4) M4 |H|=8160 index=120 surviving_pi_candidates=1
+  REP S4(4) M4 |H|=8160 cand1 index=120 delta=23063/57600 (~0.40039930555555553) Dclasses=[ "2A", "3A", "4B", "5A", "5B", "5E", "6A", "10A", "10B", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.96188834729121475 pair1CD=3A*3A
+  MAXSUB S4(4) M5 |H|=720 index=1360 surviving_pi_candidates=1
+  REP S4(4) M5 |H|=720 cand1 index=1360 delta=10153/13600 (~0.74654411764705886) Dclasses=[ "4A", "5A", "5B", "5C", "5D", "10A", "10B", "10C", "10D", "15A", "15B", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=4A ratio=0.99356520978937446 pair1CD=4A*4A
+  MAXSUB S4(4) M6 |H|=7200 index=136 surviving_pi_candidates=1
+  REP S4(4) M6 |H|=7200 cand1 index=136 delta=3263/8160 (~0.39987745098039218) Dclasses=[ "4A", "15A", "15B", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=5E ratio=0.97192408611152881 pair1CD=4A*4A
+  MAXSUB S4(4) M7 |H|=8160 index=120 surviving_pi_candidates=1
+  REP S4(4) M7 |H|=8160 cand1 index=120 delta=23063/57600 (~0.40039930555555553) Dclasses=[ "2B", "3B", "4B", "5C", "5D", "5E", "6B", "10C", "10D", "15C", "15D" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.96188834729121475 pair1CD=3B*3B
+ENDGROUP S4(4) total_ms=2984
+GROUP S4(5) via ClassicalMaximals(S,4,5) permdeg=156 nmaxes=8 ambiguous_blocks=2 setup_ms=1188
+  MAXSUB S4(5) M1 |H|=30000 index=156 surviving_pi_candidates=1
+  REP S4(5) M1 |H|=30000 cand1 index=156 delta=463/936 (~0.49465811965811968) Dclasses=[ "3A", "4B", "6B", "6C", "12A", "13A", "13B", "13C", "15C" ] BAD=[  ] VERDICT=true hardest=6B ratio=0.99124857791938203 pair1CD=4B*4B
+  MAXSUB S4(5) M2 |H|=30000 index=156 surviving_pi_candidates=1
+  REP S4(5) M2 |H|=30000 cand1 index=156 delta=25/52 (~0.48076923076923078) Dclasses=[ "3B", "6A", "6B", "12B", "13A", "13B", "13C", "15A", "15B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.97528888888888887 pair1CD=6B*12B
+  MAXSUB S4(5) M3 |H|=14400 index=325 surviving_pi_candidates=1
+  REP S4(5) M3 |H|=14400 cand1 index=325 delta=599/1300 (~0.46076923076923076) Dclasses=[ "5E", "5F", "12A", "13A", "13B", "13C", "15C" ] BAD=[  ] VERDICT=true hardest=10E ratio=0.99194570558920159 pair1CD=5E*5E
+  MAXSUB S4(5) M4 |H|=480 index=9750 surviving_pi_candidates=1
+  REP S4(5) M4 |H|=480 cand1 index=9750 delta=52976/73125 (~0.72445811965811968) Dclasses=[ "3B", "5A", "5B", "5C", "5E", "5F", "6A", "10A", "10B", "10E", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=10C ratio=0.99605529670593418 pair1CD=5E*5E
+  MAXSUB S4(5) M5 |H|=15600 index=300 surviving_pi_candidates=1
+  REP S4(5) M5 |H|=15600 cand1 index=300 delta=44687/90000 (~0.4965222222222222) Dclasses=[ "3B", "4A", "5A", "5B", "5E", "5F", "6A", "10A", "10B", "10C", "10D", "12B", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99072388262454691 pair1CD=5E*5E
+  MAXSUB S4(5) M6 |H|=720 index=6500 surviving_pi_candidates=1
+  REP S4(5) M6 |H|=720 cand1 index=6500 delta=91919/130000 (~0.70706923076923078) Dclasses=[ "4A", "5A", "5B", "5D", "5E", "5F", "10A", "10B", "10C", "10D", "10F", "12B", "13A", "13B", "13C", "15A", "15B", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99161300735925584 pair1CD=5E*5E
+  MAXSUB S4(5) M7 |H|=960 index=4875 surviving_pi_candidates=1
+  REP S4(5) M7 |H|=960 cand1 index=4875 delta=233939/292500 (~0.79979145299145304) Dclasses=[ "3B", "5A", "5B", "5C", "5D", "6A", "10A", "10B", "10C", "10D", "10E", "10F", "12A", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.99758200487750393 pair1CD=10E*13A
+  MAXSUB S4(5) M8 |H|=360 index=13000 surviving_pi_candidates=1
+  REP S4(5) M8 |H|=360 cand1 index=13000 delta=452761/520000 (~0.8706942307692308) Dclasses=[ "2A", "4A", "5A", "5B", "5C", "5D", "6A", "6B", "6C", "10A", "10B", "10C", "10D", "10E", "10F", "12A", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.99278469722465468 pair1CD=6B*6C
+ENDGROUP S4(5) total_ms=6533
+GROUP S6(2) via ClassicalMaximals(S,6,2) permdeg=63 nmaxes=8 ambiguous_blocks=2 setup_ms=1604
+  MAXSUB S6(2) M1 |H|=23040 index=63 surviving_pi_candidates=1
+  REP S6(2) M1 |H|=23040 cand1 index=63 delta=1189/2835 (~0.41940035273368609) Dclasses=[ "3B", "6C", "7A", "9A", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.99264635667150736 pair1CD=7A*7A
+  MAXSUB S6(2) M2 |H|=4608 index=315 surviving_pi_candidates=1
+  REP S6(2) M2 |H|=4608 cand1 index=315 delta=143/315 (~0.45396825396825397) Dclasses=[ "5A", "7A", "9A", "10A", "15A" ] BAD=[  ] VERDICT=true hardest=3B ratio=0.96950034231502757 pair1CD=5A*10A
+  MAXSUB S6(2) M3 |H|=10752 index=135 surviving_pi_candidates=1
+  REP S6(2) M3 |H|=10752 cand1 index=135 delta=214/405 (~0.52839506172839501) Dclasses=[ "3A", "3B", "5A", "6A", "6B", "6C", "6D", "9A", "10A", "12A", "12B", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.95636861609872348 pair1CD=5A*10A
+  MAXSUB S6(2) M4 |H|=4320 index=336 surviving_pi_candidates=1
+  REP S6(2) M4 |H|=4320 cand1 index=336 delta=953/2016 (~0.47271825396825395) Dclasses=[ "4A", "4D", "7A", "8A", "8B", "9A", "12C" ] BAD=[  ] VERDICT=true hardest=3B ratio=0.98301778555376573 pair1CD=7A*7A
+  MAXSUB S6(2) M5 |H|=1512 index=960 surviving_pi_candidates=1
+  REP S6(2) M5 |H|=1512 cand1 index=960 delta=44879/69120 (~0.64929108796296298) Dclasses=[ "2A", "2B", "2C", "3A", "4A", "4B", "4C", "4D", "4E", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "8A", "8B", "10A", "12A", "12B", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.99535857303054986 pair1CD=4E*4E
+  MAXSUB S6(2) M6 |H|=40320 index=36 surviving_pi_candidates=1
+  REP S6(2) M6 |H|=40320 cand1 index=36 delta=3355/10368 (~0.32359182098765432) Dclasses=[ "3B", "4A", "6B", "6C", "8A", "9A", "12A", "12C" ] BAD=[  ] VERDICT=true hardest=9A ratio=0.97066223644670302 pair1CD=8A*8A
+  MAXSUB S6(2) M7 |H|=51840 index=28 surviving_pi_candidates=1
+  REP S6(2) M7 |H|=51840 cand1 index=28 delta=4321/13440 (~0.32150297619047619) Dclasses=[ "4D", "7A", "8B", "12B", "15A" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.96599362974280156 pair1CD=7A*7A
+  MAXSUB S6(2) M8 |H|=12096 index=120 surviving_pi_candidates=1
+  REP S6(2) M8 |H|=12096 cand1 index=120 delta=2279/4320 (~0.52754629629629635) Dclasses=[ "2A", "2C", "3A", "4B", "4C", "4E", "5A", "6A", "6B", "6D", "6E", "6F", "9A", "10A", "12A", "12B", "15A" ] BAD=[  ] VERDICT=true hardest=6E ratio=0.98610422834056177 pair1CD=4E*4E
+ENDGROUP S6(2) total_ms=5670
+GROUP L4(3) via ClassicalMaximals(L,4,3) permdeg=40 nmaxes=8 ambiguous_blocks=1 setup_ms=555
+  MAXSUB L4(3) M1 |H|=151632 index=40 surviving_pi_candidates=1
+  REP L4(3) M1 |H|=151632 cand1 index=40 delta=101/320 (~0.31562499999999999) Dclasses=[ "2A", "4A", "4C", "5A", "6A", "6B", "10A", "12A", "12B", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=10A ratio=0.97462839285536407 pair1CD=4C*4C
+  MAXSUB L4(3) M2 |H|=46656 index=130 surviving_pi_candidates=1
+  REP L4(3) M2 |H|=46656 cand1 index=130 delta=33/65 (~0.50769230769230766) Dclasses=[ "5A", "10A", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99594463583018111 pair1CD=5A*5A
+  MAXSUB L4(3) M3 |H|=151632 index=40 surviving_pi_candidates=1
+  REP L4(3) M3 |H|=151632 cand1 index=40 delta=101/320 (~0.31562499999999999) Dclasses=[ "2A", "4A", "4C", "5A", "6A", "6B", "10A", "12A", "12B", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=10A ratio=0.97462839285536407 pair1CD=4C*4C
+  MAXSUB L4(3) M4 |H|=2880 index=2106 surviving_pi_candidates=1
+  REP L4(3) M4 |H|=2880 cand1 index=2106 delta=46741/75816 (~0.61650575076501002) Dclasses=[ "3A", "3D", "6C", "8A", "9A", "9B", "12C", "13A", "13B", "13C", "13D" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99597116488848492 pair1CD=3D*8A
+  MAXSUB L4(3) M5 |H|=51840 index=117 surviving_pi_candidates=1
+  REP L4(3) M5 |H|=51840 cand1 index=117 delta=10211/21060 (~0.48485280151946819) Dclasses=[ "3D", "9B", "12B", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.98979997232232042 pair1CD=3D*9B
+  MAXSUB L4(3) M6 |H|=51840 index=117 surviving_pi_candidates=1
+  REP L4(3) M6 |H|=51840 cand1 index=117 delta=10211/21060 (~0.48485280151946819) Dclasses=[ "3D", "9A", "12A", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98979997232232042 pair1CD=3D*9A
+  MAXSUB L4(3) M7 |H|=576 index=10530 surviving_pi_candidates=1
+  REP L4(3) M7 |H|=576 cand1 index=10530 delta=304841/379080 (~0.80416007175266435) Dclasses=[ "3A", "5A", "6C", "8A", "9A", "9B", "10A", "12C", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.9992505926678702 pair1CD=5A*5A
+  MAXSUB L4(3) M8 |H|=720 index=8424 surviving_pi_candidates=1
+  REP L4(3) M8 |H|=720 cand1 index=8424 delta=113879/151632 (~0.75102221167035987) Dclasses=[ "3A", "3B", "3C", "4A", "4C", "6A", "6B", "6C", "6D", "6E", "9A", "9B", "12A", "12B", "12C", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99777074568871749 pair1CD=4C*4C
+ENDGROUP L4(3) total_ms=3838
+GROUP L5(2) via ClassicalMaximals(L,5,2) permdeg=31 nmaxes=5 ambiguous_blocks=0 setup_ms=308
+  MAXSUB L5(2) M1 |H|=322560 index=31 surviving_pi_candidates=1
+  REP L5(2) M1 |H|=322560 cand1 index=31 delta=188/651 (~0.28878648233486942) Dclasses=[ "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.96791676097781798 pair1CD=21A*21A
+  MAXSUB L5(2) M2 |H|=64512 index=155 surviving_pi_candidates=1
+  REP L5(2) M2 |H|=64512 cand1 index=155 delta=61/155 (~0.3935483870967742) Dclasses=[ "5A", "15A", "15B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=31A ratio=0.99252845933819422 pair1CD=5A*5A
+  MAXSUB L5(2) M3 |H|=64512 index=155 surviving_pi_candidates=1
+  REP L5(2) M3 |H|=64512 cand1 index=155 delta=61/155 (~0.3935483870967742) Dclasses=[ "5A", "15A", "15B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=31A ratio=0.99252845933819422 pair1CD=5A*5A
+  MAXSUB L5(2) M4 |H|=322560 index=31 surviving_pi_candidates=1
+  REP L5(2) M4 |H|=322560 cand1 index=31 delta=188/651 (~0.28878648233486942) Dclasses=[ "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.96791676097781798 pair1CD=21A*21A
+  MAXSUB L5(2) M5 |H|=155 index=64512 surviving_pi_candidates=1
+  REP L5(2) M5 |H|=155 cand1 index=64512 delta=47725/64512 (~0.73978484623015872) Dclasses=[ "2A", "2B", "3A", "3B", "4A", "4B", "4C", "6A", "6B", "7A", "7B", "8A", "12A", "14A", "14B", "15A", "15B", "21A", "21B" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.99780995861062416 pair1CD=2B*4B
+ENDGROUP L5(2) total_ms=2256
+GROUP U5(2) via ClassicalMaximals(U,5,2) permdeg=165 nmaxes=6 ambiguous_blocks=7 setup_ms=1848
+  MAXSUB U5(2) M1 |H|=82944 index=165 surviving_pi_candidates=1
+  REP U5(2) M1 |H|=82944 cand1 index=165 delta=677/1485 (~0.4558922558922559) Dclasses=[ "5A", "9C", "9D", "11A", "11B", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=6I ratio=0.97626173011090289 pair1CD=5A*5A
+  MAXSUB U5(2) M2 |H|=46080 index=297 surviving_pi_candidates=1
+  REP U5(2) M2 |H|=46080 cand1 index=297 delta=1168/2673 (~0.43696221473999253) Dclasses=[ "3E", "6I", "9A", "9B", "9C", "9D", "11A", "11B", "12E", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.90404669614374178 pair1CD=9C*9C
+  MAXSUB U5(2) M3 |H|=77760 index=176 surviving_pi_candidates=1
+  REP U5(2) M3 |H|=77760 cand1 index=176 delta=5593/12672 (~0.44136679292929293) Dclasses=[ "4B", "8A", "11A", "11B", "12H", "12I", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.98239731543564091 pair1CD=8A*8A
+  MAXSUB U5(2) M4 |H|=3888 index=3520 surviving_pi_candidates=1
+  REP U5(2) M4 |H|=3888 cand1 index=3520 delta=947/1760 (~0.53806818181818183) Dclasses=[ "4C", "5A", "8A", "11A", "11B", "12F", "12G", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98954304775165181 pair1CD=5A*5A
+  MAXSUB U5(2) M5 |H|=9720 index=1408 surviving_pi_candidates=1
+  REP U5(2) M5 |H|=9720 cand1 index=1408 delta=2819/5280 (~0.53390151515151518) Dclasses=[ "4A", "4B", "8A", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12H", "12I", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.9257054540837456 pair1CD=8A*8A
+  MAXSUB U5(2) M6 |H|=660 index=20736 surviving_pi_candidates=1
+  REP U5(2) M6 |H|=660 cand1 index=20736 delta=179267/248832 (~0.72043386702674894) Dclasses=[ "2A", "3A", "3B", "3C", "3D", "3E", "4A", "4B", "4C", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "8A", "9A", "9B", "9C", "9D", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "15B", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.98370732044489773 pair1CD=8A*8A
+ENDGROUP U5(2) total_ms=5307
+GROUP L3(4) via ClassicalMaximals(L,3,4) permdeg=21 nmaxes=9 ambiguous_blocks=0 setup_ms=417
+  MAXSUB L3(4) M1 |H|=960 index=21 surviving_pi_candidates=1
+  REP L3(4) M1 |H|=960 cand1 index=21 delta=2/7 (~0.2857142857142857) Dclasses=[ "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.96006944444444442 pair1CD=7A*7A
+  MAXSUB L3(4) M2 |H|=960 index=21 surviving_pi_candidates=1
+  REP L3(4) M2 |H|=960 cand1 index=21 delta=2/7 (~0.2857142857142857) Dclasses=[ "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.96006944444444442 pair1CD=7A*7A
+  MAXSUB L3(4) M3 |H|=168 index=120 surviving_pi_candidates=1
+  REP L3(4) M3 |H|=168 cand1 index=120 delta=21/40 (~0.52500000000000002) Dclasses=[ "4B", "4C", "5A", "5B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99125364431486884 pair1CD=4B*4B
+  MAXSUB L3(4) M4 |H|=168 index=120 surviving_pi_candidates=1
+  REP L3(4) M4 |H|=168 cand1 index=120 delta=21/40 (~0.52500000000000002) Dclasses=[ "4A", "4C", "5A", "5B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99125364431486884 pair1CD=4A*4A
+  MAXSUB L3(4) M5 |H|=168 index=120 surviving_pi_candidates=1
+  REP L3(4) M5 |H|=168 cand1 index=120 delta=21/40 (~0.52500000000000002) Dclasses=[ "4A", "4B", "5A", "5B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99125364431486884 pair1CD=4A*4A
+  MAXSUB L3(4) M6 |H|=72 index=280 surviving_pi_candidates=1
+  REP L3(4) M6 |H|=72 cand1 index=280 delta=24/35 (~0.68571428571428572) Dclasses=[ "5A", "5B", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.99078896604938271 pair1CD=5A*5A
+  MAXSUB L3(4) M7 |H|=360 index=56 surviving_pi_candidates=1
+  REP L3(4) M7 |H|=360 cand1 index=56 delta=23/56 (~0.4107142857142857) Dclasses=[ "4A", "4C", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.98332283133795417 pair1CD=4A*4A
+  MAXSUB L3(4) M8 |H|=360 index=56 surviving_pi_candidates=1
+  REP L3(4) M8 |H|=360 cand1 index=56 delta=23/56 (~0.4107142857142857) Dclasses=[ "4A", "4B", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.98332283133795417 pair1CD=4A*4A
+  MAXSUB L3(4) M9 |H|=360 index=56 surviving_pi_candidates=1
+  REP L3(4) M9 |H|=360 cand1 index=56 delta=23/56 (~0.4107142857142857) Dclasses=[ "4B", "4C", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.98332283133795417 pair1CD=4B*4B
+ENDGROUP L3(4) total_ms=756
+GROUP U3(5) via ClassicalMaximals(U,3,5) permdeg=126 nmaxes=8 ambiguous_blocks=0 setup_ms=613
+  MAXSUB U3(5) M1 |H|=1000 index=126 surviving_pi_candidates=1
+  REP U3(5) M1 |H|=1000 cand1 index=126 delta=25/63 (~0.3968253968253968) Dclasses=[ "3A", "6A", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.99161999999999995 pair1CD=3A*6A
+  MAXSUB U3(5) M2 |H|=240 index=525 surviving_pi_candidates=1
+  REP U3(5) M2 |H|=240 cand1 index=525 delta=71/175 (~0.40571428571428569) Dclasses=[ "5B", "5C", "5D", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.87366924552006875 pair1CD=5B*5B
+  MAXSUB U3(5) M3 |H|=2520 index=50 surviving_pi_candidates=1
+  REP U3(5) M3 |H|=2520 cand1 index=50 delta=217/500 (~0.434) Dclasses=[ "5A", "5C", "5D", "8A", "8B", "10A" ] BAD=[  ] VERDICT=true hardest=5C ratio=0.98631197189246844 pair1CD=5A*10A
+  MAXSUB U3(5) M4 |H|=2520 index=50 surviving_pi_candidates=1
+  REP U3(5) M4 |H|=2520 cand1 index=50 delta=217/500 (~0.434) Dclasses=[ "5A", "5B", "5C", "8A", "8B", "10A" ] BAD=[  ] VERDICT=true hardest=5B ratio=0.98631197189246844 pair1CD=5A*10A
+  MAXSUB U3(5) M5 |H|=2520 index=50 surviving_pi_candidates=1
+  REP U3(5) M5 |H|=2520 cand1 index=50 delta=217/500 (~0.434) Dclasses=[ "5A", "5B", "5D", "8A", "8B", "10A" ] BAD=[  ] VERDICT=true hardest=5B ratio=0.98631197189246844 pair1CD=5A*10A
+  MAXSUB U3(5) M6 |H|=720 index=175 surviving_pi_candidates=1
+  REP U3(5) M6 |H|=720 cand1 index=175 delta=5807/10500 (~0.55304761904761901) Dclasses=[ "5A", "5B", "5D", "6A", "7A", "7B", "10A" ] BAD=[  ] VERDICT=true hardest=5B ratio=0.99466585594145696 pair1CD=5A*6A
+  MAXSUB U3(5) M7 |H|=720 index=175 surviving_pi_candidates=1
+  REP U3(5) M7 |H|=720 cand1 index=175 delta=5807/10500 (~0.55304761904761901) Dclasses=[ "5A", "5C", "5D", "6A", "7A", "7B", "10A" ] BAD=[  ] VERDICT=true hardest=5C ratio=0.99466585594145696 pair1CD=5A*6A
+  MAXSUB U3(5) M8 |H|=720 index=175 surviving_pi_candidates=1
+  REP U3(5) M8 |H|=720 cand1 index=175 delta=5807/10500 (~0.55304761904761901) Dclasses=[ "5A", "5B", "5C", "6A", "7A", "7B", "10A" ] BAD=[  ] VERDICT=true hardest=5B ratio=0.99466585594145696 pair1CD=5A*6A
+ENDGROUP U3(5) total_ms=1855
+GROUP O8+(2) via ClassicalMaximals(O+,8,2) permdeg=135 nmaxes=17 ambiguous_blocks=2 setup_ms=4107
+  MAXSUB O8+(2) M1 |H|=1290240 index=135 surviving_pi_candidates=1
+  REP O8+(2) M1 |H|=1290240 cand1 index=135 delta=991/2025 (~0.48938271604938272) Dclasses=[ "3A", "3C", "3D", "5A", "5C", "6A", "6C", "6D", "6F", "6G", "9A", "9B", "9C", "10A", "10C", "12A", "12C", "12D", "12E", "12G", "15A", "15C" ] BAD=[  ] VERDICT=true hardest=3D ratio=0.99275894621799454 pair1CD=6D*6D
+  MAXSUB O8+(2) M2 |H|=110592 index=1575 surviving_pi_candidates=1
+  REP O8+(2) M2 |H|=110592 cand1 index=1575 delta=967/1575 (~0.61396825396825394) Dclasses=[ "5A", "5B", "5C", "7A", "9A", "9B", "9C", "10A", "10B", "10C", "15A", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99754542081021169 pair1CD=5A*7A
+  MAXSUB O8+(2) M3 |H|=1290240 index=135 surviving_pi_candidates=1
+  REP O8+(2) M3 |H|=1290240 cand1 index=135 delta=991/2025 (~0.48938271604938272) Dclasses=[ "3B", "3C", "3D", "5B", "5C", "6B", "6C", "6E", "6F", "6G", "9A", "9B", "9C", "10B", "10C", "12B", "12C", "12D", "12F", "12G", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=3D ratio=0.99275894621799454 pair1CD=6E*6E
+  MAXSUB O8+(2) M4 |H|=1290240 index=135 surviving_pi_candidates=1
+  REP O8+(2) M4 |H|=1290240 cand1 index=135 delta=991/2025 (~0.48938271604938272) Dclasses=[ "3A", "3B", "3D", "5A", "5B", "6A", "6B", "6D", "6E", "6G", "9A", "9B", "9C", "10A", "10B", "12A", "12B", "12D", "12E", "12F", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=3D ratio=0.99275894621799454 pair1CD=6D*6D
+  MAXSUB O8+(2) M5 |H|=155520 index=1120 surviving_pi_candidates=1
+  REP O8+(2) M5 |H|=155520 cand1 index=1120 delta=25097/44800 (~0.56020089285714281) Dclasses=[ "2B", "2D", "4B", "4C", "4E", "4F", "5A", "5C", "6D", "6F", "6K", "6M", "7A", "8B", "10A", "10C", "12E", "12G", "15A", "15C" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99548338695656091 pair1CD=4B*7A
+  MAXSUB O8+(2) M6 |H|=1451520 index=120 surviving_pi_candidates=1
+  REP O8+(2) M6 |H|=1451520 cand1 index=120 delta=1522511/3110400 (~0.48949041923868314) Dclasses=[ "2B", "2D", "3A", "3C", "4C", "4E", "4F", "5A", "5C", "6A", "6C", "6D", "6F", "6H", "6J", "6K", "6M", "9A", "9C", "10A", "10C", "12A", "12B", "12C", "12E", "12G", "15A", "15C" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.98856942159010563 pair1CD=4C*4C
+  MAXSUB O8+(2) M7 |H|=15552 index=11200 surviving_pi_candidates=1
+  REP O8+(2) M7 |H|=15552 cand1 index=11200 delta=27603/44800 (~0.61613839285714289) Dclasses=[ "4A", "4B", "5A", "5B", "5C", "7A", "8A", "8B", "10A", "10B", "10C", "12A", "12B", "12C", "12D", "15A", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=10A ratio=0.99828398514077687 pair1CD=4B*7A
+  MAXSUB O8+(2) M8 |H|=14400 index=12096 surviving_pi_candidates=1
+  REP O8+(2) M8 |H|=14400 cand1 index=12096 delta=1541509/2322432 (~0.66374774374448853) Dclasses=[ "2A", "3A", "3C", "3D", "4A", "4B", "4C", "4E", "6A", "6B", "6C", "6D", "6F", "6G", "6H", "6I", "6J", "6N", "7A", "8A", "8B", "9A", "9B", "9C", "12A", "12B", "12C", "12D", "12E", "12G", "15A", "15C" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.99772339532316656 pair1CD=4B*7A
+  MAXSUB O8+(2) M9 |H|=14400 index=12096 surviving_pi_candidates=1
+  REP O8+(2) M9 |H|=14400 cand1 index=12096 delta=1541509/2322432 (~0.66374774374448853) Dclasses=[ "2A", "3B", "3C", "3D", "4A", "4B", "4D", "4E", "6A", "6B", "6C", "6E", "6F", "6G", "6H", "6I", "6J", "6N", "7A", "8A", "8B", "9A", "9B", "9C", "12A", "12B", "12C", "12D", "12F", "12G", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99772339532316656 pair1CD=4B*7A
+  MAXSUB O8+(2) M10 |H|=14400 index=12096 surviving_pi_candidates=1
+  REP O8+(2) M10 |H|=14400 cand1 index=12096 delta=1541509/2322432 (~0.66374774374448853) Dclasses=[ "2A", "3A", "3B", "3D", "4A", "4B", "4C", "4D", "6A", "6B", "6C", "6D", "6E", "6G", "6H", "6I", "6J", "6N", "7A", "8A", "8B", "9A", "9B", "9C", "12A", "12B", "12C", "12D", "12E", "12F", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=12C ratio=0.99772339532316656 pair1CD=4B*7A
+  MAXSUB O8+(2) M11 |H|=155520 index=1120 surviving_pi_candidates=1
+  REP O8+(2) M11 |H|=155520 cand1 index=1120 delta=25097/44800 (~0.56020089285714281) Dclasses=[ "2C", "2D", "4B", "4D", "4E", "4F", "5B", "5C", "6E", "6F", "6L", "6M", "7A", "8B", "10B", "10C", "12F", "12G", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=6B ratio=0.99548338695656091 pair1CD=4B*7A
+  MAXSUB O8+(2) M12 |H|=155520 index=1120 surviving_pi_candidates=1
+  REP O8+(2) M12 |H|=155520 cand1 index=1120 delta=25097/44800 (~0.56020089285714281) Dclasses=[ "2B", "2C", "4B", "4C", "4D", "4F", "5A", "5B", "6D", "6E", "6K", "6L", "7A", "8B", "10A", "10B", "12E", "12F", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99548338695656091 pair1CD=4B*7A
+  MAXSUB O8+(2) M13 |H|=181440 index=960 surviving_pi_candidates=1
+  REP O8+(2) M13 |H|=181440 cand1 index=960 delta=13760713/24883200 (~0.55301219296553494) Dclasses=[ "2A", "2B", "2D", "3A", "3C", "4A", "4B", "4C", "4E", "5A", "5C", "6A", "6B", "6C", "6D", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "8A", "8B", "9B", "10A", "10C", "12A", "12B", "12C", "12D", "12E", "12G", "15A", "15C" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99676463136921101 pair1CD=4C*4C
+  MAXSUB O8+(2) M14 |H|=181440 index=960 surviving_pi_candidates=1
+  REP O8+(2) M14 |H|=181440 cand1 index=960 delta=13760713/24883200 (~0.55301219296553494) Dclasses=[ "2A", "2B", "2C", "3A", "3B", "4A", "4B", "4C", "4D", "5A", "5B", "6A", "6B", "6C", "6D", "6E", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "8A", "8B", "9C", "10A", "10B", "12A", "12B", "12C", "12D", "12E", "12F", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99676463136921101 pair1CD=4C*4C
+  MAXSUB O8+(2) M15 |H|=181440 index=960 surviving_pi_candidates=1
+  REP O8+(2) M15 |H|=181440 cand1 index=960 delta=13760713/24883200 (~0.55301219296553494) Dclasses=[ "2A", "2C", "2D", "3B", "3C", "4A", "4B", "4D", "4E", "5B", "5C", "6A", "6B", "6C", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "8A", "8B", "9A", "10B", "10C", "12A", "12B", "12C", "12D", "12F", "12G", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.99676463136921101 pair1CD=4D*4D
+  MAXSUB O8+(2) M16 |H|=1451520 index=120 surviving_pi_candidates=1
+  REP O8+(2) M16 |H|=1451520 cand1 index=120 delta=1522511/3110400 (~0.48949041923868314) Dclasses=[ "2C", "2D", "3B", "3C", "4D", "4E", "4F", "5B", "5C", "6B", "6C", "6E", "6F", "6I", "6J", "6L", "6M", "9B", "9C", "10B", "10C", "12A", "12B", "12C", "12F", "12G", "15B", "15C" ] BAD=[  ] VERDICT=true hardest=6B ratio=0.98856942159010563 pair1CD=4D*4D
+  MAXSUB O8+(2) M17 |H|=1451520 index=120 surviving_pi_candidates=1
+  REP O8+(2) M17 |H|=1451520 cand1 index=120 delta=1522511/3110400 (~0.48949041923868314) Dclasses=[ "2B", "2C", "3A", "3B", "4C", "4D", "4F", "5A", "5B", "6A", "6B", "6D", "6E", "6H", "6I", "6K", "6L", "9A", "9B", "10A", "10B", "12A", "12B", "12C", "12E", "12F", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.98856942159010563 pair1CD=4C*4C
+ENDGROUP O8+(2) total_ms=22290
+GROUP O8-(2) via ClassicalMaximals(O-,8,2) permdeg=119 nmaxes=8 ambiguous_blocks=0 setup_ms=2273
+  MAXSUB O8-(2) M1 |H|=1658880 index=119 surviving_pi_candidates=1
+  REP O8-(2) M1 |H|=1658880 cand1 index=119 delta=524/1071 (~0.48926237161531277) Dclasses=[ "7A", "15A", "15B", "15C", "17A", "17B", "17C", "17D", "21A", "21B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=15C ratio=0.9906554105238623 pair1CD=7A*7A
+  MAXSUB O8-(2) M2 |H|=184320 index=1071 surviving_pi_candidates=1
+  REP O8-(2) M2 |H|=184320 cand1 index=1071 delta=913/1785 (~0.51148459383753497) Dclasses=[ "7A", "9A", "15C", "17A", "17B", "17C", "17D", "21A", "21B" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99552855469400336 pair1CD=7A*7A
+  MAXSUB O8-(2) M3 |H|=258048 index=765 surviving_pi_candidates=1
+  REP O8-(2) M3 |H|=258048 cand1 index=765 delta=418/765 (~0.54640522875816988) Dclasses=[ "5A", "9A", "10A", "10B", "10C", "15A", "15B", "15C", "17A", "17B", "17C", "17D", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99650187733263296 pair1CD=5A*5A
+  MAXSUB O8-(2) M4 |H|=51840 index=3808 surviving_pi_candidates=1
+  REP O8-(2) M4 |H|=51840 cand1 index=3808 delta=1620257/2741760 (~0.59095507994864616) Dclasses=[ "4A", "4D", "7A", "8A", "10A", "10B", "12A", "15A", "15B", "15C", "17A", "17B", "17C", "17D", "21A", "21B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99701884609630187 pair1CD=4A*7A
+  MAXSUB O8-(2) M5 |H|=4320 index=45696 surviving_pi_candidates=1
+  REP O8-(2) M5 |H|=4320 cand1 index=45696 delta=180197/274176 (~0.65723112161531283) Dclasses=[ "4A", "4B", "7A", "8A", "8B", "9A", "12A", "12C", "17A", "17B", "17C", "17D", "21A", "21B" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99907793270977563 pair1CD=4A*7A
+  MAXSUB O8-(2) M6 |H|=1451520 index=136 surviving_pi_candidates=1
+  REP O8-(2) M6 |H|=1451520 cand1 index=136 delta=167663/342720 (~0.4892127684407096) Dclasses=[ "4D", "10A", "10B", "12A", "15A", "15B", "17A", "17B", "17C", "17D", "21A", "21B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99481184933165412 pair1CD=4D*4D
+  MAXSUB O8-(2) M7 |H|=8160 index=24192 surviving_pi_candidates=1
+  REP O8-(2) M7 |H|=8160 cand1 index=24192 delta=1523843/2322432 (~0.65614106247244264) Dclasses=[ "2A", "3A", "3C", "4A", "4B", "4C", "6A", "6B", "6C", "6D", "6F", "7A", "8A", "8B", "9A", "10A", "10B", "12A", "12B", "12C", "15C", "21A", "21B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99712362063968041 pair1CD=3C*3C
+  MAXSUB O8-(2) M8 |H|=168 index=1175040 surviving_pi_candidates=1
+  REP O8-(2) M8 |H|=168 cand1 index=1175040 delta=976471/1044480 (~0.9348872166053922) Dclasses=[ "2A", "2B", "3A", "3B", "4A", "4B", "4C", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "8A", "8B", "9A", "10A", "10B", "10C", "12A", "12B", "12C", "15A", "15B", "15C", "17A", "17B", "17C", "17D", "21A", "21B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=3C ratio=0.99972176138790048 pair1CD=3B*4C
+ENDGROUP O8-(2) total_ms=8348
+GROUP O7(3) via ClassicalMaximals(O,7,3) permdeg=364 nmaxes=15 ambiguous_blocks=1 setup_ms=6703
+  MAXSUB O7(3) M1 |H|=12597120 index=364 surviving_pi_candidates=1
+  REP O7(3) M1 |H|=12597120 cand1 index=364 delta=26653/58240 (~0.45764079670329672) Dclasses=[ "4C", "7A", "8B", "10A", "12E", "13A", "13B", "14A", "20A" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99816130957046645 pair1CD=4C*4C
+  MAXSUB O7(3) M2 |H|=1259712 index=3640 surviving_pi_candidates=1
+  REP O7(3) M2 |H|=1259712 cand1 index=3640 delta=15283/29120 (~0.52482829670329667) Dclasses=[ "4A", "5A", "7A", "10A", "10B", "12C", "12D", "13A", "13B", "14A", "15A", "20A" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.9938763463273188 pair1CD=5A*10A
+  MAXSUB O7(3) M3 |H|=4094064 index=1120 surviving_pi_candidates=1
+  REP O7(3) M3 |H|=4094064 cand1 index=1120 delta=2581/4480 (~0.57611607142857146) Dclasses=[ "2A", "2B", "4A", "4C", "4D", "5A", "6A", "6B", "6C", "6D", "6F", "6H", "6K", "7A", "8B", "10A", "10B", "12C", "12D", "12E", "12H", "14A", "15A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=6C ratio=0.99547746333837461 pair1CD=4C*4C
+  MAXSUB O7(3) M4 |H|=207360 index=22113 surviving_pi_candidates=1
+  REP O7(3) M4 |H|=207360 cand1 index=22113 delta=565424/995085 (~0.56821678550073607) Dclasses=[ "3D", "3E", "3F", "3G", "6K", "6L", "6M", "6N", "6O", "6P", "7A", "9B", "9C", "9D", "12F", "12G", "13A", "13B", "14A", "15A", "18C" ] BAD=[  ] VERDICT=true hardest=6L ratio=0.99681099500627823 pair1CD=6K*6N
+  MAXSUB O7(3) M5 |H|=13824 index=331695 surviving_pi_candidates=1
+  REP O7(3) M5 |H|=13824 cand1 index=331695 delta=7922/12285 (~0.64485144485144485) Dclasses=[ "5A", "7A", "9A", "9B", "9C", "9D", "10A", "10B", "13A", "13B", "14A", "15A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.98513117449538457 pair1CD=5A*10A
+  MAXSUB O7(3) M6 |H|=17280 index=265356 surviving_pi_candidates=1
+  REP O7(3) M6 |H|=17280 cand1 index=265356 delta=19763123/28658448 (~0.6896089767317477) Dclasses=[ "3A", "3D", "3E", "6A", "6D", "6G", "6L", "6M", "6N", "6O", "7A", "8A", "8B", "9A", "9B", "9C", "9D", "12A", "12B", "12E", "12F", "12G", "13A", "13B", "14A", "18A", "18B", "18C", "18D" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.9910445683408059 pair1CD=6D*18A
+  MAXSUB O7(3) M7 |H|=12130560 index=378 surviving_pi_candidates=1
+  REP O7(3) M7 |H|=12130560 cand1 index=378 delta=280729/612360 (~0.45843784701809392) Dclasses=[ "3D", "3E", "3F", "6K", "6L", "6M", "6N", "6O", "7A", "8B", "9C", "9D", "12A", "12F", "12G", "14A", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=8B ratio=0.99812068006976817 pair1CD=6K*6N
+  MAXSUB O7(3) M8 |H|=13063680 index=351 surviving_pi_candidates=1
+  REP O7(3) M8 |H|=13063680 cand1 index=351 delta=1022501/2274480 (~0.44955374415250959) Dclasses=[ "3D", "3E", "3G", "6L", "6M", "6P", "9C", "9D", "12A", "12C", "12F", "12G", "13A", "13B", "15A", "20A" ] BAD=[  ] VERDICT=true hardest=12C ratio=0.99753951274458008 pair1CD=6L*6M
+  MAXSUB O7(3) M9 |H|=161280 index=28431 surviving_pi_candidates=1
+  REP O7(3) M9 |H|=161280 cand1 index=28431 delta=23787823/35823060 (~0.66403660100505091) Dclasses=[ "3A", "3B", "3D", "3E", "3G", "6A", "6B", "6D", "6G", "6H", "6I", "6L", "6M", "6P", "9A", "9B", "9C", "9D", "12B", "12D", "12E", "12F", "12G", "12H", "13A", "13B", "14A", "15A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=6E ratio=0.99812046352380035 pair1CD=6D*18A
+  MAXSUB O7(3) M10 |H|=1451520 index=3159 surviving_pi_candidates=1
+  REP O7(3) M10 |H|=1451520 cand1 index=3159 delta=37081799/71646120 (~0.51756883694469424) Dclasses=[ "3A", "3C", "3E", "3G", "6A", "6C", "6D", "6E", "6F", "6G", "6J", "6M", "6P", "9A", "9B", "9D", "10A", "12A", "12B", "12C", "12E", "12G", "13A", "13B", "14A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=3G ratio=0.99762687343880496 pair1CD=6D*18A
+  MAXSUB O7(3) M11 |H|=1451520 index=3159 surviving_pi_candidates=1
+  REP O7(3) M11 |H|=1451520 cand1 index=3159 delta=37081799/71646120 (~0.51756883694469424) Dclasses=[ "3A", "3C", "3D", "3G", "6A", "6C", "6D", "6E", "6F", "6G", "6J", "6L", "6P", "9A", "9B", "9C", "10A", "12A", "12B", "12C", "12E", "12F", "13A", "13B", "14A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=3G ratio=0.99762687343880496 pair1CD=6D*18A
+  MAXSUB O7(3) M12 |H|=362880 index=12636 surviving_pi_candidates=1
+  REP O7(3) M12 |H|=362880 cand1 index=12636 delta=15141031/32752512 (~0.46228609884945621) Dclasses=[ "3A", "3C", "3D", "3G", "4B", "6A", "6C", "6D", "6E", "6F", "6G", "6J", "6L", "6P", "8A", "9A", "9B", "9C", "12A", "12B", "12C", "12E", "12F", "12G", "13A", "13B", "18A", "18B", "18C", "18D" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99896463705165883 pair1CD=6D*18A
+  MAXSUB O7(3) M13 |H|=362880 index=12636 surviving_pi_candidates=1
+  REP O7(3) M13 |H|=362880 cand1 index=12636 delta=15141031/32752512 (~0.46228609884945621) Dclasses=[ "3A", "3C", "3E", "3G", "4B", "6A", "6C", "6D", "6E", "6F", "6G", "6J", "6M", "6P", "8A", "9A", "9B", "9D", "12A", "12B", "12C", "12E", "12F", "12G", "13A", "13B", "18A", "18B", "18C", "18D" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99896463705165883 pair1CD=6D*18A
+  MAXSUB O7(3) M14 |H|=4245696 index=1080 surviving_pi_candidates=1
+  REP O7(3) M14 |H|=4245696 cand1 index=1080 delta=11501/21870 (~0.52588020118884315) Dclasses=[ "2A", "2B", "3B", "3C", "3E", "4A", "4D", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6H", "6I", "6J", "6K", "6M", "6N", "9A", "9B", "9D", "10A", "10B", "12A", "12B", "12C", "12D", "12G", "12H", "14A", "15A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99443405715427213 pair1CD=4D*4D
+  MAXSUB O7(3) M15 |H|=4245696 index=1080 surviving_pi_candidates=1
+  REP O7(3) M15 |H|=4245696 cand1 index=1080 delta=11501/21870 (~0.52588020118884315) Dclasses=[ "2A", "2B", "3B", "3C", "3D", "4A", "4D", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6H", "6I", "6J", "6K", "6L", "6O", "9A", "9B", "9C", "10A", "10B", "12A", "12B", "12C", "12D", "12F", "12H", "14A", "15A", "18A", "18B", "18C", "18D", "20A" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99443405715427213 pair1CD=4D*4D
+ENDGROUP O7(3) total_ms=33443
+GROUP S6(3) via ClassicalMaximals(S,6,3) permdeg=364 nmaxes=11 ambiguous_blocks=12 setup_ms=4842
+  MAXSUB S6(3) M1 |H|=12597120 index=364 surviving_pi_candidates=1
+  REP S6(3) M1 |H|=12597120 cand1 index=364 delta=23767/58240 (~0.4080872252747253) Dclasses=[ "2B", "6M", "6P", "7A", "8B", "13A", "13B", "14A", "20A" ] BAD=[  ] VERDICT=true hardest=12D ratio=0.99898712354684527 pair1CD=6M*8B
+  MAXSUB S6(3) M2 |H|=1259712 index=3640 surviving_pi_candidates=1
+  REP S6(3) M2 |H|=1259712 cand1 index=3640 delta=226/455 (~0.49670329670329672) Dclasses=[ "5A", "7A", "10A", "13A", "13B", "14A", "15A", "15B", "20A", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.98742445964758829 pair1CD=5A*10A
+  MAXSUB S6(3) M3 |H|=4094064 index=1120 surviving_pi_candidates=1
+  REP S6(3) M3 |H|=4094064 cand1 index=1120 delta=563/1120 (~0.50267857142857142) Dclasses=[ "2B", "4A", "4B", "5A", "6M", "6P", "7A", "8B", "10A", "12A", "12B", "12C", "12F", "12G", "12H", "12J", "12K", "12L", "14A", "15A", "15B", "20A", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.96681136252829381 pair1CD=5A*10A
+  MAXSUB S6(3) M4 |H|=622080 index=7371 surviving_pi_candidates=1
+  REP S6(3) M4 |H|=622080 cand1 index=7371 delta=8836/22113 (~0.39958395513951067) Dclasses=[ "3G", "6P", "7A", "9G", "9H", "13A", "13B", "14A" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.98322929818568061 pair1CD=6P*6P
+  MAXSUB S6(3) M5 |H|=41472 index=110565 surviving_pi_candidates=1
+  REP S6(3) M5 |H|=41472 cand1 index=110565 delta=7922/12285 (~0.64485144485144485) Dclasses=[ "5A", "7A", "9A", "9B", "9C", "9D", "9E", "9F", "10A", "13A", "13B", "14A", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=12C ratio=0.99919342495913888 pair1CD=5A*10A
+  MAXSUB S6(3) M6 |H|=11232 index=408240 surviving_pi_candidates=1
+  REP S6(3) M6 |H|=11232 cand1 index=408240 delta=133974373/176359680 (~0.75966554827044364) Dclasses=[ "3A", "3B", "3C", "3E", "3F", "4A", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6K", "6L", "6M", "6N", "6O", "7A", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12M", "12N", "14A", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=6E ratio=0.9984283452329602 pair1CD=5A*10A
+  MAXSUB S6(3) M7 |H|=29484 index=155520 surviving_pi_candidates=1
+  REP S6(3) M7 |H|=29484 cand1 index=155520 delta=30246209/50388480 (~0.60026039682086063) Dclasses=[ "2A", "3A", "3B", "3C", "3D", "4A", "4B", "4C", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "12N", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.99267113905227078 pair1CD=5A*8A
+  MAXSUB S6(3) M8 |H|=24192 index=189540 surviving_pi_candidates=1
+  REP S6(3) M8 |H|=24192 cand1 index=189540 delta=7773209/10235160 (~0.7594614055862341) Dclasses=[ "3A", "3B", "3D", "3E", "3F", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6J", "6K", "6L", "6N", "6O", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "10A", "12A", "12B", "12D", "12E", "12F", "12G", "12H", "12L", "12M", "12N", "13A", "13B", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.99252015432940355 pair1CD=5A*10A
+  MAXSUB S6(3) M9 |H|=60 index=76422528 surviving_pi_candidates=1
+  REP S6(3) M9 |H|=60 cand1 index=76422528 delta=908446687/917070336 (~0.99059652388538277) Dclasses=[ "2A", "3A", "3B", "3C", "3D", "3E", "3F", "4A", "4B", "4C", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "6P", "7A", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "12N", "13A", "13B", "14A", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.99992140909791072 pair1CD=6M*8B
+  MAXSUB S6(3) M10 |H|=1092 index=4199040 surviving_pi_candidates=1
+  REP S6(3) M10 |H|=1092 cand1 index=4199040 delta=263085383/352719360 (~0.74587735416621304) Dclasses=[ "2A", "3A", "3B", "3C", "3D", "3E", "3F", "4A", "4B", "4C", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "12N", "14A", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.99772094480974061 pair1CD=5A*8A
+  MAXSUB S6(3) M11 |H|=1092 index=4199040 surviving_pi_candidates=1
+  REP S6(3) M11 |H|=1092 cand1 index=4199040 delta=263085383/352719360 (~0.74587735416621304) Dclasses=[ "2A", "3A", "3B", "3C", "3D", "3E", "3F", "4A", "4B", "4C", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "12N", "14A", "15A", "15B", "18A", "18B", "18C", "18D", "18E", "18F", "20A", "24A", "24B", "30A", "30B", "36A", "36B" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.99772094480974061 pair1CD=5A*8A
+ENDGROUP S6(3) total_ms=22069
+GROUP U6(2) via ClassicalMaximals(U,6,2) permdeg=693 nmaxes=16 ambiguous_blocks=0 setup_ms=11224
+  MAXSUB U6(2) M1 |H|=13271040 index=693 surviving_pi_candidates=1
+  REP U6(2) M1 |H|=13271040 cand1 index=693 delta=4453/10395 (~0.42837902837902836) Dclasses=[ "7A", "9C", "11A", "11B", "15A" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.99049714993674232 pair1CD=7A*7A
+  MAXSUB U6(2) M2 |H|=1474560 index=6237 surviving_pi_candidates=1
+  REP U6(2) M2 |H|=1474560 cand1 index=6237 delta=1060/2079 (~0.5098605098605099) Dclasses=[ "7A", "9A", "9B", "9C", "11A", "11B", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.9961104040583838 pair1CD=7A*7A
+  MAXSUB U6(2) M3 |H|=10321920 index=891 surviving_pi_candidates=1
+  REP U6(2) M3 |H|=10321920 cand1 index=891 delta=4604/8019 (~0.57413642598827785) Dclasses=[ "3A", "3B", "6A", "6B", "6C", "6D", "6E", "9A", "9B", "9C", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.94523839267719667 pair1CD=6A*6D
+  MAXSUB U6(2) M4 |H|=13685760 index=672 surviving_pi_candidates=1
+  REP U6(2) M4 |H|=13685760 cand1 index=672 delta=1764737/3870720 (~0.45591957051917992) Dclasses=[ "2C", "4C", "4D", "4E", "4G", "6H", "7A", "8B", "8C", "8D", "9C", "10A", "12F", "12G", "12H" ] BAD=[  ] VERDICT=true hardest=2C ratio=0.98902837565006541 pair1CD=2C*4G
+  MAXSUB U6(2) M5 |H|=155520 index=59136 surviving_pi_candidates=1
+  REP U6(2) M5 |H|=155520 cand1 index=59136 delta=570055/1064448 (~0.53554048671236176) Dclasses=[ "4C", "4D", "4E", "7A", "8A", "8B", "8C", "8D", "9C", "11A", "11B", "12F", "12G", "12H" ] BAD=[  ] VERDICT=true hardest=6C ratio=0.98850589433485647 pair1CD=4C*8B
+  MAXSUB U6(2) M6 |H|=93312 index=98560 surviving_pi_candidates=1
+  REP U6(2) M6 |H|=93312 cand1 index=98560 delta=57487/98560 (~0.58326907467532463) Dclasses=[ "4F", "5A", "7A", "8A", "10A", "11A", "11B", "12I", "15A" ] BAD=[  ] VERDICT=true hardest=6H ratio=0.9978168521929619 pair1CD=4F*4F
+  MAXSUB U6(2) M7 |H|=40320 index=228096 surviving_pi_candidates=1
+  REP U6(2) M7 |H|=40320 cand1 index=228096 delta=186501991/262766592 (~0.70976294809958185) Dclasses=[ "2A", "3A", "3B", "4A", "4B", "4F", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "8A", "9A", "9B", "9C", "10A", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=3B ratio=0.98531723211830147 pair1CD=4F*4F
+  MAXSUB U6(2) M8 |H|=1451520 index=6336 surviving_pi_candidates=1
+  REP U6(2) M8 |H|=1451520 cand1 index=6336 delta=439513/912384 (~0.4817193199354658) Dclasses=[ "4A", "4B", "4C", "4D", "6A", "6B", "8A", "8B", "8C", "9A", "9B", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=12I ratio=0.9984121190505868 pair1CD=4C*8B
+  MAXSUB U6(2) M9 |H|=1451520 index=6336 surviving_pi_candidates=1
+  REP U6(2) M9 |H|=1451520 cand1 index=6336 delta=439513/912384 (~0.4817193199354658) Dclasses=[ "4A", "4B", "4C", "4E", "6A", "6B", "8A", "8B", "8D", "9A", "9B", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12H", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=12I ratio=0.9984121190505868 pair1CD=4C*8B
+  MAXSUB U6(2) M10 |H|=1451520 index=6336 surviving_pi_candidates=1
+  REP U6(2) M10 |H|=1451520 cand1 index=6336 delta=439513/912384 (~0.4817193199354658) Dclasses=[ "4A", "4B", "4D", "4E", "6A", "6B", "8A", "8C", "8D", "9A", "9B", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12G", "12H", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=12I ratio=0.9984121190505868 pair1CD=4D*8C
+  MAXSUB U6(2) M11 |H|=443520 index=20736 surviving_pi_candidates=1
+  REP U6(2) M11 |H|=443520 cand1 index=20736 delta=14136221/23887872 (~0.5917739763508445) Dclasses=[ "2A", "2C", "3A", "3B", "4A", "4B", "4D", "4E", "4F", "6A", "6B", "6C", "6D", "6E", "6F", "6H", "8A", "8C", "8D", "9A", "9B", "9C", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.94316643010853018 pair1CD=4D*8C
+  MAXSUB U6(2) M12 |H|=443520 index=20736 surviving_pi_candidates=1
+  REP U6(2) M12 |H|=443520 cand1 index=20736 delta=14136221/23887872 (~0.5917739763508445) Dclasses=[ "2A", "2C", "3A", "3B", "4A", "4B", "4C", "4D", "4F", "6A", "6B", "6C", "6D", "6E", "6F", "6H", "8A", "8B", "8C", "9A", "9B", "9C", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.94316643010853018 pair1CD=4C*8B
+  MAXSUB U6(2) M13 |H|=443520 index=20736 surviving_pi_candidates=1
+  REP U6(2) M13 |H|=443520 cand1 index=20736 delta=14136221/23887872 (~0.5917739763508445) Dclasses=[ "2A", "2C", "3A", "3B", "4A", "4B", "4C", "4E", "4F", "6A", "6B", "6C", "6D", "6E", "6F", "6H", "8A", "8B", "8D", "9A", "9B", "9C", "10A", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "15A", "18A", "18B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.94316643010853018 pair1CD=4C*8B
+  MAXSUB U6(2) M14 |H|=6531840 index=1408 surviving_pi_candidates=1
+  REP U6(2) M14 |H|=6531840 cand1 index=1408 delta=67559/168960 (~0.39985203598484848) Dclasses=[ "4A", "4B", "4C", "4E", "8A", "8B", "8D", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12H", "15A" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.99391982499236409 pair1CD=4C*8B
+  MAXSUB U6(2) M15 |H|=6531840 index=1408 surviving_pi_candidates=1
+  REP U6(2) M15 |H|=6531840 cand1 index=1408 delta=67559/168960 (~0.39985203598484848) Dclasses=[ "4A", "4B", "4D", "4E", "8A", "8C", "8D", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12G", "12H", "15A" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.99391982499236409 pair1CD=4D*8C
+  MAXSUB U6(2) M16 |H|=6531840 index=1408 surviving_pi_candidates=1
+  REP U6(2) M16 |H|=6531840 cand1 index=1408 delta=67559/168960 (~0.39985203598484848) Dclasses=[ "4A", "4B", "4C", "4D", "8A", "8B", "8C", "11A", "11B", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "15A" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.99391982499236409 pair1CD=4C*8B
+ENDGROUP U6(2) total_ms=46847
+GROUP L6(2) via ClassicalMaximals(L,6,2) permdeg=63 nmaxes=9 ambiguous_blocks=5 setup_ms=1117
+  MAXSUB L6(2) M1 |H|=319979520 index=63 surviving_pi_candidates=1
+  REP L6(2) M1 |H|=319979520 cand1 index=63 delta=5731/19845 (~0.28878810783572689) Dclasses=[ "3A", "6A", "7A", "7B", "7E", "9A", "12A", "14A", "14B", "15C", "15D", "15E", "21A", "21B", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=9A ratio=0.98421475140813952 pair1CD=6A*6A
+  MAXSUB L6(2) M2 |H|=30965760 index=651 surviving_pi_candidates=1
+  REP L6(2) M2 |H|=30965760 cand1 index=651 delta=5374/13671 (~0.39309487235754514) Dclasses=[ "7A", "7B", "7E", "9A", "14A", "14B", "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.99603250287754841 pair1CD=7A*7E
+  MAXSUB L6(2) M3 |H|=14450688 index=1395 surviving_pi_candidates=1
+  REP L6(2) M3 |H|=14450688 cand1 index=1395 delta=7018/12555 (~0.55898048586220628) Dclasses=[ "3A", "5A", "6A", "9A", "10A", "12A", "15A", "15B", "15C", "15D", "15E", "21A", "21B", "30A", "30B", "31A", "31B", "31C", "31D", "31E", "31F", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.99738349946404847 pair1CD=5A*5A
+  MAXSUB L6(2) M4 |H|=30965760 index=651 surviving_pi_candidates=1
+  REP L6(2) M4 |H|=30965760 cand1 index=651 delta=5374/13671 (~0.39309487235754514) Dclasses=[ "7A", "7B", "7E", "9A", "14A", "14B", "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.99603250287754841 pair1CD=7A*7E
+  MAXSUB L6(2) M5 |H|=319979520 index=63 surviving_pi_candidates=1
+  REP L6(2) M5 |H|=319979520 cand1 index=63 delta=5731/19845 (~0.28878810783572689) Dclasses=[ "3A", "6A", "7A", "7B", "7E", "9A", "12A", "14A", "14B", "15C", "15D", "15E", "21A", "21B", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=9A ratio=0.98421475140813952 pair1CD=6A*6A
+  MAXSUB L6(2) M6 |H|=56448 index=357120 surviving_pi_candidates=1
+  REP L6(2) M6 |H|=56448 cand1 index=357120 delta=2049661/3214080 (~0.63771312475109521) Dclasses=[ "3A", "4D", "5A", "6A", "6C", "6D", "6E", "8A", "9A", "10A", "12A", "12C", "15A", "15B", "15C", "15D", "15E", "21A", "21B", "30A", "30B", "31A", "31B", "31C", "31D", "31E", "31F", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99931722044451632 pair1CD=4D*4D
+  MAXSUB L6(2) M7 |H|=362880 index=55552 surviving_pi_candidates=1
+  REP L6(2) M7 |H|=362880 cand1 index=55552 delta=29988733/49774592 (~0.60249078485665941) Dclasses=[ "2A", "4A", "4B", "4D", "6B", "6C", "7C", "7D", "7E", "8A", "10A", "12B", "12C", "14C", "14D", "21C", "21D", "28A", "28B", "30A", "30B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.9989247536188528 pair1CD=4B*4B
+  MAXSUB L6(2) M8 |H|=10584 index=1904640 surviving_pi_candidates=1
+  REP L6(2) M8 |H|=10584 cand1 index=1904640 delta=103692989/137134080 (~0.75614310461702883) Dclasses=[ "2A", "2B", "3B", "4A", "4B", "4C", "4D", "4E", "5A", "6A", "6B", "6C", "6D", "6E", "8A", "8B", "10A", "12A", "12B", "12C", "14C", "14D", "15A", "15B", "15C", "15D", "15E", "21C", "21D", "28A", "28B", "30A", "30B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99890590684885761 pair1CD=4B*4B
+  MAXSUB L6(2) M9 |H|=1451520 index=13888 surviving_pi_candidates=1
+  REP L6(2) M9 |H|=1451520 cand1 index=13888 delta=17060207/23331840 (~0.73119852527704632) Dclasses=[ "4A", "4B", "7A", "7B", "7C", "7D", "8A", "12B", "14A", "14B", "14C", "14D", "15A", "15B", "15D", "15E", "21A", "21B", "21C", "21D", "28A", "28B", "30A", "30B", "31A", "31B", "31C", "31D", "31E", "31F", "63A", "63B", "63C", "63D", "63E", "63F" ] BAD=[  ] VERDICT=true hardest=15A ratio=0.99981448520439409 pair1CD=4B*4B
+ENDGROUP L6(2) total_ms=11774
+GROUP S8(2) via ClassicalMaximals(S,8,2) permdeg=255 nmaxes=11 ambiguous_blocks=8 setup_ms=11208
+  MAXSUB S8(2) M1 |H|=185794560 index=255 surviving_pi_candidates=1
+  REP S8(2) M1 |H|=185794560 cand1 index=255 delta=303211/722925 (~0.41942248504340007) Dclasses=[ "3B", "5B", "6E", "6K", "9B", "10D", "12E", "12M", "15B", "15C", "17A", "17B", "21A", "30B" ] BAD=[  ] VERDICT=true hardest=6E ratio=0.99837418098560249 pair1CD=6K*6K
+  MAXSUB S8(2) M2 |H|=8847360 index=5355 surviving_pi_candidates=1
+  REP S8(2) M2 |H|=8847360 cand1 index=5355 delta=14353/26775 (~0.53605975723622779) Dclasses=[ "5B", "7A", "9A", "9B", "10D", "14A", "15A", "15C", "17A", "17B", "18A", "21A", "30A" ] BAD=[  ] VERDICT=true hardest=6F ratio=0.99717679228759804 pair1CD=7A*7A
+  MAXSUB S8(2) M3 |H|=4128768 index=11475 surviving_pi_candidates=1
+  REP S8(2) M3 |H|=4128768 cand1 index=11475 delta=57982/103275 (~0.5614330670539821) Dclasses=[ "3B", "5A", "5B", "6E", "6K", "9A", "9B", "10A", "10B", "10C", "10D", "12E", "12M", "15A", "15B", "15C", "17A", "17B", "18A", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=6F ratio=0.99629625986229642 pair1CD=6K*6K
+  MAXSUB S8(2) M4 |H|=20643840 index=2295 surviving_pi_candidates=1
+  REP S8(2) M4 |H|=20643840 cand1 index=2295 delta=58084/103275 (~0.56242072137496979) Dclasses=[ "3A", "3D", "5A", "6A", "6B", "6C", "6F", "6G", "6J", "6O", "9A", "9B", "10A", "10B", "10C", "12A", "12B", "12C", "12D", "12H", "12I", "12L", "15A", "15B", "17A", "17B", "18A", "20A", "20B", "21A", "24A", "24B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.9829297405042442 pair1CD=6C*10A
+  MAXSUB S8(2) M5 |H|=8709120 index=5440 surviving_pi_candidates=1
+  REP S8(2) M5 |H|=8709120 cand1 index=5440 delta=3366429/6963200 (~0.48346004710477941) Dclasses=[ "2D", "4E", "4F", "4J", "4K", "4L", "5B", "6K", "6M", "8E", "8F", "10B", "10D", "12J", "12K", "12M", "15C", "17A", "17B", "20A", "20B", "30B" ] BAD=[  ] VERDICT=true hardest=9B ratio=0.99898277648857037 pair1CD=4J*4J
+  MAXSUB S8(2) M6 |H|=1036800 index=45696 surviving_pi_candidates=1
+  REP S8(2) M6 |H|=1036800 cand1 index=45696 delta=820387/1370880 (~0.59843822945845004) Dclasses=[ "4C", "4D", "4G", "7A", "8A", "8B", "8C", "8D", "8E", "9A", "9B", "12A", "12D", "12E", "12I", "12L", "14A", "15C", "17A", "17B", "18A", "21A", "24A", "24B" ] BAD=[  ] VERDICT=true hardest=4B ratio=0.99858296687360548 pair1CD=4G*4G
+  MAXSUB S8(2) M7 |H|=1958400 index=24192 surviving_pi_candidates=1
+  REP S8(2) M7 |H|=1958400 cand1 index=24192 delta=35049079/55738368 (~0.62881423080058607) Dclasses=[ "2A", "2B", "2E", "3A", "3D", "4A", "4B", "4C", "4D", "4F", "4G", "4H", "4I", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6N", "6O", "6P", "7A", "8A", "8B", "8C", "8D", "8F", "9A", "9B", "10A", "10B", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12K", "12L", "14A", "15A", "18A", "20A", "20B", "21A", "24A", "24B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=4A ratio=0.99106362293471717 pair1CD=4F*4I
+  MAXSUB S8(2) M8 |H|=348364800 index=136 surviving_pi_candidates=1
+  REP S8(2) M8 |H|=348364800 cand1 index=136 delta=3547381/10967040 (~0.3234583807481326) Dclasses=[ "4E", "4K", "8E", "10B", "12D", "12G", "12J", "15B", "17A", "17B", "20A", "21A", "24B", "30B" ] BAD=[  ] VERDICT=true hardest=30B ratio=0.99261383985128715 pair1CD=4K*4K
+  MAXSUB S8(2) M9 |H|=394813440 index=120 surviving_pi_candidates=1
+  REP S8(2) M9 |H|=394813440 cand1 index=120 delta=32197871/99532800 (~0.32349005553948046) Dclasses=[ "2D", "3B", "4F", "4J", "4L", "5B", "6E", "6I", "6K", "6M", "8F", "9B", "10D", "12A", "12E", "12F", "12K", "12M", "15C", "20B", "24A" ] BAD=[  ] VERDICT=true hardest=9B ratio=0.99168174944957121 pair1CD=4J*4J
+  MAXSUB S8(2) M10 |H|=2448 index=19353600 surviving_pi_candidates=2
+  REP S8(2) M10 |H|=2448 cand1 index=19353600 delta=754172849/928972800 (~0.81183523242015265) Dclasses=[ "2A", "2B", "2C", "2D", "2E", "3A", "3B", "3C", "4A", "4B", "4C", "4D", "4E", "4F", "4G", "4H", "4I", "4J", "4K", "5A", "5B", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "6P", "7A", "8A", "8B", "8C", "8D", "8E", "9A", "10A", "10B", "10C", "10D", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "14A", "15A", "15B", "15C", "18A", "20A", "20B", "21A", "24A", "24B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.9959378710554877 pair1CD=4E*4I
+  REP S8(2) M10 |H|=2448 cand2 index=19353600 delta=754172849/928972800 (~0.81183523242015265) Dclasses=[ "2A", "2B", "2C", "2D", "2E", "3A", "3B", "3C", "4A", "4B", "4C", "4D", "4E", "4F", "4G", "4H", "4I", "4J", "4L", "5A", "5B", "6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H", "6I", "6J", "6K", "6L", "6M", "6N", "6O", "6P", "7A", "8A", "8B", "8C", "8D", "8F", "9A", "10A", "10B", "10C", "10D", "12A", "12B", "12C", "12D", "12E", "12F", "12G", "12H", "12I", "12J", "12K", "12L", "12M", "14A", "15A", "15B", "15C", "18A", "20A", "20B", "21A", "24A", "24B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=4E ratio=0.99896468872209809 pair1CD=4E*4I
+  MAXSUB S8(2) M11 |H|=3628800 index=13056 surviving_pi_candidates=1
+  REP S8(2) M11 |H|=3628800 cand1 index=13056 delta=778855577/1353646080 (~0.57537608131661711) Dclasses=[ "2B", "3B", "4A", "4C", "4D", "4E", "4G", "4J", "4K", "6B", "6D", "6E", "6F", "6I", "6J", "6K", "8A", "8B", "8C", "8D", "8E", "9A", "10B", "12A", "12B", "12D", "12E", "12F", "12I", "12J", "12L", "12M", "15B", "15C", "17A", "17B", "18A", "20A", "24A", "24B", "30B" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.99897769123377689 pair1CD=4G*4G
+ENDGROUP S8(2) total_ms=47165
+GROUP O8+(3) via ClassicalMaximals(O+,8,3) permdeg=1120 nmaxes=27 ambiguous_blocks=23 setup_ms=40452
+  MAXSUB O8+(3) M1 |H|=4421589120 index=1120 surviving_pi_candidates=1
+  REP O8+(3) M1 |H|=4421589120 cand1 index=1120 delta=23157/44800 (~0.51689732142857148) Dclasses=[ "2B", "2C", "4C", "4D", "4E", "5B", "5C", "6B", "6C", "6F", "6G", "6I", "6J", "6R", "6S", "7A", "8B", "10B", "10C", "12J", "12P", "12Q", "12S", "12T", "14A", "14B", "14C", "15B", "15C", "15E", "15F", "18B", "18C", "18E", "18F", "20B", "20C" ] BAD=[  ] VERDICT=true hardest=6B ratio=0.99669967216757238 pair1CD=4C*4C
+  MAXSUB O8+(3) M2 |H|=136048896 index=36400 surviving_pi_candidates=1
+  REP O8+(3) M2 |H|=136048896 cand1 index=36400 delta=1494/2275 (~0.65670329670329675) Dclasses=[ "5A", "5B", "5C", "7A", "10A", "10B", "10C", "13A", "13B", "14A", "14B", "14C", "15A", "15B", "15C", "15D", "15E", "15F", "20A", "20B", "20C" ] BAD=[  ] VERDICT=true hardest=6Q ratio=0.99965546071454869 pair1CD=5A*5A
+  MAXSUB O8+(3) M3 |H|=4421589120 index=1120 surviving_pi_candidates=1
+  REP O8+(3) M3 |H|=4421589120 cand1 index=1120 delta=23157/44800 (~0.51689732142857148) Dclasses=[ "2A", "2B", "4B", "4C", "4E", "5A", "5B", "6A", "6B", "6E", "6F", "6H", "6I", "6Q", "6R", "7A", "8B", "10A", "10B", "12J", "12O", "12P", "12R", "12S", "14A", "14B", "14C", "15A", "15B", "15D", "15E", "18A", "18B", "18D", "18E", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99669967216757238 pair1CD=4B*4B
+  MAXSUB O8+(3) M4 |H|=4421589120 index=1120 surviving_pi_candidates=1
+  REP O8+(3) M4 |H|=4421589120 cand1 index=1120 delta=23157/44800 (~0.51689732142857148) Dclasses=[ "2A", "2B", "4B", "4C", "4E", "5A", "5B", "6A", "6B", "6E", "6F", "6H", "6I", "6Q", "6R", "7A", "8B", "10A", "10B", "12J", "12O", "12P", "12R", "12S", "14A", "14B", "14C", "15A", "15B", "15D", "15E", "18A", "18B", "18D", "18E", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=6A ratio=0.99669967216757238 pair1CD=4B*4B

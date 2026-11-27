@@ -1,0 +1,1 @@
+{"n": 2, "m": 4, "iterations": 2, "num_clauses": 4, "time_s": 0.015875577926635742, "status": "SAT", "colouring_blue_edges": [[1, 2], [1, 3], [2, 3]]}

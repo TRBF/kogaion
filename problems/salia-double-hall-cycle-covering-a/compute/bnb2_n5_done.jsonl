@@ -1,0 +1,4 @@
+{"shape_index": 0, "shape": [3, [1, 2]], "rep_edges": [[0, 3], [0, 4], [1, 2]], "result": "NONE", "time": 0.8, "nodes": 3, "lp": 77, "ilp": 3, "cuts": 0, "maxdepth": 1}
+{"shape_index": 1, "shape": [3, [3]], "rep_edges": [[0, 1], [0, 3], [1, 2]], "result": "NONE", "time": 1.1, "nodes": 5, "lp": 136, "ilp": 7, "cuts": 12, "maxdepth": 2}
+{"shape_index": 2, "shape": [4, [4]], "rep_edges": [[0, 2], [0, 4], [1, 2], [1, 3]], "result": "NONE", "time": 2.8, "nodes": 10, "lp": 113, "ilp": 14, "cuts": 41, "maxdepth": 2}
+{"shape_index": 3, "shape": [5, ["C"]], "rep_edges": [[0, 1], [0, 4], [1, 2], [2, 3], [3, 4]], "result": "NONE", "time": 0.4, "nodes": 4, "lp": 18, "ilp": 5, "cuts": 24, "maxdepth": 3}

@@ -1,0 +1,6 @@
+file results_rem2_g10.json: |G|=
+39732
+  simple=true type=A(1,43) = L(2,43) ~ B(1,43) = O(3,43) ~ C(1,43) = S(2,43) ~\
+ 2A(1,43) = U(2,43)
+  a=28 b=1419 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

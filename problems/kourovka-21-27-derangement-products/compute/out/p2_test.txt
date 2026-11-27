@@ -1,0 +1,12 @@
+  REP U4(2) atlas rep 1 deg=27 primitive=true ambiguous_blocks=1 surviving_pi_candidates=1
+  REP U4(2) atlas rep 1 cand1 index=27 delta=40/81 (~0.49382716049382713) Dclasses=[ "3A", "3B", "3D", "6A", "6B", "6E", "9A", "9B", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.92137500000000006 pair1CD=9A*9A
+  REP U4(2) atlas rep 2 deg=36 primitive=true ambiguous_blocks=1 surviving_pi_candidates=1
+  REP U4(2) atlas rep 2 cand1 index=36 delta=643/1296 (~0.49614197530864196) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "6C", "6D", "9A", "9B", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.97486267955660799 pair1CD=9A*9A
+  REP U4(2) atlas rep 3 deg=40 primitive=true ambiguous_blocks=1 surviving_pi_candidates=1
+  REP U4(2) atlas rep 3 cand1 index=40 delta=67/160 (~0.41875000000000001) Dclasses=[ "2B", "4B", "5A", "6F" ] BAD=[  ] VERDICT=true hardest=6F ratio=0.974233311056657 pair1CD=4B*4B
+  REP U4(2) atlas rep 4 deg=40 primitive=true ambiguous_blocks=1 surviving_pi_candidates=1
+  REP U4(2) atlas rep 4 cand1 index=40 delta=31/80 (~0.38750000000000001) Dclasses=[ "4A", "5A", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.91571279916753379 pair1CD=5A*5A
+  REP U4(2) atlas rep 5 deg=45 primitive=true ambiguous_blocks=1 surviving_pi_candidates=1
+  REP U4(2) atlas rep 5 cand1 index=45 delta=19/45 (~0.42222222222222222) Dclasses=[ "5A", "9A", "9B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.91932132963988922 pair1CD=5A*5A
+  REP L3(3) points deg=13 primitive=true ambiguous_blocks=0 surviving_pi_candidates=1
+  REP L3(3) points cand1 index=13 delta=4/13 (~0.30769230769230771) Dclasses=[ "13A", "13B", "13C", "13D" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.94979745370370372 pair1CD=13A*13A

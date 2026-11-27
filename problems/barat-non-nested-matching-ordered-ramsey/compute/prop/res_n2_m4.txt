@@ -1,0 +1,2 @@
+n=2 m=4 result=10 (10=SAT,20=UNSAT) clauses_logged=4 checks=18 time=0.0s
+BLUE 2-3 2-4 3-4

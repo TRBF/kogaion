@@ -1,0 +1,8 @@
+order 78125 mode filter: 34290 groups scanned, id range 1..34290
+missing ids: 0 []
+  abelian (skipped; excluded by theory): 14
+  gt (AutPGrp): 1665
+  gt (certified by lower bound B>|G|, AutPGrp not run): 32611
+  lower-bound violations (B > |Aut|): 0
+  groups with |Aut(G)| = |G|: (id, abelian, class, rank, log_p|Z|, flag)
+  ids with |Aut|<|G|: []

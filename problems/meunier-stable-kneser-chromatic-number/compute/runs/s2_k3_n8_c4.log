@@ -1,0 +1,2 @@
+s=2 k=3 n=8 c=4 vertices=16 edges=36 vars=92 clauses=258 clique=[[0, 2, 4], [1, 3, 5]]
+cadical rc=10 time=.014410522s

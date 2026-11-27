@@ -1,0 +1,18 @@
+N=7 K=14 x: s SATISFIABLE
+N=7: model gives intersecting family of size 14 >= 14; common diagonals [(0, 2)]; noear=False OK
+N=8 K=42 x: s SATISFIABLE
+N=8: model gives intersecting family of size 42 >= 42; common diagonals [(0, 2)]; noear=False OK
+N=9 K=132 x: s SATISFIABLE
+N=9: model gives intersecting family of size 132 >= 132; common diagonals [(0, 2)]; noear=False OK
+N=7 K=11 noear: s SATISFIABLE
+N=7: model gives intersecting family of size 11 >= 11; common diagonals []; noear=True OK
+N=7 K=12 noear: s UNSATISFIABLE
+N=8 K=32 noear: s SATISFIABLE
+N=8: model gives intersecting family of size 32 >= 32; common diagonals []; noear=True OK
+N=8 K=33 noear: s UNSATISFIABLE
+N=9 K=107 noear: s SATISFIABLE
+N=9: model gives intersecting family of size 107 >= 107; common diagonals []; noear=True OK
+N=9 K=108 noear: 
+
+[exited with code 0]
+N=9 K=108 noear: (no result: cadical killed by timeout 1200 s wall)

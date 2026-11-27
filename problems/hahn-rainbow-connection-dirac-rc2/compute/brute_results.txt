@@ -1,0 +1,42 @@
+graphs/n4.g6 graphs 2 counted 2 found-only 0 zero 0
+fraction 0.62500 count 10 m 4 C]
+fraction 0.75000 count 24 m 5 C^
+graphs/n5.g6 graphs 2 counted 2 found-only 0 zero 0
+fraction 0.78125 count 200 m 8 D]{
+fraction 0.87500 count 448 m 9 D^{
+graphs/n6.g6 graphs 18 counted 18 found-only 0 zero 0
+fraction 0.23438 count 240 m 10 EUZw
+fraction 0.24609 count 126 m 9 EUxo
+fraction 0.32031 count 328 m 10 EQ~o
+fraction 0.32812 count 672 m 11 EQ~w
+fraction 0.35742 count 366 m 10 EUzo
+fraction 0.43945 count 900 m 11 EUzw
+fraction 0.51562 count 264 m 9 EFz_
+fraction 0.55664 count 1140 m 11 E]zo
+graphs/n7.g6 graphs 28 counted 28 found-only 0 zero 0
+fraction 0.44360 count 7268 m 14 FUzro
+fraction 0.47693 count 15628 m 15 FUxvw
+fraction 0.50537 count 16560 m 15 FUZ~o
+fraction 0.51270 count 33600 m 16 FUZ~w
+fraction 0.52734 count 8640 m 14 FFzvO
+fraction 0.54449 count 17842 m 15 FUzvo
+fraction 0.54736 count 17936 m 15 FQ~vo
+fraction 0.57764 count 37856 m 16 FQ~vw
+graphs/n8.g6 graphs 423 counted 94 found-only 329 zero 0
+fraction 0.03821 count 2504 m 16 GQyurg
+fraction 0.05725 count 7504 m 17 GQjRvw
+fraction 0.06180 count 4050 m 16 GQzTrg
+fraction 0.06384 count 4184 m 16 GEnbvG
+fraction 0.08203 count 21504 m 18 GQjRv{
+fraction 0.08875 count 11632 m 17 GQyuvg
+fraction 0.09003 count 11800 m 17 GQyurw
+fraction 0.09271 count 12152 m 17 GQjVrw
+NO COLOURING Dhc
+NO COLOURING HzKW[NB
+sanity_small.g6 graphs 2 counted 2 found-only 0 zero 2
+fraction 0.00000 count 0 m 5 Dhc
+fraction 0.00000 count 0 m 18 HzKW[NB
+
+real	22m54,416s
+user	1m4,382s
+sys	5m9,250s

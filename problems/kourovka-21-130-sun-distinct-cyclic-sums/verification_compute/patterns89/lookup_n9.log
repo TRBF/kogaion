@@ -1,0 +1,17 @@
+g9/k9_11.txt: labelled=45 not_closed=0 missing_from_orbits=0 orbits_hit=1 maximal_hit=1
+g9/k9_13.txt: labelled=495 not_closed=0 missing_from_orbits=0 orbits_hit=7 maximal_hit=7
+g9/k9_15.txt: labelled=2991 not_closed=0 missing_from_orbits=0 orbits_hit=54 maximal_hit=52
+g9/k9_17.txt: labelled=12861 not_closed=0 missing_from_orbits=0 orbits_hit=95 maximal_hit=87
+g9/k9_19.txt: labelled=43677 not_closed=0 missing_from_orbits=0 orbits_hit=280 maximal_hit=235
+g9/k9_21.txt: labelled=122701 not_closed=0 missing_from_orbits=0 orbits_hit=1166 maximal_hit=910
+g9/k9_23.txt: labelled=317754 not_closed=0 missing_from_orbits=0 orbits_hit=1625 maximal_hit=1017
+g9/k9_25.txt: labelled=710865 not_closed=0 missing_from_orbits=0 orbits_hit=3894 maximal_hit=2070
+g9/k9_27.txt: labelled=1477301 not_closed=0 missing_from_orbits=0 orbits_hit=8771 maximal_hit=3810
+g9/k9_29.txt: labelled=3008691 not_closed=0 missing_from_orbits=0 orbits_hit=11658 maximal_hit=3497
+g9/k9_3_3_3.txt: labelled=278506 not_closed=0 missing_from_orbits=0 orbits_hit=47 maximal_hit=27
+g9/k9_3_3.txt: labelled=1 not_closed=0 missing_from_orbits=0 orbits_hit=1 maximal_hit=1
+g9/k9_3_7.txt: labelled=118991 not_closed=0 missing_from_orbits=0 orbits_hit=1166 maximal_hit=910
+g9/k9_3_9.txt: labelled=1205777 not_closed=0 missing_from_orbits=0 orbits_hit=1615 maximal_hit=738
+g9/k9_5_5.txt: labelled=432625 not_closed=0 missing_from_orbits=0 orbits_hit=206 maximal_hit=102
+g9/k9_9.txt: labelled=1 not_closed=0 missing_from_orbits=0 orbits_hit=1 maximal_hit=1
+total orbits hit 22478 of 212775; maximal hit 12479

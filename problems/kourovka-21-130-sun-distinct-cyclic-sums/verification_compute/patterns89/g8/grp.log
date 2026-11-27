@@ -1,0 +1,15 @@
+n=8 G=9 subsets=8 no_good=0 unique_labelled_patterns=8
+n=8 G=11 subsets=120 no_good=0 unique_labelled_patterns=120
+n=8 G=13 subsets=792 no_good=0 unique_labelled_patterns=792
+n=8 G=15 subsets=3432 no_good=0 unique_labelled_patterns=3348
+n=8 G=17 subsets=11440 no_good=0 unique_labelled_patterns=11368
+n=8 G=19 subsets=31824 no_good=0 unique_labelled_patterns=31388
+n=8 G=21 subsets=77520 no_good=0 unique_labelled_patterns=70256
+n=8 G=23 subsets=170544 no_good=0 unique_labelled_patterns=159992
+n=8 G=25 subsets=346104 no_good=0 unique_labelled_patterns=291012
+n=8 G=27 subsets=657800 no_good=0 unique_labelled_patterns=506356
+n=8 G=9 subsets=8 no_good=0 unique_labelled_patterns=8
+n=8 G=21 subsets=77520 no_good=0 unique_labelled_patterns=66008
+n=8 G=27 subsets=657800 no_good=0 unique_labelled_patterns=374565
+n=8 G=25 subsets=346104 no_good=0 unique_labelled_patterns=137510
+n=8 G=27 subsets=657800 no_good=0 unique_labelled_patterns=55468

@@ -1,0 +1,1 @@
+cube_s3_k4_n18_c8_d4_nostar: vertices=378 vars=4520 clauses=225444 split=[[0, 3, 6, 15], [0, 3, 12, 15], [0, 9, 12, 15], [1, 4, 7, 16]] leaves=566 UP-closed=1248

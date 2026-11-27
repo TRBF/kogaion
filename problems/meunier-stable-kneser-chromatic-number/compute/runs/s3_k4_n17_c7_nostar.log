@@ -1,0 +1,2 @@
+opts=['nostar'] s=3 k=4 n=17 c=7 vertices=238 edges=10472 vars=2368 clauses=76236 clique=[[0, 3, 6, 9], [1, 4, 7, 11], [2, 8, 12, 15], [5, 10, 13, 16]]
+cadical rc=143 time=650.003572919s

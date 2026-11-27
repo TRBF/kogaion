@@ -1,0 +1,9 @@
+(s,k,n,c)=(3,4,15,6) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(3,4,15,7) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(5,3,17,7) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(5,3,17,8) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(3,3,12,7) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(5,4,22,8) nostar=False: 30/30 canonicalised colourings satisfy encode.py CNF
+my CNF UNSAT 5 3 17 8
+(s,k,n,c)=(3,4,16,8) nostar=True: 30/30 canonicalised colourings satisfy encode.py CNF
+(s,k,n,c)=(3,4,15,6) nostar=True: 30/30 canonicalised colourings satisfy encode.py CNF

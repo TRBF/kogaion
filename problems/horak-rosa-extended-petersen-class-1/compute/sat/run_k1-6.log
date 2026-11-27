@@ -1,0 +1,6 @@
+k=1 n=5 subsets=2 orbits=1 SAT=0 UNSAT=[[1]] maxtime=0.02s at S=[1] total=1.3s
+k=2 n=9 subsets=6 orbits=1 SAT=1 UNSAT=[] maxtime=0.01s at S=[1, 2] total=0.2s
+k=3 n=13 subsets=20 orbits=3 SAT=3 UNSAT=[] maxtime=0.05s at S=[1, 3, 4] total=0.2s
+k=4 n=17 subsets=70 orbits=7 SAT=7 UNSAT=[] maxtime=0.09s at S=[1, 2, 3, 7] total=0.4s
+k=5 n=21 subsets=252 orbits=23 SAT=23 UNSAT=[] maxtime=0.34s at S=[1, 2, 3, 4, 5] total=1.3s
+k=6 n=25 subsets=924 orbits=52 SAT=52 UNSAT=[] maxtime=0.73s at S=[1, 2, 5, 6, 8, 11] total=5.1s

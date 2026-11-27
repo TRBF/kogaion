@@ -1,0 +1,2 @@
+Beendet                    timeout 3000 /data/code/conjecturesgobrr/.venv/bin/python factor.py groups/g$i.json results_rem_g$i.json --a "$@" > logs/rem_g$i.log 2>&1
+Beendet                    timeout 3000 /data/code/conjecturesgobrr/.venv/bin/python factor.py groups/g$i.json results_rem_g$i.json --a "$@" > logs/rem_g$i.log 2>&1

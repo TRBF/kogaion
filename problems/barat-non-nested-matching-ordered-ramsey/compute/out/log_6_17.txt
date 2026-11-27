@@ -1,0 +1,4 @@
+it 200 clauses 13026 t 44.3
+it 400 clauses 34700 t 116.1
+it 600 clauses 52346 t 247.7
+it 800 clauses 67464 t 437.5

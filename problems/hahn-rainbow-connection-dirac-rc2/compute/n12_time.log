@@ -1,0 +1,5 @@
+Beendet                    seq 0 $((MOD-1)) | xargs -P $P -I{} sh -c "[ -f n12/done_{} ] || ( $G -cq -d6 12 {}/$MOD | ./rc2ls 2000000 50 {} > n12/out_{} 2> n12/err_{} && touch n12/done_{} )"
+
+real	85m41,043s
+user	53m6,104s
+sys	0m57,438s

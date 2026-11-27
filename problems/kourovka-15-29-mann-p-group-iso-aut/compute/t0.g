@@ -1,0 +1,12 @@
+LoadPackage("autpgrp");
+G:=SmallGroup(8,3); A:=AutomorphismGroupPGroup(G); Print(A.size,"\n");
+t:=Runtime(); n:=0;
+for i in [1..200] do G:=SmallGroup(256,i*200); A:=AutomorphismGroupPGroup(G); if A.size=256 then n:=n+1; fi; od;
+Print("256 sample: ", Runtime()-t, " ms\n");
+t:=Runtime();
+for i in [1..200] do G:=SmallGroup(512,i*50000); A:=AutomorphismGroupPGroup(G); od;
+Print("512 sample: ", Runtime()-t, " ms\n");
+t:=Runtime();
+for i in [1..2000] do G:=SmallGroup(512,i*5000); x:=AbelianInvariants(G); z:=Centre(G); od;
+Print("512 load+cheap: ", Runtime()-t, " ms\n");
+QUIT;

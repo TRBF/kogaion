@@ -1,0 +1,5 @@
+PSL(2,49) n=58800 base=[np.int64(0), np.int64(1), np.int64(2)] built in 1.5s
+a=40 b=1470: found via {'H': 10, 'K': 147, 'swapped': False, 'N': 40}  |A|=40 |B|=1470 distinct products=58800 ok=True (10 instances, 4.3s)
+a=70 b=840: found via {'H': 168, 'K': 5, 'swapped': True, 'N': 70}  |A|=70 |B|=840 distinct products=58800 ok=True (4 instances, 23.8s)
+a=75 b=784: found via {'H': 25, 'K': 392, 'swapped': False, 'N': 6}  |A|=75 |B|=784 distinct products=58800 ok=True (1 instances, 0.8s)
+a=80 b=735: found via {'H': 16, 'K': 147, 'swapped': False, 'N': 25}  |A|=80 |B|=735 distinct products=58800 ok=True (1 instances, 0.5s)

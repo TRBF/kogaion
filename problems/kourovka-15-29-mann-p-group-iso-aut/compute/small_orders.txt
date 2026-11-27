@@ -1,0 +1,30 @@
+ORDER 4 ngroups 2 lt/eq/gt [ 1, 0, 1 ]
+EQ [ 8, 2 ] C4 x C2 class 1 Aut~=G: false Aut=D8
+EQ [ 8, 3 ] D8 class 2 Aut~=G: true Aut=D8
+ORDER 8 ngroups 5 lt/eq/gt [ 1, 2, 2 ]
+EQ [ 16, 5 ] C8 x C2 class 1 Aut~=G: false Aut=C2 x D8
+EQ [ 16, 6 ] C8 : C2 class 2 Aut~=G: false Aut=C2 x D8
+EQ [ 16, 8 ] QD16 class 3 Aut~=G: false Aut=C2 x D8
+ORDER 16 ngroups 14 lt/eq/gt [ 1, 3, 10 ]
+EQ [ 32, 11 ] (C4 x C4) : C2 class 3 Aut~=G: false Aut=C2 x C2 x D8
+EQ [ 32, 16 ] C16 x C2 class 1 Aut~=G: false Aut=C2 x ((C4 x C2) : C2)
+EQ [ 32, 17 ] C16 : C2 class 2 Aut~=G: false Aut=C2 x ((C4 x C2) : C2)
+ORDER 32 ngroups 51 lt/eq/gt [ 1, 3, 47 ]
+EQ [ 64, 31 ] (C16 : C2) : C2 class 3 Aut~=G: false Aut=C2 x C4 x D8
+EQ [ 64, 50 ] C32 x C2 class 1 Aut~=G: false Aut=C2 x ((C8 x C2) : C2)
+EQ [ 64, 51 ] C32 : C2 class 2 Aut~=G: false Aut=C2 x ((C8 x C2) : C2)
+ORDER 64 ngroups 267 lt/eq/gt [ 1, 3, 263 ]
+ORDER 9 ngroups 2 lt/eq/gt [ 1, 0, 1 ]
+ORDER 27 ngroups 5 lt/eq/gt [ 1, 0, 4 ]
+ORDER 81 ngroups 15 lt/eq/gt [ 1, 0, 14 ]
+ORDER 243 ngroups 67 lt/eq/gt [ 1, 0, 66 ]
+ORDER 729 ngroups 504 lt/eq/gt [ 1, 0, 503 ]
+ORDER 25 ngroups 2 lt/eq/gt [ 1, 0, 1 ]
+ORDER 125 ngroups 5 lt/eq/gt [ 1, 0, 4 ]
+ORDER 625 ngroups 15 lt/eq/gt [ 1, 0, 14 ]
+ORDER 3125 ngroups 77 lt/eq/gt [ 1, 0, 76 ]
+ORDER 49 ngroups 2 lt/eq/gt [ 1, 0, 1 ]
+ORDER 343 ngroups 5 lt/eq/gt [ 1, 0, 4 ]
+ORDER 2401 ngroups 15 lt/eq/gt [ 1, 0, 14 ]
+ORDER 121 ngroups 2 lt/eq/gt [ 1, 0, 1 ]
+ORDER 1331 ngroups 5 lt/eq/gt [ 1, 0, 4 ]

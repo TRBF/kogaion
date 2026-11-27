@@ -1,0 +1,6 @@
+n=8 types=247 forests=117285 hamcycles=2520 shapes=19
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+[17(7, (7,))] node 1 d=0 rows=248 |B|=8 rb=360 kids=9 t=13s
+[17(7, (7,))] node 2 d=1 rows=249 |B|=8 rb=360 kids=9 t=20s
+[17(7, (7,))] node 150 d=2 rows=852 |B|=8 rb=360 kids=5 t=4590s

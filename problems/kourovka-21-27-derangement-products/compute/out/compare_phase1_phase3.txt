@@ -1,0 +1,17 @@
+L3(4): ctbllib 9 maxes, ClassicalMaximals 9 pi-candidates -> IDENTICAL
+L4(3): ctbllib 8 maxes, ClassicalMaximals 8 pi-candidates -> IDENTICAL
+L5(2): ctbllib 5 maxes, ClassicalMaximals 5 pi-candidates -> IDENTICAL
+L6(2): ctbllib 9 maxes, ClassicalMaximals 9 pi-candidates -> IDENTICAL
+O7(3): ctbllib 15 maxes, ClassicalMaximals 15 pi-candidates -> IDENTICAL
+O8+(2): ctbllib 17 maxes, ClassicalMaximals 17 pi-candidates -> IDENTICAL
+O8+(3): ctbllib 27 maxes, ClassicalMaximals 8 pi-candidates -> DIFFERENT: only ctbllib [(1080, Fraction(126054481, 251942400), 'true'), (28431, Fraction(162768247, 241805655), 'true'), (189540, Fraction(397839809, 614109600), 'true'), (7960680, Fraction(17359117771, 22926758400), 'true')] ; only ClassicalMaximals []
+O8-(2): ctbllib 8 maxes, ClassicalMaximals 8 pi-candidates -> DIFFERENT: only ctbllib [(1632, Fraction(226103, 391680), 'true')] ; only ClassicalMaximals [(3808, Fraction(1620257, 2741760), 'true')]
+S4(4): ctbllib 7 maxes, ClassicalMaximals 7 pi-candidates -> IDENTICAL
+S4(5): ctbllib 8 maxes, ClassicalMaximals 8 pi-candidates -> IDENTICAL
+S6(2): ctbllib 8 maxes, ClassicalMaximals 8 pi-candidates -> IDENTICAL
+S6(3): ctbllib 11 maxes, ClassicalMaximals 11 pi-candidates -> IDENTICAL
+S8(2): ctbllib 11 maxes, ClassicalMaximals 12 pi-candidates -> same (index,delta) set, different multiplicities (ctbllib Maxes up to Aut?)
+U3(5): ctbllib 8 maxes, ClassicalMaximals 8 pi-candidates -> IDENTICAL
+U4(3): ctbllib 16 maxes, ClassicalMaximals 22 pi-candidates -> same (index,delta) set, different multiplicities (ctbllib Maxes up to Aut?)
+U5(2): ctbllib 6 maxes, ClassicalMaximals 6 pi-candidates -> IDENTICAL
+U6(2): ctbllib 16 maxes, ClassicalMaximals 16 pi-candidates -> IDENTICAL

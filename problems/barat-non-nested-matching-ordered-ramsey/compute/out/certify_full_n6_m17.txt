@@ -1,0 +1,2 @@
+s UNSATISFIABLE  cadical wall 349.721081652 s
+  drat-trim wall 348.183183507 s; proof 247604 bytes

@@ -1,0 +1,9 @@
+kissat rc=20 wall 448
+c parsing input formula with 136 variables and 1633633 clauses
+c finished parsing
+s VERIFIED
+drat wall 322
+c parsing input formula with 136 variables and 1633633 clauses
+c finished parsing, read 247604 bytes from proof file
+s VERIFIED
+their-proof-on-my-cnf wall 195

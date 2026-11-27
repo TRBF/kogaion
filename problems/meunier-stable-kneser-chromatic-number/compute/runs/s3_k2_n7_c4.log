@@ -1,0 +1,2 @@
+opts=[] s=3 k=2 n=7 c=4 vertices=7 edges=14 vars=28 clauses=66 clique=[[0, 3], [1, 4], [2, 5]]
+cadical rc=10 time=.125336978s

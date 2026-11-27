@@ -1,0 +1,5 @@
+GROUP O8-(2) via ClassicalMaximals(O-,8,2) permdeg=119 nmaxes=1 ambiguous_blocks=0 setup_ms=1461
+  MAXSUB O8-(2) M1 |H|=120960 index=1632 surviving_pi_candidates=1
+  REP O8-(2) M1 |H|=120960 cand1 index=1632 delta=226103/391680 (~0.5772646037581699) Dclasses=[ "4B", "4D", "8B", "9A", "10A", "10B", "12C", "17A", "17B", "17C", "17D", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=3C ratio=0.99364656216335545 pair1CD=4B*4D
+ENDGROUP O8-(2) total_ms=2896
+DONE

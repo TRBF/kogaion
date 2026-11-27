@@ -1,0 +1,168 @@
+n=7 types=120 forests=12180 hamcycles=360 shapes=12
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+[5(4, (2, 2))] node 1 d=0 rows=157 |B|=7 rb=336 kids=40 t=6s
+[6(4, (4,))] node 1 d=0 rows=151 |B|=7 rb=72 kids=31 t=7s
+[2(3, (3,))] node 1 d=0 rows=121 |B|=7 rb=120 kids=35 t=8s
+[4(4, (1, 3))] node 1 d=0 rows=125 |B|=7 rb=268 kids=56 t=9s
+[1(3, (1, 2))] node 1 d=0 rows=121 |B|=7 rb=120 kids=32 t=10s
+[6(4, (4,))] node 2 d=1 rows=207 |B|=7 rb=240 kids=17 t=11s
+[0(3, (1, 1, 1))] node 1 d=0 rows=121 |B|=7 rb=213 kids=61 t=13s
+[2(3, (3,))] node 3 d=1 rows=138 |B|=7 rb=217 kids=7 t=13s
+[3(4, (1, 1, 2))] node 1 d=0 rows=121 |B|=7 rb=60 kids=64 t=15s
+[4(4, (1, 3))] node 2 d=1 rows=158 |B|=7 rb=208 kids=2 t=21s
+[5(4, (2, 2))] node 2 d=1 rows=355 |B|=7 rb=67 kids=7 t=22s
+[1(3, (1, 2))] node 5 d=1 rows=126 |B|=7 rb=228 kids=16 t=24s
+[0(3, (1, 1, 1))] node 2 d=1 rows=122 |B|=7 rb=72 kids=14 t=26s
+[3(4, (1, 1, 2))] node 2 d=1 rows=122 |B|=7 rb=36 kids=55 t=28s
+[4(4, (1, 3))] node 6 d=1 rows=152 |B|=7 rb=174 kids=6 t=34s
+[4(4, (1, 3))] node 20 d=1 rows=133 |B|=7 rb=244 kids=22 t=99s
+[6(4, (4,))] node 50 d=4 rows=305 |B|=7 rb=102 kids=1 t=190s
+[5(4, (2, 2))] node 30 d=1 rows=198 |B|=7 rb=72 kids=16 t=204s
+[6(4, (4,))] node 61 d=1 rows=271 |B|=8 rb=276 kids=0 t=256s
+[6(4, (4,))] node 62 d=1 rows=214 |B|=8 rb=300 kids=4 t=262s
+[6(4, (4,))] node 70 d=1 rows=221 |B|=7 rb=268 kids=7 t=286s
+[5(4, (2, 2))] node 50 d=5 rows=283 |B|=9 rb=64 kids=0 t=337s
+[2(3, (3,))] node 25 d=1 rows=134 |B|=7 rb=184 kids=11 t=354s
+[6(4, (4,))] node 87 d=1 rows=159 |B|=7 rb=168 kids=21 t=355s
+[6(4, (4,))] node 119 d=1 rows=160 |B|=7 rb=62 kids=7 t=412s
+[6(4, (4,))] node 134 d=1 rows=226 |B|=8 rb=268 kids=3 t=484s
+[6(4, (4,))] node 138 d=1 rows=246 |B|=8 rb=268 kids=6 t=499s
+[6(4, (4,))] node 145 d=1 rows=163 |B|=7 rb=168 kids=12 t=509s
+[2(3, (3,))] node 47 d=1 rows=164 |B|=7 rb=224 kids=20 t=515s
+[6(4, (4,))] node 163 d=1 rows=179 |B|=7 rb=198 kids=7 t=528s
+[6(4, (4,))] node 171 d=1 rows=308 |B|=9 rb=296 kids=3 t=546s
+[6(4, (4,))] node 178 d=1 rows=177 |B|=7 rb=266 kids=7 t=564s
+[5(4, (2, 2))] node 100 d=8 rows=392 |B|=7 rb=30 kids=0 t=655s
+[6(4, (4,))] node 210 d=1 rows=182 |B|=7 rb=240 kids=14 t=678s
+[6(4, (4,))] node 236 d=1 rows=189 |B|=8 rb=300 kids=6 t=748s
+[6(4, (4,))] node 245 d=1 rows=190 |B|=8 rb=313 kids=0 t=766s
+[6(4, (4,))] node 246 d=1 rows=183 |B|=7 rb=214 kids=4 t=771s
+[0(3, (1, 1, 1))] node 50 d=7 rows=500 |B|=7 rb=30 kids=0 t=801s
+[6(4, (4,))] node 261 d=1 rows=175 |B|=7 rb=56 kids=17 t=807s
+[3(4, (1, 1, 2))] node 50 d=3 rows=379 |B|=7 rb=48 kids=1 t=880s
+[6(4, (4,))] node 293 d=1 rows=186 |B|=7 rb=215 kids=13 t=905s
+[1(3, (1, 2))] node 50 d=6 rows=342 |B|=7 rb=24 kids=1 t=910s
+[6(4, (4,))] node 300 d=2 rows=210 |B|=7 rb=204 kids=0 t=925s
+[6(4, (4,))] node 311 d=1 rows=309 |B|=7 rb=108 kids=4 t=968s
+[5(4, (2, 2))] node 140 d=1 rows=196 |B|=7 rb=120 kids=3 t=970s
+[5(4, (2, 2))] node 150 d=3 rows=280 |B|=7 rb=48 kids=1 t=1013s
+[6(4, (4,))] node 322 d=1 rows=204 |B|=8 rb=308 kids=0 t=1031s
+[5(4, (2, 2))] node 154 d=1 rows=168 |B|=7 rb=120 kids=40 t=1034s
+[6(4, (4,))] node 323 d=1 rows=249 |B|=7 rb=234 kids=9 t=1039s
+[6(4, (4,))] node 340 d=1 rows=180 |B|=7 rb=64 kids=23 t=1110s
+[5(4, (2, 2))] node 200 d=5 rows=232 |B|=7 rb=36 kids=1 t=1292s
+[6(4, (4,))] node 400 d=4 rows=256 |B|=7 rb=84 kids=2 t=1311s
+[4(4, (1, 3))] node 200 d=5 rows=289 |B|=7 rb=40 kids=1 t=1408s
+[6(4, (4,))] node 450 d=4 rows=261 |B|=7 rb=62 kids=2 t=1529s
+[6(4, (4,))] node 458 d=1 rows=181 |B|=7 rb=88 kids=15 t=1569s
+[2(3, (3,))] node 150 d=6 rows=492 |B|=7 rb=55 kids=0 t=1572s
+[5(4, (2, 2))] node 250 d=6 rows=280 |B|=7 rb=24 kids=1 t=1605s
+[4(4, (1, 3))] node 250 d=5 rows=238 |B|=8 rb=58 kids=0 t=1689s
+[0(3, (1, 1, 1))] node 100 d=3 rows=263 |B|=8 rb=152 kids=0 t=1763s
+[0(3, (1, 1, 1))] node 101 d=1 rows=123 |B|=7 rb=72 kids=5 t=1771s
+[6(4, (4,))] node 558 d=1 rows=185 |B|=7 rb=176 kids=14 t=1888s
+[6(4, (4,))] node 598 d=1 rows=186 |B|=7 rb=278 kids=7 t=1987s
+[6(4, (4,))] node 611 d=1 rows=210 |B|=7 rb=219 kids=9 t=2005s
+[4(4, (1, 3))] node 300 d=6 rows=362 |B|=7 rb=46 kids=1 t=2013s
+[5(4, (2, 2))] node 300 d=4 rows=266 |B|=7 rb=60 kids=0 t=2093s
+[6(4, (4,))] node 636 d=1 rows=207 |B|=7 rb=96 kids=17 t=2138s
+[6(4, (4,))] node 650 d=2 rows=230 |B|=7 rb=172 kids=3 t=2188s
+[2(3, (3,))] node 200 d=4 rows=355 |B|=7 rb=41 kids=0 t=2240s
+[1(3, (1, 2))] node 100 d=8 rows=466 |B|=7 rb=54 kids=1 t=2264s
+[6(4, (4,))] node 674 d=1 rows=203 |B|=8 rb=322 kids=0 t=2308s
+[6(4, (4,))] node 675 d=1 rows=187 |B|=7 rb=36 kids=14 t=2312s
+[4(4, (1, 3))] node 350 d=3 rows=243 |B|=7 rb=64 kids=4 t=2408s
+[5(4, (2, 2))] node 350 d=5 rows=295 |B|=7 rb=72 kids=2 t=2438s
+[0(3, (1, 1, 1))] node 150 d=4 rows=253 |B|=8 rb=44 kids=1 t=2640s
+[4(4, (1, 3))] node 377 d=1 rows=132 |B|=7 rb=256 kids=15 t=2688s
+[4(4, (1, 3))] node 400 d=4 rows=314 |B|=7 rb=86 kids=2 t=2773s
+[4(4, (1, 3))] node 407 d=1 rows=137 |B|=7 rb=90 kids=6 t=2804s
+DONE {"shape_index": 6, "shape": [4, [4]], "rep_edges": [[0, 2], [0, 4], [1, 2], [1, 3]], "result": "NONE", "time": 2831.8, "nodes": 820, "lp": 47504, "ilp": 1448, "cuts": 17255, "maxdepth": 8}
+[7(5, (1, 4))] node 1 d=0 rows=121 |B|=7 rb=224 kids=23 t=5s
+[7(5, (1, 4))] node 2 d=1 rows=122 |B|=7 rb=36 kids=23 t=10s
+[5(4, (2, 2))] node 400 d=2 rows=206 |B|=7 rb=264 kids=2 t=2848s
+[4(4, (1, 3))] node 430 d=1 rows=163 |B|=9 rb=326 kids=0 t=3003s
+[4(4, (1, 3))] node 432 d=1 rows=150 |B|=7 rb=172 kids=12 t=3012s
+[2(3, (3,))] node 250 d=5 rows=440 |B|=7 rb=52 kids=0 t=3013s
+[4(4, (1, 3))] node 445 d=1 rows=171 |B|=7 rb=60 kids=9 t=3032s
+[3(4, (1, 1, 2))] node 500 d=4 rows=336 |B|=8 rb=82 kids=0 t=3055s
+[4(4, (1, 3))] node 450 d=3 rows=198 |B|=7 rb=82 kids=2 t=3067s
+[1(3, (1, 2))] node 150 d=8 rows=418 |B|=7 rb=16 kids=0 t=3255s
+[7(5, (1, 4))] node 150 d=7 rows=345 |B|=9 rb=60 kids=0 t=456s
+[3(4, (1, 1, 2))] node 550 d=3 rows=161 |B|=7 rb=46 kids=6 t=3289s
+[0(3, (1, 1, 1))] node 192 d=1 rows=124 |B|=7 rb=72 kids=7 t=3464s
+[4(4, (1, 3))] node 500 d=5 rows=367 |B|=8 rb=76 kids=0 t=3493s
+[3(4, (1, 1, 2))] node 650 d=3 rows=177 |B|=8 rb=85 kids=1 t=3557s
+[5(4, (2, 2))] node 550 d=5 rows=309 |B|=7 rb=40 kids=1 t=3557s
+[0(3, (1, 1, 1))] node 200 d=4 rows=255 |B|=8 rb=54 kids=0 t=3558s
+[4(4, (1, 3))] node 509 d=1 rows=150 |B|=7 rb=257 kids=2 t=3575s
+[4(4, (1, 3))] node 512 d=1 rows=143 |B|=7 rb=252 kids=16 t=3579s
+[3(4, (1, 1, 2))] node 700 d=4 rows=279 |B|=8 rb=26 kids=1 t=3746s
+[5(4, (2, 2))] node 600 d=6 rows=267 |B|=7 rb=24 kids=0 t=3794s
+[2(3, (3,))] node 300 d=7 rows=553 |B|=7 rb=92 kids=2 t=3810s
+[4(4, (1, 3))] node 550 d=4 rows=260 |B|=7 rb=64 kids=1 t=3847s
+[7(5, (1, 4))] node 400 d=6 rows=387 |B|=7 rb=40 kids=1 t=1026s
+[7(5, (1, 4))] node 500 d=2 rows=125 |B|=7 rb=36 kids=29 t=1210s
+[4(4, (1, 3))] node 600 d=6 rows=429 |B|=7 rb=116 kids=0 t=4168s
+[4(4, (1, 3))] node 603 d=1 rows=144 |B|=7 rb=142 kids=28 t=4177s
+[4(4, (1, 3))] node 635 d=1 rows=184 |B|=7 rb=262 kids=3 t=4209s
+[7(5, (1, 4))] node 600 d=5 rows=175 |B|=7 rb=40 kids=3 t=1379s
+[5(4, (2, 2))] node 700 d=5 rows=227 |B|=8 rb=40 kids=0 t=4226s
+[2(3, (3,))] node 324 d=1 rows=266 |B|=7 rb=168 kids=30 t=4241s
+[4(4, (1, 3))] node 642 d=1 rows=149 |B|=7 rb=184 kids=19 t=4245s
+[0(3, (1, 1, 1))] node 250 d=4 rows=320 |B|=10 rb=84 kids=0 t=4277s
+[7(5, (1, 4))] node 650 d=4 rows=347 |B|=8 rb=42 kids=0 t=1461s
+[1(3, (1, 2))] node 200 d=9 rows=392 |B|=8 rb=42 kids=0 t=4310s
+[5(4, (2, 2))] node 750 d=6 rows=280 |B|=8 rb=28 kids=0 t=4391s
+[3(4, (1, 1, 2))] node 850 d=7 rows=325 |B|=7 rb=24 kids=1 t=4411s
+[3(4, (1, 1, 2))] node 860 d=1 rows=124 |B|=7 rb=44 kids=30 t=4431s
+[5(4, (2, 2))] node 800 d=6 rows=237 |B|=7 rb=36 kids=2 t=4530s
+[2(3, (3,))] node 350 d=3 rows=383 |B|=7 rb=48 kids=1 t=4543s
+[0(3, (1, 1, 1))] node 273 d=1 rows=125 |B|=7 rb=60 kids=28 t=4586s
+[4(4, (1, 3))] node 732 d=1 rows=168 |B|=7 rb=276 kids=9 t=4646s
+[5(4, (2, 2))] node 850 d=4 rows=225 |B|=7 rb=40 kids=3 t=4688s
+[4(4, (1, 3))] node 750 d=6 rows=384 |B|=7 rb=76 kids=1 t=4750s
+[7(5, (1, 4))] node 950 d=3 rows=169 |B|=7 rb=60 kids=14 t=1935s
+[7(5, (1, 4))] node 1000 d=4 rows=375 |B|=7 rb=52 kids=1 t=2006s
+[3(4, (1, 1, 2))] node 1000 d=5 rows=342 |B|=7 rb=36 kids=0 t=4854s
+[7(5, (1, 4))] node 1017 d=1 rows=123 |B|=7 rb=52 kids=29 t=2057s
+[0(3, (1, 1, 1))] node 300 d=5 rows=349 |B|=7 rb=20 kids=1 t=4933s
+[5(4, (2, 2))] node 1000 d=4 rows=208 |B|=8 rb=160 kids=0 t=5026s
+[3(4, (1, 1, 2))] node 1063 d=1 rows=125 |B|=7 rb=36 kids=33 t=5046s
+[1(3, (1, 2))] node 250 d=7 rows=274 |B|=7 rb=36 kids=1 t=5050s
+[4(4, (1, 3))] node 800 d=6 rows=392 |B|=7 rb=40 kids=0 t=5074s
+[2(3, (3,))] node 400 d=2 rows=326 |B|=8 rb=201 kids=0 t=5112s
+[5(4, (2, 2))] node 1050 d=3 rows=227 |B|=7 rb=156 kids=2 t=5133s
+[3(4, (1, 1, 2))] node 1100 d=4 rows=252 |B|=7 rb=16 kids=0 t=5141s
+[3(4, (1, 1, 2))] node 1150 d=3 rows=189 |B|=7 rb=24 kids=7 t=5221s
+[7(5, (1, 4))] node 1300 d=2 rows=272 |B|=8 rb=128 kids=1 t=2437s
+[7(5, (1, 4))] node 1350 d=6 rows=388 |B|=7 rb=24 kids=1 t=2531s
+[4(4, (1, 3))] node 850 d=2 rows=221 |B|=7 rb=248 kids=6 t=5390s
+[5(4, (2, 2))] node 1200 d=4 rows=246 |B|=7 rb=40 kids=2 t=5520s
+[0(3, (1, 1, 1))] node 350 d=4 rows=266 |B|=8 rb=60 kids=1 t=5575s
+[4(4, (1, 3))] node 869 d=1 rows=160 |B|=7 rb=196 kids=1 t=5588s
+[4(4, (1, 3))] node 872 d=1 rows=166 |B|=7 rb=256 kids=12 t=5603s
+[7(5, (1, 4))] node 1500 d=3 rows=246 |B|=8 rb=68 kids=0 t=2825s
+[4(4, (1, 3))] node 898 d=1 rows=174 |B|=7 rb=60 kids=3 t=5705s
+[4(4, (1, 3))] node 900 d=3 rows=214 |B|=7 rb=70 kids=1 t=5727s
+[3(4, (1, 1, 2))] node 1289 d=1 rows=126 |B|=7 rb=52 kids=51 t=5732s
+[1(3, (1, 2))] node 300 d=9 rows=511 |B|=7 rb=16 kids=0 t=5774s
+[4(4, (1, 3))] node 909 d=1 rows=155 |B|=7 rb=216 kids=36 t=5813s
+[7(5, (1, 4))] node 1550 d=2 rows=352 |B|=7 rb=60 kids=0 t=2982s
+[7(5, (1, 4))] node 1551 d=1 rows=124 |B|=7 rb=52 kids=22 t=2987s
+[2(3, (3,))] node 450 d=3 rows=355 |B|=9 rb=207 kids=0 t=5855s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-qlxrad4h', '/mp-yexp3lu0', '/mp-uhc0l8y5', '/mp-yb9bpaee', '/mp-1s2ay2qm', '/mp-19nzihgw'}
+  warnings.warn(

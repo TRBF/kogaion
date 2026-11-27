@@ -1,0 +1,10 @@
+order 2187 mode filter: 9310 groups scanned, id range 1..9310
+missing ids: 0 []
+  abelian (skipped; excluded by theory): 1
+  extraspecial (skipped; Aut not a p-group by Winter 1972): 2
+  gt (AutPGrp): 831
+  gt (certified by lower bound B>|G|, AutPGrp not run): 8475
+  lt: 1
+  lower-bound violations (B > |Aut|): 0
+  groups with |Aut(G)| = |G|: (id, abelian, class, rank, log_p|Z|, flag)
+  ids with |Aut|<|G|: [1]

@@ -1,0 +1,12 @@
+file results_rem_g9.json: |G|=
+34440
+  simple=true type=A(1,41) = L(2,41) ~ B(1,41) = O(3,41) ~ C(1,41) = S(2,41) ~\
+ 2A(1,41) = U(2,41)
+  a=105 b=328 verified=true
+  a=120 b=287 verified=true
+  a=123 b=280 verified=true
+  a=140 b=246 verified=true
+  a=35 b=984 verified=true
+  a=56 b=615 verified=true
+  a=70 b=492 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

@@ -1,0 +1,15 @@
+s=3 k=2 n=9 |V|=18 c=5 h<=3 (OPTIMAL) margin |V|-c*h = 3
+s=3 k=3 n=12 |V|=40 c=5 h<=8 (OPTIMAL) margin |V|-c*h = 0
+s=3 k=4 n=15 |V|=75 c=5 h<=17 (OPTIMAL) margin |V|-c*h = -10
+s=3 k=5 n=18 |V|=126 c=5 h<=31 (OPTIMAL) margin |V|-c*h = -29
+s=4 k=2 n=11 |V|=22 c=6 h<=0 (INF) margin |V|-c*h = 22
+s=4 k=3 n=15 |V|=50 c=6 h<=7 (OPTIMAL) margin |V|-c*h = 8
+s=4 k=4 n=19 |V|=95 c=6 h<=16 (OPTIMAL) margin |V|-c*h = -1
+s=4 k=5 n=23 |V|=161 c=6 h<=31 (OPTIMAL) margin |V|-c*h = -25
+s=5 k=2 n=13 |V|=26 c=7 h<=0 (INF) margin |V|-c*h = 26
+s=5 k=3 n=18 |V|=60 c=7 h<=7 (OPTIMAL) margin |V|-c*h = 11
+s=5 k=4 n=23 |V|=115 c=7 h<=16 (OPTIMAL) margin |V|-c*h = 3
+s=5 k=5 n=28 |V|=196 c=7 h<=31 (OPTIMAL) margin |V|-c*h = -21
+s=6 k=2 n=15 |V|=30 c=8 h<=0 (INF) margin |V|-c*h = 30
+s=6 k=3 n=21 |V|=70 c=8 h<=7 (OPTIMAL) margin |V|-c*h = 14
+s=6 k=4 n=27 |V|=135 c=8 h<=16 (OPTIMAL) margin |V|-c*h = 7

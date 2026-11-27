@@ -1,0 +1,1 @@
+leaf0 of n=18 d=4 cube (units ): killed unsolved after 12:41 CPU (cadical) and 13:09 CPU (kissat), 46 min wall

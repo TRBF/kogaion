@@ -1,0 +1,2 @@
+s=3 k=4 n=17 N=238 upper_proper=True c=7 clauses=73546
+kissat (3,4,17) c=7 NO lemma, fixmax rc=20 wall=797s

@@ -1,0 +1,2 @@
+{'s': 3, 'k': 9, 'n': 29, 'V': 145, 'nonstar_of_star_size': 'INFEASIBLE', 't': 1.0}
+{'s': 11, 'k': 9, 'n': 101, 'V': 505, 'nonstar_of_star_size': 'INFEASIBLE', 't': 17.0}

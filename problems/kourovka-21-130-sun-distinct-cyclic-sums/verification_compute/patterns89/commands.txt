@@ -1,0 +1,8 @@
+# verifier run 2026-11-27 (PY=/data/code/conjecturesgobrr/.venv/bin/python), 8 cores max, machine load ~60
+gcc -O2 -march=native -shared -fPIC -o libclos.so clos.c      # own Z[1/2]-closure (echelon + dyadic back-substitution)
+gcc -O2 -march=native -o cyc cyc.c                            # good-cycle counter (all (n-1)!/2 cycles)
+gcc -O2 -march=native -o grp grp.c                            # group brute force (all n-subsets containing 0)
+$PY enum_mine.py k 8 mine_nk.txt          # k=4..9 ; n=9: 732 s (enum_mine_n9.log)
+$PY compare.py k <their orbits file> mine_nk.txt 8   # k=4..9
+cut -d' ' -f1 mine_nk.txt | ./cyc k > ng_mine_nk.txt ; same on theirs_nk_labelled.txt, compared with their ngood column
+./grp 8 <moduli> > g8/...; ./grp 9 <moduli> > g9/... ; $PY lookup.py k mine_nk.txt 8 g{k}/*.txt

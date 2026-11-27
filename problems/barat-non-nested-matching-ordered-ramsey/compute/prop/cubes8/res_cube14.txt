@@ -1,0 +1,1 @@
+n=8 m=23 result=20 (10=SAT,20=UNSAT) clauses_logged=571926 checks=876348 time=1901.0s

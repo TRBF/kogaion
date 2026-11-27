@@ -1,0 +1,254 @@
+                                                 A simple proof of Talbot’s theorem for
+
+
+
+
+arXiv:2008.02342v2 [math.CO] 5 Dec 2020
+                                                      intersecting separated sets
+                                                                   Peter Borg∗ Carl Feghali†
+
+
+                                                                                  Abstract
+                                                    A subset A of [n] = {1, . . . , n} is k-separated if, when the elements
+                                                of [n] are considered on a circle, between any two elements of A there
+                                                are at least k elements of [n] that are not in A. A family A of sets
+                                                is intersecting if every two sets in A intersect. We give a short and
+                                                simple proof of a remarkable result of Talbot (2003), stating that if
+                                                n ≥ (k + 1)r and A is an intersecting       family of k-separated r-element
+                                                                             n−kr−1
+                                                subsets of [n], then |A| ≤ r−1 . This bound is best possible.
+
+                                              Let [n] denote the standard n-element set {1, . . . , n}, and let [n](r) denote
+                                          the family of r-element   subsets of [n]. Let 2[n] denote the family of subsets
+                                          of [n], that is, 2[n] = nr=0 [n](r) . A family A ⊆ 2[n] is said to be intersecting
+                                                                 S
+                                          if A ∩ B 6= ∅ for every A, B ∈ A.
+                                              How large can an intersecting family A ⊆ [n](r) be? If 2r > n, then
+                                          any two sets in [n](r) intersect, so A can be [n](r) itself. The case 2r ≤ n is
+                                          much more difficult, and the solution is given by one of the most important
+                                          theorems in extremal set theory, the Erdős–Ko–Rado Theorem [3].
+                                          Theorem 1 (Erdős, Ko, Rado [3]). If n and r are positive integers, n ≥ 2r,
+                                          and A is an intersecting subfamily of [n](r) , then
+                                                            
+                                                       n−1
+                                               |A| ≤           ,
+                                                       r−1
+                                          and equality holds if, for some x ∈ [n], A = {A ∈ [n](r) : x ∈ A}.
+                                            ∗
+                                               Department of Mathematics, Faculty of Science, University of Malta, Malta, email:
+                                          peter.borg@um.edu.mt
+                                             †
+                                               Computer Science Institute of Charles University, Prague, Czech Republic, email:
+                                          feghali.carl@gmail.com
+
+                                                                                    1
+    Many new proofs (see, for example, [1, 6, 12, 13]), extensions and gener-
+alizations of Theorem 1 have appeared; we refer to [2, 4, 5, 7, 8] for further
+details. One way of extending Theorem 1 is by adding restrictions to the
+family under consideration. A subset A = {a1 , . . . , ar } of [n] is said to be
+k-separated if ai+1 > ai + k for each i ∈ [r], where ar+1 = a1 + n. The
+                                                                    (r)
+family of k-separated r-element subsets of [n] is denoted by [n]k . In a re-
+markable paper [14], Talbot obtained the following analogue of Theorem 1
+for k-separated sets, resolving a conjecture of Holroyd and Johnson [10, 11].
+
+Theorem 2. If n, k and r are positive integers, n ≥ (k + 1)r, and A is an
+                             (r)
+intersecting subfamily of [n]k , then
+                         
+               n − kr − 1
+      |A| ≤                ,
+                 r−1
+                                                                   (r)
+and the upper bound is attained if, for some x ∈ [n], A = {A ∈ [n]k : x ∈ A}.
+                 (r)
+    Note that [n]k is empty if n < (k + 1)r.
+    To prove Theorem 2, Talbot introduced a shifting technique which, roughly
+speaking, rotates anticlockwise the elements of the sets of the intersecting
+family which are distinct from a specified element.The conjecture had at-
+tracted much interest, especially when it started to appear unlikely that an
+easy proof exists; see [9] for a discussion.
+    The purpose of this paper is to show that, surprisingly, a rather simple
+proof of Theorem 2 does exist. It also turns out that, in the same way
+that Hilton and Spencer [9] obtained a generalization of Theorem 2 via an
+application of Talbot’s aforementioned shifting technique, one may also apply
+our shifting argument instead and again significantly shorten and simplify
+their proof; we leave the details to the reader.
+    For clarity of presentation, as in [14], we first consider the case k = 1,
+and then we address the general case k ≥ 1 by applying essentially the same
+argument.
+    A 1-separated subset A of [n] is also simply called a separated set. Note
+that A is separated if no two elements of A are adjacent. (Phrasing this
+differently again, A is separated if it is an independent set of the cycle Cn
+whose vertices are labelled 1 to n clockwise.)
+
+Theorem 3. If n and r are positive integers, n ≥ 2r, and A is an intersecting
+
+
+                                       2
+                (r)
+subfamily of [n]1 , then
+                       
+              n−r−1
+     |A| ≤               ,
+                r−1
+                                                                  (r)
+and the upper bound is attained if, for some x ∈ [n], A = {A ∈ [n]1 : x ∈ A}.
+Proof. We proceed by induction on n. The result is trivial if n ≤ 4 or r = 1.
+                                                                       (r)
+Suppose n ≥ 5 and r ≥ 2. If n = 2r, then there are only two sets in [n]1 , and
+these are disjoint. Suppose n ≥ 2r + 1. Let A be an intersecting subfamily
+      (r)
+of [n]1 .
+               (r)       (r)                                                (r)
+    Let f : [n]1 → [n]1 be the function such that, for each A ∈ [n]1 ,
+f (A) = (A \ {n}) ∪ {n − 1} if n ∈ A and n − 2 6∈ A, and f (A) = A otherwise.
+Let
+     A∗ = {f (A) : A ∈ A} ∪ {A ∈ A : f (A) ∈ A}.
+                                   (r)
+Clearly, |A∗ | = |A|. For F ⊆ [n]1 and i ∈ [n], let F (i) = {F \ {i} : F ∈
+F , i ∈ F }. Let B = {B ∈ A∗ : 1, n − 1 ∈ B}, and let C = B(n − 1) ∪ A∗ (n).
+     We claim that C is intersecting. Let A, B ∈ A∗ (n). Suppose A ∩ B = ∅.
+Then, n − 2 6∈ A or n − 2 6∈ B. We may assume that n − 2 6∈ A. Let
+A′ = A ∪ {n − 1} and B ′ = B ∪ {n}. By the definition of f , we have
+A′ , B ′ ∈ A. However, we also have A′ ∩ B ′ = ∅, which contradicts the
+assumption that A is intersecting. Therefore, A∗ (n) is intersecting. Since
+A is intersecting and each set in A is separated, it easily follows that C is
+intersecting, as claimed.
+                         (r−1)
+     We have C ⊆ [n − 2]1 . By the induction hypothesis,
+                      
+               n−r−2
+        |C| ≤             .
+                 r−2
+   Let A∗n = {A ∈ A∗ : n ∈ A}, let C ∗ = A∗n ∪ B, and let D = A∗ \ C ∗ . Then,
+            (r)
+D ⊆ [n − 1]1 . Since A is intersecting, D is intersecting. By the induction
+hypothesis,
+                     
+              n−r−2
+     |D| ≤              .
+                r−1
+    For each A ∈ A∗ (n), A is a separated set, and hence 1 ∈
+                                                           / A. Thus,
+|C| = |B(n − 1)| + |A∗ (n)| = |C ∗ |. We have
+                                                             
+              ∗      ∗               n−r−2      n−r−2       n−r−1
+     |A| = |A | = |C | + |D| ≤                +         ≤           ,
+                                      r−2        r−1         r−1
+
+                                         3
+as required.
+Proof of Theorem 2. We proceed by induction on n. The result is trivial if
+n ≤ 4 or r = 1. Suppose n ≥ 5 and r ≥ 2. If n = (k +1)r, then there are only
+                 (r)
+k + 1 sets in [n]k , and these are pairwise disjoint. Suppose n ≥ (k + 1)r + 1.
+                                           (r)
+Let A be an intersecting subfamily of [n]k .
+                (r)       (r)                                               (r)
+    Let f : [n]k → [n]k be the function such that, for each A ∈ [n]k ,
+f (A) = (A \ {n}) ∪ {n − 1} if n ∈ A and n − k − 1 6∈ A, and f (A) = A
+otherwise. Let
+
+     A∗ = {f (A) : A ∈ A} ∪ {A ∈ A : f (A) ∈ A}.
+                                     (r)
+Clearly, |A∗ | = |A|. For F ⊆ [n]k and i ∈ [n], let F (i) = {F \ {i} : F ∈
+F , i ∈ F }. For i, j ∈ [n], let A∗i,j = {A ∈ A∗ : i, j ∈ A}. Let
+                   k
+                   [
+               ∗
+     C = A (n) ∪         A∗i,n−k−1+i(n − k − 1 + i).
+                   i=1
+
+    We claim that C is intersecting. Let A, B ∈ A∗ (n). Suppose A ∩ B = ∅.
+Then, n−k −1 6∈ A or n−k −1 6∈ B. We may assume that n−k −1 6∈ A. Let
+A′ = A∪{n−1} and B ′ = B∪{n}. By the definition of f , we have A′ , B ′ ∈ A.
+However, we also have A′ ∩ B ′ = ∅, which contradicts the assumption that
+A is intersecting. Therefore, A∗ (n) is intersecting. Since A is intersecting
+and each set in A is k-separated, it easily follows that C is intersecting, as
+claimed.
+                             (r−1)
+    We have C ⊆ [n − k − 1]k . By the induction hypothesis,
+                                                     
+               n − k − 1 − k(r − 1) − 1      n − kr − 2
+      |C| ≤                              =                .
+                     (r − 1) − 1                r−2
+
+    Let A∗n = {A ∈ A∗ : n ∈ A}, let C ∗ = A∗n ∪ ki=1 A∗i,n−k−1+i, and let
+                                                     S
+                                 (r)
+D = A∗ \ C ∗ . Then, D ⊆ [n − 1]k . Since A is intersecting, D is intersecting.
+By the induction hypothesis,
+                         
+               n − kr − 2
+      |D| ≤                .
+                  r−1
+
+    For each A ∈ A∗ (n), A is k-separated, and hence A ∩ [k] = ∅. Similarly,
+for each i ∈ [k] and each A ∈ A∗i,n−k−1+i(n − k − 1 + i), we have j 6∈ A for
+
+                                           4
+each j ∈ [k] \ {i}. Thus,
+                       k
+                       X
+               ∗
+     |C| = |A (n)| +         |A∗i,n−k−1+i(n − k − 1 + i)| = |C ∗ |.
+                       i=1
+
+We have
+                                                             
+           ∗       ∗       n − kr − 2    n − kr − 2    n − kr − 1
+  |A| = |A | = |C |+|D| ≤             +              =              ,
+                             r−2           r−1           r−1
+as required.
+
+
+Acknowledgements
+Peter Borg was supported by grant MATRP14-20 of the University of Malta.
+Carl Feghali was supported by grant 19-21082S of the Czech Science Foun-
+dation.
+
+
+References
+ [1] D. E. Daykin. Erdös-Ko-Rado from Kruskal-Katona. J. Combin. Theory
+     Ser. A, 17(2):254–255, 1974.
+ [2] M. Deza and P. Frankl. Erdős-Ko-Rado theorem–22 years later. SIAM
+     J. Algebraic Discrete Methods, 4(4):419–431, 1983.
+ [3] P. Erdős, C. Ko, and R. Rado. Intersection theorems for systems of
+     finite sets. Q. J. Math., 12(1):313–320, 1961.
+ [4] P. Frankl. The shifting technique in extremal set theory. Surveys in
+     combinatorics, 123:81–110, 1987.
+ [5] P. Frankl. Extremal set systems. In Handbook of combinatorics (vol. 2),
+     pages 1293–1329. MIT Press, 1996.
+ [6] P. Frankl and Z. Füredi. A new short proof of the EKR theorem. J.
+     Combin. Theory Ser. A, 119(6):1388 – 1390, 2012.
+ [7] P. Frankl and N. Tokushige. Invitation to intersection problems for finite
+     sets. J. Combin. Theory Ser. A, 144:157–211, 2016.
+
+                                          5
+ [8] D. Gerbner and B. Patkós. Extremal finite set theory. CRC Press, 2018.
+
+ [9] A. J. W. Hilton and C. L. Spencer. A generalization of Talbot’s theorem
+     about King Arthur and his Knights of the Round Table. Journal of
+     Combinatorial Theory, Series A, 116(5):1023–1033, 2009.
+
+[10] F. C. Holroyd. Problem 338 (bcc16.25), Erdős-Ko-Rado at the court of
+     King Arthur. Discrete Mathematics, 197–198:812, 1999.
+
+[11] F. C. Holroyd and A. Johnson. Problem 25. Problems from the Sixteenth
+     British Combinatorial Conference, edited by P. J. Cameron (1997).
+
+[12] G. Katona. Intersection theorems for systems of finite sets. Acta Math-
+     ematica Academiae Scientiarum Hungaricae, 15(3-4):329–337, 1964.
+
+[13] G. O. Katona. A simple proof of the Erdös-Chao Ko-Rado theorem. J.
+     Combin. Theory Ser. B, 13(2):183–184, 1972.
+
+[14] J. Talbot. Intersecting families of separated sets. Journal of the London
+     Mathematical Society, 68(1):37–51, 2003.
+
+
+
+
+                                      6
+

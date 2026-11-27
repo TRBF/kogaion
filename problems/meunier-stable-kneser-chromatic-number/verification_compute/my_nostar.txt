@@ -1,0 +1,12 @@
+s=5 k=5 n=28 N=196 upper_proper=True c=7 clauses=71447
+v_s5_k5_n28_c7_nostar cadical rc=20 t=.356796360
+v_s5_k5_n28_c7_nostar drat: s VERIFIED
+s=5 k=6 n=33 N=308 upper_proper=True c=7 clauses=166248
+v_s5_k6_n33_c7_nostar cadical rc=20 t=.620041924
+v_s5_k6_n33_c7_nostar drat: s VERIFIED
+s=5 k=6 n=34 N=714 upper_proper=True c=8 clauses=935991
+v_s5_k6_n34_c8_nostar cadical rc=20 t=47.883223515
+v_s5_k6_n34_c8_nostar drat: s VERIFIED
+s=5 k=4 n=25 N=350 upper_proper=True c=9 clauses=302530
+v_s5_k4_n25_c9_nostar cadical rc=20 t=474.400012660
+v_s5_k4_n25_c9_nostar drat: s VERIFIED

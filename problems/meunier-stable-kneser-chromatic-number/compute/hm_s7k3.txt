@@ -1,0 +1,9 @@
+s=7 k=3 n=22 |V|=22 star=3 alpha=3(OPTIMAL,ub 3) HM=0(INFEASIBLE,ub 0) c=chi-1=7 |V|/alpha=7.333 n/k=7.333 counting(c*HM<|V|)=True t=0.1s  HMfam=[]
+s=7 k=3 n=23 |V|=46 star=6 alpha=6(OPTIMAL,ub 6) HM=5(OPTIMAL,ub 5) c=chi-1=8 |V|/alpha=7.667 n/k=7.667 counting(c*HM<|V|)=True t=0.3s  HMfam=[[0, 7, 14], [6, 14, 22], [7, 14, 21], [7, 14, 22], [7, 15, 22]]
+s=7 k=3 n=24 |V|=80 star=10 alpha=10(OPTIMAL,ub 10) HM=7(OPTIMAL,ub 7) c=chi-1=9 |V|/alpha=8.000 n/k=8.000 counting(c*HM<|V|)=True t=0.9s  HMfam=[[0, 8, 16], [1, 8, 16], [6, 16, 23], [7, 16, 23], [8, 15, 23], [8, 16, 23], [9, 16, 
+s=7 k=3 n=25 |V|=125 star=15 alpha=15(OPTIMAL,ub 15) HM=9(OPTIMAL,ub 9) c=chi-1=10 |V|/alpha=8.333 n/k=8.333 counting(c*HM<|V|)=True t=1.6s  HMfam=[[0, 9, 16], [1, 9, 16], [2, 9, 16], [6, 16, 24], [7, 16, 24], [8, 16, 24], [9, 16,
+s=7 k=3 n=26 |V|=182 star=21 alpha=21(OPTIMAL,ub 21) HM=11(OPTIMAL,ub 11) c=chi-1=11 |V|/alpha=8.667 n/k=8.667 counting(c*HM<|V|)=True t=14.4s  HMfam=[[0, 9, 18], [1, 8, 18], [1, 9, 16], [1, 9, 17], [1, 9, 18], [1, 9, 19], [1, 9, 
+s=7 k=3 n=27 |V|=252 star=28 alpha=28(OPTIMAL,ub 28) HM=13(OPTIMAL,ub 13) c=chi-1=12 |V|/alpha=9.000 n/k=9.000 counting(c*HM<|V|)=True t=39.0s  HMfam=[[0, 9, 18], [1, 8, 18], [1, 9, 16], [1, 9, 17], [1, 9, 18], [1, 9, 19], [1, 9, 
+s=7 k=3 n=28 |V|=336 star=36 alpha=36(OPTIMAL,ub 36) HM=16(OPTIMAL,ub 16) c=chi-1=13 |V|/alpha=9.333 n/k=9.333 counting(c*HM<|V|)=True t=64.0s  HMfam=[[6, 13, 20], [6, 13, 27], [6, 14, 27], [6, 15, 27], [6, 16, 27], [6, 17, 27], [
+s=7 k=3 n=29 |V|=435 star=45 alpha=45(OPTIMAL,ub 45) HM=19(OPTIMAL,ub 19) c=chi-1=14 |V|/alpha=9.667 n/k=9.667 counting(c*HM<|V|)=True t=261.3s  HMfam=[[0, 9, 16], [1, 9, 16], [1, 9, 23], [2, 9, 16], [2, 9, 17], [2, 9, 18], [2, 9,
+s=7 k=3 n=30 |V|=550 star=55 alpha=55(OPTIMAL,ub 55) HM=22(OPTIMAL,ub 22) c=chi-1=15 |V|/alpha=10.000 n/k=10.000 counting(c*HM<|V|)=True t=809.9s  HMfam=[[0, 13, 20], [1, 13, 20], [2, 13, 20], [3, 13, 20], [4, 13, 20], [4, 20, 27]

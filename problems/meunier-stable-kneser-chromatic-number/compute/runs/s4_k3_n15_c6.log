@@ -1,0 +1,3 @@
+opts=[] s=4 k=3 n=15 c=6 vertices=50 edges=700 vars=300 clauses=4255 clique=[[0, 4, 8], [1, 5, 11], [2, 7, 12], [3, 9, 13], [6, 10, 14]]
+cadical rc=20 time=.378652892s
+drat-trim: s VERIFIED  time=.183100856s

@@ -1,0 +1,100 @@
+n=6 types=57 forests=1365 hamcycles=60 shapes=8
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+[2(3, (3,))] node 1 d=0 rows=58 |B|=6 rb=24 kids=14 t=2s
+[5(4, (4,))] node 1 d=0 rows=58 |B|=6 rb=44 kids=13 t=3s
+[1(3, (1, 2))] node 1 d=0 rows=58 |B|=6 rb=24 kids=9 t=3s
+[3(4, (1, 3))] node 1 d=0 rows=58 |B|=6 rb=16 kids=21 t=4s
+[0(3, (1, 1, 1))] node 1 d=0 rows=58 |B|=6 rb=33 kids=10 t=4s
+[4(4, (2, 2))] node 1 d=0 rows=172 |B|=6 rb=24 kids=12 t=4s
+[3(4, (1, 3))] node 2 d=1 rows=59 |B|=6 rb=12 kids=13 t=4s
+[5(4, (4,))] node 4 d=1 rows=71 |B|=6 rb=38 kids=3 t=4s
+[2(3, (3,))] node 8 d=1 rows=77 |B|=6 rb=18 kids=3 t=5s
+[1(3, (1, 2))] node 3 d=1 rows=62 |B|=6 rb=24 kids=5 t=6s
+[4(4, (2, 2))] node 2 d=1 rows=174 |B|=6 rb=12 kids=1 t=6s
+[0(3, (1, 1, 1))] node 2 d=1 rows=59 |B|=6 rb=16 kids=5 t=8s
+[5(4, (4,))] node 13 d=1 rows=85 |B|=6 rb=24 kids=4 t=8s
+[4(4, (2, 2))] node 5 d=1 rows=179 |B|=6 rb=12 kids=1 t=11s
+[2(3, (3,))] node 15 d=1 rows=84 |B|=6 rb=18 kids=2 t=12s
+[4(4, (2, 2))] node 7 d=1 rows=184 |B|=6 rb=24 kids=0 t=12s
+[5(4, (4,))] node 22 d=1 rows=93 |B|=8 rb=52 kids=0 t=12s
+[4(4, (2, 2))] node 8 d=1 rows=193 |B|=9 rb=40 kids=0 t=13s
+[5(4, (4,))] node 25 d=1 rows=72 |B|=6 rb=20 kids=0 t=13s
+DONE {"shape_index": 5, "shape": [4, [4]], "rep_edges": [[0, 2], [0, 4], [1, 2], [1, 3]], "result": "NONE", "time": 13.5, "nodes": 25, "lp": 444, "ilp": 50, "cuts": 441, "maxdepth": 4}
+[6(5, (5,))] node 1 d=0 rows=58 |B|=6 rb=18 kids=7 t=1s
+[4(4, (2, 2))] node 9 d=1 rows=182 |B|=6 rb=12 kids=5 t=14s
+[2(3, (3,))] node 18 d=1 rows=80 |B|=6 rb=11 kids=3 t=14s
+[6(5, (5,))] node 2 d=1 rows=59 |B|=6 rb=12 kids=6 t=1s
+[3(4, (1, 3))] node 26 d=1 rows=70 |B|=6 rb=16 kids=7 t=18s
+[4(4, (2, 2))] node 20 d=1 rows=183 |B|=6 rb=20 kids=3 t=23s
+[6(5, (5,))] node 31 d=1 rows=60 |B|=6 rb=20 kids=6 t=12s
+[1(3, (1, 2))] node 13 d=1 rows=66 |B|=6 rb=20 kids=7 t=26s
+[4(4, (2, 2))] node 25 d=1 rows=184 |B|=6 rb=24 kids=2 t=26s
+[2(3, (3,))] node 28 d=1 rows=81 |B|=6 rb=12 kids=2 t=27s
+[6(5, (5,))] node 45 d=1 rows=61 |B|=6 rb=18 kids=7 t=14s
+[6(5, (5,))] node 50 d=2 rows=233 |B|=6 rb=12 kids=0 t=16s
+[6(5, (5,))] node 54 d=1 rows=62 |B|=6 rb=12 kids=4 t=18s
+[4(4, (2, 2))] node 29 d=1 rows=185 |B|=6 rb=20 kids=1 t=32s
+[3(4, (1, 3))] node 42 d=1 rows=86 |B|=6 rb=18 kids=3 t=34s
+[6(5, (5,))] node 59 d=1 rows=63 |B|=6 rb=18 kids=7 t=20s
+[4(4, (2, 2))] node 34 d=1 rows=186 |B|=7 rb=38 kids=0 t=36s
+[4(4, (2, 2))] node 35 d=1 rows=187 |B|=6 rb=12 kids=2 t=37s
+[6(5, (5,))] node 70 d=1 rows=64 |B|=6 rb=12 kids=6 t=24s
+[3(4, (1, 3))] node 47 d=1 rows=140 |B|=6 rb=12 kids=1 t=39s
+[2(3, (3,))] node 35 d=1 rows=82 |B|=6 rb=24 kids=2 t=39s
+[4(4, (2, 2))] node 39 d=1 rows=188 |B|=6 rb=24 kids=1 t=40s
+[1(3, (1, 2))] node 28 d=1 rows=72 |B|=6 rb=24 kids=5 t=42s
+[3(4, (1, 3))] node 49 d=1 rows=141 |B|=6 rb=44 kids=2 t=42s
+[6(5, (5,))] node 82 d=1 rows=65 |B|=6 rb=12 kids=4 t=29s
+DONE {"shape_index": 6, "shape": [5, [5]], "rep_edges": [[0, 3], [0, 5], [1, 2], [1, 4], [2, 3]], "result": "NONE", "time": 29.9, "nodes": 86, "lp": 738, "ilp": 153, "cuts": 7234, "maxdepth": 4}
+[0(3, (1, 1, 1))] node 20 d=1 rows=60 |B|=6 rb=16 kids=5 t=44s
+DONE {"shape_index": 4, "shape": [4, [2, 2]], "rep_edges": [[0, 4], [0, 5], [1, 2], [1, 3]], "result": "NONE", "time": 43.6, "nodes": 43, "lp": 1813, "ilp": 54, "cuts": 155, "maxdepth": 4}
+[7(6, ('C',))] node 1 d=0 rows=58 |B|=6 rb=24 kids=1 t=0s
+[7(6, ('C',))] node 2 d=1 rows=59 |B|=6 rb=24 kids=1 t=0s
+DONE {"shape_index": 7, "shape": [6, ["C"]], "rep_edges": [[0, 1], [0, 5], [1, 2], [2, 3], [3, 4], [4, 5]], "result": "NONE", "time": 0.7, "nodes": 3, "lp": 15, "ilp": 4, "cuts": 168, "maxdepth": 2}
+[3(4, (1, 3))] node 50 d=2 rows=146 |B|=6 rb=12 kids=2 t=44s
+[2(3, (3,))] node 43 d=1 rows=84 |B|=6 rb=12 kids=4 t=52s
+[3(4, (1, 3))] node 63 d=1 rows=65 |B|=6 rb=16 kids=1 t=54s
+[3(4, (1, 3))] node 66 d=1 rows=66 |B|=6 rb=24 kids=7 t=56s
+[2(3, (3,))] node 50 d=2 rows=112 |B|=6 rb=20 kids=1 t=59s
+[3(4, (1, 3))] node 79 d=1 rows=67 |B|=6 rb=12 kids=3 t=62s
+[3(4, (1, 3))] node 91 d=1 rows=70 |B|=6 rb=33 kids=8 t=65s
+[2(3, (3,))] node 53 d=1 rows=86 |B|=6 rb=22 kids=2 t=65s
+[0(3, (1, 1, 1))] node 35 d=1 rows=63 |B|=6 rb=27 kids=0 t=71s
+[3(4, (1, 3))] node 107 d=1 rows=91 |B|=6 rb=16 kids=6 t=72s
+[0(3, (1, 1, 1))] node 36 d=1 rows=64 |B|=6 rb=27 kids=5 t=73s
+[2(3, (3,))] node 60 d=1 rows=86 |B|=6 rb=52 kids=3 t=75s
+[0(3, (1, 1, 1))] node 43 d=1 rows=67 |B|=6 rb=27 kids=0 t=84s
+[0(3, (1, 1, 1))] node 44 d=1 rows=68 |B|=6 rb=27 kids=4 t=86s
+DONE {"shape_index": 2, "shape": [3, [3]], "rep_edges": [[0, 1], [0, 3], [1, 2]], "result": "NONE", "time": 89.5, "nodes": 72, "lp": 5193, "ilp": 98, "cuts": 112, "maxdepth": 5}
+[3(4, (1, 3))] node 130 d=1 rows=75 |B|=6 rb=20 kids=4 t=92s
+[1(3, (1, 2))] node 50 d=4 rows=136 |B|=6 rb=10 kids=1 t=92s
+[0(3, (1, 1, 1))] node 49 d=1 rows=71 |B|=6 rb=33 kids=3 t=93s
+[0(3, (1, 1, 1))] node 50 d=2 rows=85 |B|=6 rb=16 kids=2 t=95s
+[3(4, (1, 3))] node 136 d=1 rows=76 |B|=6 rb=12 kids=1 t=96s
+[3(4, (1, 3))] node 140 d=1 rows=78 |B|=6 rb=33 kids=2 t=98s
+[3(4, (1, 3))] node 147 d=1 rows=79 |B|=6 rb=16 kids=3 t=106s
+[3(4, (1, 3))] node 150 d=2 rows=101 |B|=6 rb=20 kids=2 t=109s
+[0(3, (1, 1, 1))] node 57 d=1 rows=72 |B|=6 rb=33 kids=4 t=110s
+[3(4, (1, 3))] node 153 d=1 rows=80 |B|=6 rb=20 kids=3 t=111s
+[0(3, (1, 1, 1))] node 62 d=1 rows=89 |B|=6 rb=16 kids=3 t=116s
+DONE {"shape_index": 3, "shape": [4, [1, 3]], "rep_edges": [[0, 1], [0, 5], [1, 4], [2, 3]], "result": "NONE", "time": 117.8, "nodes": 162, "lp": 7255, "ilp": 228, "cuts": 1339, "maxdepth": 6}
+[1(3, (1, 2))] node 61 d=1 rows=81 |B|=6 rb=12 kids=8 t=118s
+[0(3, (1, 1, 1))] node 68 d=1 rows=93 |B|=6 rb=33 kids=3 t=129s
+DONE {"shape_index": 0, "shape": [3, [1, 1, 1]], "rep_edges": [[0, 5], [1, 4], [2, 3]], "result": "NONE", "time": 135.2, "nodes": 71, "lp": 8407, "ilp": 71, "cuts": 0, "maxdepth": 4}
+[1(3, (1, 2))] node 86 d=1 rows=82 |B|=6 rb=12 kids=2 t=159s
+[1(3, (1, 2))] node 99 d=1 rows=85 |B|=6 rb=16 kids=1 t=177s
+[1(3, (1, 2))] node 100 d=2 rows=112 |B|=6 rb=22 kids=0 t=178s
+[1(3, (1, 2))] node 101 d=1 rows=97 |B|=6 rb=12 kids=1 t=180s
+DONE {"shape_index": 1, "shape": [3, [1, 2]], "rep_edges": [[0, 3], [0, 4], [1, 2]], "result": "NONE", "time": 198.8, "nodes": 107, "lp": 12311, "ilp": 123, "cuts": 38, "maxdepth": 5}
+n=6 ALL ROOT CHILDREN FINISHED: no counterexample; wall 201.9s

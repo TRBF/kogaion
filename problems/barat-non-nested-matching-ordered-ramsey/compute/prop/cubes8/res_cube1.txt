@@ -1,0 +1,1 @@
+cubes8/run.sh: Zeile 4: ube1.cnf: Kommando nicht gefunden

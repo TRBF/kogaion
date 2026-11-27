@@ -1,0 +1,105 @@
+results_g8.json PSL(2,32) stated 32736 generated 32736 OK
+  a=1 b=32736 |A|=1 |B|=32736 distinct_products=32736 ok=True
+  a=2 b=16368 |A|=2 |B|=16368 distinct_products=32736 ok=True
+  a=3 b=10912 |A|=3 |B|=10912 distinct_products=32736 ok=True
+  a=4 b=8184 |A|=4 |B|=8184 distinct_products=32736 ok=True
+  a=6 b=5456 |A|=6 |B|=5456 distinct_products=32736 ok=True
+  a=8 b=4092 |A|=8 |B|=4092 distinct_products=32736 ok=True
+  a=11 b=2976 |A|=11 |B|=2976 distinct_products=32736 ok=True
+  a=12 b=2728 |A|=12 |B|=2728 distinct_products=32736 ok=True
+  a=16 b=2046 |A|=16 |B|=2046 distinct_products=32736 ok=True
+  a=22 b=1488 |A|=22 |B|=1488 distinct_products=32736 ok=True
+  a=24 b=1364 |A|=24 |B|=1364 distinct_products=32736 ok=True
+  a=31 b=1056 |A|=31 |B|=1056 distinct_products=32736 ok=True
+  a=32 b=1023 |A|=32 |B|=1023 distinct_products=32736 ok=True
+  a=33 b=992 |A|=33 |B|=992 distinct_products=32736 ok=True
+  a=44 b=744 |A|=44 |B|=744 distinct_products=32736 ok=True
+  a=48 b=682 |A|=48 |B|=682 distinct_products=32736 ok=True
+  a=62 b=528 |A|=62 |B|=528 distinct_products=32736 ok=True
+  a=66 b=496 |A|=66 |B|=496 distinct_products=32736 ok=True
+  a=88 b=372 |A|=88 |B|=372 distinct_products=32736 ok=True
+  a=93 b=352 |A|=93 |B|=352 distinct_products=32736 ok=True
+  a=96 b=341 |A|=96 |B|=341 distinct_products=32736 ok=True
+  a=124 b=264 |A|=124 |B|=264 distinct_products=32736 ok=True
+  a=132 b=248 |A|=132 |B|=248 distinct_products=32736 ok=True
+  a=176 b=186 |A|=176 |B|=186 distinct_products=32736 ok=True
+  FILE OK: True
+results_rem2_g9.json PSL(2,41) stated 34440 generated 34440 OK
+  a=28 b=1230 |A|=28 |B|=1230 distinct_products=34440 ok=True
+  FILE OK: True
+results_rem_g9.json PSL(2,41) stated 34440 generated 34440 OK
+  a=35 b=984 |A|=35 |B|=984 distinct_products=34440 ok=True
+  a=56 b=615 |A|=56 |B|=615 distinct_products=34440 ok=True
+  a=70 b=492 |A|=70 |B|=492 distinct_products=34440 ok=True
+  a=105 b=328 |A|=105 |B|=328 distinct_products=34440 ok=True
+  a=120 b=287 |A|=120 |B|=287 distinct_products=34440 ok=True
+  a=123 b=280 |A|=123 |B|=280 distinct_products=34440 ok=True
+  a=140 b=246 |A|=140 |B|=246 distinct_products=34440 ok=True
+  FILE OK: True
+results_rem2_g10.json PSL(2,43) stated 39732 generated 39732 OK
+  a=28 b=1419 |A|=28 |B|=1419 distinct_products=39732 ok=True
+  FILE OK: True
+results_rem2_g11.json PSL(2,47) stated 51888 generated 51888 OK
+  a=69 b=752 |A|=69 |B|=752 distinct_products=51888 ok=True
+  FILE OK: True
+results_rem2_g12.json PSL(2,49) stated 58800 generated 58800 OK
+  a=35 b=1680 |A|=35 |B|=1680 distinct_products=58800 ok=True
+  FILE OK: True
+results_rem2_g13.json PSU(3,4) stated 62400 generated 62400 OK
+  a=26 b=2400 |A|=26 |B|=2400 distinct_products=62400 ok=True
+  FILE OK: True
+results_rem2_g14.json PSL(2,53) stated 74412 generated 74412 OK
+  a=36 b=2067 |A|=36 |B|=2067 distinct_products=74412 ok=True
+  FILE OK: True
+results_rem4_g12.json PSL(2,49) stated 58800 generated 58800 OK
+  a=40 b=1470 |A|=40 |B|=1470 distinct_products=58800 ok=True
+  a=70 b=840 |A|=70 |B|=840 distinct_products=58800 ok=True
+  a=75 b=784 |A|=75 |B|=784 distinct_products=58800 ok=True
+  a=80 b=735 |A|=80 |B|=735 distinct_products=58800 ok=True
+  FILE OK: True
+results_rem_g10.json PSL(2,43) stated 39732 generated 39732 OK
+  a=33 b=1204 |A|=33 |B|=1204 distinct_products=39732 ok=True
+  a=66 b=602 |A|=66 |B|=602 distinct_products=39732 ok=True
+  a=77 b=516 |A|=77 |B|=516 distinct_products=39732 ok=True
+  a=84 b=473 |A|=84 |B|=473 distinct_products=39732 ok=True
+  a=86 b=462 |A|=86 |B|=462 distinct_products=39732 ok=True
+  a=154 b=258 |A|=154 |B|=258 distinct_products=39732 ok=True
+  a=172 b=231 |A|=172 |B|=231 distinct_products=39732 ok=True
+  FILE OK: True
+results_rem_g11.json PSL(2,47) stated 51888 generated 51888 OK
+  a=92 b=564 |A|=92 |B|=564 distinct_products=51888 ok=True
+  a=94 b=552 |A|=94 |B|=552 distinct_products=51888 ok=True
+  a=138 b=376 |A|=138 |B|=376 distinct_products=51888 ok=True
+  a=141 b=368 |A|=141 |B|=368 distinct_products=51888 ok=True
+  a=184 b=282 |A|=184 |B|=282 distinct_products=51888 ok=True
+  a=188 b=276 |A|=188 |B|=276 distinct_products=51888 ok=True
+  FILE OK: True
+results_rem_g13.json PSU(3,4) stated 62400 generated 62400 OK
+  a=52 b=1200 |A|=52 |B|=1200 distinct_products=62400 ok=True
+  a=78 b=800 |A|=78 |B|=800 distinct_products=62400 ok=True
+  a=104 b=600 |A|=104 |B|=600 distinct_products=62400 ok=True
+  a=156 b=400 |A|=156 |B|=400 distinct_products=62400 ok=True
+  a=200 b=312 |A|=200 |B|=312 distinct_products=62400 ok=True
+  FILE OK: True
+results_rem_g14.json PSL(2,53) stated 74412 generated 74412 OK
+  a=39 b=1908 |A|=39 |B|=1908 distinct_products=74412 ok=True
+  a=78 b=954 |A|=78 |B|=954 distinct_products=74412 ok=True
+  a=117 b=636 |A|=117 |B|=636 distinct_products=74412 ok=True
+  a=156 b=477 |A|=156 |B|=477 distinct_products=74412 ok=True
+  a=159 b=468 |A|=159 |B|=468 distinct_products=74412 ok=True
+  a=212 b=351 |A|=212 |B|=351 distinct_products=74412 ok=True
+  a=234 b=318 |A|=234 |B|=318 distinct_products=74412 ok=True
+  FILE OK: True
+results_rem4_g12.json PSL(2,49) stated 58800 generated 58800 OK
+  a=40 b=1470 |A|=40 |B|=1470 distinct_products=58800 ok=True
+  a=70 b=840 |A|=70 |B|=840 distinct_products=58800 ok=True
+  a=75 b=784 |A|=75 |B|=784 distinct_products=58800 ok=True
+  a=80 b=735 |A|=80 |B|=735 distinct_products=58800 ok=True
+  FILE OK: True
+found_M12_135.json M12 stated 95040 generated 95040 OK
+  a=135 b=704 |A|=135 |B|=704 distinct_products=95040 ok=True
+  FILE OK: True
+found_M12_297.json M12 stated 95040 generated 95040 OK
+  a=297 b=320 |A|=297 |B|=320 distinct_products=95040 ok=True
+  FILE OK: True
+ALL OK True

@@ -1,0 +1,11 @@
+order 256 mode full: 56092 groups scanned, id range 1..56092
+missing ids: 0 []
+  eq: 3
+  gt (AutPGrp): 56088
+  lt: 1
+  lower-bound violations (B > |Aut|): 0
+  groups with |Aut(G)| = |G|: (id, abelian, class, rank, log_p|Z|, flag)
+    (502, 'false', '3', '2', '5', 'NONISO:26417')
+    (537, 'true', '1', '2', '8', 'NONISO:26961')
+    (538, 'false', '2', '2', '6', 'NONISO:26961')
+  ids with |Aut|<|G|: [1]

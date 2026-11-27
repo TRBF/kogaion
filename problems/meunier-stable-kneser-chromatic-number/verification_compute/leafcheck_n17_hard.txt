@@ -1,0 +1,4 @@
+leaf 4 units [36, 141, 391] cadical rc=20 drat=VERIFIED (recorded solve 81.89s)
+leaf 45 units [40, 145, 390] cadical rc=20 drat=VERIFIED (recorded solve 74.72s)
+leaf 15 units [36, 145, 390] cadical rc=20 drat=VERIFIED (recorded solve 142.73s)
+leaf 0 units [36, 141, 386] cadical rc=20 drat=VERIFIED (recorded solve 288.65s)

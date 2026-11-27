@@ -1,0 +1,70 @@
+s11_k3_n35_c12       vertices=70   edges=2030    rc=20   time=.187157765      DRAT_VERIFIED
+s11_k4_n46_c12       vertices=115  edges=5359    rc=20   time=.107080239      DRAT_VERIFIED
+s11_k5_n57_c12       vertices=171  edges=11685   rc=20   time=.674763755      DRAT_VERIFIED
+s11_k6_n68_c12       vertices=238  edges=22423   rc=20   time=.504740344      DRAT_VERIFIED
+s13_k3_n41_c14       vertices=82   edges=2870    rc=20   time=.113553432      DRAT_VERIFIED
+s13_k4_n54_c14       vertices=135  edges=7641    rc=20   time=.191102461      DRAT_VERIFIED
+s13_k5_n67_c14       vertices=201  edges=16750   rc=20   time=.430518725      DRAT_VERIFIED
+s13_k6_n80_c14       vertices=280  edges=32260   rc=20   time=2.049607974     DRAT_VERIFIED
+s3_k2_n7_c3          vertices=7    edges=14      rc=20   time=.040680000      DRAT_VERIFIED
+s3_k2_n7_c4          vertices=7    edges=14      rc=10   time=.125336978      
+s3_k2_n8_c4          vertices=12   edges=42      rc=20   time=.035912471      DRAT_VERIFIED
+s3_k2_n8_c5          vertices=12   edges=42      rc=10   time=.052109781      
+s3_k2_n9_c5          vertices=18   edges=99      rc=20   time=.022977672      DRAT_VERIFIED
+s3_k2_n9_c6          vertices=18   edges=99      rc=10   time=.043582135      
+s3_k3_n10_c3         vertices=10   edges=25      rc=20   time=.049981279      DRAT_VERIFIED
+s3_k3_n10_c4         vertices=10   edges=25      rc=10   time=.028561956      
+s3_k3_n11_c4         vertices=22   edges=110     rc=20   time=.045214481      DRAT_VERIFIED
+s3_k3_n11_c5         vertices=22   edges=110     rc=10   time=.054715336      
+s3_k3_n12_c5         vertices=40   edges=366     rc=20   time=.043533553      DRAT_VERIFIED
+s3_k3_n12_c6         vertices=40   edges=366     rc=10   time=.047902914      
+s3_k3_n13_c6         vertices=65   edges=1001    rc=20   time=.077625051      DRAT_VERIFIED
+s3_k3_n13_c7         vertices=65   edges=1001    rc=10   time=.159909077      
+s3_k3_n14_c7         vertices=98   edges=2373    rc=20   time=8.523991052     DRAT_VERIFIED
+s3_k3_n14_c8         vertices=98   edges=2373    rc=10   time=.189884983      
+s3_k4_n13_c3         vertices=13   edges=39      rc=20   time=.054571478      DRAT_VERIFIED
+s3_k4_n14_c4         vertices=35   edges=231     rc=20   time=.046320924      DRAT_VERIFIED
+s3_k4_n14_c4_nostar  vertices=35   edges=231     rc=20   time=.054939613      DRAT_VERIFIED
+s3_k4_n15_c5         vertices=75   edges=1005    rc=20   time=.262855845      DRAT_VERIFIED
+s3_k4_n15_c5_nostar  vertices=75   edges=1005    rc=20   time=.074708200      DRAT_VERIFIED
+s3_k4_n15_c6         vertices=75   edges=1005    rc=10   time=.045470498      
+s3_k4_n16_c6_hall1   vertices=140  edges=3522    rc=20   time=3.912332141     DRAT_VERIFIED
+s3_k4_n16_c6_hall2   vertices=140  edges=3522    rc=20   time=6.229221344     DRAT_VERIFIED
+s3_k4_n16_c6_hall3   vertices=140  edges=3522    rc=20   time=20.978257770    DRAT_VERIFIED
+s3_k4_n16_c6         vertices=140  edges=3522    rc=20   time=8.867954555     DRAT_VERIFIED
+s3_k4_n16_c6_nostar  vertices=140  edges=3522    rc=20   time=3.801854664     DRAT_VERIFIED
+s3_k4_n17_c7         vertices=238  edges=10472   rc=124  time=300.080084058   
+s3_k4_n17_c7_nostar  vertices=238  edges=10472   rc=143  time=650.003572919   
+s3_k4_n18_c8         vertices=378  edges=27414   rc=124  time=300.142073434   
+s4_k3_n13_c4         vertices=13   edges=52      rc=20   time=.049480540      DRAT_VERIFIED
+s4_k3_n13_c5         vertices=13   edges=52      rc=10   time=.114317369      
+s4_k3_n14_c5         vertices=28   edges=224     rc=20   time=.052763650      DRAT_VERIFIED
+s4_k3_n14_c6         vertices=28   edges=224     rc=10   time=.054792924      
+s4_k3_n15_c6         vertices=50   edges=700     rc=20   time=.378652892      DRAT_VERIFIED
+s4_k3_n15_c7         vertices=50   edges=700     rc=10   time=1.306680179     
+s5_k2_n11_c5         vertices=11   edges=44      rc=20   time=.122750578      DRAT_VERIFIED
+s5_k2_n11_c6         vertices=11   edges=44      rc=10   time=.043085061      
+s5_k2_n12_c6         vertices=18   edges=117     rc=20   time=.018249156      DRAT_VERIFIED
+s5_k2_n12_c7         vertices=18   edges=117     rc=10   time=.061533411      
+s5_k2_n13_c7         vertices=26   edges=247     rc=20   time=.026024970      DRAT_VERIFIED
+s5_k2_n13_c8         vertices=26   edges=247     rc=10   time=.081652812      
+s5_k3_n16_c5         vertices=16   edges=88      rc=20   time=.023674558      DRAT_VERIFIED
+s5_k3_n17_c6         vertices=34   edges=374     rc=20   time=.080061607      DRAT_VERIFIED
+s5_k3_n22_c11        vertices=264  edges=22814   rc=124  time=300.579072782   
+s5_k4_n22_c6         vertices=55   edges=913     rc=20   time=.064674987      DRAT_VERIFIED
+s5_k4_n24_c8         vertices=210  edges=12201   rc=20   time=.924233511      DRAT_VERIFIED
+s5_k4_n27_c11        vertices=810  edges=181602  rc=143  time=612.007568218   
+s5_k5_n27_c6         vertices=81   edges=1890    rc=20   time=.508302112      DRAT_VERIFIED
+s5_k5_n29_c8         vertices=406  edges=41064   rc=20   time=17.143125202    DRAT_VERIFIED
+s5_k6_n32_c6         vertices=112  edges=3496    rc=20   time=.054356984      DRAT_VERIFIED
+s7_k3_n22_c7         vertices=22   edges=187     rc=20   time=.031148493      DRAT_VERIFIED
+s7_k3_n23_c8         vertices=46   edges=782     rc=20   time=.077915471      DRAT_VERIFIED
+s7_k3_n30_c15        vertices=550  edges=111525  rc=143  time=600.557834619   
+s7_k4_n30_c8         vertices=75   edges=1995    rc=20   time=.878175140      DRAT_VERIFIED
+s7_k5_n37_c8         vertices=111  edges=4255    rc=20   time=.157449092      DRAT_VERIFIED
+s7_k6_n44_c8         vertices=154  edges=8041    rc=20   time=.095281013      DRAT_VERIFIED
+s9_k3_n29_c10        vertices=58   edges=1334    rc=20   time=.153594459      DRAT_VERIFIED
+s9_k3_n38_c19        vertices=988  edges=384522  rc=124  time=1501.055716669  
+s9_k4_n38_c10        vertices=95   edges=3477    rc=20   time=.063185731      DRAT_VERIFIED
+s9_k5_n47_c10        vertices=141  edges=7520    rc=20   time=.775846895      DRAT_VERIFIED
+s9_k6_n56_c10        vertices=196  edges=14350   rc=20   time=.395701489      DRAT_VERIFIED

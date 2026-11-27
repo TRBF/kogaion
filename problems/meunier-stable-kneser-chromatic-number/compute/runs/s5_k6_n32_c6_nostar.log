@@ -1,0 +1,3 @@
+opts=['nostar'] s=5 k=6 n=32 c=6 vertices=112 edges=3496 vars=672 clauses=21285 clique=[[0, 5, 10, 15, 20, 25], [1, 6, 11, 16, 21, 26], [2, 7, 12, 17, 22, 27], [3, 8, 13, 18, 23, 28], [4, 9, 14, 19, 24, 29]]
+cadical rc=20 time=.122566636s
+drat-trim: s VERIFIED  time=1.219318938s

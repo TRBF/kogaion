@@ -1,0 +1,4 @@
+cd /data/code/conjecturesgobrr/problems/barat-non-nested-matching-ordered-ramsey/verification_compute
+SECONDS=0; /data/code/conjecturesgobrr/tools/kissat/build/kissat -q --no-binary cnf/mine_n6_m17_unit.cnf cnf/n6.kissat.drat > cnf/n6.kissat.out; echo "kissat rc=$? wall $SECONDS" > n6_own.log
+SECONDS=0; /data/code/conjecturesgobrr/tools/drat-trim/drat-trim cnf/mine_n6_m17_unit.cnf cnf/n6.kissat.drat -t 50000 | tr -d '\r' | command grep -E '^s |parsing' >> n6_own.log; echo "drat wall $SECONDS" >> n6_own.log; rm -f cnf/n6.kissat.drat
+xz -dc ../compute/out/full_n6_m17.drat.xz > cnf/their_n6.drat; SECONDS=0; /data/code/conjecturesgobrr/tools/drat-trim/drat-trim cnf/mine_n6_m17_unit.cnf cnf/their_n6.drat -t 50000 | tr -d '\r' | command grep -E '^s |parsing|WARN' >> n6_own.log; echo "their-proof-on-my-cnf wall $SECONDS" >> n6_own.log; rm -f cnf/their_n6.drat

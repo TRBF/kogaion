@@ -1,0 +1,4 @@
+n=2 m=5 own full CNF (no units) kissat rc=20 drat-trim: s VERIFIED
+n=3 m=8 own full CNF (no units) kissat rc=20 drat-trim: s VERIFIED
+n=4 m=11 own full CNF (no units) kissat rc=20 drat-trim: s VERIFIED
+n=5 m=14 own full CNF (no units) kissat rc=20 drat-trim: s VERIFIED

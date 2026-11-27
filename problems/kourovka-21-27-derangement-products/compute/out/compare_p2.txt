@@ -1,0 +1,21 @@
+REP L4(4) on points of PG(3,4) [P1] | index 85 | MATCHES phase 3
+REP L4(5) on points of PG(3,5) [P1] | index 156 | MATCHES phase 3
+REP L5(3) on points of PG(4,3) [P1] | index 121 | MATCHES phase 3
+REP L8(2) on points of PG(7,2) [P1] | index 255 | MATCHES phase 3
+REP L4(9) on points of PG(3,9) [P1] | index 820 | MATCHES phase 3
+REP S4(7) atlasrep1 (S4(7)) | index 400 | MATCHES phase 3
+REP S4(7) atlasrep2 (S4(7)) | index 400 | MATCHES phase 3
+REP S4(7) atlasrep3 (S4(7)) | index 1176 | MATCHES phase 3
+REP S4(7) atlasrep4 (S4(7)) | index 1225 | MATCHES phase 3
+REP U4(4) atlasrep1 (U4(4)) | index 325 | MATCHES phase 3
+REP U4(4) atlasrep2 (U4(4)) | index 1040 | MATCHES phase 3
+REP U4(4) atlasrep3 (U4(4)) | index 1105 | MATCHES phase 3
+REP U4(4) atlasrep4 (U4(4)) | index 3264 | MATCHES phase 3
+REP U4(5) atlasrep1 (U4(5)) | index 756 | MATCHES phase 3
+REP O10+(2) atlasrep1 (O10+(2)) | index 496 | MATCHES phase 3
+REP O10+(2) atlasrep2 (O10+(2)) | index 527 | MATCHES phase 3
+REP O10+(2) atlasrep3 (O10+(2)) | index 2295 | MATCHES phase 3
+REP O10+(2) atlasrep4 (O10+(2)) | index 2295 | MATCHES phase 3
+REP O10-(2) atlasrep1 (O10-(2)) | index 495 | MATCHES phase 3
+REP O8-(3) atlasrep1 (O8-(3)) | index 1066 | MATCHES phase 3
+REP U7(2) atlasrep1 (U7(2)) | index 2709 | MATCHES phase 3

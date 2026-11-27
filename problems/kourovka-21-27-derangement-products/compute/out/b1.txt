@@ -1,0 +1,76 @@
+GROUP U4(2) order=25920 ncl=20 nmaxes=5
+  MAX P1/G1/L1/V1/ext2 index=27 delta=40/81 (~0.49382716049382713) Dclasses=[ "3A", "3B", "3D", "6A", "6B", "6E", "9A", "9B", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.92137500000000006 pair1CD=9A*9A
+  MAX A6.2_1 index=36 delta=643/1296 (~0.49614197530864196) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "6C", "6D", "9A", "9B", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.97486267955660799 pair1CD=9A*9A
+  MAX 3^(1+2)+:2A4 index=40 delta=67/160 (~0.41875000000000001) Dclasses=[ "2B", "4B", "5A", "6F" ] BAD=[  ] VERDICT=true hardest=6F ratio=0.974233311056657 pair1CD=4B*4B
+  MAX 3^3:S4` index=40 delta=31/80 (~0.38750000000000001) Dclasses=[ "4A", "5A", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.91571279916753379 pair1CD=5A*5A
+  MAX b33141 index=45 delta=19/45 (~0.42222222222222222) Dclasses=[ "5A", "9A", "9B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.91932132963988922 pair1CD=5A*5A
+GROUP S4(4) order=979200 ncl=27 nmaxes=7
+  MAX 2^6:(3xA5) index=85 delta=219/425 (~0.51529411764705879) Dclasses=[ "5C", "5D", "5E", "10C", "10D", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.98656547333597433 pair1CD=5E*15C
+  MAX S4(4)M2 index=85 delta=219/425 (~0.51529411764705879) Dclasses=[ "5A", "5B", "5E", "10A", "10B", "15A", "15B", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.98656547333597433 pair1CD=5E*15A
+  MAX L2(16).2 index=120 delta=23063/57600 (~0.40039930555555553) Dclasses=[ "2B", "3B", "4B", "5C", "5D", "5E", "6B", "10C", "10D", "15C", "15D" ] BAD=[  ] VERDICT=true hardest=2B ratio=0.96188834729121475 pair1CD=3B*3B
+  MAX S4(4)M4 index=120 delta=23063/57600 (~0.40039930555555553) Dclasses=[ "2A", "3A", "4B", "5A", "5B", "5E", "6A", "10A", "10B", "15A", "15B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.96188834729121475 pair1CD=3A*3A
+  MAX a5wc2 index=136 delta=3263/8160 (~0.39987745098039218) Dclasses=[ "4A", "15A", "15B", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=5E ratio=0.97192408611152881 pair1CD=4A*4A
+  MAX S4(4)M6 index=136 delta=3263/8160 (~0.39987745098039218) Dclasses=[ "4A", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=5E ratio=0.97192408611152881 pair1CD=4A*4A
+  MAX A6.2_1 index=1360 delta=10153/13600 (~0.74654411764705886) Dclasses=[ "4A", "5A", "5B", "5C", "5D", "10A", "10B", "10C", "10D", "15A", "15B", "15C", "15D", "17A", "17B", "17C", "17D" ] BAD=[  ] VERDICT=true hardest=4A ratio=0.99356520978937446 pair1CD=4A*4A
+GROUP S6(2) order=1451520 ncl=30 nmaxes=8
+  MAX U4(2).2 index=28 delta=4321/13440 (~0.32150297619047619) Dclasses=[ "4D", "7A", "8B", "12B", "15A" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.96599362974280156 pair1CD=7A*7A
+  MAX A8.2 index=36 delta=3355/10368 (~0.32359182098765432) Dclasses=[ "3B", "4A", "6B", "6C", "8A", "9A", "12A", "12C" ] BAD=[  ] VERDICT=true hardest=9A ratio=0.97066223644670302 pair1CD=8A*8A
+  MAX 2^5:S6 index=63 delta=1189/2835 (~0.41940035273368609) Dclasses=[ "3B", "6C", "7A", "9A", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.99264635667150736 pair1CD=7A*7A
+  MAX U3(3).2 index=120 delta=2279/4320 (~0.52754629629629635) Dclasses=[ "2A", "2C", "3A", "4B", "4C", "4E", "5A", "6A", "6B", "6D", "6E", "6F", "9A", "10A", "12A", "12B", "15A" ] BAD=[  ] VERDICT=true hardest=6E ratio=0.98610422834056177 pair1CD=4E*4E
+  MAX 2^6:L3(2) index=135 delta=214/405 (~0.52839506172839501) Dclasses=[ "3A", "3B", "5A", "6A", "6B", "6C", "6D", "9A", "10A", "12A", "12B", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.95636861609872348 pair1CD=5A*10A
+  MAX 2.[2^6]:(S3xS3) index=315 delta=143/315 (~0.45396825396825397) Dclasses=[ "5A", "7A", "9A", "10A", "15A" ] BAD=[  ] VERDICT=true hardest=3B ratio=0.96950034231502757 pair1CD=5A*10A
+  MAX S3xS6 index=336 delta=953/2016 (~0.47271825396825395) Dclasses=[ "4A", "4D", "7A", "8A", "8B", "9A", "12C" ] BAD=[  ] VERDICT=true hardest=3B ratio=0.98301778555376573 pair1CD=7A*7A
+  MAX L2(8).3 index=960 delta=44879/69120 (~0.64929108796296298) Dclasses=[ "2A", "2B", "2C", "3A", "4A", "4B", "4C", "4D", "4E", "5A", "6A", "6B", "6C", "6D", "6E", "6F", "8A", "8B", "10A", "12A", "12B", "12C", "15A" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.99535857303054986 pair1CD=4E*4E
+GROUP U4(3) order=3265920 ncl=20 nmaxes=16
+  MAX 3^4:A6 index=112 delta=113/224 (~0.5044642857142857) Dclasses=[ "4A", "7A", "7B", "8A", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.94729422820894349 pair1CD=4A*4A
+  MAX U4(2) index=126 delta=2255/4536 (~0.49713403880070545) Dclasses=[ "3D", "7A", "7B", "8A", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.9939207771839863 pair1CD=3D*3D
+  MAX U4(3)M3 index=126 delta=2255/4536 (~0.49713403880070545) Dclasses=[ "3D", "7A", "7B", "8A", "9A", "9B" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.9939207771839863 pair1CD=3D*3D
+  MAX L3(4) index=162 delta=2497/5832 (~0.42815500685871055) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.88214134093471241 pair1CD=3B*9A
+  MAX L3(4) index=162 delta=2497/5832 (~0.42815500685871055) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.88214134093471241 pair1CD=3B*9A
+  MAX 3^(1+4)_+.2S4 index=280 delta=17/35 (~0.48571428571428571) Dclasses=[ "5A", "7A", "7B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98679994873766497 pair1CD=5A*5A
+  MAX U3(3) index=540 delta=9103/19440 (~0.468261316872428) Dclasses=[ "3B", "3C", "4B", "5A", "6B", "6C", "9A", "9B", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98336870034760993 pair1CD=3B*9A
+  MAX 2^4:a6 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3C", "6A", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3C*9C
+  MAX U4(3)M9 index=567 delta=2858/5103 (~0.56006270821085635) Dclasses=[ "3A", "3B", "6A", "6B", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99284093708206644 pair1CD=3B*9A
+  MAX A7 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAX A7 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3C", "4A", "6A", "6C", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3C*9C
+  MAX U4(3)M12 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  MAX U4(3)M12 index=1296 delta=9559/23328 (~0.40976508916323728) Dclasses=[ "3A", "3B", "4A", "6A", "6B", "8A", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.90189104142294862 pair1CD=3B*9A
+  MAX 2(A4xA4).2^2 index=2835 delta=1832/2835 (~0.64620811287477953) Dclasses=[ "3D", "5A", "7A", "7B", "9A", "9B", "9C", "9D" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.9890020749508972 pair1CD=3D*3D
+  MAX A6.2_3 index=4536 delta=3005/5103 (~0.58886929257299625) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99030702572805718 pair1CD=3B*9A
+  MAX A6.2_3 index=4536 delta=3005/5103 (~0.58886929257299625) Dclasses=[ "3A", "3B", "3C", "6A", "6B", "6C", "7A", "7B", "9A", "9B", "9C", "9D", "12A" ] BAD=[  ] VERDICT=true hardest=8A ratio=0.99030702572805718 pair1CD=3B*9A
+GROUP G2(3) order=4245696 ncl=23 nmaxes=10
+  MAX U3(3).2 index=351 delta=448/1053 (~0.42545109211775878) Dclasses=[ "3A", "3C", "3D", "6A", "6C", "9A", "9B", "9C", "12A", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99624255655805849 pair1CD=3D*3D
+  MAX G2(3)M2 index=351 delta=448/1053 (~0.42545109211775878) Dclasses=[ "3B", "3C", "3D", "6B", "6C", "9A", "9B", "9C", "12B", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99624255655805849 pair1CD=3D*3D
+  MAX (3^(1+2)+x3^2):2S4 index=364 delta=1501/2912 (~0.51545329670329665) Dclasses=[ "4B", "7A", "8B", "12B", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.99601356393341833 pair1CD=4B*4B
+  MAX G2(3)M4 index=364 delta=1501/2912 (~0.51545329670329665) Dclasses=[ "4A", "7A", "8A", "12A", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.99601356393341833 pair1CD=4A*4A
+  MAX L3(3).2 index=378 delta=2447/4536 (~0.53946208112874783) Dclasses=[ "3B", "3C", "3E", "6B", "6D", "7A", "8A", "9A", "9B", "9C", "12B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99756338253274279 pair1CD=3E*3E
+  MAX G2(3)M6 index=378 delta=2447/4536 (~0.53946208112874783) Dclasses=[ "3A", "3C", "3E", "6A", "6D", "7A", "8B", "9A", "9B", "9C", "12A" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99756338253274279 pair1CD=3E*3E
+  MAX L2(8).3 index=2808 delta=103291/151632 (~0.68119526221378068) Dclasses=[ "3A", "3B", "3D", "4A", "4B", "6A", "6B", "6C", "8A", "8B", "12A", "12B", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99874854408327773 pair1CD=3D*3D
+  MAX 2^3.L3(2) index=3159 delta=4955/9477 (~0.52284478210404139) Dclasses=[ "3A", "3B", "3C", "3D", "6A", "6B", "6C", "9A", "9B", "9C", "12A", "12B", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=9B ratio=0.99636856301276866 pair1CD=3D*3D
+  MAX L2(13) index=3888 delta=7463/11664 (~0.6398319615912208) Dclasses=[ "3A", "3B", "3C", "3E", "4A", "4B", "6A", "6B", "6D", "8A", "8B", "9A", "9B", "9C", "12A", "12B" ] BAD=[  ] VERDICT=true hardest=3D ratio=0.99633973278569388 pair1CD=3E*3E
+  MAX 2^(1+4)+:3^2.2 index=7371 delta=27145/66339 (~0.40918614992689067) Dclasses=[ "3C", "7A", "9A", "9B", "9C", "13A", "13B" ] BAD=[  ] VERDICT=true hardest=3C ratio=0.97105534334857579 pair1CD=7A*7A
+GROUP S4(5) order=4680000 ncl=34 nmaxes=8
+  MAX 5^(1+2)+:4A5 index=156 delta=463/936 (~0.49465811965811968) Dclasses=[ "3A", "4B", "6B", "6C", "12A", "13A", "13B", "13C", "15C" ] BAD=[  ] VERDICT=true hardest=6B ratio=0.99124857791938203 pair1CD=4B*4B
+  MAX 5^3:(2xA5).2 index=156 delta=25/52 (~0.48076923076923078) Dclasses=[ "3B", "6A", "6B", "12B", "13A", "13B", "13C", "15A", "15B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.97528888888888887 pair1CD=6B*12B
+  MAX L2(25).2_2 index=300 delta=44687/90000 (~0.4965222222222222) Dclasses=[ "3B", "4A", "5A", "5B", "5E", "5F", "6A", "10A", "10B", "10C", "10D", "12B", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99072388262454691 pair1CD=5E*5E
+  MAX h4 index=325 delta=599/1300 (~0.46076923076923076) Dclasses=[ "5E", "5F", "12A", "13A", "13B", "13C", "15C" ] BAD=[  ] VERDICT=true hardest=10E ratio=0.99194570558920159 pair1CD=5E*5E
+  MAX P1/G1/L1/V1/ext2 index=4875 delta=233939/292500 (~0.79979145299145304) Dclasses=[ "3B", "5A", "5B", "5C", "5D", "6A", "10A", "10B", "10C", "10D", "10E", "10F", "12A", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.99758200487750393 pair1CD=10E*13A
+  MAX S5xS3 index=6500 delta=91919/130000 (~0.70706923076923078) Dclasses=[ "4A", "5A", "5B", "5D", "5E", "5F", "10A", "10B", "10C", "10D", "10F", "12B", "13A", "13B", "13C", "15A", "15B", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.99161300735925584 pair1CD=5E*5E
+  MAX (2^2xA5):2 index=9750 delta=52976/73125 (~0.72445811965811968) Dclasses=[ "3B", "5A", "5B", "5C", "5E", "5F", "6A", "10A", "10B", "10E", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=10C ratio=0.99605529670593418 pair1CD=5E*5E
+  MAX A6 index=13000 delta=452761/520000 (~0.8706942307692308) Dclasses=[ "2A", "4A", "5A", "5B", "5C", "5D", "6A", "6B", "6C", "10A", "10B", "10C", "10D", "10E", "10F", "12A", "12B", "13A", "13B", "13C", "15A", "15B", "15C", "20A", "20B", "30A", "30B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.99278469722465468 pair1CD=6B*6C
+GROUP L4(3) order=6065280 ncl=29 nmaxes=8
+  MAX 3^3:L3(3) index=40 delta=101/320 (~0.31562499999999999) Dclasses=[ "2A", "4A", "4C", "5A", "6A", "6B", "10A", "12A", "12B", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=10A ratio=0.97462839285536407 pair1CD=4C*4C
+  MAX 3^3:L3(3) index=40 delta=101/320 (~0.31562499999999999) Dclasses=[ "2A", "4A", "4C", "5A", "6A", "6B", "10A", "12A", "12B", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=10A ratio=0.97462839285536407 pair1CD=4C*4C
+  MAX U4(2).2 index=117 delta=10211/21060 (~0.48485280151946819) Dclasses=[ "3D", "9B", "12B", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=12B ratio=0.98979997232232042 pair1CD=3D*9B
+  MAX L4(3)M4 index=117 delta=10211/21060 (~0.48485280151946819) Dclasses=[ "3D", "9A", "12A", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=12A ratio=0.98979997232232042 pair1CD=3D*9A
+  MAX 3^4:2(A4xA4).2 index=130 delta=33/65 (~0.50769230769230766) Dclasses=[ "5A", "10A", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.99594463583018111 pair1CD=5A*5A
+  MAX (4xA6):2 index=2106 delta=46741/75816 (~0.61650575076501002) Dclasses=[ "3A", "3D", "6C", "8A", "9A", "9B", "12C", "13A", "13B", "13C", "13D" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99597116488848492 pair1CD=3D*8A
+  MAX A6.2_2 index=8424 delta=113879/151632 (~0.75102221167035987) Dclasses=[ "3A", "3B", "3C", "4A", "4C", "6A", "6B", "6C", "6D", "6E", "9A", "9B", "12A", "12B", "12C", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=20A ratio=0.99777074568871749 pair1CD=4C*4C
+  MAX S4xS4 index=10530 delta=304841/379080 (~0.80416007175266435) Dclasses=[ "3A", "5A", "6C", "8A", "9A", "9B", "10A", "12C", "13A", "13B", "13C", "13D", "20A", "20B" ] BAD=[  ] VERDICT=true hardest=13A ratio=0.9992505926678702 pair1CD=5A*5A
+GROUP L5(2) order=9999360 ncl=27 nmaxes=5
+  MAX 2^4:a8 index=31 delta=188/651 (~0.28878648233486942) Dclasses=[ "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.96791676097781798 pair1CD=21A*21A
+  MAX 2^4:a8 index=31 delta=188/651 (~0.28878648233486942) Dclasses=[ "21A", "21B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.96791676097781798 pair1CD=21A*21A
+  MAX 2^6:(psl(3,2)xs3) index=155 delta=61/155 (~0.3935483870967742) Dclasses=[ "5A", "15A", "15B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=31A ratio=0.99252845933819422 pair1CD=5A*5A
+  MAX 2^6:(psl(3,2)xs3) index=155 delta=61/155 (~0.3935483870967742) Dclasses=[ "5A", "15A", "15B", "31A", "31B", "31C", "31D", "31E", "31F" ] BAD=[  ] VERDICT=true hardest=31A ratio=0.99252845933819422 pair1CD=5A*5A
+  MAX 31:5 index=64512 delta=47725/64512 (~0.73978484623015872) Dclasses=[ "2A", "2B", "3A", "3B", "4A", "4B", "4C", "6A", "6B", "7A", "7B", "8A", "12A", "14A", "14B", "15A", "15B", "21A", "21B" ] BAD=[  ] VERDICT=true hardest=21A ratio=0.99780995861062416 pair1CD=2B*4B
+DONE

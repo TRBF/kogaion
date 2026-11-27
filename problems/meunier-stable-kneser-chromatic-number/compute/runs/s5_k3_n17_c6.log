@@ -1,0 +1,3 @@
+s=5 k=3 n=17 c=6 vertices=34 edges=374 vars=204 clauses=2283 clique=[[0, 5, 10], [1, 6, 11], [2, 7, 12], [3, 8, 13], [4, 9, 14]]
+cadical rc=20 time=.080061607s
+drat-trim: s VERIFIED  time=.646031643s

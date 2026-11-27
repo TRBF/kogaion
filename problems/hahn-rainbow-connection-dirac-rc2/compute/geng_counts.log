@@ -1,0 +1,6 @@
+>A /data/code/conjecturesgobrr/tools/nauty2_8_9/geng -cd5D10 n=11 e=28-55
+>Z 22849510 graphs generated in 17.29 sec
+>A /data/code/conjecturesgobrr/tools/nauty2_8_9/geng -cd6D11 n=12 e=36-66
+>Z 495369040 graphs generated in 380.51 sec
+>A /data/code/conjecturesgobrr/tools/nauty2_8_9/geng -cX0x6000d6D11 n=12 e=36-66 class=0/120
+>Z 3923597 graphs generated in 3.08 sec

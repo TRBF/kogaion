@@ -1,0 +1,20 @@
+Commands used (run from this directory; PY=/data/code/conjecturesgobrr/.venv/bin/python), with wall times
+(machine shared, load average ~100 during the runs).
+
+gcc -O2 -march=native -fopenmp -o enum enum.c
+gcc -O2 -march=native -o bf bf.c          # bf2 = same source with the BF_MOD/BF_RES subsampling option
+./enum 4 out_n4 12 ... ./enum 7 out_n7 12  # each < 1 s
+./enum 8 out_n8 12                         # 2.7 s
+./enum 9 out_n9 12                         # 336 s  (log: run_n9.log). Resumes from out_n9.ckpt if present
+                                           # (out_n9.ckpt deleted and out_n9.orbits.txt xz-compressed to save disk; regenerate with this command or xz -dk)
+$PY realise.py out_n<k>.orbits.txt 4 100000   # k=4..8, n=8: 207 s  (realise_n8.log)
+$PY realise.py out_n9.orbits.txt 6 400        # 330 s  (realise_n9.log)
+$PY indep_bfs.py <k> out_n<k>.orbits.txt 4    # k=4..7 (indep_bfs_n4-7.log)
+$PY indep_bfs.py 8 out_n8.orbits.txt 6        # 277 s  (indep_bfs_n8.log)
+./run_bf.sh                                   # group brute force + lookups (lookup_n8.log, lookup_n9.log)
+BF_MOD=8 BF_RES=3 ./bf2 9 3 9 ; BF_MOD=8 BF_RES=5 ./bf2 9 3 3 3 ; BF_MOD=4 BF_RES=1 ./bf2 9 5 5   # subsampled n=9 groups
+./enum 9 out_n9 1 lookup bfout/k9_<g>.txt     # (bfout/*.txt were gzipped afterwards; gunzip before lookup)
+$PY check_children.py 9 out_n9.orbits.txt 30000 8 12345   # 2195 s (check_children_n9.log)
+$PY check_children_all.py 9 out_n9.orbits.txt 12          # timeout 8000: reached orbits 1..156000 in file order, 0 missing (check_children_n9_all.log)
+$PY extremal.py out_n<k>.orbits.txt 12 > extremal_n<k>.txt
+$PY maxstats.py out_n<k>.orbits.txt          # maxstats.log, maxstats_n9.log

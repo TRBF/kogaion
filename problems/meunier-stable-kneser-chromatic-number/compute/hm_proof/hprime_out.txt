@@ -1,0 +1,7 @@
+s=11 k=3 |V|=70 h=5(OPTIMAL) h'=5(OPTIMAL) need<=5 star=6 [(0, 11, 22), (10, 22, 34), (11, 22, 33), (11, 22, 34), (11, 2
+s=11 k=4 |V|=115 h=9(OPTIMAL) h'=9(OPTIMAL) need<=9 star=10 [(0, 11, 23, 34), (0, 11, 23, 35), (0, 12, 23, 34), (0, 12, 
+s=11 k=5 |V|=171 h=14(OPTIMAL) h'=14(OPTIMAL) need<=14 star=15 
+s=13 k=5 |V|=201 h=14(OPTIMAL) h'=14(OPTIMAL) need<=14 star=15 
+s=14 k=6 |V|=301 h=20(OPTIMAL) h'=20(OPTIMAL) need<=20 star=21 
+s=4 k=4 |V|=45 h=9(OPTIMAL) h'=9(OPTIMAL) need<=8 star=10 [(0, 5, 10, 14), (1, 5, 9, 13), (1, 5, 9, 14), (1, 5, 9, 15), 
+s=6 k=5 |V|=96 h=14(OPTIMAL) h'=14(OPTIMAL) need<=13 star=15 

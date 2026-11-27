@@ -1,0 +1,2 @@
+cube_s3_k4_n17_c7_d3_nostar: vertices=238 vars=2368 clauses=76236 split=[[0, 3, 6, 14], [0, 3, 11, 14], [0, 8, 11, 14]] leaves=120 UP-closed=31
+cube_s3_k4_n17_c7_d3_nostar: all 120 leaves UNSAT+DRAT-verified = True; max leaf solve 288.65s; sum solve 993s; sum drat 523s; wall 387s; rc counts {20: 120}

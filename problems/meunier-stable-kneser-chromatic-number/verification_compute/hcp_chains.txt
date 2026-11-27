@@ -1,0 +1,32 @@
+s=7 k=3 n=22 N=22 c=7 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.0s
+s=7 k=3 n=23 N=46 c=8 h=5 status=OPTIMAL c*h=40 counting=OK t=0.0s
+s=7 k=3 n=24 N=80 c=9 h=7 status=OPTIMAL c*h=63 counting=OK t=0.1s
+s=7 k=3 n=25 N=125 c=10 h=9 status=OPTIMAL c*h=90 counting=OK t=0.2s
+s=7 k=3 n=26 N=182 c=11 h=11 status=OPTIMAL c*h=121 counting=OK t=1.1s
+s=7 k=3 n=27 N=252 c=12 h=13 status=OPTIMAL c*h=156 counting=OK t=1.6s
+s=7 k=3 n=28 N=336 c=13 h=16 status=OPTIMAL c*h=208 counting=OK t=3.5s
+s=7 k=3 n=29 N=435 c=14 h=19 status=OPTIMAL c*h=266 counting=OK t=7.9s
+s=7 k=3 n=30 N=550 c=15 h=22 status=OPTIMAL c*h=330 counting=OK t=20.7s
+s=5 k=4 n=21 N=21 c=5 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.1s
+s=5 k=4 n=22 N=55 c=6 h=9 status=OPTIMAL c*h=54 counting=OK t=0.1s
+s=5 k=4 n=23 N=115 c=7 h=16 status=OPTIMAL c*h=112 counting=OK t=0.2s
+s=5 k=4 n=24 N=210 c=8 h=26 status=OPTIMAL c*h=208 counting=OK t=1.2s
+s=5 k=4 n=25 N=350 c=9 h=38 status=OPTIMAL c*h=342 counting=OK t=7.6s
+s=5 k=5 n=26 N=26 c=5 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.0s
+s=5 k=6 n=31 N=31 c=5 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.0s
+s=7 k=4 n=29 N=29 c=7 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.0s
+s=7 k=4 n=30 N=75 c=8 h=9 status=OPTIMAL c*h=72 counting=OK t=0.1s
+s=7 k=4 n=31 N=155 c=9 h=16 status=OPTIMAL c*h=144 counting=OK t=0.2s
+s=7 k=4 n=32 N=280 c=10 h=26 status=OPTIMAL c*h=260 counting=OK t=1.8s
+s=7 k=4 n=33 N=462 c=11 h=38 status=OPTIMAL c*h=418 counting=OK t=12.7s
+s=9 k=3 n=28 N=28 c=9 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.1s
+s=9 k=3 n=29 N=58 c=10 h=5 status=OPTIMAL c*h=50 counting=OK t=0.1s
+s=9 k=3 n=30 N=100 c=11 h=7 status=OPTIMAL c*h=77 counting=OK t=0.1s
+s=9 k=3 n=31 N=155 c=12 h=9 status=OPTIMAL c*h=108 counting=OK t=0.4s
+s=9 k=3 n=32 N=224 c=13 h=11 status=OPTIMAL c*h=143 counting=OK t=0.8s
+s=9 k=3 n=33 N=308 c=14 h=13 status=OPTIMAL c*h=182 counting=OK t=3.2s
+s=9 k=3 n=34 N=408 c=15 h=15 status=OPTIMAL c*h=225 counting=OK t=6.2s
+s=9 k=3 n=35 N=525 c=16 h=17 status=OPTIMAL c*h=272 counting=OK t=11.6s
+s=9 k=3 n=36 N=660 c=17 h=20 status=OPTIMAL c*h=340 counting=OK t=25.4s
+s=9 k=3 n=37 N=814 c=18 h=23 status=OPTIMAL c*h=414 counting=OK t=43.8s
+s=9 k=3 n=38 N=988 c=19 h=26 status=OPTIMAL c*h=494 counting=OK t=114.6s

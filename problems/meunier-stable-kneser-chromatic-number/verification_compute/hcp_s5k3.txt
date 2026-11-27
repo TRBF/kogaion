@@ -1,0 +1,7 @@
+s=5 k=3 n=16 N=16 c=5 h=0 status=OPTIMAL(no nonstar family) c*h=0 counting=OK t=0.1s
+s=5 k=3 n=17 N=34 c=6 h=5 status=OPTIMAL c*h=30 counting=OK t=0.3s
+s=5 k=3 n=18 N=60 c=7 h=7 status=OPTIMAL c*h=49 counting=OK t=0.1s
+s=5 k=3 n=19 N=95 c=8 h=9 status=OPTIMAL c*h=72 counting=OK t=0.2s
+s=5 k=3 n=20 N=140 c=9 h=12 status=OPTIMAL c*h=108 counting=OK t=0.3s
+s=5 k=3 n=21 N=196 c=10 h=15 status=OPTIMAL c*h=150 counting=OK t=0.8s
+s=5 k=3 n=22 N=264 c=11 h=18 status=OPTIMAL c*h=198 counting=OK t=1.9s

@@ -1,0 +1,69 @@
+s=5 k=3 n=17 N=34 upper_proper=True c=6 clauses=2283
+v_s5_k3_n17_c6 cadical rc=20 t=.032241908
+v_s5_k3_n17_c6 drat: s VERIFIED
+s=5 k=4 n=22 N=55 upper_proper=True c=6 clauses=5538
+v_s5_k4_n22_c6 cadical rc=20 t=.030978635
+v_s5_k4_n22_c6 drat: s VERIFIED
+s=5 k=5 n=27 N=81 upper_proper=True c=6 clauses=11426
+v_s5_k5_n27_c6 cadical rc=20 t=.046849610
+v_s5_k5_n27_c6 drat: s VERIFIED
+s=5 k=6 n=32 N=112 upper_proper=True c=6 clauses=21093
+v_s5_k6_n32_c6 cadical rc=20 t=.045884537
+v_s5_k6_n32_c6 drat: s VERIFIED
+s=7 k=3 n=23 N=46 upper_proper=True c=8 clauses=6309
+v_s7_k3_n23_c8 cadical rc=20 t=.044276207
+v_s7_k3_n23_c8 drat: s VERIFIED
+s=7 k=4 n=30 N=75 upper_proper=True c=8 clauses=16042
+v_s7_k4_n30_c8 cadical rc=20 t=.046757898
+v_s7_k4_n30_c8 drat: s VERIFIED
+s=7 k=5 n=37 N=111 upper_proper=True c=8 clauses=34158
+v_s7_k5_n37_c8 cadical rc=20 t=.085685711
+v_s7_k5_n37_c8 drat: s VERIFIED
+s=7 k=6 n=44 N=154 upper_proper=True c=8 clauses=64489
+v_s7_k6_n44_c8 cadical rc=20 t=.139543182
+v_s7_k6_n44_c8 drat: s VERIFIED
+s=9 k=3 n=29 N=58 upper_proper=True c=10 clauses=13407
+v_s9_k3_n29_c10 cadical rc=20 t=.041653803
+v_s9_k3_n29_c10 drat: s VERIFIED
+s=9 k=4 n=38 N=95 upper_proper=True c=10 clauses=34874
+v_s9_k4_n38_c10 cadical rc=20 t=.076396558
+v_s9_k4_n38_c10 drat: s VERIFIED
+s=9 k=5 n=47 N=141 upper_proper=True c=10 clauses=75350
+v_s9_k5_n47_c10 cadical rc=20 t=.150945486
+v_s9_k5_n47_c10 drat: s VERIFIED
+s=9 k=6 n=56 N=196 upper_proper=True c=10 clauses=143705
+v_s9_k6_n56_c10 cadical rc=20 t=.234167191
+v_s9_k6_n56_c10 drat: s VERIFIED
+s=11 k=3 n=35 N=70 upper_proper=True c=12 clauses=24441
+v_s11_k3_n35_c12 cadical rc=20 t=.046140459
+v_s11_k3_n35_c12 drat: s VERIFIED
+s=11 k=4 n=46 N=115 upper_proper=True c=12 clauses=64434
+v_s11_k4_n46_c12 cadical rc=20 t=.240713706
+v_s11_k4_n46_c12 drat: s VERIFIED
+s=11 k=5 n=57 N=171 upper_proper=True c=12 clauses=140402
+v_s11_k5_n57_c12 cadical rc=20 t=.253812956
+v_s11_k5_n57_c12 drat: s VERIFIED
+s=11 k=6 n=68 N=238 upper_proper=True c=12 clauses=269325
+v_s11_k6_n68_c12 cadical rc=20 t=.510445348
+v_s11_k6_n68_c12 drat: s VERIFIED
+s=13 k=3 n=41 N=82 upper_proper=True c=14 clauses=40275
+v_s13_k3_n41_c14 cadical rc=20 t=.060697817
+v_s13_k3_n41_c14 drat: s VERIFIED
+s=13 k=4 n=54 N=135 upper_proper=True c=14 clauses=107122
+v_s13_k4_n54_c14 cadical rc=20 t=.206494847
+v_s13_k4_n54_c14 drat: s VERIFIED
+s=13 k=5 n=67 N=201 upper_proper=True c=14 clauses=234714
+v_s13_k5_n67_c14 cadical rc=20 t=.354220239
+v_s13_k5_n67_c14 drat: s VERIFIED
+s=13 k=6 n=80 N=280 upper_proper=True c=14 clauses=451933
+v_s13_k6_n80_c14 cadical rc=20 t=.810925485
+v_s13_k6_n80_c14 drat: s VERIFIED
+s=7 k=3 n=23 N=46 upper_proper=True c=8 clauses=6309
+v_s7_k3_n23_c8 cadical rc=20 t=.042789407
+v_s7_k3_n23_c8 drat: s VERIFIED
+s=3 k=4 n=14 N=35 upper_proper=True c=4 clauses=959
+v_s3_k4_n14_c4_nofix cadical rc=20 t=.071448832
+v_s3_k4_n14_c4_nofix drat: s VERIFIED
+s=3 k=4 n=13 N=13 upper_proper=True c=3 clauses=130
+v_s3_k4_n13_c3_nofix cadical rc=20 t=.026391311
+v_s3_k4_n13_c3_nofix drat: s VERIFIED

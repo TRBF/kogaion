@@ -1,0 +1,29 @@
+file results_g8.json: |G|=
+32736
+  simple=true type=A(1,32) = L(2,32) ~ B(1,32) = O(3,32) ~ C(1,32) = S(2,32) ~\
+ 2A(1,32) = U(2,32)
+  a=16 b=2046 verified=true
+  a=62 b=528 verified=true
+  a=32 b=1023 verified=true
+  a=1 b=32736 verified=true
+  a=4 b=8184 verified=true
+  a=2 b=16368 verified=true
+  a=3 b=10912 verified=true
+  a=6 b=5456 verified=true
+  a=22 b=1488 verified=true
+  a=24 b=1364 verified=true
+  a=8 b=4092 verified=true
+  a=11 b=2976 verified=true
+  a=12 b=2728 verified=true
+  a=33 b=992 verified=true
+  a=31 b=1056 verified=true
+  a=124 b=264 verified=true
+  a=132 b=248 verified=true
+  a=176 b=186 verified=true
+  a=44 b=744 verified=true
+  a=48 b=682 verified=true
+  a=66 b=496 verified=true
+  a=88 b=372 verified=true
+  a=93 b=352 verified=true
+  a=96 b=341 verified=true
+ALL FOUND FACTORIZATIONS VERIFIED: true

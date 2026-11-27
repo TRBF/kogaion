@@ -1,0 +1,2 @@
+128 p-class-2 groups: 779 violations: 0 tight: 193 min |Aut|/|G| among rank 2..n-2: 8.0
+256 p-class-2 groups: 30078 violations: 0 tight: 20002 min |Aut|/|G| among rank 2..n-2: 32.0

@@ -1,0 +1,7 @@
+n=8 types=247 forests=117285 hamcycles=2520 shapes=19
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+[18(8, ('C',))] node 1 d=0 rows=248 |B|=8 rb=2448 kids=1 t=13s
+[18(8, ('C',))] node 2 d=1 rows=449 |B|=8 rb=1800 kids=1 t=18s
+DONE {"shape_index": 18, "shape": [8, ["C"]], "rep_edges": [[0, 1], [0, 7], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]], "result": "NONE", "time": 47.0, "nodes": 6, "lp": 30, "ilp": 9, "cuts": 600, "maxdepth": 5}
+n=8 ALL ROOT CHILDREN FINISHED: no counterexample; wall 47.1s

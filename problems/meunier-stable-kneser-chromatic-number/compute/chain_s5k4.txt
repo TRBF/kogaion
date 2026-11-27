@@ -1,0 +1,7 @@
+{'s': 5, 'k': 4, 'n': 21, 'N': 21, 'h': 4, 'c': 5, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.15, 'drat': 'VERIFIED', 'counting_proof': True} wall=4s
+{'s': 5, 'k': 4, 'n': 22, 'N': 55, 'h': 9, 'c': 6, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.25, 'drat': 'VERIFIED', 'counting_proof': True} wall=1s
+{'s': 5, 'k': 4, 'n': 23, 'N': 115, 'h': 16, 'c': 7, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 4.56, 'drat': 'VERIFIED', 'counting_proof': True} wall=16s
+{'s': 5, 'k': 4, 'n': 24, 'N': 210, 'h': 26, 'c': 8, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 87.9, 'drat': 'VERIFIED', 'counting_proof': True} wall=208s
+ wall=902s
+CHAIN BROKEN at n=25
+# NOTE: n=25 threshold attempt aborted manually (slow); n=25 settled by SAT_NOSTAR instead (runs/s5_k4_n25_c9_nostar.log); n>=26 in mchain_s5k4.txt

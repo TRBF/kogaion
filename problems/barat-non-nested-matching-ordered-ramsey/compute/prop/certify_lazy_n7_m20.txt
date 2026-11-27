@@ -1,0 +1,1 @@
+s UNSATISFIABLE  cadical wall 1281.266197845 s

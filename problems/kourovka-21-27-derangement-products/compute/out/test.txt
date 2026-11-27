@@ -1,0 +1,9 @@
+GROUP A5 order=60 ncl=5 nmaxes=3
+  MAX a4 index=5 delta=2/5 (~0.40000000000000002) Dclasses=[ "5A", "5B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.83333333333333337 pair1CD=5A*5B
+  MAX D10 index=6 delta=1/3 (~0.33333333333333331) Dclasses=[ "3A" ] BAD=[  ] VERDICT=true hardest=5A ratio=0.75 pair1CD=3A*3A
+  MAX S3 index=10 delta=2/5 (~0.40000000000000002) Dclasses=[ "5A", "5B" ] BAD=[  ] VERDICT=true hardest=2A ratio=0.83333333333333337 pair1CD=5A*5B
+GROUP L3(2) order=168 ncl=6 nmaxes=3
+  MAX Symm(4) index=7 delta=2/7 (~0.2857142857142857) Dclasses=[ "7A", "7B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.875 pair1CD=fail
+  MAX Symm(4) index=7 delta=2/7 (~0.2857142857142857) Dclasses=[ "7A", "7B" ] BAD=[  ] VERDICT=true hardest=3A ratio=0.875 pair1CD=fail
+  MAX 7:3 index=8 delta=3/8 (~0.375) Dclasses=[ "2A", "4A" ] BAD=[  ] VERDICT=true hardest=7A ratio=0.88888888888888884 pair1CD=2A*4A
+DONE

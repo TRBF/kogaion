@@ -1,0 +1,35 @@
+M12 a=270 b=352: 419 (H,K,orientation) options with N<=3000
+  swapped=False logE=23.4 h=54((C3 x C3) : C6) k=11(C11) N=160 nx=5 ny=32: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=8160 t=19s
+  swapped=False logE=23.4 h=54((C3 x C3) : C6) k=11(C11) N=160 nx=5 ny=32: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=8200 t=43s
+  swapped=False logE=23.4 h=54(((C3 x C3) : C3) : C2) k=11(C11) N=160 nx=5 ny=32: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=8140 t=62s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32(C8 : (C2 x C2)) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=1954 t=82s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32(C8 : (C2 x C2)) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 1, 'unknown': 1, 'nocover': 0} ncand(last)=2100 t=136s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32((C2 x C2 x C2) : (C2 x C2)) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=1806 t=157s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32((C4 x C4) : C2) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 1, 'unknown': 1, 'nocover': 0} ncand(last)=1914 t=202s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32((C8 : C2) : C2) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 2, 'unknown': 1, 'nocover': 0} ncand(last)=2136 t=255s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32((C4 x C4) : C2) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 2, 'unknown': 1, 'nocover': 0} ncand(last)=2076 t=327s
+  swapped=False logE=-13.7 h=27((C3 x C3) : C3) k=32((C4 x C4) : C2) N=110 nx=10 ny=11: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=1930 t=356s
+  swapped=True logE=-15.2 h=32(C8 : (C2 x C2)) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=2184 t=370s
+  swapped=True logE=-15.2 h=32(C8 : (C2 x C2)) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 3, 'unknown': 0, 'nocover': 0} ncand(last)=2236 t=396s
+  swapped=True logE=-15.2 h=32((C2 x C2 x C2) : (C2 x C2)) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 3, 'unknown': 0, 'nocover': 0} ncand(last)=2072 t=416s
+  swapped=True logE=-15.2 h=32((C4 x C4) : C2) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 3, 'unknown': 0, 'nocover': 0} ncand(last)=2072 t=435s
+  swapped=True logE=-15.2 h=32((C8 : C2) : C2) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 4, 'unknown': 0, 'nocover': 0} ncand(last)=2176 t=465s
+  swapped=True logE=-15.2 h=32((C4 x C4) : C2) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=2084 t=479s
+  swapped=True logE=-15.2 h=32((C4 x C4) : C2) k=27((C3 x C3) : C3) N=110 nx=11 ny=10: {'sat': 0, 'unsat': 2, 'unknown': 0, 'nocover': 0} ncand(last)=2156 t=494s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(QD16) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=4490 t=754s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(QD16) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=4712 t=1069s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C8 : C2) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=4848 t=1285s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(D16) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=4890 t=1575s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C2 x D8) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=4680 t=1793s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16((C4 x C2) : C2) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=4924 t=1949s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C8 : C2) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 2, 'nocover': 0} ncand(last)=5024 t=2047s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(D16) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=4836 t=2211s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16((C4 x C2) : C2) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 2, 'nocover': 0} ncand(last)=5192 t=2344s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C2 x D8) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=4780 t=2494s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C2 x D8) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=5252 t=2701s
+  swapped=False logE=-30.0 h=27((C3 x C3) : C3) k=16(C4 x C4) N=220 nx=10 ny=22: {'sat': 0, 'unsat': 0, 'unknown': 3, 'nocover': 0} ncand(last)=5184 t=2887s
+  swapped=False logE=-44.8 h=27((C3 x C3) : C3) k=11(C11) N=320 nx=10 ny=32: {'sat': 0, 'unsat': 0, 'unknown': 2, 'nocover': 0} ncand(last)=7710 t=2975s
+  swapped=True logE=-46.6 h=11(C11) k=54((C3 x C3) : C6) N=160 nx=32 ny=5: {'sat': 0, 'unsat': 1, 'unknown': 0, 'nocover': 0} ncand(last)=72 t=2980s
+  swapped=True logE=-46.6 h=11(C11) k=54((C3 x C3) : C6) N=160 nx=32 ny=5: {'sat': 0, 'unsat': 0, 'unknown': 0, 'nocover': 0} ncand(last)=72 t=2984s
+  swapped=True logE=-46.6 h=11(C11) k=54(((C3 x C3) : C3) : C2) N=160 nx=32 ny=5: {'sat': 0, 'unsat': 0, 'unknown': 0, 'nocover': 0} ncand(last)=72 t=2984s
+  swapped=True logE=-51.2 h=32(C8 : (C2 x C2)) k=9(C3 x C3) N=330 nx=11 ny=30: {'sat': 0, 'unsat': 0, 'unknown': 4, 'nocover': 0} ncand(last)=8544 t=3246s

@@ -1,0 +1,5 @@
+n=29 COUNTING {'s': 7, 'k': 4, 'n': 29, 'N': 29, 'h': 4, 'c': 7, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.07, 'drat': 'VERIFIED', 'counting_proof': True} wall=7s
+n=30 COUNTING {'s': 7, 'k': 4, 'n': 30, 'N': 75, 'h': 9, 'c': 8, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.07, 'drat': 'VERIFIED', 'counting_proof': True} wall=3s
+n=31 COUNTING {'s': 7, 'k': 4, 'n': 31, 'N': 155, 'h': 17, 'c': 9, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 2.41, 'drat': 'VERIFIED', 'counting_proof': True} wall=9s
+n=32 COUNTING {'s': 7, 'k': 4, 'n': 32, 'N': 280, 'h': 27, 'c': 10, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 43.71, 'drat': 'VERIFIED', 'counting_proof': True} wall=104s
+n=33 COUNTING {'s': 7, 'k': 4, 'n': 33, 'N': 462, 'h': 41, 'c': 11, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 435.14, 'drat': 'VERIFIED', 'counting_proof': True} wall=1195s

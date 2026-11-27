@@ -1,0 +1,9 @@
+PSL(2,41) n=34440 base=[np.int64(0), np.int64(1), np.int64(2)] built in 1.1s
+a=35 b=984: found via {'H': 164, 'K': 7, 'swapped': True, 'N': 30}  |A|=35 |B|=984 distinct products=34440 ok=True (11 instances, 5.0s)
+a=56 b=615: found via {'H': 14, 'K': 205, 'swapped': False, 'N': 12}  |A|=56 |B|=615 distinct products=34440 ok=True (1 instances, 0.4s)
+a=70 b=492: found via {'H': 164, 'K': 7, 'swapped': True, 'N': 30}  |A|=70 |B|=492 distinct products=34440 ok=True (6 instances, 2.1s)
+a=105 b=328: found via {'H': 21, 'K': 164, 'swapped': False, 'N': 10}  |A|=105 |B|=328 distinct products=34440 ok=True (1 instances, 0.3s)
+a=120 b=287: found via {'H': 60, 'K': 41, 'swapped': False, 'N': 14}  |A|=120 |B|=287 distinct products=34440 ok=True (1 instances, 0.3s)
+a=123 b=280: found via {'H': 41, 'K': 40, 'swapped': False, 'N': 21}  |A|=123 |B|=280 distinct products=34440 ok=True (1 instances, 0.4s)
+a=140 b=246: found via {'H': 41, 'K': 20, 'swapped': True, 'N': 42}  |A|=140 |B|=246 distinct products=34440 ok=True (25 instances, 363.0s)
+total 373.7s

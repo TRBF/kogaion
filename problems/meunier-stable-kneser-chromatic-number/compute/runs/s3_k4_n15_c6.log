@@ -1,0 +1,2 @@
+s=3 k=4 n=15 c=6 vertices=75 edges=1005 vars=666 clauses=6897 clique=[[0, 3, 6, 9], [1, 4, 7, 10], [2, 5, 8, 11]]
+cadical rc=10 time=.045470498s

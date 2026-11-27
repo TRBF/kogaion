@@ -1,0 +1,8 @@
+{"shape_index": 0, "shape": [3, [1, 1, 1]], "rep_edges": [[0, 5], [1, 4], [2, 3]], "result": "NONE", "time": 92.0, "nodes": 87, "lp": 10837, "ilp": 0, "cuts": 0, "maxdepth": 4}
+{"shape_index": 1, "shape": [3, [1, 2]], "rep_edges": [[0, 3], [0, 4], [1, 2]], "result": "NONE", "time": 173.6, "nodes": 111, "lp": 15032, "ilp": 0, "cuts": 22, "maxdepth": 6}
+{"shape_index": 2, "shape": [3, [3]], "rep_edges": [[0, 1], [0, 3], [1, 2]], "result": "NONE", "time": 80.1, "nodes": 65, "lp": 6672, "ilp": 0, "cuts": 47, "maxdepth": 6}
+{"shape_index": 3, "shape": [4, [1, 3]], "rep_edges": [[0, 1], [0, 5], [1, 4], [2, 3]], "result": "NONE", "time": 85.7, "nodes": 98, "lp": 6428, "ilp": 0, "cuts": 300, "maxdepth": 7}
+{"shape_index": 4, "shape": [4, [2, 2]], "rep_edges": [[0, 4], [0, 5], [1, 2], [1, 3]], "result": "NONE", "time": 45.9, "nodes": 49, "lp": 2433, "ilp": 0, "cuts": 188, "maxdepth": 8}
+{"shape_index": 5, "shape": [4, [4]], "rep_edges": [[0, 2], [0, 4], [1, 2], [1, 3]], "result": "NONE", "time": 9.3, "nodes": 11, "lp": 474, "ilp": 0, "cuts": 155, "maxdepth": 5}
+{"shape_index": 6, "shape": [5, [5]], "rep_edges": [[0, 3], [0, 5], [1, 2], [1, 4], [2, 3]], "result": "NONE", "time": 10.2, "nodes": 20, "lp": 480, "ilp": 0, "cuts": 214, "maxdepth": 5}
+{"shape_index": 7, "shape": [6, ["C"]], "rep_edges": [[0, 1], [0, 5], [1, 2], [2, 3], [3, 4], [4, 5]], "result": "NONE", "time": 0.7, "nodes": 2, "lp": 13, "ilp": 0, "cuts": 257, "maxdepth": 1}

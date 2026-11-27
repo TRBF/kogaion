@@ -1,0 +1,10 @@
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+*[1] pi{r.pi1[b]} := vals;
+   @ /data/code/conjecturesgobrr/problems/kourovka-21-27-derangement-products/\
+compute/classical.g:99
+<function "ClassicalRun">( <arguments> )
+ called from read-eval loop at /data/code/conjecturesgobrr/problems/kourovka-21-27-derangement-products/co\
+mpute/out/c7.g:4
+you can 'return;'
+[1m[34m[0m[31mexit=0 runtime=915s

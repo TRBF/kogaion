@@ -1,0 +1,2 @@
+PSL(2,41) n=34440 base=[np.int64(0), np.int64(1), np.int64(2)] built in 1.7s
+a=1 b=34440: found via {'H': 1, 'K': 820, 'swapped': False, 'N': 42}  |A|=1 |B|=34440 distinct products=34440 ok=True (1 instances, 41.6s)

@@ -1,0 +1,6 @@
+level 1: 1 classes
+level 2: 27 classes
+level 3: 2473 classes
+level 4: 190460 classes
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-6g8j7v1h', '/mp-c78skvno', '/mp-amj7y160', '/mp-q1dpr1j9', '/mp-qy0zu8ur', '/mp-72jk3cra'}
+  warnings.warn(

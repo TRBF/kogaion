@@ -1,0 +1,5 @@
+{'s': 5, 'k': 3, 'n': 16, 'N': 16, 'h': 3, 'c': 5, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.05, 'drat': 'VERIFIED', 'counting_proof': True} wall=4s
+{'s': 5, 'k': 3, 'n': 17, 'N': 34, 'h': 5, 'c': 6, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.04, 'drat': 'VERIFIED', 'counting_proof': True} wall=3s
+{'s': 5, 'k': 3, 'n': 18, 'N': 60, 'h': 8, 'c': 7, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.08, 'drat': 'VERIFIED', 'counting_proof': True} wall=1s
+{'s': 5, 'k': 3, 'n': 19, 'N': 95, 'h': 11, 'c': 8, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 0.15, 'drat': 'VERIFIED', 'counting_proof': True} wall=2s
+{'s': 5, 'k': 3, 'n': 20, 'N': 140, 'h': 15, 'c': 9, 'mode': 'threshold(h is an upper bound)', 'unsat_rc': 20, 'solve_s': 2.87, 'drat': 'VERIFIED', 'counting_proof': True} wall=11s

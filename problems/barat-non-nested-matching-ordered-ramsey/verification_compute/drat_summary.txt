@@ -1,0 +1,17 @@
+drat/out_full_n2_m5.out: c parsing input formula with 10 variables and 21 clauses s VERIFIED wall 1 s 
+drat/out_full_n3_m8.out: c parsing input formula with 28 variables and 281 clauses s VERIFIED wall 1 s 
+drat/out_full_n4_m11.out: c parsing input formula with 55 variables and 4621 clauses s VERIFIED wall 1 s 
+drat/out_full_n5_m14.out: c parsing input formula with 91 variables and 84085 clauses s VERIFIED wall 4 s 
+drat/out_n2_m5.out: c parsing input formula with 10 variables and 21 clauses s VERIFIED wall 0 s 
+drat/out_n3_m8.out: c parsing input formula with 28 variables and 179 clauses s VERIFIED wall 0 s 
+drat/out_n4_m11.out: c parsing input formula with 55 variables and 1669 clauses s VERIFIED wall 1 s 
+drat/out_n5_m14.out: c parsing input formula with 91 variables and 13083 clauses s VERIFIED wall 7 s 
+drat/prop_cubes7_cert_cube0.out: c parsing input formula with 190 variables and 137513 clauses s VERIFIED wall 142 s 
+drat/prop_cubes7_cert_cube1.out: c parsing input formula with 190 variables and 162359 clauses s VERIFIED wall 195 s 
+drat/prop_cubes7_cert_cube2.out: c parsing input formula with 190 variables and 174193 clauses s VERIFIED wall 283 s 
+drat/prop_cubes7_cert_cube3.out: c parsing input formula with 190 variables and 148839 clauses s VERIFIED wall 173 s 
+drat/prop_lazy_n2_m5.out: c parsing input formula with 10 variables and 15 clauses s VERIFIED wall 1 s 
+drat/prop_lazy_n3_m8.out: c parsing input formula with 28 variables and 109 clauses s VERIFIED wall 0 s 
+drat/prop_lazy_n4_m11.out: c parsing input formula with 55 variables and 735 clauses s VERIFIED wall 0 s 
+drat/prop_lazy_n5_m14.out: c parsing input formula with 91 variables and 5777 clauses s VERIFIED wall 1 s 
+drat/prop_lazy_n6_m17.out: c parsing input formula with 136 variables and 35519 clauses s VERIFIED wall 22 s 

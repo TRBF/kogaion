@@ -1,0 +1,6 @@
+M12 a=297 b=320: 479 (H,K,orientation) options with N<=2000
+  swapped=True logE=26.5 h=64(((C4 x C4) : C2) : C2) k=9(C3 x C3) N=165 nx=5 ny=33: {'sat': 0, 'unsat': 0, 'unknown': 6, 'nocover': 0} ncand(last)=9864 t=35s
+  swapped=True logE=26.5 h=64(((C4 x C4) : C2) : C2) k=9(C3 x C3) N=165 nx=5 ny=33: {'sat': 0, 'unsat': 0, 'unknown': 6, 'nocover': 0} ncand(last)=9888 t=58s
+  swapped=True logE=26.5 h=64(((C4 x C4) : C2) : C2) k=9(C3 x C3) N=165 nx=5 ny=33: {'sat': 0, 'unsat': 0, 'unknown': 6, 'nocover': 0} ncand(last)=9984 t=78s
+  FOUND swapped=True h=64(((C4 x C4) : C2) : C2) k=11(C11) N=135: |A|=297 |B|=320 distinct=95040
+  stats {'sat': 1, 'unsat': 0, 'unknown': 1, 'nocover': 0}  ncand(last)=8160  t=84s

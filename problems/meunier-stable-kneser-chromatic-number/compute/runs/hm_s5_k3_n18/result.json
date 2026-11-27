@@ -1,0 +1,1 @@
+{"s": 5, "k": 3, "n": 18, "N": 60, "h": 8, "c": 7, "mode": "threshold(h is an upper bound)", "unsat_rc": 20, "solve_s": 0.08, "drat": "VERIFIED", "counting_proof": true}
