@@ -1,0 +1,2 @@
+n 10 flip distance from bad type to nearest good type: {'unreachable': 43, 1: 2} {'isolated bad types': 43}
+n 12 flip distance from bad type to nearest good type: {1: 146, 'unreachable': 394, 2: 20} {'isolated bad types': 294}

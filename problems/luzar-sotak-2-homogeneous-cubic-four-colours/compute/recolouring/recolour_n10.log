@@ -1,0 +1,4 @@
+n 10 stuck colourings: 45 graphs: 6
+ by k: Counter({5: 45})
+ best chi after one single-vertex recolouring: Counter({(5, 5): 43, (5, 4): 2})
+ d (min #recoloured vertices to reach a <=4-mergeable colouring): Counter({(5, 1): 45})

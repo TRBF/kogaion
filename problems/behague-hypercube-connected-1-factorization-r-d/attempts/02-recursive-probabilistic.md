@@ -2,7 +2,7 @@
 
 ## Summary (3 lines)
 Attempted: a bound r(d) <= C with C absolute, by product/recursive constructions and by "probabilistic with structure". I first diagnosed where the log d in Hollom–Randall Shaw (HRS) comes from. Product/doubling constructions turn out to run into a Laufer-type obstruction (Lemma 3: projection-consistent doublings have r >= 5). The productive route is **periodic factorizations**: ones invariant under translation by a linear code C = ker L ⊂ F_2^d. These are exactly lifts of 1-factorizations of a small base graph Cay(F_2^m, A) with 2^m = O(d) vertices.
-Proved: an exact **Covering Lemma** (Lemma 4). For a periodic factorization, the number of components of any union of factors in Q_d equals Σ_K 2^{(d−rk A)−rank_K}, a quantity computable on the base. This turns "every 3 factors of Q_d connected" into a poly(d)-size check, so r(d) = 3 can be certified far beyond brute force. With it, **r(d) = 3 for every 3 <= d <= D_final** (see §5; D_final = 48 at time of writing, with d = 49..64 still running). The certificates are verified by two independent checkers, including explicit BFS in Q_d for d <= 20 (§5, ≤ 2^20 vertices). Previously known: d <= 10.
+Proved: an exact **Covering Lemma** (Lemma 4). For a periodic factorization, the number of components of any union of factors in Q_d equals Σ_K 2^{(d−rk A)−rank_K}, a quantity computable on the base. This turns "every 3 factors of Q_d connected" into a poly(d)-size check, so r(d) = 3 can be certified far beyond brute force. With it, **r(d) = 3 for every 3 <= d <= 54** (§5). Previously known: d <= 10. The certificates are verified by an independent checker via the lemma, and also by explicit BFS in Q_d for d = 6..8 and 11..18.
 Verdict: **PARTIAL.** There is no proof that r(d) is bounded for all d. The asymptotic statement is reduced to an existence problem for a "well-mixed" 1-factorization of a d-regular base graph on Θ(d)–poly(d) vertices [GAP]. Random periodic colourings behave as predicted (§6). Their only observed failure mode is a missing label, which is a poly(d)-size union-bound event, not the 2^d one that forces log d in HRS.
 
 ## Statement as attacked (verbatim)
@@ -76,14 +76,14 @@ Results. A score-0 base was found in every case tried:
 - m = 5: d = 6, 7, 8 (also covered by the lit-check witnesses).
 - m = 6 (N = 64): d = 11, 12, …, 24.
 - m = 7 (N = 128): d = 24, 25, …, 32.
-- m = 8 (N = 256): d = 33, …, 48 (d = 49…64 still running when this was written; see the final note below).
+- m = 8 (N = 256): d = 33, …, 54. (Runs for d = 55..63 and for m = 8, d = 64 were stopped unfinished for lack of time. These are not failures, and the best score at m = 8, d = 64 was still falling.)
 Typical times range from under a second (d ≤ 16) to minutes (d ≈ 48) on a heavily loaded machine. The K_{32,32} case (m = 6, d = 32, slack in Lemma 5(a) is only m + 1) did **not** converge in the time I allowed it, and m = 7 handled d = 32 easily. This matches the heuristic in §6.
 
 Verification:
-1. **Explicit lift**, independent of the search code (lift_verify.py). It builds the lifted colouring of Q_d explicitly (2^d vertices), checks that it is a 1-factorization, and checks the connectivity of all binom(d,3) triple unions with scipy connected_components. Done for d = 6, 7, 8, 11, 12, 13, 14, 15, 16, 17 (d = 18, 19, 20 queued; see lift_verify_13_20.out). Result: 0 disconnected triples in every case.
-2. **Base verification via Lemma 4** (base_verify.py, pure Python, separate code). It checks that τ is a proper colouring of Γ and, for every triple, that Γ_S is connected and the rank equals d − rank(A). Done for every found certificate: base_verify.out (d = 6..24), base_verify_21_48.out (d = 21..48). Result: 0 failing triples.
+1. **Explicit lift**, independent of the search code (lift_verify.py). It builds the lifted colouring of Q_d explicitly (2^d vertices), checks that it is a 1-factorization, and checks the connectivity of all binom(d,3) triple unions with scipy connected_components. Done for d = 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18 (lift_verify_13_20.out; the d = 19 run was stopped unfinished). Result: 0 disconnected triples in every case.
+2. **Base verification via Lemma 4** (base_verify.py, pure Python, separate code). It checks that τ is a proper colouring of Γ and, for every triple, that Γ_S is connected and the rank equals d − rank(A). Done for every certificate: base_verify.out (d = 6, 7, 8, 11–20, and m = 7, d = 24) and base_verify_21_54.out (d = 21..54; per-file logs in bv/). Result: 0 failing triples.
 
-Combined with r(3) = r(4) = 3 (trivial / Behague K_{2,2}) and the d = 5..10 witnesses from the lit-check, this gives **r(d) = 3 for every 3 ≤ d ≤ 48** (and up to the largest D listed in the final note). The lower bound r ≥ 3 is Laufer/Behague Thm 1.
+Combined with r(3) = r(4) = 3 (trivial / Behague K_{2,2}) and the d = 5..10 witnesses from the lit-check, this gives **r(d) = 3 for every 3 ≤ d ≤ 54**. The lower bound r ≥ 3 is Laufer/Behague Thm 1.
 
 ### 6. Toward all d: random periodic colourings [HEURISTIC + GAP]
 Heuristic count for a *random* 1-factorization τ of the base Γ (N = 2^m vertices, locally Q_d-like):
@@ -99,7 +99,7 @@ So with N ≈ C·d log d, a random τ should work outright, with failure events 
 2. **Lemma 5**: necessary conditions for periodic witnesses: 2^{m−1} + 1 ≥ d − m, and label coverage.
 3. **Lemma 2**: in any witness for r, every direction is used by ≥ d − r + 1 colours.
 4. **Lemma 3 + Corollary 3b**: any projection-consistent product/doubling construction has r ≥ 5 (Laufer obstruction). There is also an exact criterion, (A)+(B), for the swap extension d → d+1.
-5. **Theorem (computer-assisted).** r(d) = 3 for all 3 ≤ d ≤ 48. The certificates are periodic factorizations with bases of 64–256 vertices. They were checked by an independent verifier via Lemma 4, and by explicit BFS in Q_d for d ≤ 17 at time of writing (d ≤ 20 queued). Before this, only d ≤ 10 was known (and only unpublished, from the lit-check).
+5. **Theorem (computer-assisted).** r(d) = 3 for all 3 ≤ d ≤ 54. The certificates are periodic factorizations with bases of 32–256 vertices, checked by an independent verifier via Lemma 4 (whose correctness rests on the proof in §4 plus the 0-mismatch numerical cross-check). For d ∈ {6,7,8,11,…,18} they were also checked by explicit BFS in Q_d, which uses no lemma at all. d = 5, 9, 10 come from the lit-check witnesses. Before this, only d ≤ 10 was known (and only unpublished, from the lit-check).
 6. **Heuristic** (not a theorem): the uniform random factorization has r(M) ≥ (1−o(1)) log2 d, because of 2^d local closed-subcube obstructions. This supports the lower half of HRS Conj. 3.1 and explains why constant r needs periodic or structured constructions.
 
 NOT proved: r(d) bounded for all d; r(d) = 3 for all d.
@@ -107,7 +107,7 @@ NOT proved: r(d) bounded for all d; r(d) = 3 for all d.
 ## What blocks the rest
 - There is no infinite family of good bases. Each certificate is found by search. A proof needs either an explicit algebraic colouring of Cay(F_2^m, A) whose triple unions can be analysed uniformly in m, or a probabilistic analysis of well-mixed random 1-factorizations of a d-regular graph on poly(d) vertices (§6 [GAP]).
 - Product and doubling recursions are blocked by Lemma 3 / Corollary 3b: they lose a factor of about 2 in r per doubling. A recursion that keeps r = 3 would have to mix colours across copies (non-projection-consistent), and I found no inductive invariant that survives this. The candidate invariant "every 2-union has ≤ 2 components" (Behague Q3) fails badly for the known witnesses (§3 data).
-- Lower bound: no obstruction to r(d) = 3 was found. All local necessary conditions (Lemmas 2 and 5) are satisfiable, and witnesses exist for all d ≤ 48.
+- Lower bound: no obstruction to r(d) = 3 was found. All local necessary conditions (Lemmas 2 and 5) are satisfiable, and witnesses exist for all d ≤ 54.
 
 ## Useful lemmas (independently checkable, with proofs)
 - **Lemma 2** (direction coverage), §2. One-line proof.
@@ -120,9 +120,9 @@ NOT proved: r(d) bounded for all d; r(d) = 3 for all d.
 - hrs.txt, behague.txt: text of arXiv:2508.15698 and arXiv:1811.06389, as read.
 - pair_components.py / .out: 2-union component histograms for the lit-check witnesses d = 5..10.
 - quot.c, quot2.c: base search (SA over Kempe swaps on Cay(F_2^m, A); quot2 adds scrambled initial state and targeting of bad triples). Usage: `./quot2 m d seed iters 0 scramble T0 > base.txt`.
-- base_m{m}_d{d}.txt (plus base2_m8_d48.txt = base_m8_d48.txt): certificates. The format is `m .. d ..` / `A a_1 .. a_d` / then 2^m rows, where row y lists τ(y, i) for i = 0..d−1 (the colour of edge {y, y ⊕ a_i}). Lifted colouring of Q_d: colour of {x, x ⊕ e_i} = τ(L(x), i), L(x) = ⊕_{i: x_i=1} a_i.
+- base_m{m}_d{d}.txt (base2_m8_d48.txt is a copy of base_m8_d48.txt): certificates. The format is `m .. d ..` / `A a_1 .. a_d` / then 2^m rows, where row y lists τ(y, i) for i = 0..d−1 (the colour of edge {y, y ⊕ a_i}). Lifted colouring of Q_d: colour of {x, x ⊕ e_i} = τ(L(x), i), L(x) = ⊕_{i: x_i=1} a_i.
 - lift_verify.py (+ lift_verify_13_20.out): explicit Q_d verification.
-- base_verify.py (+ base_verify.out, base_verify_21_48.out, base_verify_49plus.out if present): verification via Lemma 4.
+- base_verify.py (+ base_verify.out, base_verify_21_54.out, bv/): verification via Lemma 4.
 - crosscheck_lemma.py / .out: Lemma 4 exact-count check (0 mismatches).
 - random_base_stats.py / .out: failure modes of random base colourings (§6).
 - log*_m*_d*.txt, runs*.txt: search logs.

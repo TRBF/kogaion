@@ -1,0 +1,2 @@
+n 10 min Hamming distance bad->good type: {1: 2, 2: 5, 3: 38} max per graph: Counter({2: 3, 3: 2, 1: 1})
+n 12 min Hamming distance bad->good type: {1: 146, 2: 208, 3: 120, 4: 27, 5: 59} max per graph: Counter({3: 11, 4: 10, 1: 6, 2: 5, 5: 3})

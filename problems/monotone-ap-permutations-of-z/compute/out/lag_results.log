@@ -47,3 +47,7 @@ n=90 lam=11/4 mode=nat solver=cadical195 vars=4095 clauses=135808: SAT build=9.0
 n=50 lam=7/2 mode=all solver=cadical195 vars=5050 clauses=224081: SAT build=7.7s total=8.6s mem=59MB
 n=160 lam=3 mode=nat solver=cadical195 vars=12880 clauses=816201: SAT build=28.2s total=63.6s mem=140MB
 n=40 lam=3 mode=same solver=cadical195 vars=3240 clauses=152041: UNSAT build=0.3s total=0.3s mem=50MB
+n=92 lam=4 mode=all solver=cadical195 vars=17020 clauses=1481841: UNSAT build=2.7s total=146.1s mem=311MB
+n=91 lam=4 mode=all solver=cadical195 vars=16653 clauses=1434171: SAT build=23.8s total=114.4s mem=293MB
+n=30 lam=3 mode=same solver=cadical195 vars=1830 clauses=63975: SAT build=0.9s total=1.0s mem=40MB
+n=35 lam=3 mode=same solver=cadical195 vars=2485 clauses=101739: SAT build=1.8s total=2.0s mem=44MB

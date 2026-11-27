@@ -1,11 +1,11 @@
-# STATUS — regenerated 2026-11-27T16:45+00:00
+# STATUS — regenerated 2026-11-27T17:02+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| UNVERIFIED | 1 |
-| IN_PROGRESS | 7 |
+| UNVERIFIED | 3 |
+| IN_PROGRESS | 5 |
 | OPEN | 11 |
 | CANDIDATE | 142 |
 | ALREADY_SOLVED | 2 |
@@ -23,8 +23,8 @@ _none yet_
 | rectangle-free-grid-5-coloring | IN_PROGRESS | 3 | 0.3 | 0.9 | rectangle-free-grid-5-coloring | TCS SE question 791 (open-problem tag) |
 | kardos-strong-6-edge-colouring-truncated-cubic | IN_PROGRESS | 2 | 0.35 | 0.7 | kardos-strong-6-edge-colouring-truncated-cubic | arXiv workshop open problem session (Cycles and Colourings 2 |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
-| behague-hypercube-connected-1-factorization-r-d | IN_PROGRESS | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
-| kourovka-21-130-sun-distinct-cyclic-sums | IN_PROGRESS | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
+| behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
+| kourovka-21-130-sun-distinct-cyclic-sums | UNVERIFIED | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
 | rainbow-multiples-coloring-n-smooth | IN_PROGRESS | 3 | 0.2 | 0.6 | rainbow-multiples-coloring-n-smooth | MO question 26358 |
 | graham-3-coloring-plane-avoid-triangle | OPEN | 3 | 0.2 | 0.6 | graham-3-coloring-plane-avoid-triangle | TOPP Problem 58 |
 | intersecting-triangulations-ekr | UNVERIFIED | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |

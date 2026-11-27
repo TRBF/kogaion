@@ -1,3 +1,6 @@
 points reconstructed exactly: 1486 / 1486
 float triples 5853 exactly verified congruent copies 5853
 k = 2 cadical195: UNSAT  glucose4: UNSAT
+minimised to 432 points 1249 triples
+minimised: cadical195 UNSAT glucose4 UNSAT minisat22 UNSAT
+drat-trim: ['s VERIFIED']

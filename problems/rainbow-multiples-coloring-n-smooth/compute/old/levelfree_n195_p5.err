@@ -1,0 +1,10 @@
+nodes=1000000 leaves=0 pruned=712584 cands=0 defic_verified=0 unverified=0
+nodes=2000000 leaves=0 pruned=1387375 cands=0 defic_verified=0 unverified=0
+nodes=3000000 leaves=0 pruned=2075915 cands=0 defic_verified=0 unverified=0
+nodes=4000000 leaves=0 pruned=2788901 cands=0 defic_verified=0 unverified=0
+nodes=5000000 leaves=0 pruned=3447805 cands=0 defic_verified=0 unverified=0
+nodes=6000000 leaves=0 pruned=4165902 cands=0 defic_verified=0 unverified=0
+nodes=7000000 leaves=0 pruned=4885209 cands=0 defic_verified=0 unverified=0
+nodes=8000000 leaves=0 pruned=5641145 cands=0 defic_verified=0 unverified=0
+nodes=9000000 leaves=0 pruned=6358544 cands=0 defic_verified=0 unverified=0
+nodes=10000000 leaves=0 pruned=7118778 cands=0 defic_verified=0 unverified=0

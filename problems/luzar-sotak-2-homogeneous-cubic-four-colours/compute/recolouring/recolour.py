@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-recolouring experiments on STUCK 2-homogeneous colourings (conflict graph complete, k>=5).
+r"""Local-recolouring experiments on STUCK 2-homogeneous colourings (conflict graph complete, k>=5).
 
 For each connected cubic graph on n vertices, enumerate ALL stuck colourings with k colours
 (k in [kmin,kmax]) up to colour permutation (SAT + partition-blocking clauses), and for each:

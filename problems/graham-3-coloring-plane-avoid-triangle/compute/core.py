@@ -90,7 +90,9 @@ def solve(n, edges, k=3, timeout=60, solver='cadical195', symbreak=True,
         kw['with_proof'] = True
     s = Solver(name=solver, bootstrap_with=cls, **kw)
     timer = None
-    if timeout:
+    # NOTE: pysat's CaDiCaL does not support interrupt(); for cadical* the
+    # timeout is ignored (solve runs to completion). Glucose/MiniSat honour it.
+    if timeout and not solver.startswith('cadical'):
         timer = threading.Timer(timeout, lambda: s.interrupt())
         timer.start()
     try:

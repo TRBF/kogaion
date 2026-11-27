@@ -1,0 +1,4 @@
+points 432 distinct 430 triples 1249 non-copies 0
+after merging duplicates: distinct triples 1213
+minisat22 UNSAT
+lingeling UNSAT

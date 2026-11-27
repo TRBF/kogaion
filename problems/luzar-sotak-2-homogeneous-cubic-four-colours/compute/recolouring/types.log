@@ -1,0 +1,12 @@
+n 6 h distribution from types: {4: 1, 3: 1}
+ (has admissible type, has type with chi(H_s)>=5): {(True, False): 2}
+ graphs with bad types (g6, #admissible types, #bad, max chi): []
+n 8 h distribution from types: {4: 3, 3: 2}
+ (has admissible type, has type with chi(H_s)>=5): {(True, False): 5}
+ graphs with bad types (g6, #admissible types, #bad, max chi): []
+n 10 h distribution from types: {3: 8, 4: 8, None: 3}
+ (has admissible type, has type with chi(H_s)>=5): {(True, True): 6, (True, False): 10, (False, False): 3}
+ graphs with bad types (g6, #admissible types, #bad, max chi): [('I?BeeOwM?', 81, 36, 5), ('I?bFB_wF?', 12, 2, 5), ('I?bEHow[?', 12, 2, 5), ('I?`bfAWF?', 12, 2, 5), ('I?`cm`gM?', 12, 2, 5), ('ICOfBaKF?', 21, 1, 5)]
+n 12 h distribution from types: {4: 22, 3: 62, None: 1}
+ (has admissible type, has type with chi(H_s)>=5): {(True, True): 35, (True, False): 49, (False, False): 1}
+ graphs with bad types (g6, #admissible types, #bad, max chi): [('K??FEb_F?wD_', 289, 40, 5), ('K??FEbGL@WB_', 144, 36, 5), ('K??FEagT@WB_', 144, 30, 6), ('K??FEaKY@gB_', 100, 48, 5), ('K??FEaKR@oE_', 121, 68, 5), ('K?AEF@oM?w@o', 32, 14, 6), ('K?AEB`gHcoB_', 61, 23, 5), ('K?AEDDWX@oB_', 60, 6, 5), ('K?ABF@ce?sB_', 99, 48, 5), ('K?ABEb_J?sB_', 88, 34, 5), ('K?ABEagE`gH_', 33, 4, 5), ('K?ABE`Ke@gDO', 20, 2, 5), ('K?ABE`Ke@WEO', 38, 7, 5), ('K?ABBb_e?[B_', 43, 19, 6), ('K?ABBb_E_wP_', 44, 12, 5), ('K?ABB`gc_wP_', 54, 18, 6), ('K?ABB`gEcgP_', 46, 16, 5), ('K?ABCqWUBGCo', 60, 4, 5), ('K?ABApok?[P_', 24, 2, 5), ('K?ABApoMCWOo', 24, 2, 5)]

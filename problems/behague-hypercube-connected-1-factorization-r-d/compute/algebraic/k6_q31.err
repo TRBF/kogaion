@@ -1,3 +1,7 @@
 start score 5898
 it 0 score 5882 T 1.999
 it 2000 score 1030 T 0.766
+it 4000 score 707 T 0.300
+it 6000 score 592 T 0.300
+it 8000 score 500 T 0.300
+it 10000 score 401 T 0.300

@@ -1,0 +1,25314 @@
+[
+{
+"g6": "C^",
+"m": 4,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"PE",
+"PP"
+],
+"Real4": [
+"PE",
+"PP"
+]
+},
+{
+"g6": "EEz_",
+"m": 6,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "EQzO",
+"m": 6,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "EUZ_",
+"m": 6,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"X1",
+"X2"
+]
+},
+{
+"g6": "EUZO",
+"m": 6,
+"ports": [
+2,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "G?qrf?",
+"m": 8,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "G?qrd_",
+"m": 8,
+"ports": [
+1,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCR`v?",
+"m": 8,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCR`u_",
+"m": 8,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCR`r_",
+"m": 8,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCQrV?",
+"m": 8,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCQrU_",
+"m": 8,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpdbO",
+"m": 8,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpdao",
+"m": 8,
+"ports": [
+2,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpd`o",
+"m": 8,
+"ports": [
+1,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpdag",
+"m": 8,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpbd_",
+"m": 8,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpbdO",
+"m": 8,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCpb`o",
+"m": 8,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCXed_",
+"m": 8,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCXeco",
+"m": 8,
+"ports": [
+2,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCXecW",
+"m": 8,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCXe`W",
+"m": 8,
+"ports": [
+0,
+3
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "GCdbM_",
+"m": 8,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?BDeOw[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?BDeOwL?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?BDdPW[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@t`gs?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@t`ge?",
+"m": 10,
+"ports": [
+1,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@t`gd?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@pr_s?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@pr_e?",
+"m": 10,
+"ports": [
+1,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?B@pr_F?",
+"m": 10,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`FAosh?",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`Df?[L?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`Dd`K[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`Db_ks?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`Db_kU?",
+"m": 10,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`Db_kF?",
+"m": 10,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`DeOs[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`D`pcs?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`D`pcp?",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`DeGwM?",
+"m": 10,
+"ports": [
+1,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`DU_sJ?",
+"m": 10,
+"ports": [
+1,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`DT`S[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`DT`SY?",
+"m": 10,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"PE",
+"PP"
+],
+"Real4": [
+"PE",
+"PP"
+]
+},
+{
+"g6": "I?b@f@WL?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@f@WJ?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@f@WF?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@f@WH_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1"
+]
+},
+{
+"g6": "I?b@f?wS_",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@f?[[?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@d`gS_",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@d`I[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@b_wQ_",
+"m": 10,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@b_w`_",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@ePoL?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@ePoJ?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@ePoB_",
+"m": 10,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP"
+]
+},
+{
+"g6": "I?b@eOw[?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@eOwX?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@eOwP_",
+"m": 10,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bPoF?",
+"m": 10,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@dHW[?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@dHWU?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bDWh?",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bDWJ?",
+"m": 10,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwq?",
+"m": 10,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwe?",
+"m": 10,
+"ports": [
+1,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwU?",
+"m": 10,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwp?",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwd?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bCwR?",
+"m": 10,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@bC[k?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@`fG[?",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@`dgU?",
+"m": 10,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@`dgd?",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?b@aToJ?",
+"m": 10,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`bCqW[?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`bCqWT?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`af?wd?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`af?wF?",
+"m": 10,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`af?w`_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`af?wB_",
+"m": 10,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`ad_wb?",
+"m": 10,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`ad_w`_",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`abagd?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`abaga_",
+"m": 10,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`abag`_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`aeQoM?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP"
+]
+},
+{
+"g6": "I?`aeQoF?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQoF?",
+"m": 10,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQoQ_",
+"m": 10,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQW[?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQWX?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQWT?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQWL?",
+"m": 10,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adQWP_",
+"m": 10,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`aeGwk?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`aeGwg_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adIW[?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adHWk?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adHWg_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGws?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwq?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwe?",
+"m": 10,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwU?",
+"m": 10,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwo_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwc_",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGwQ_",
+"m": 10,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`adGYs?",
+"m": 10,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`acgwg_",
+"m": 10,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`acgiw?",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`aaigk?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`aaigc_",
+"m": 10,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`jGk?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`jGe?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`jGg_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`jGK_",
+"m": 10,
+"ports": [
+0,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`igs?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X2"
+]
+},
+{
+"g6": "I?`a`igo_",
+"m": 10,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`iIs?",
+"m": 10,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?`a`iI[?",
+"m": 10,
+"ports": [
+0,
+4
+],
+"adjacent_ports": true,
+"Real": [],
+"Real4": []
+},
+{
+"g6": "I?`acYoU?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?aJB`oe?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?aJCpoX?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?aJCpoT?",
+"m": 10,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?aJCpoD_",
+"m": 10,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "I?aJAdoi?",
+"m": 10,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1"
+]
+},
+{
+"g6": "ICOce_kJ?",
+"m": 10,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOce_kW_",
+"m": 10,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOce_kI_",
+"m": 10,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOcePcM?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOcePcL?",
+"m": 10,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOcePcJ?",
+"m": 10,
+"ports": [
+3,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOcbPce?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "ICOcbPKk?",
+"m": 10,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??EDagX?wJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??EDagLAWJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??EDagLAWI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??EDaKMBGJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owhEGJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owhAgX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owLEGX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owLEGW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owLEGP_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@owLEG@o",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@qcX?wY?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@qcX?wR?",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@oskAWX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@oskAWH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiEGJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiAgX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiAWY?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiAWW_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiAWQ_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osiAWI_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osJE_X?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osJE_P_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K??E@osJE_@o",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADb_M?[BO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADb_I_wI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADaoY?[Ao",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADaoR?[M?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADaoJASI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD`oJCS@o",
+"m": 12,
+"ports": [
+1,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD`oJ?sX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD`oJ?sW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD`oJ?sH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD`oJ?[Y?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADbGL?[M?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADbGJ?sK_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADbGJ?kL?",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADag[?[BO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagU?kL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagU?kCo",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagMAKJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagX?sJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagX?sBO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagT?[M?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagLASJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagLASI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADagW_wJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADbCB`oM?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD_sYCSI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AAD_sY?sX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qo[?[X?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qo[?[H_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qo[?[@o",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoYCKBO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoY?kX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoY?kH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoY?kPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoY?kOo",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoY?k@o",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoXCSJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoXCSI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoLASX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoLASW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoJECB_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoJAcX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoJAcH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoJAcWO",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoWaWQO",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@qoWaW@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owwCKBO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@oww?kX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@oww?kH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owkAKX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owkAKH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owhECJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owhECB_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AA@owhAcX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIoU?sK_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIoMASJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIoMASI_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIoR?sEO",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIoFASM?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIWU@cCo",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIWMAcL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIWX?sBO",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIWFBCJ?",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADIcU?sM?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AADISMASM?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?wWO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?wGo",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?wOg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?w?w",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?iW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?iH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEB?wM?iPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AEBAaF?wM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?wE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?wEO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?wCo",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?wAo",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?wCW",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGY?kF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX@oAo",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX@o?w",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX?wEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX?wDO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX?wCW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX?sF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGX?sBG",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@oE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@oEO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@oCo",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@o?w",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@gDO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGR@g@W",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGW_wF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGW_wB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGQ`gF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGQ`gD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bGQ`g@g",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`g[?w?w",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`g[?[R?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`g[?YAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`g[?Y@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gU?[U?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gU?[S_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gU?[SG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gM?wW_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gM?wGg",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gM?wOW",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gJAoQ_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gJAoQO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`gJAoAo",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[AWOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[AW?w",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?[WG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?[PG",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?YW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?YH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?YWO",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?YPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_w[?YGo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_wMEGHG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_wMAWW_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_wMAWGg",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_wMAWOW",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCY@oAo",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCY?wEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCY?sF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCY?sE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCJ@oIO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCQ`oF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCQ`oE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCQ`oD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bCQ`o@g",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`KY@oQ_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`KY@oAo",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAY?wF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAY?wE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAR@oF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAR@oE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAR@oD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAR@o@g",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAJ@oI_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAJ?wM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@bAJ?wL?",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aaRAoF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aaRAoB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIYAgF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIYAgDG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIY@gJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIY@gHG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIRB_F?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIRB_D_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@aIRB_@g",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``U@WAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``U@W@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``U?wCo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``U?[U?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``MAWQO",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``MAW@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``M?wW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``M?wP_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``M?wH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``M?wPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``J?wR?",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@``J?wJ?",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pY?wW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pY?wH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pY?wPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pMAWW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pMAWH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_pMAWPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`H[@WAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`H[?[U?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY@g@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY?wE_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY?wSO",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY?wCo",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY?wAo",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HY?kD_",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HM@WW_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HM@WI_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HM@WQO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HX@oAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HX@o@o",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`HR@oCo",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[AWAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?wW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?wH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?wWO",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?wPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?wGo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?[Y?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_h[?[I_",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hU?wW_",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hU?wK_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hU?wSO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hMEGJ?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [],
+"Real4": []
+},
+{
+"g6": "K?AE@_hMAgW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hMAgH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hMAgPO",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@_hXAoAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AE@`DY@oAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABBAWe?wK_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABBAWe?wGo",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABBASe?wL?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [],
+"Real4": []
+},
+{
+"g6": "K?ABBASe?wHO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [],
+"Real4": []
+},
+{
+"g6": "K?ABAagk?w@o",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagk?w@g",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagk?w@W",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagk?w?w",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCoIO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCoAo",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCoGg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCgHO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCgBO",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAagJCgHG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wkCW@o",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wkCW@W",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wkCW?w",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wkAWOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wk?[X?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wk?[H_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wk?[PG",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wk?[@g",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wi?wWO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wi?wOo",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_wi?wOW",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@oIO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@oAo",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@oGg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@gIO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@gBO",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@gHG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi@gAW",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi?wM?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi?wIO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi?wEO",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKi?wGW",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh@oIO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh@oBO",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh@oHG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh@oGW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh@oAW",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKh?sM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKbB_F?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKbB_BO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKb@oIO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKb@oEO",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKb@oGW",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaKb@cJ?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAbAe@WE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAbAe@WCg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAbAM@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAbAM@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAbAb@oE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaU@WQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaU@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaU@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaU?wPG",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaM?wX?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaM?wWG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaR@oR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaR@oQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaR@oQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaR@oPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaR@o@g",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaJCoJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaJCoI_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaJCoB_",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaJCoGg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaaJ?wY?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA`Qi@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA`Qe@WCg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA`QMCWSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq@WB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq@WAg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq?wSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq?YU?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qq?YE_",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qiCWJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qiCWI_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qi?YY?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_qi?YI_",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIk@WJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIk@WH_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaI[@WB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaI[@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaI[?wSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaI[?YU?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIU@WSG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIU@IU?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIU@IB_",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WY?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WW_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WQ_",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WI_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WWG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WQG",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIM@WAg",
+"m": 12,
+"ports": [
+0,
+1
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIXCoCg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIX@oR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIX@oB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIX@o@g",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIRD_B_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIR@oU?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIR@oQ_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIR@oSG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIR@oCg",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABAaIR@gR?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yw@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yw@WB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yw@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yw@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yw?YU?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk@WX?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk@WH_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk@WWG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk@WPG",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk?YX?",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yk?YH_",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Y[CWSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_Yi@WY?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_YgPWY?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ABA_YIUGU?",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?r_XCoB_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?r_XCoAo",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?r_XCo?w",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?r_X?sR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rO[CW?w",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rO[@WPO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rO[@W@o",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rO[@WOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rO[@W?w",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOXDOB_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOTDOD_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOTDO@o",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOTDO?w",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOT@SP_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOT@SSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLDOH_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLDO@o",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLCWL?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLCWHO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLCWKG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLCWHG",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rOLCWGW",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?powCWBO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?powCW@o",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?wPO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?wOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[R?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[B_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[QG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[PG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[Ag",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?[@g",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pow?YAo",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCgPO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCgOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCKR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCKQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCKQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poYCIBO",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poUDGPO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?poUDGOW",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCw@oBO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCw?wF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCw?wEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCw?wCW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCk?wL?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCk?wKG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCk?wDG",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCk?wCW",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rChAoF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rChAoEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rChAoBO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rChAoCW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCh?sM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCh?sKG",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCh?qJ?",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCdBOF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCdBOBO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCdBOEG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCdBOAW",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCdBO@W",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCd@SL?",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCd@SJ?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rCd@SF?",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAs@WF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAs@WB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAkAWF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAkAWB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAk@WJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAk@WI_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAk@WH_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAk@WB_",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAk?wKG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WP_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@WAg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[@W@g",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[?wT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[?wSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rA[?YE_",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAhAoB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAh@oJ?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAh@oI_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAh@oGg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAXCoE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAXCoCg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX@oR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX@oQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX@oB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX@oQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX@oOg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX?wU?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAX?wSG",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAdBOF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAdBOB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAdBOAg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAd@oGg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAd@WM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAd@WL?",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAd@WJ?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAd@WF?",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAT@oP_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAT@oOg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAT@WR?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?rAT@WQG",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paw?wR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paw?wQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paw?wB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paw?wQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paw?wOg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pasCWF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pasCWE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pas@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pas@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pas@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pas?wT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pas?wSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pa[CWR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pa[CWP_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pa[CWQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pa[CWPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paUDGR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paUDGQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paUDGQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paUDGOg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?paUCIF?",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQ[AWT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQ[AWD_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQ[AWSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQqBGF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQqBGE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQqBGD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQqBGB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQUBGSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQU@IH_",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQTBOSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQTBOOg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQTBOCg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQT@WWG",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQbBGM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQbBGL?",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qQbBGJ?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQwCWF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@WR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@WP_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@WB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@WQG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@WPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw@W@g",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw?wT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw?wSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw?YE_",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQw?YB_",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQs@WT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQs@WD_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQs@WSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQkAWT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQkAWSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQkAWCg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQk@WX?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQk@WH_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQk@WWG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQk@WGg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQk?YX?",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQqDGE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQqDGD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQqDGB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQq@WSG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQq@IR?",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYDGR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYDGQ_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYDGP_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYDGPG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCgT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCgDG",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCgOg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCWU?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCWSG",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQYCIF?",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQUDGT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQUDGPG",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMEGT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMEGSG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMEGOg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMDGX?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMDGWG",
+"m": 12,
+"ports": [
+4,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQMCIT?",
+"m": 12,
+"ports": [
+1,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQpDOD_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQpDOB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQpDOAg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQdDOGg",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?pQITGX?",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?oYsBGT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?oY[EGT?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEwAoF?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEw?wM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEw?wKG",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEsBOE_",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEsBOB_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEs@oH_",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEs@WJ?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?AB?qEs@WIG",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@oY?qQ_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@W[@oP_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@WU@oS_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJBCM@oBG",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJBCE`oM?",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJBCE`oF?",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@`U@oQ_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@PY@oQ_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@PY@oP_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@PM@oW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ@PM@oP_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?ACJ?X[AoS_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gdASF?",
+"m": 12,
+"ports": [
+7,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gdASDG",
+"m": 12,
+"ports": [
+3,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gdASBG",
+"m": 12,
+"ports": [
+2,
+8
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gdASCK",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gIOpY?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BE@_gIOpQ_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BDA_gRCcF?",
+"m": 12,
+"ports": [
+7,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BDA_gRCcEG",
+"m": 12,
+"ports": [
+4,
+8
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?BDA_gRCcBC",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOMAKCg",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOMAK@W",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM@K@g",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?[KG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?[Cg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?[GW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?ML?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?MD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?MHO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?MGo",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOM?M@o",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOFBCCg",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOFBC@g",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOF@SKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOF@SCg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOF@KHG",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOF@EL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOF@ED_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOKO[L?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOKO[D_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOKO[HO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOKO[Co",
+"m": 12,
+"ports": [
+1,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOIOkL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOIOkD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOIOkHO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOIOkGo",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOIOk@o",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOPPSE_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbODPSL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbODPSK_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbODPSD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOBPcL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbOBPcD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oY?k@o",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oY?k?w",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oLAS@o",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oLAS@g",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oL?UW_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oL?UH_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`oD`WHO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM@KIO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM@KAg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM@KGW",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?kKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?kCg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?kGW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?MM?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?MK_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?ME_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGM?MIO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX@cB_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX?sE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX?sAo",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX?sEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX?sCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGX?s?w",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGT@SE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGT@SEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGT@SCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGFBCE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGFBCCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGFBCAg",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGFBCCW",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGF@cKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGF@cGg",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGF@cCg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGW`g?w",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGI`gIO",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbGI`gGW",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaW[AK@W",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaW[?[KG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaW[?[Cg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaW[?[?w",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaW[?MD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWYAKAW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWU@KKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWU@KCg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWTBCDG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWTBC@g",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWT@SKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWT@EL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWRBCE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWRBCEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWRBCAg",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWSPKL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWSPKK_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CaWSPKD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[CK@W",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[@K@g",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[@K@W",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[?[Oo",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[?[Cg",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[?[OW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[?MD_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`W[?MPO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WLAKPO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WLAKSG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WLAKDG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WLAK@W",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WL?[WO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WFDCKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`WFDCGg",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCY?sE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCY?sCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCY?kF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCY?kEG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCY?kDG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@cDG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@SE_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@SEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@KF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@KEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCU@KEG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCW`oAo",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CbCSPSE_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?s@g",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?s@W",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?[BO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?[QG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?[BG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?[OW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`c[?UB_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cTCSBO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cTCSCW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT@SPO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT@SBO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT@SBG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT@SOW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?sSG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?sDG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?sOW",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?s@W",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?UU?",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?UF?",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?USO",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cT?UDO",
+"m": 12,
+"ports": [
+0,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cWcoAo",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cW_wR?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cW_wBO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cW_wOW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS`o@W",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS`SB_",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS`SBG",
+"m": 12,
+"ports": [
+0,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS`SOg",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS`SAg",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS_[R?",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS_[F?",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cS_[SG",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cPcoEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cP`oR?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cP`oBO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`cP`oOW",
+"m": 12,
+"ports": [
+3,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[CS?w",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[@S@g",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[PO",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[DO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[SG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[DG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[OW",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?[@W",
+"m": 12,
+"ports": [
+0,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?US_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?UD_",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`S[?UOo",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SY?[U?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SY?[SO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SY?[EO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SY?[SG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SUDCDG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SUDC@g",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SU@SS_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SU@SSG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SU@SCg",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SU@KT?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SU@KDG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SRDCF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SRDCEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SRDCDG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SRDCBG",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cT?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cDO",
+"m": 12,
+"ports": [
+0,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cSG",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cPG",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cDG",
+"m": 12,
+"ports": [
+0,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@C`SR@cCW",
+"m": 12,
+"ports": [
+0,
+4
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@[?[Ao",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@U@KF?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@U@KE_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@M@KB_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@M?kL?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@M?kD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@M?kGo",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@M?k@o",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@X?sF?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@X?sAo",
+"m": 12,
+"ports": [
+2,
+4
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@T@SE_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@T@SD_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@F@cD_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@W_wE_",
+"m": 12,
+"ports": [
+4,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@Cb@W_wB_",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPoLAcP_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPoLAKR?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPoLAKPO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPoP`cR?",
+"m": 12,
+"ports": [
+5,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPoP`cP_",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRG[?kCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRG[?k?w",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGT@cCg",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGL?kKG",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGK`gAo",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": false,
+"Real": [],
+"Real4": []
+},
+{
+"g6": "K?`@CRGKOkM?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGKOkE_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGKOkIO",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGKOkGo",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGKOkAo",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGDPcM?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGDPcK_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGDPcE_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CRGDPcCo",
+"m": 12,
+"ports": [
+1,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQW[?kKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQW[?kCg",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWXAcEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWTBCEG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWTBCAg",
+"m": 12,
+"ports": [
+2,
+6
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWT@cKG",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWWOkE_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWWOkGo",
+"m": 12,
+"ports": [
+2,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWWOkAo",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWSPKM?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWSPKK_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWSPKE_",
+"m": 12,
+"ports": [
+1,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWSPKKO",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWSPKCo",
+"m": 12,
+"ports": [
+1,
+3
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWPPcM?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWPPcK_",
+"m": 12,
+"ports": [
+3,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CQWPPcKO",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPc[?kR?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPS[@cP_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPS[?kT?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPSX@cR?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPSX@cPO",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPSTDCF?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPSTDCEO",
+"m": 12,
+"ports": [
+4,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`@CPST@cT?",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`D@POe@KI_",
+"m": 12,
+"ports": [
+7,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`D@POe@KAg",
+"m": 12,
+"ports": [
+1,
+8
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`D@POe@KGK",
+"m": 12,
+"ports": [
+3,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`D@POe?hGW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?kKG",
+"m": 12,
+"ports": [
+5,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?kCg",
+"m": 12,
+"ports": [
+1,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?kGc",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?k?k",
+"m": 12,
+"ports": [
+1,
+2
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?hGo",
+"m": 12,
+"ports": [
+2,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?hCo",
+"m": 12,
+"ports": [
+1,
+7
+],
+"adjacent_ports": true,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oe?hGW",
+"m": 12,
+"ports": [
+2,
+5
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oSPHR?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oKSWIC",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CR?oKOhX?",
+"m": 12,
+"ports": [
+5,
+6
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CP_oqAKE_",
+"m": 12,
+"ports": [
+7,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CP_oqAKCg",
+"m": 12,
+"ports": [
+3,
+8
+],
+"adjacent_ports": true,
+"Real": [
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CQGoiAgCS",
+"m": 12,
+"ports": [
+3,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CQGoi@cI_",
+"m": 12,
+"ports": [
+7,
+8
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+},
+{
+"g6": "K?`CQGoi@`I_",
+"m": 12,
+"ports": [
+6,
+7
+],
+"adjacent_ports": false,
+"Real": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+],
+"Real4": [
+"CL",
+"D",
+"EE",
+"PE",
+"PP",
+"X1",
+"X2"
+]
+}
+]

@@ -79,6 +79,8 @@ def run(z, k=3, seed_pts=None, rounds=60, batch=200, maxpts=30000, Rmax=None,
         t = time.time()
         E = find_copies(pts, z)
         kv, Ep = prune_degree(len(pts), E, k)
+        if log:
+            np.save(log, pts)
         if len(Ep):
             st, colk = solve(len(kv), Ep, k, timeout=timeout)
         else:

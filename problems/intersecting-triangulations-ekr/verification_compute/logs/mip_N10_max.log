@@ -1,0 +1,11 @@
+N=10 n=1430 edges=237090 cover cliques=133469 sizes=[0, 0, 31225, 97874, 4370] (62.4s)
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 133469 rows; 1430 cols; 373552 nonzeros; 1430 integer variables (1430 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+00]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+133469 rows, 1430 cols, 373552 nonzeros 0s

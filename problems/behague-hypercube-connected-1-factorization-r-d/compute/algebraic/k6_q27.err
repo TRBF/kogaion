@@ -1,3 +1,10 @@
-start score 1726
-it 0 score 1726 T 1.999
-it 2000 score 114 T 0.758
+start score 1495
+it 0 score 1495 T 1.999
+it 4000 score 114 T 0.300
+it 6000 score 71 T 0.300
+it 8000 score 56 T 0.300
+it 8000 score 47 T 0.300
+it 10000 score 41 T 0.300
+it 12000 score 29 T 0.300
+it 14000 score 25 T 0.300
+it 16000 score 18 T 0.300
