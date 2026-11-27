@@ -1,0 +1,15 @@
+n=195 N=1000 smooth=791 vars=938535 clauses=2575766
+n=195 N=1000 result='s SATISFIABLE' time=301s
+check n=195 N=1000: vertices=791 cascades_checked=440 violations=0
+n=195 N=1500 smooth=1106 vars=1398735 clauses=3843386
+n=195 N=1500 result='c UNKNOWN' time=1818s
+n=195 N=2000 smooth=1401 vars=1837485 clauses=5077641
+n=195 N=2000 result='' time=145s
+n=211 N=1000 smooth=805 vars=1033056 clauses=2836645
+n=211 N=1000 result='s SATISFIABLE' time=27s
+check n=211 N=1000: vertices=805 cascades_checked=446 violations=0
+n=205 N=1000 smooth=801 vars=997940 clauses=2739806
+n=205 N=1000 result='s SATISFIABLE' time=21s
+check n=205 N=1000: vertices=801 cascades_checked=444 violations=0
+n=211 N=2000 smooth=1430 vars=2031297 clauses=5612553
+n=195 N=1500 smooth=1106 vars=1398735 clauses=3843386

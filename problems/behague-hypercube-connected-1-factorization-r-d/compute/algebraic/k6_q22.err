@@ -1,0 +1,9 @@
+start score 421
+it 0 score 410 T 1.999
+it 2000 score 11 T 0.764
+it 4000 score 7 T 0.300
+it 6000 score 1 T 0.300
+it 8000 score 6 T 0.300
+it 10000 score 1 T 0.300
+it 12000 score 2 T 0.300
+FOUND it 13205

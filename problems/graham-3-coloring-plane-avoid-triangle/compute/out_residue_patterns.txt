@@ -1,0 +1,2 @@
+primes 5..100: (p,w) with NO 3-colouring: []
+(p,w) with no 2-colouring: [(7, 3), (7, 5)] ... total 2

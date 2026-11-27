@@ -18,20 +18,38 @@ chains=[]
 for t in aps:
     chains.append([(t[0],t[1]),(t[1],t[2]),(t[2],t[3])])
     chains.append([(t[3],t[2]),(t[2],t[1]),(t[1],t[0])])
+def findcycle(base):
+    import collections
+    adj=collections.defaultdict(list)
+    for a,b in base: adj[a].append(b)
+    for st in list(adj):
+        prev={st:None}; q=collections.deque([st])
+        while q:
+            u=q.popleft()
+            for v in adj[u]:
+                if v==st:
+                    path=[u]; 
+                    while prev[path[-1]] is not None: path.append(prev[path[-1]])
+                    path=path[::-1]; return ' < '.join(map(str,path+[st]))
+                if v not in prev: prev[v]=u; q.append(v)
+    return '?'
 def propagate(rel,log):
+    rel0=set(rel)
     while True:
         rel=close(rel)
-        if contra(rel): return rel,False
+        if contra(rel):
+            log.append('cycle: '+findcycle(rel0)); return rel,False
         new=None
         for ch in chains:
             held=[e in rel for e in ch]
-            if all(held): return rel,False
+            if all(held):
+                log.append('monotone 4-AP realised: '+' < '.join([str(ch[0][0])]+[str(e[1]) for e in ch])); return rel,False
             if sum(held)==2:
                 e=ch[held.index(False)]
                 if (e[1],e[0]) not in rel: new=((e[1],e[0]),ch); break
         if new is None: return rel,True
         log.append(f"forced {new[0][0]}<{new[0][1]} by chain {[f'{a}<{b}' for a,b in new[1]]}")
-        rel=rel|{new[0]}
+        rel=rel|{new[0]}; rel0=rel0|{new[0]}
 count=[0]
 def solve(rel,depth):
     log=[]; rel,ok=propagate(rel,log)

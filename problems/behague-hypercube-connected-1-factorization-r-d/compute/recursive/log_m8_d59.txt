@@ -1,0 +1,2 @@
+m=8 d=59 N=256 initial score 3203
+it 0 score 3199 T 0.500

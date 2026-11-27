@@ -169,3 +169,71 @@ def minimize_unsat(n, edges, k=3, timeout=60, solver='cadical195', verbose=False
 
 def sube_to_full(kv, sube, n):
     return kv[sube] if len(sube) else sube
+
+
+def graph_3col(pts, ell, k=3, timeout=60):
+    """Is the distance-ell graph on pts k-colourable? (float heuristic)"""
+    from pysat.solvers import Solver
+    pts = np.asarray(pts, dtype=complex)
+    tree = cKDTree(np.c_[pts.real, pts.imag])
+    pr = tree.query_pairs(ell + 1e-6, output_type='ndarray')
+    if len(pr) == 0:
+        return 'SAT', 0
+    d = np.abs(pts[pr[:, 0]] - pts[pr[:, 1]])
+    pr = pr[np.abs(d - ell) < 1e-7]
+    n = len(pts)
+    cls = [[v * k + c + 1 for c in range(k)] for v in range(n)]
+    for a, b in pr.tolist():
+        for c in range(k):
+            cls.append([-(a * k + c + 1), -(b * k + c + 1)])
+    s = Solver(name='cadical195', bootstrap_with=cls)
+    timer = threading.Timer(timeout, lambda: s.interrupt()); timer.start()
+    r = s.solve_limited(expect_interrupt=True); timer.cancel(); s.delete()
+    return {True: 'SAT', False: 'UNSAT', None: 'UNKNOWN'}[r], len(pr)
+
+
+def forced_pairs(n, edges, k=3, nsol=24, timeout=20, maxq=5000, rng=None):
+    """Find vertex pairs whose colours are forced equal / forced unequal in every
+    proper (no monochromatic edge) k-colouring.  Returns (eq_pairs, neq_pairs)
+    restricted to vertices lying in edges.  Sampling + exact SAT queries."""
+    from pysat.solvers import Solver
+    rng = rng or np.random.default_rng(0)
+    cls = cnf_colouring(n, edges, k, symbreak=False)
+    s = Solver(name='cadical195', bootstrap_with=cls)
+    sols = []
+    for t in range(nsol):
+        ass = []
+        sub = rng.choice(n, size=max(1, n // 30), replace=False)
+        for v in sub:
+            ass.append(int(v * k + rng.integers(k) + 1))
+        r = s.solve(assumptions=ass)
+        if not r:
+            r = s.solve()
+        if not r:
+            s.delete(); return None
+        m = np.array(s.get_model()[:n * k]) > 0
+        m = m.reshape(n, k)
+        col = np.argmax(m, axis=1)
+        sols.append(col)
+    S = np.array(sols)  # nsol x n
+    V = np.unique(np.asarray(edges).ravel())
+    Sv = S[:, V]
+    # candidate forced-unequal: never equal in samples ; forced-equal: always equal
+    eqmat = np.ones((len(V), len(V)), bool); neqmat = np.ones((len(V), len(V)), bool)
+    for row in Sv:
+        same = row[:, None] == row[None, :]
+        eqmat &= same; neqmat &= ~same
+    iu = np.triu_indices(len(V), 1)
+    ce = [(V[i], V[j]) for i, j in zip(*iu) if eqmat[i, j]]
+    cn = [(V[i], V[j]) for i, j in zip(*iu) if neqmat[i, j]]
+    feq, fneq = [], []
+    q = 0
+    for (p, r) in cn[:maxq]:
+        q += 1
+        if not s.solve(assumptions=[int(p * k + 1), int(r * k + 1)]):
+            fneq.append((int(p), int(r)))
+    for (p, r) in ce[:maxq]:
+        if not s.solve(assumptions=[int(p * k + 1), int(r * k + 2)]):
+            feq.append((int(p), int(r)))
+    s.delete()
+    return feq, fneq, len(ce), len(cn)

@@ -1,0 +1,5 @@
+m=7 d=48 N=128 initial score 1746896
+it 0 score 1738718 T 1.999
+it 200 score 358540 T 1.812
+it 400 score 35291 T 1.641
+it 600 score 10845 T 1.489

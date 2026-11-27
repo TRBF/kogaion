@@ -1,0 +1,16 @@
+m=6 d=19 N=64 initial score 39729
+it 0 score 38671 T 1.999
+it 200 score 36 T 1.820
+it 400 score 17 T 1.655
+it 600 score 12 T 1.505
+it 800 score 6 T 1.368
+it 1000 score 11 T 1.245
+it 1200 score 9 T 1.131
+it 1400 score 4 T 1.030
+it 1600 score 6 T 0.937
+it 1800 score 7 T 0.850
+it 2000 score 3 T 0.774
+it 2200 score 6 T 0.703
+it 2400 score 5 T 0.640
+it 2600 score 2 T 0.582
+FOUND

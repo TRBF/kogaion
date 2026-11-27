@@ -1,0 +1,5 @@
+m=8 d=49 N=256 initial score 370
+it 0 score 370 T 0.500
+it 200 score 23 T 0.481
+it 400 score 4 T 0.462
+FOUND

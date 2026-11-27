@@ -1,0 +1,23 @@
+z (0.9+0.09875771574795099j) shape [0.1405, 0.9054, 1.0] k 2
+it 0: n=19 e=1 core=0 SAT cands=71 fullblocked=0 maxmult=4 t=0.1
+it 1: n=90 e=74 core=0 SAT cands=426 fullblocked=0 maxmult=4 t=0.1
+it 2: n=390 e=399 core=50 SAT cands=1719 fullblocked=0 maxmult=8 t=0.6
+it 3: n=690 e=1064 core=644 SAT cands=3354 fullblocked=1 maxmult=8 t=0.5
+it 4: n=990 e=1367 core=649 SAT cands=4611 fullblocked=0 maxmult=12 t=0.7
+it 5: n=1290 e=2006 core=880 SAT cands=6704 fullblocked=0 maxmult=14 t=0.5
+it 6: n=1590 e=2675 core=1164 SAT cands=8643 fullblocked=0 maxmult=18 t=0.9
+it 7: n=1890 e=3524 core=1446 SAT cands=10667 fullblocked=0 maxmult=20 t=6.2
+it 8: n=2190 e=4047 core=1613 SAT cands=12411 fullblocked=0 maxmult=20 t=6.3
+it 9: n=2490 e=4452 core=1695 SAT cands=14251 fullblocked=4 maxmult=26 t=4.5
+it 10: n=2790 e=5988 core=2339 SAT cands=17443 fullblocked=0 maxmult=28 t=43.2
+it 11: n=3090 e=7069 core=2849 SAT cands=19801 fullblocked=0 maxmult=30 t=10.9
+it 12: n=3390 e=8098 core=3308 SAT cands=22105 fullblocked=0 maxmult=28 t=10.7
+it 13: n=3690 e=8818 core=3616 SAT cands=23846 fullblocked=0 maxmult=32 t=18.1
+it 14: n=3990 e=9443 core=3922 SAT cands=25411 fullblocked=0 maxmult=32 t=12.0
+it 15: n=4290 e=10055 core=4230 SAT cands=27134 fullblocked=0 maxmult=32 t=46.0
+it 16: n=4590 e=10656 core=4535 SAT cands=28841 fullblocked=0 maxmult=34 t=27.5
+it 17: n=4890 e=11264 core=4842 SAT cands=30271 fullblocked=0 maxmult=36 t=61.7
+it 18: n=5190 e=11677 core=4953 SAT cands=31554 fullblocked=0 maxmult=36 t=39.2
+it 19: n=5490 e=11979 core=4955 SAT cands=32765 fullblocked=0 maxmult=36 t=53.8
+it 20: n=5790 e=12281 core=4959 SAT cands=33969 fullblocked=0 maxmult=36 t=74.8
+it 21: n=6090 e=12582 core=4960 SAT cands=35108 fullblocked=0 maxmult=36 t=90.5

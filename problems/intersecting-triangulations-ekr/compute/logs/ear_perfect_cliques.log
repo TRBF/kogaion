@@ -1,0 +1,5 @@
+6 ear-perfect cliques 3 uncovered 6 uncovered == fans: True
+7 ear-perfect cliques 28 uncovered 7 uncovered == fans: True
+8 ear-perfect cliques 416 uncovered 8 uncovered == fans: True
+9 ear-perfect cliques 7484 uncovered 9 uncovered == fans: True
+10 ear-perfect cliques 254103 uncovered 10 uncovered == fans: True

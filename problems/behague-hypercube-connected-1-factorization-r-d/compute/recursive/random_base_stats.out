@@ -1,0 +1,7 @@
+m=6 N=64 d=12: bad 0/220 (disconnected base 0, missing-label 0); heuristic missing-label count ~ 0.9
+m=6 N=64 d=16: bad 27/560 (disconnected base 0, missing-label 27); heuristic missing-label count ~ 22.2
+m=7 N=128 d=16: bad 0/560 (disconnected base 0, missing-label 0); heuristic missing-label count ~ 0.1
+m=7 N=128 d=24: bad 7/2024 (disconnected base 0, missing-label 7); heuristic missing-label count ~ 16.3
+m=7 N=128 d=32: bad 276/4960 (disconnected base 0, missing-label 276); heuristic missing-label count ~ 393.4
+m=8 N=256 d=32: bad 1/4960 (disconnected base 0, missing-label 1); heuristic missing-label count ~ 1.0
+m=8 N=256 d=48: bad 227/17296 (disconnected base 0, missing-label 227); heuristic missing-label count ~ 278.5

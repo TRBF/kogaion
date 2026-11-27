@@ -1,0 +1,3 @@
+m=7 d=26 N=128 initial score 21
+it 0 score 21 T 0.500
+FOUND

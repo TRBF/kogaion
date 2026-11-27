@@ -1,0 +1,4 @@
+m=7 d=31 N=128 initial score 220
+it 0 score 220 T 0.500
+it 200 score 8 T 0.481
+FOUND

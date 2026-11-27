@@ -1,0 +1,1 @@
+L=354 V=2623 M=40 |Ppos|=354 mixedAPs=1642 clauses=5636245 solver=cadical195: SAT 12.3s

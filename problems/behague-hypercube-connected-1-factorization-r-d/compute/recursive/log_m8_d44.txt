@@ -1,0 +1,3 @@
+m=8 d=44 N=256 initial score 104
+it 0 score 104 T 0.500
+FOUND

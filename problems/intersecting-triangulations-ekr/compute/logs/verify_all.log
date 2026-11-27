@@ -1,0 +1,25 @@
+N=6: 14 triangulations OK; ear-star lower bound family of size 5 = C_(N-3) OK
+N=7: 42 triangulations OK; ear-star lower bound family of size 14 = C_(N-3) OK
+  rc2_hm_ear_N7.json: intersecting family of size 11 not inside any ear-star OK
+  hm_ear_N7.json: intersecting family of size 11 not inside any ear-star OK
+  hm_diag_N7.json: intersecting family of size 11 not inside any diag-star OK
+N=8: 132 triangulations OK; ear-star lower bound family of size 42 = C_(N-3) OK
+  rc2_hm_ear_N8.json: intersecting family of size 32 not inside any ear-star OK
+  hm_diag_N8.json: intersecting family of size 32 not inside any diag-star OK
+  hm_ear_N8.json: intersecting family of size 32 not inside any ear-star OK
+N=9: 429 triangulations OK; ear-star lower bound family of size 132 = C_(N-3) OK
+  hm_ear_N9.json: intersecting family of size 107 not inside any ear-star OK
+N=10: 1430 triangulations OK; ear-star lower bound family of size 429 = C_(N-3) OK
+N=11: 4862 triangulations OK; ear-star lower bound family of size 1430 = C_(N-3) OK
+N=6: stored CNF == freshly regenerated CNF
+  CNF certs/sat_N6_K6.cnf: contains exactly the 34 disjointness clauses on x_1..x_14 OK
+s VERIFIED
+N=6: DRAT proof that no intersecting family of size 6 exists: VERIFIED
+N=7: stored CNF == freshly regenerated CNF
+  CNF certs/sat_N7_K15.cnf: contains exactly the 273 disjointness clauses on x_1..x_42 OK
+s VERIFIED
+N=7: DRAT proof that no intersecting family of size 15 exists: VERIFIED
+N=8: stored CNF == freshly regenerated CNF
+  CNF certs/sat_N8_K43.cnf: contains exactly the 2436 disjointness clauses on x_1..x_132 OK
+s VERIFIED
+N=8: DRAT proof that no intersecting family of size 43 exists: VERIFIED

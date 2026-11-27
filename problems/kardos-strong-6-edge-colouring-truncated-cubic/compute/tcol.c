@@ -20,7 +20,7 @@ static int ne, TEa[MAXE], TEb[MAXE];
 static bs conf[MAXE];
 static int col[MAXE], forbidcnt[MAXE][6];
 static long long nodes, limit = 2000000;
-static int K = 6;
+static int K = 6; static int piece = 0; static int countmode = 0; static long long nsol;
 static int deg[MAXE];
 
 static int parse(char *s) {
@@ -31,7 +31,15 @@ static int parse(char *s) {
     if (bit==0) { val = (*p++)-63; bit=6; }
     bit--; if ((val>>bit)&1) { if (d[i]>=3||d[j]>=3) return -1; nb[i][d[i]++]=j; nb[j][d[j]++]=i; }
   }
-  (void)k; for (int i=0;i<n;i++) if (d[i]!=3) return -1;
+  (void)k;
+  if (piece) { /* exactly one degree-2 vertex x: attach Z = K4 with one edge subdivided via a bridge x-w */
+    int x=-1; for(int i=0;i<n;i++){ if(d[i]==2){ if(x>=0) return -1; x=i; } else if(d[i]!=3) return -1; }
+    if(x<0) return -1;
+    int w=n, z1=n+1, z2=n+2, z3=n+3, z4=n+4; n+=5; for(int i=w;i<n;i++) d[i]=0;
+    int E[8][2]={{x,w},{w,z1},{w,z2},{z1,z3},{z1,z4},{z2,z3},{z2,z4},{z3,z4}};
+    for(int t=0;t<8;t++){ int a=E[t][0], b=E[t][1]; nb[a][d[a]++]=b; nb[b][d[b]++]=a; }
+  }
+  for (int i=0;i<n;i++) if (d[i]!=3) return -1;
   return 0;
 }
 static int tv(int v,int u){ for(int i=0;i<3;i++) if(nb[v][i]==u) return 3*v+i; return -1; }
@@ -74,7 +82,7 @@ static int rec(void){
     if(s==K) return 0;
     if(s>bs_||(s==bs_&&deg[e]>bd)){best=e;bs_=s;bd=deg[e];}
   }
-  if(best<0) return 1;
+  if(best<0){ if(countmode){ nsol++; return 0; } return 1; }
   for(int c=0;c<K;c++) if(!forbidcnt[best][c]){
     setc(best,c,1); int r=rec(); if(r!=0) return r; setc(best,c,-1);
   }
@@ -105,7 +113,7 @@ static int props_bip(void){ int c[MAXN]; for(int i=0;i<n;i++)c[i]=-1; int st[MAX
 static int adjG(int a,int b){ for(int i=0;i<3;i++) if(nb[a][i]==b) return 1; return 0; }
 static int props_claw(void){ for(int v=0;v<n;v++){ int a=nb[v][0],b=nb[v][1],c=nb[v][2]; if(!adjG(a,b)&&!adjG(a,c)&&!adjG(b,c)) return 0;} return 1; }
 int main(int argc,char**argv){
-  int all=0; for(int i=1;i<argc;i++){ if(!strcmp(argv[i],"-a")) all=1; else if(!strncmp(argv[i],"-l",2)) limit=atoll(argv[i]+2); else if(!strncmp(argv[i],"-k",2)) K=atoi(argv[i]+2); }
+  int all=0; for(int i=1;i<argc;i++){ if(!strcmp(argv[i],"-a")) all=1; else if(!strncmp(argv[i],"-l",2)) limit=atoll(argv[i]+2); else if(!strncmp(argv[i],"-k",2)) K=atoi(argv[i]+2); else if(!strcmp(argv[i],"-p")) piece=1; else if(!strcmp(argv[i],"-c")) countmode=1; }
   char line[256]; long long tot=0, ok=0, fail=0, hard=0;
   long long cnt[2][2][2][3]; memset(cnt,0,sizeof cnt); long long maxnodes[2]={0,0};
   while(fgets(line,sizeof line,stdin)){
@@ -116,6 +124,7 @@ int main(int argc,char**argv){
     int cl[6]={0,1,2,-1,-1,-1}, q=3;
     for(int e=3*n;e<ne;e++) if(TEa[e]/3==0||TEb[e]/3==0) cl[q++]=e;
     for(int i=0;i<6&&i<K;i++) setc(cl[i],i,1);
+    if(countmode){ nsol=0; nodes=0; int r=rec(); printf("%s %lld %s\n", r<0?"CAPPED":"COUNT", nsol, line); fflush(stdout); continue; }
     nodes=0; int r=rec(); int st= r==1?0: r==0?1:2; int viasat=0;
     if(st==2){ viasat=1; st = sat_solve(cl)?0:1; }
     if(st==0 && !verify()){ fprintf(stderr,"VERIFY FAILED %s\n",line); return 3; }

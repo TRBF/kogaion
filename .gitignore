@@ -8,3 +8,8 @@ tools/drat-trim/
 tools/kissat/
 tools/nauty*/
 tools/*.tar.gz
+*.cnf
+*.drat
+*.npy
+*.lrat
+problems/*/compute/**/parts_*/

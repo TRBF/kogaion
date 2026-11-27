@@ -11,3 +11,8 @@ N=70 R=8/5 K=1 mode=cross vars=9870 clauses=1838737 4APs=3243 lagunits=3011 -> U
 N=50 R=5/3 K=1 mode=cross vars=5050 clauses=671361 4APs=1650 lagunits=1461 -> UNSAT
 N=70 R=5/3 K=1 mode=cross vars=9870 clauses=1838611 4APs=3243 lagunits=2885 -> UNSAT
 N=50 R=7/4 K=1 mode=cross vars=5050 clauses=671293 4APs=1650 lagunits=1393 -> SAT
+N=70 R=7/4 K=1 mode=cross vars=9870 clauses=1838477 4APs=3243 lagunits=2751 -> UNSAT
+N=90 R=15/8 K=1 mode=cross vars=16290 clauses=3902887 4APs=5370 lagunits=4267 -> UNSAT
+N=90 R=2 K=1 mode=cross vars=16290 clauses=3902581 4APs=5370 lagunits=3961 -> SAT
+N=90 R=15/8 K=1 mode=cross vars=16290 clauses=3902887 4APs=5370 lagunits=4267 -> UNSAT
+N=90 R=2 K=1 mode=cross vars=16290 clauses=3902581 4APs=5370 lagunits=3961 -> SAT

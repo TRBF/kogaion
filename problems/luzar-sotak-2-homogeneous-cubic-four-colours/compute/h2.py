@@ -106,6 +106,11 @@ def analyse(g6):
 
 def work(args):
     n, res, mod = args
+    ck = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"parts_n{n}", f"{res}_{mod}.json")
+    if os.path.exists(ck):
+        with open(ck) as f:
+            d = json.load(f)
+        return d["counts"], d["special"]
     p = subprocess.Popen([GENG, "-cq", "-d3", "-D3", str(n), f"{res}/{mod}"], stdout=subprocess.PIPE, text=True)
     counts = {}
     special = []
@@ -119,6 +124,10 @@ def work(args):
         if h == 'inf' or (h != 'inf' and h >= 5):
             special.append({"g6": g6, "h": h, "bridgeless": br, "bipartite": bip, "triangles": tri, "cert": cert})
     p.wait()
+    os.makedirs(os.path.dirname(ck), exist_ok=True)
+    with open(ck + ".tmp", "w") as f:
+        json.dump({"counts": counts, "special": special}, f)
+    os.replace(ck + ".tmp", ck)  # checkpoint: reruns skip finished parts
     return counts, special
 
 if __name__ == "__main__":

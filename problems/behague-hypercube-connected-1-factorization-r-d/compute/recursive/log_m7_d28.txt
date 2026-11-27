@@ -1,0 +1,3 @@
+m=7 d=28 N=128 initial score 87
+it 0 score 87 T 0.500
+FOUND

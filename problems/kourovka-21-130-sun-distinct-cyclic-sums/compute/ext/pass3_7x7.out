@@ -1,0 +1,11 @@
+|Aut(G)| = 2016
+# ksub[7x7]  k  count  fails  avg_nodes  max_nodes  argmax_elems
+ksub[7x7] k=8 cnt=4758 fail=0 avg=8.19 max=18 arg=0,6,7,8,12,13,15,21,
+ksub[7x7] TOTAL checked=4758 failures=0 false_cert=0
+ksub[7x7] time 562.8s threads 2
+|Aut(G)| = 2016
+# dsub[7x7]  k  count  fails  avg_nodes  max_nodes  argmax_elems
+dsub[7x7] k=41 cnt=4758 fail=0 avg=1380.89 max=31300 arg=1,2,3,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,
+dsub[7x7] k=42 cnt=954 fail=0 avg=2236.34 max=37380 arg=1,3,4,5,6,7,12,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,
+dsub[7x7] TOTAL checked=5712 failures=0 false_cert=0
+dsub[7x7] time 443.9s threads 2

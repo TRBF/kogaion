@@ -1,0 +1,3 @@
+points reconstructed exactly: 1336 / 1336
+float triples 6094 exactly verified congruent copies 6094
+k = 2 cadical195: UNSAT  glucose4: UNSAT

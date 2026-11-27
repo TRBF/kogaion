@@ -1,0 +1,5 @@
+m=6 d=21 N=64 initial score 333
+it 0 score 333 T 0.500
+it 200 score 15 T 0.481
+it 400 score 6 T 0.464
+FOUND

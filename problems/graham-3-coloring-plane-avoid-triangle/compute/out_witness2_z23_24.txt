@@ -1,0 +1,2 @@
+points reconstructed exactly: 3136 / 3136
+float triples 16057 exactly verified congruent copies 16028

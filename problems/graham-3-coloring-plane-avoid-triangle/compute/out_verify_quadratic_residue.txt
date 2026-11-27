@@ -1,0 +1,4 @@
+(1) Q(sqrt-35), T=(1,1,1/3): 1716 points, 5712 exact copies, monochromatic under P5-residue colouring: 0
+(2) residue patterns mod P23: [(5, 14), (18, 9)]  F_23 3-colouring: SAT
+    lattice patch: 23015 points, 155128 copies, monochromatic under pulled-back colouring: 0
+    F_23 2-colouring of residue patterns: SAT

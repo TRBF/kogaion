@@ -1,0 +1,14 @@
+base_m5_d6.txt m=5 d=6: valid 1-factorization of the base; triples failing: 0 of 20
+base_m5_d7.txt m=5 d=7: valid 1-factorization of the base; triples failing: 0 of 35
+base_m5_d8.txt m=5 d=8: valid 1-factorization of the base; triples failing: 0 of 56
+base_m6_d11.txt m=6 d=11: valid 1-factorization of the base; triples failing: 0 of 165
+base_m6_d12.txt m=6 d=12: valid 1-factorization of the base; triples failing: 0 of 220
+base_m6_d13.txt m=6 d=13: valid 1-factorization of the base; triples failing: 0 of 286
+base_m6_d14.txt m=6 d=14: valid 1-factorization of the base; triples failing: 0 of 364
+base_m6_d15.txt m=6 d=15: valid 1-factorization of the base; triples failing: 0 of 455
+base_m6_d16.txt m=6 d=16: valid 1-factorization of the base; triples failing: 0 of 560
+base_m6_d17.txt m=6 d=17: valid 1-factorization of the base; triples failing: 0 of 680
+base_m6_d18.txt m=6 d=18: valid 1-factorization of the base; triples failing: 0 of 816
+base_m6_d19.txt m=6 d=19: valid 1-factorization of the base; triples failing: 0 of 969
+base_m6_d20.txt m=6 d=20: valid 1-factorization of the base; triples failing: 0 of 1140
+base_m7_d24.txt m=7 d=24: valid 1-factorization of the base; triples failing: 0 of 2024

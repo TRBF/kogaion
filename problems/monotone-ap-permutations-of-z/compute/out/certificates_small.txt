@@ -1,0 +1,35 @@
+n=10 lam=2 mode=all solver=cadical195 vars=210 clauses=1323: UNSAT build=0.4s total=0.4s mem=34MB
+proof written lag/cnf/lag_2_1_all_n10.drup
+drup_check: VERIFIED (formula refuted by unit propagation)
+kissat404: UNSAT
+glucose4: UNSAT
+17661 lag/cnf/lag_2_1_all_n10.cnf
+3559 lag/cnf/lag_2_1_all_n10.drup.gz
+n=40 lam=3 mode=all solver=cadical195 vars=3240 clauses=105679: UNSAT build=5.7s total=6.0s mem=45MB
+proof written lag/cnf/lag_3_1_all_n40.drup
+drup_check: VERIFIED (13807 lemmas, 27777 deletions)
+kissat404: UNSAT
+glucose4: UNSAT
+1833832 lag/cnf/lag_3_1_all_n40.cnf
+137396 lag/cnf/lag_3_1_all_n40.drup.gz
+n=25 lam=5/2 mode=all solver=cadical195 vars=1275 clauses=22503: UNSAT build=2.1s total=2.1s mem=36MB
+proof written lag/cnf/lag_5_2_all_n25.drup
+drup_check: VERIFIED (formula refuted by unit propagation)
+kissat404: UNSAT
+glucose4: UNSAT
+355071 lag/cnf/lag_5_2_all_n25.cnf
+40051 lag/cnf/lag_5_2_all_n25.drup.gz
+n=20 lam=2 mode=nat solver=cadical195 vars=210 clauses=1186: UNSAT build=0.2s total=0.2s mem=34MB
+proof written lag/cnf/lag_2_1_nat_n20.drup
+drup_check: VERIFIED (209 lemmas, 416 deletions)
+kissat404: UNSAT
+glucose4: UNSAT
+16846 lag/cnf/lag_2_1_nat_n20.cnf
+2312 lag/cnf/lag_2_1_nat_n20.drup.gz
+n=60 lam=5/2 mode=nat solver=cadical195 vars=1830 clauses=37278: UNSAT build=1.7s total=1.7s mem=38MB
+proof written lag/cnf/lag_5_2_nat_n60.drup
+drup_check: VERIFIED (5526 lemmas, 10932 deletions)
+kissat404: UNSAT
+glucose4: UNSAT
+646818 lag/cnf/lag_5_2_nat_n60.cnf
+57885 lag/cnf/lag_5_2_nat_n60.drup.gz

@@ -1,0 +1,4 @@
+m7 d=24 exit 0
+m7 d=40 exit 143
+m7 d=48 exit 143
+m7 d=32 exit 0

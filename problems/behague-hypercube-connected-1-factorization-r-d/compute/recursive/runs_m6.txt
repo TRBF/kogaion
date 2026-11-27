@@ -1,0 +1,9 @@
+d=13 exit 0
+d=15 exit 0
+d=17 exit 0
+d=18 exit 0
+d=19 exit 0
+d=20 exit 0
+d=28 exit 143
+d=32 exit 143
+d=24 exit 0

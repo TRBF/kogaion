@@ -1,0 +1,7 @@
+m7 d48 exit 143
+m8 d64 exit 143
+m8 d48 exit 143
+m7 d40 exit 143
+m8 d48 exit 0
+m7 d48 exit 143
+m7 d40 exit 143

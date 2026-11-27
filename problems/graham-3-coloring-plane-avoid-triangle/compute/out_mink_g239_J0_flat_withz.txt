@@ -1,0 +1,6 @@
+field g239 J 0 z q9/10,1/30 (0.9+0.057735026918962574j) shape [0.1155, 0.9018, 1.0]
+ k=2 pts=46 edges=84 e/v=1.83 3core=25/54 3col=SAT 2col=SAT t=0.7
+ k=3 pts=145 edges=468 e/v=3.23 3core=109/402 3col=SAT 2col=SAT t=0.1
+ k=4 pts=361 edges=1608 e/v=4.45 3core=328/1548 3col=SAT 2col=SAT t=0.1
+ k=5 pts=766 edges=4170 e/v=5.44 3core=727/4098 3col=SAT 2col=SAT t=0.7
+ k=6 pts=1450 edges=9036 e/v=6.23 3core=1405/8952 3col=SAT 2col=SAT t=1.4

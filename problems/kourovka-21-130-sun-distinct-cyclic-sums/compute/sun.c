@@ -260,12 +260,12 @@ static int check_cyc(u64 A, u64 *work, uint32_t seed) {
   *work = 0;
   if (c.n < 3) return 1;
   u64 lim = 64;
-  for (int attempt = 0; attempt < 60; attempt++) {
+  for (int attempt = 0; attempt < 14; attempt++) { // fast phase (~16k nodes), then random-order check()
     int ui = 0, g = 0;
     if (attempt > 0) { ui = xs(&c.rng) % NU; g = xs(&c.rng) % N; }
     u64 Ap = mulmask(ui, A); Ap = g ? rotup(Ap, g) : Ap;
     c.A = Ap; c.first = __builtin_ctzll(Ap); c.path[0] = c.first; c.nodes = 0;
-    c.limit = attempt == 59 ? ~0ULL : lim;
+    c.limit = lim;
     int r = dfs_cyc(&c, c.first, 1ULL << c.first, 0, 1);
     *work += c.nodes > c.limit ? c.limit : c.nodes;
     if (r == 1) {
@@ -279,7 +279,9 @@ static int check_cyc(u64 A, u64 *work, uint32_t seed) {
     if (r == 0) return 0; // complete search (no limit hit) found nothing
     lim = lim * 3 / 2;
   }
-  return -1; // unreachable
+  u64 w2; int r2 = check(A, &w2, c.rng);
+  *work += w2;
+  return r2;
 }
 static int SLOW = 0;
 static int check_any(u64 A, u64 *work, uint32_t seed) { return (CYCLIC && !SLOW) ? check_cyc(A, work, seed) : check(A, work, seed); }

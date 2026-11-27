@@ -1,0 +1,8 @@
+m=8 d=52 N=256 initial score 722
+it 0 score 722 T 0.500
+it 200 score 62 T 0.481
+it 400 score 24 T 0.462
+it 600 score 9 T 0.444
+it 800 score 6 T 0.427
+it 1000 score 2 T 0.411
+FOUND

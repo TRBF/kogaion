@@ -1,0 +1,5 @@
+it 0 LP=1430.000000 rows=86 viol=5.000000 t=34.8
+it 1 LP=1388.666667 rows=90 viol=5.000000 t=63.3
+it 2 LP=1352.333333 rows=94 viol=5.000000 t=86.8
+it 3 LP=1311.000000 rows=98 viol=5.000000 t=102.3
+# killed at LP=1311 after 4 iterations (machine load ~130); not a result

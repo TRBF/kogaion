@@ -1,0 +1,11 @@
+it 0: n=21 e=3 core=0 SAT cands=65 fullblocked=0 maxmult=6 t=0.1
+it 1: n=86 e=108 core=9 SAT cands=398 fullblocked=0 maxmult=6 t=0.5
+it 2: n=484 e=771 core=50 SAT cands=2209 fullblocked=0 maxmult=16 t=0.3
+it 3: n=1484 e=3060 core=856 SAT cands=8266 fullblocked=2 maxmult=18 t=1.9
+it 4: n=2484 e=6237 core=1693 SAT cands=15853 fullblocked=0 maxmult=18 t=6.4
+it 5: n=3484 e=10634 core=3043 SAT cands=25141 fullblocked=3 maxmult=26 t=12.3
+it 6: n=4484 e=15186 core=4170 SAT cands=35334 fullblocked=3 maxmult=28 t=19.0
+it 7: n=5484 e=21429 core=5235 SAT cands=49411 fullblocked=14 maxmult=38 t=35.3
+it 8: n=6484 e=30475 core=6243 SAT cands=69232 fullblocked=115 maxmult=50 t=60.6
+it 9: n=7484 e=43254 core=7247 SAT cands=94310 fullblocked=232 maxmult=80 t=71.0
+it 10: n=8484 e=58959 core=8249 SAT cands=123239 fullblocked=315 maxmult=60 t=118.2

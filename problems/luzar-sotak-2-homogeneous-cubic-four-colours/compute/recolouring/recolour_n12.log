@@ -1,0 +1,10 @@
+/data/code/conjecturesgobrr/problems/luzar-sotak-2-homogeneous-cubic-four-colours/compute/recolouring/recolour.py:11: SyntaxWarning: "\S" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\S"? A raw string is also an option.
+  i.e. min |V\S| s.t. exists 2-hom f:V->{0..3} and phi:{0..k-1}->{0..3} with f=phi o c on S.
+n 12 stuck colourings: 813 graphs: 37
+ by k: Counter({5: 805, 6: 8})
+ best chi after one single-vertex recolouring: Counter({(5, 4): 427, (5, 5): 378, (6, 6): 5, (6, 5): 3})
+ d (min #recoloured vertices to reach a <=4-mergeable colouring): Counter({(5, 1): 681, (5, 2): 114, (5, 3): 10, (6, 2): 8})
+
+real	0m18,478s
+user	0m17,909s
+sys	0m0,088s

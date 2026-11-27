@@ -22,6 +22,12 @@ def field_setup(name):
         om = K.lin((F(-1, 2), K.one()), (F(1, 2), s3))
         rho = K.lin((F(1, 3), K.one()), (F(2, 3), s))
         return K, om, [rho]
+    if name == 'g239':    # Q(sqrt-3, sqrt-239): rho = alpha/conj(alpha), alpha=(1+sqrt-239)/2 (norm 60)
+        K = MQ([-3, -239]); s3 = K.sqrt_of(-3); s = K.sqrt_of(-239)
+        om = K.lin((F(-1, 2), K.one()), (F(1, 2), s3))
+        al = K.lin((F(1, 2), K.one()), (F(1, 2), s))
+        rho = K.div(al, K.conj(al))
+        return K, om, [rho]
     raise ValueError
 
 def powr(K, x, j):
@@ -63,14 +69,22 @@ if __name__ == '__main__':
     K, om, rhos = field_setup(field)
     # parse z = omega^a rho^b [+1]
     import re
-    m = re.fullmatch(r'(1\+)?o(\d)r(-?\d)', zspec)
-    z = K.mul(powr(K, om, int(m.group(2))), powr(K, rhos[0], int(m.group(3))))
-    if m.group(1): z = K.add(K.one(), z)
+    if zspec.startswith('q'):
+        xs, ys = zspec[1:].split(',')
+        z = K.lin((F(xs), K.one()), (F(ys), K.sqrt_of(-3)))
+    else:
+        m = re.fullmatch(r'(1\+)?o(\d)r(-?\d)', zspec)
+        z = K.mul(powr(K, om, int(m.group(2))), powr(K, rhos[0], int(m.group(3))))
+        if m.group(1): z = K.add(K.one(), z)
     zc = K.c(z)
     s = sorted([1, abs(zc), abs(1 - zc)])
     print('field', field, 'J', J, 'z', zspec, zc, 'shape', [round(x / s[2], 4) for x in s], flush=True)
     U = unit_set(K, om, rhos, J)
-    den, Uint = to_int(list(U))
+    import os
+    gens_ = list(U)
+    if os.environ.get('WITHZ'):
+        gens_ += [K.mul(u, z) for u in U] + [K.mul(u, K.conj(z)) for u in U]
+    den, Uint = to_int(gens_)
     basis = np.array(K.basis_c) / den
     for k in range(2, kmax + 1):
         t = time.time()

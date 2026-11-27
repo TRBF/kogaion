@@ -1,0 +1,4 @@
+m=7 d=24 N=128 initial score 155848
+it 0 score 154012 T 1.999
+it 200 score 45 T 1.811
+FOUND

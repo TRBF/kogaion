@@ -1,0 +1,36 @@
+# N=41  k  P_rand  P_greedy  sorted  aff_sorted  mean_ncol  mean_maxcls  max_maxcls
+N=41 k=3 P_rand=1 P_greedy=1 sorted=1.000 aff_sorted=1.000 ncol=3.0 maxcls=1.00 max_maxcls=1
+N=41 k=4 P_rand=0.9301 P_greedy=0.9321 sorted=0.900 aff_sorted=0.900 ncol=5.9 maxcls=1.10 max_maxcls=2
+N=41 k=5 P_rand=0.8695 P_greedy=0.8904 sorted=0.870 aff_sorted=1.000 ncol=9.6 maxcls=1.37 max_maxcls=2
+N=41 k=6 P_rand=0.7782 P_greedy=0.8482 sorted=0.830 aff_sorted=0.985 ncol=13.9 maxcls=1.75 max_maxcls=3
+N=41 k=8 P_rand=0.5733 P_greedy=0.756 sorted=0.680 aff_sorted=0.990 ncol=22.8 maxcls=2.29 max_maxcls=4
+N=41 k=10 P_rand=0.3629 P_greedy=0.6567 sorted=0.465 aff_sorted=1.000 ncol=30.9 maxcls=3.04 max_maxcls=4
+N=41 k=12 P_rand=0.2176 P_greedy=0.5748 sorted=0.390 aff_sorted=1.000 ncol=36.6 maxcls=3.63 max_maxcls=5
+N=41 k=15 P_rand=0.0678 P_greedy=0.4538 sorted=0.240 aff_sorted=1.000 ncol=40.3 maxcls=4.88 max_maxcls=6
+N=41 k=20 P_rand=0.0044 P_greedy=0.2674 sorted=0.085 aff_sorted=0.770 ncol=41.0 maxcls=7.07 max_maxcls=8
+N=41 k=25 P_rand=0.0002 P_greedy=0.129 sorted=0.015 aff_sorted=0.335 ncol=41.0 maxcls=9.71 max_maxcls=12
+N=41 k=30 P_rand=0 P_greedy=0.0425 sorted=0.005 aff_sorted=0.140 ncol=41.0 maxcls=12.63 max_maxcls=14
+N=41 k=35 P_rand=0 P_greedy=0.0065 sorted=0.015 aff_sorted=0.185 ncol=41.0 maxcls=16.09 max_maxcls=17
+N=41 k=38 P_rand=0 P_greedy=0.001 sorted=0.000 aff_sorted=0.110 ncol=41.0 maxcls=18.05 max_maxcls=19
+N=41 k=39 P_rand=0 P_greedy=0.0003 sorted=0.105 aff_sorted=1.000 ncol=41.0 maxcls=19.00 max_maxcls=19
+N=41 k=40 P_rand=0 P_greedy=0.0001 sorted=0.000 aff_sorted=0.000 ncol=41.0 maxcls=20.00 max_maxcls=20
+N=41 k=41 P_rand=0 P_greedy=0.0003 sorted=1.000 aff_sorted=1.000 ncol=41.0 maxcls=20.00 max_maxcls=20
+# N=53  k  P_rand  P_greedy  sorted  aff_sorted  mean_ncol  mean_maxcls  max_maxcls
+N=53 k=3 P_rand=1 P_greedy=1 sorted=1.000 aff_sorted=1.000 ncol=3.0 maxcls=1.00 max_maxcls=1
+N=53 k=4 P_rand=0.9515 P_greedy=0.9522 sorted=0.930 aff_sorted=0.930 ncol=5.9 maxcls=1.07 max_maxcls=2
+N=53 k=5 P_rand=0.9037 P_greedy=0.924 sorted=0.910 aff_sorted=1.000 ncol=9.7 maxcls=1.25 max_maxcls=2
+N=53 k=6 P_rand=0.8417 P_greedy=0.889 sorted=0.880 aff_sorted=0.995 ncol=14.2 maxcls=1.65 max_maxcls=3
+N=53 k=8 P_rand=0.6425 P_greedy=0.8076 sorted=0.685 aff_sorted=1.000 ncol=23.9 maxcls=2.17 max_maxcls=3
+N=53 k=10 P_rand=0.477 P_greedy=0.7349 sorted=0.605 aff_sorted=1.000 ncol=33.8 maxcls=2.79 max_maxcls=4
+N=53 k=12 P_rand=0.3019 P_greedy=0.6636 sorted=0.525 aff_sorted=1.000 ncol=41.8 maxcls=3.41 max_maxcls=5
+N=53 k=15 P_rand=0.1367 P_greedy=0.5692 sorted=0.295 aff_sorted=1.000 ncol=49.4 maxcls=4.37 max_maxcls=6
+N=53 k=20 P_rand=0.0202 P_greedy=0.3987 sorted=0.130 aff_sorted=0.975 ncol=52.9 maxcls=6.34 max_maxcls=8
+N=53 k=25 P_rand=0.0013 P_greedy=0.2569 sorted=0.060 aff_sorted=0.650 ncol=53.0 maxcls=8.58 max_maxcls=10
+N=53 k=30 P_rand=0 P_greedy=0.1564 sorted=0.000 aff_sorted=0.290 ncol=53.0 maxcls=11.08 max_maxcls=13
+N=53 k=35 P_rand=0 P_greedy=0.0753 sorted=0.010 aff_sorted=0.135 ncol=53.0 maxcls=13.89 max_maxcls=16
+N=53 k=40 P_rand=0 P_greedy=0.0264 sorted=0.000 aff_sorted=0.070 ncol=53.0 maxcls=17.06 max_maxcls=18
+N=53 k=45 P_rand=0 P_greedy=0.0054 sorted=0.000 aff_sorted=0.045 ncol=53.0 maxcls=20.43 max_maxcls=22
+N=53 k=50 P_rand=0 P_greedy=0.0002 sorted=0.010 aff_sorted=0.145 ncol=53.0 maxcls=24.05 max_maxcls=25
+N=53 k=51 P_rand=0 P_greedy=0.0001 sorted=0.055 aff_sorted=1.000 ncol=53.0 maxcls=25.00 max_maxcls=25
+N=53 k=52 P_rand=0 P_greedy=0 sorted=0.000 aff_sorted=0.000 ncol=53.0 maxcls=26.00 max_maxcls=26
+N=53 k=53 P_rand=0 P_greedy=0.0003 sorted=1.000 aff_sorted=1.000 ncol=53.0 maxcls=26.00 max_maxcls=26

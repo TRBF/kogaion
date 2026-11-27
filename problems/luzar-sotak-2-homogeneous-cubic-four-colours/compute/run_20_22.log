@@ -1,1 +1,4 @@
 20 510489 graphs 225.2s special: 839 h>=5: 0
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-eq41e4_2', '/mp-k6lw90k8', '/mp-dr68g556', '/mp-3qvkiwy4', '/mp-loe1ihm6', '/mp-i51zkteg'}
+  warnings.warn(
+n=22 run (12 workers, 1200 parts) killed manually after ~67 min at ~30% progress (load avg ~140 from other jobs); no n=22 results saved.

@@ -1,0 +1,4 @@
+m=8 d=45 N=256 initial score 117
+it 0 score 98 T 0.500
+it 200 score 2 T 0.481
+FOUND

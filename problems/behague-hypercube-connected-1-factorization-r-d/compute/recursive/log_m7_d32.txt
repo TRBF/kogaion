@@ -1,0 +1,20 @@
+m=7 d=32 N=128 initial score 421600
+it 0 score 418156 T 1.999
+it 200 score 6220 T 1.811
+it 400 score 116 T 1.643
+it 600 score 30 T 1.490
+it 800 score 23 T 1.354
+it 1000 score 19 T 1.228
+it 1200 score 20 T 1.113
+it 1400 score 13 T 1.012
+it 1600 score 4 T 0.917
+it 1800 score 15 T 0.831
+it 2000 score 12 T 0.753
+it 2400 score 5 T 0.622
+it 2600 score 3 T 0.564
+it 2800 score 4 T 0.511
+it 3000 score 4 T 0.465
+it 3200 score 3 T 0.422
+it 3400 score 4 T 0.383
+it 3600 score 3 T 0.347
+FOUND

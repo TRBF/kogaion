@@ -1,0 +1,3 @@
+points 4345 copies 19362
+prime choice 0 monochromatic copies under F4 2-colouring: 0  copies with 3 distinct residues: 19362 / 19362
+prime choice 1 monochromatic copies under F4 2-colouring: 0  copies with 3 distinct residues: 19362 / 19362

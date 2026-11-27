@@ -1,0 +1,19 @@
+d = int(sys.argv[1]); a = F(sys.argv[2]); b = F(sys.argv[3])
+nmax = int(sys.argv[4]); Rs = [float(x) for x in sys.argv[5].split(',')]
+Ok = OK(d); z = Ok.from_ab(a, b)
+if len(sys.argv) > 6: z = (F(int(sys.argv[2])), F(int(sys.argv[3]))); a = z[0] + z[1] / 2; b = z[1] / 2
+zc = complex(a, float(b) * math.sqrt(d))
+d 23 z 1/2 1/2 shape(norm longest=1) [0.4082, 1.0, 1.0]
+best n by #generators: [(40, 2808), (40, 2592), (40, 2496), (40, 1872)]
+ n=2808 |G|=40 periodic: 2:UNSAT(collapse) 3:UNSAT(collapse) 4:SAT
+   R=1.0*sqrt(n): pts=3691 edges=0 3core=0 3col=SAT 2col=SAT t=0.4
+   R=1.5*sqrt(n): pts=8287 edges=8860 3core=4670 3col=SAT 2col=SAT t=1.7
+   R=2.0*sqrt(n): pts=14743 edges=62104 3core=13964 3col=SAT 2col=SAT t=14.9
+   R=2.5*sqrt(n): pts=23015 edges=155128 3core=23015 3col=SAT 2col=SAT t=22.8
+ n=2592 |G|=40 periodic: 2:UNSAT(collapse) 3:UNSAT(collapse) 4:UNSAT(collapse) 5:SAT
+   R=1.0*sqrt(n): pts=3409 edges=0 3core=0 3col=SAT 2col=SAT t=0.4
+   R=1.5*sqrt(n): pts=7627 edges=8048 3core=4246 3col=SAT 2col=SAT t=2.7
+   R=2.0*sqrt(n): pts=13605 edges=57304 3core=12878 3col=SAT 2col=SAT t=45.2
+   R=2.5*sqrt(n): pts=21223 edges=142936 3core=21223 3col=SAT 2col=SAT t=44.9
+
+[exited with code 0]

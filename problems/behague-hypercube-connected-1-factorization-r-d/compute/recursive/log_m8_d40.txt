@@ -1,0 +1,3 @@
+m=8 d=40 N=256 initial score 17
+it 0 score 17 T 0.500
+FOUND

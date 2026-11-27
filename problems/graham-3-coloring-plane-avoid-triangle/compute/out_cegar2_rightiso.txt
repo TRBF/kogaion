@@ -1,0 +1,32 @@
+sides 1 1.0 1.4142135623730951 z (1.0000000000000002+1j) k 2
+it 0: n=3 e=1 core=0 SAT cands=5 fullblocked=0 maxmult=6 t=0.1
+it 1: n=8 e=13 core=8 SAT cands=11 fullblocked=0 maxmult=6 t=0.4
+it 2: n=19 e=45 core=19 SAT cands=15 fullblocked=0 maxmult=6 t=0.0
+it 3: n=34 e=93 core=34 SAT cands=19 fullblocked=0 maxmult=6 t=0.0
+it 4: n=53 e=157 core=53 SAT cands=23 fullblocked=0 maxmult=6 t=0.0
+it 5: n=76 e=237 core=76 SAT cands=27 fullblocked=0 maxmult=6 t=0.0
+it 6: n=103 e=333 core=103 SAT cands=31 fullblocked=0 maxmult=6 t=0.0
+it 7: n=134 e=445 core=134 SAT cands=35 fullblocked=0 maxmult=6 t=0.0
+it 8: n=169 e=573 core=169 SAT cands=39 fullblocked=0 maxmult=6 t=0.0
+it 9: n=208 e=717 core=208 SAT cands=43 fullblocked=0 maxmult=6 t=0.0
+it 10: n=251 e=877 core=251 SAT cands=47 fullblocked=0 maxmult=6 t=0.0
+it 11: n=298 e=1053 core=298 SAT cands=51 fullblocked=0 maxmult=6 t=0.1
+it 12: n=349 e=1245 core=349 SAT cands=55 fullblocked=0 maxmult=6 t=0.1
+it 13: n=404 e=1453 core=404 SAT cands=59 fullblocked=0 maxmult=6 t=0.1
+it 14: n=463 e=1677 core=463 SAT cands=63 fullblocked=0 maxmult=6 t=0.1
+it 15: n=526 e=1917 core=526 SAT cands=67 fullblocked=0 maxmult=6 t=0.0
+it 16: n=593 e=2173 core=593 SAT cands=71 fullblocked=0 maxmult=6 t=0.1
+it 17: n=664 e=2445 core=664 SAT cands=75 fullblocked=0 maxmult=6 t=0.1
+it 18: n=739 e=2733 core=739 SAT cands=79 fullblocked=0 maxmult=6 t=0.1
+it 19: n=818 e=3037 core=818 SAT cands=83 fullblocked=0 maxmult=6 t=0.2
+it 20: n=901 e=3357 core=901 SAT cands=87 fullblocked=0 maxmult=6 t=0.1
+it 21: n=988 e=3693 core=988 SAT cands=91 fullblocked=0 maxmult=6 t=0.1
+it 22: n=1079 e=4045 core=1079 SAT cands=95 fullblocked=0 maxmult=6 t=0.2
+it 23: n=1174 e=4413 core=1174 SAT cands=99 fullblocked=0 maxmult=6 t=0.5
+it 24: n=1273 e=4797 core=1273 SAT cands=103 fullblocked=0 maxmult=6 t=0.8
+it 25: n=1376 e=5197 core=1376 SAT cands=107 fullblocked=0 maxmult=6 t=0.6
+it 26: n=1483 e=5613 core=1483 SAT cands=111 fullblocked=0 maxmult=6 t=1.7
+it 27: n=1594 e=6045 core=1594 SAT cands=115 fullblocked=0 maxmult=6 t=1.5
+it 28: n=1709 e=6493 core=1709 SAT cands=119 fullblocked=0 maxmult=6 t=0.6
+it 29: n=1828 e=6957 core=1828 SAT cands=123 fullblocked=0 maxmult=6 t=1.4
+final SAT 1951 7437

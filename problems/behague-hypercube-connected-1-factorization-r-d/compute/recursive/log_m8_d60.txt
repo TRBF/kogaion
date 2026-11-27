@@ -1,0 +1,6 @@
+m=8 d=60 N=256 initial score 3178
+it 0 score 3178 T 0.500
+it 200 score 803 T 0.480
+it 400 score 434 T 0.462
+it 600 score 254 T 0.444
+it 800 score 208 T 0.427

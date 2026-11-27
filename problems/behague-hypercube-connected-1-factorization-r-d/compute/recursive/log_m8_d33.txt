@@ -1,0 +1,3 @@
+m=8 d=33 N=256 initial score 2
+it 0 score 2 T 0.500
+FOUND
