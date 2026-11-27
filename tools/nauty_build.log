@@ -1,0 +1,7 @@
+CC=gcc
+CFLAGS= -O4
+MORECFLAGS= -mpopcnt -march=native
+egrep: warning: egrep is obsolescent; using grep -E
+ls: Zugriff auf 'geng' nicht möglich: Datei oder Verzeichnis nicht gefunden
+ls: Zugriff auf 'genbg' nicht möglich: Datei oder Verzeichnis nicht gefunden
+ls: Zugriff auf 'directg' nicht möglich: Datei oder Verzeichnis nicht gefunden

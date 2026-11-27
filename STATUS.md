@@ -1,9 +1,12 @@
-# STATUS — regenerated 2026-11-27T14:42+00:00
+# STATUS — regenerated 2026-11-27T15:01+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
+| CANDIDATE | 142 |
+| SKIPPED | 10 |
+| LITCHECK | 23 |
 
 ## Results (SOLVED_* / PARTIAL)
 
@@ -18,3 +21,178 @@ _none yet_
 
 | slug | status | title | note |
 |---|---|---|---|
+| agrawal-conjecture-counterexample | CANDIDATE | agrawal-conjecture-counterexample | discovered by scout |
+| avoidability-index-6-pattern | CANDIDATE | avoidability-index-6-pattern | discovered by scout |
+| barat-non-nested-matching-ordered-ramsey | CANDIDATE | barat-non-nested-matching-ordered-ramsey | discovered by scout |
+| barbeau-prime-reciprocal-product | CANDIDATE | barbeau-prime-reciprocal-product | discovered by scout |
+| berge-fulkerson | CANDIDATE | berge-fulkerson | discovered by scout |
+| binary-determinant-spectrum | CANDIDATE | binary-determinant-spectrum | discovered by scout |
+| binomial-least-prime-factor-exceptions | CANDIDATE | binomial-least-prime-factor-exceptions | discovered by scout |
+| bmp-erdos-integral-8-points-general-position | CANDIDATE | bmp-erdos-integral-8-points-general-position | discovered by scout |
+| bmp-erdos-szekeres-es7 | CANDIDATE | bmp-erdos-szekeres-es7 | discovered by scout |
+| bmp-halving-lines-h28 | CANDIDATE | bmp-halving-lines-h28 | discovered by scout |
+| bmp-rectilinear-crossing-number-k28 | CANDIDATE | bmp-rectilinear-crossing-number-k28 | discovered by scout |
+| bmp-thrackle-13-vertices | CANDIDATE | bmp-thrackle-13-vertices | discovered by scout |
+| calbet-two-families-intersection-two | CANDIDATE | calbet-two-families-intersection-two | discovered by scout |
+| cambie-list-packing-exceeds-choosability-plus-one | CANDIDATE | cambie-list-packing-exceeds-choosability-plus-one | discovered by scout |
+| cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | CANDIDATE | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | discovered by scout |
+| casas-alvero | CANDIDATE | casas-alvero | discovered by scout |
+| central-binomial-coprime-105 | CANDIDATE | central-binomial-coprime-105 | discovered by scout |
+| convex-polygon-vertex-distinct-distances | CANDIDATE | convex-polygon-vertex-distinct-distances | discovered by scout |
+| conway-99-graph | CANDIDATE | conway-99-graph | discovered by scout |
+| conway-thrackle-conjecture | CANDIDATE | conway-thrackle-conjecture | discovered by scout |
+| dag-equal-linear-extensions-cequalsp | CANDIDATE | dag-equal-linear-extensions-cequalsp | discovered by scout |
+| distance-multiplicities-1-to-n-1-general-position | CANDIDATE | distance-multiplicities-1-to-n-1-general-position | discovered by scout |
+| dniester-1-126-slinko-min-dim-nonspecial-jordan | CANDIDATE | dniester-1-126-slinko-min-dim-nonspecial-jordan | discovered by scout |
+| dniester-2-54-kostrikin-orthogonal-decomposition-sl6 | CANDIDATE | dniester-2-54-kostrikin-orthogonal-decomposition-sl6 | discovered by scout |
+| dniester-2-91-slinko-min-dim-nilpotent-exceptional-jordan | CANDIDATE | dniester-2-91-slinko-min-dim-nilpotent-exceptional-jordan | discovered by scout |
+| earth-moon-biplanar-chromatic | CANDIDATE | earth-moon-biplanar-chromatic | discovered by scout |
+| edge-coloring-complete-geometric-graphs | CANDIDATE | edge-coloring-complete-geometric-graphs | discovered by scout |
+| edge-unfolding-polycubes | CANDIDATE | edge-unfolding-polycubes | discovered by scout |
+| erdos-clique-building-game-blue-wins | CANDIDATE | erdos-clique-building-game-blue-wins | discovered by scout |
+| erdos-faber-lovasz-small-n | CANDIDATE | erdos-faber-lovasz-small-n | discovered by scout |
+| erdos-furedi-loebl-sos-trees-small-n | CANDIDATE | erdos-furedi-loebl-sos-trees-small-n | discovered by scout |
+| erdos-gyarfas-power-of-two-cycle | CANDIDATE | erdos-gyarfas-power-of-two-cycle | discovered by scout |
+| erdos-hypercube-c4-free-half | CANDIDATE | erdos-hypercube-c4-free-half | discovered by scout |
+| erdos-min-diameter-equilateral-triangle | CANDIDATE | erdos-min-diameter-equilateral-triangle | discovered by scout |
+| erdos-nesetril-strong-chromatic-index | CANDIDATE | erdos-nesetril-strong-chromatic-index | discovered by scout |
+| erdos-rousseau-sparse-halves-triangle | CANDIDATE | erdos-rousseau-sparse-halves-triangle | discovered by scout |
+| erdos-selfridge-tau-max | CANDIDATE | erdos-selfridge-tau-max | discovered by scout |
+| erdos-straus-consecutive-product-divisibility | CANDIDATE | erdos-straus-consecutive-product-divisibility | discovered by scout |
+| erdos-szekeres-es7 | CANDIDATE | erdos-szekeres-es7 | discovered by scout |
+| graceful-tree | CANDIDATE | graceful-tree | discovered by scout |
+| graham-folkman-graph-under-100-vertices | CANDIDATE | graham-folkman-graph-under-100-vertices | discovered by scout |
+| green-16-ruzsa-x-3y-2z-2w | CANDIDATE | green-16-ruzsa-x+3y=2z+2w | discovered by scout |
+| green-20-ellenberg-isosceles-free-grid | CANDIDATE | green-20-ellenberg-isosceles-free-grid | discovered by scout |
+| green-21-rado-three-variable-sharp-constant | CANDIDATE | green-21-rado-three-variable-sharp-constant | discovered by scout |
+| green-24-affine-copies-013 | CANDIDATE | green-24-affine-copies-013 | discovered by scout |
+| green-27-no-unique-sums-zp | CANDIDATE | green-27-no-unique-sums-zp | discovered by scout |
+| green-28-unfair-01-uniform-sum | CANDIDATE | green-28-unfair-01-uniform-sum | discovered by scout |
+| green-33-additive-basis-zq-sqrt2 | CANDIDATE | green-33-additive-basis-zq-sqrt2 | discovered by scout |
+| green-35-autoconvolution-cinfty | CANDIDATE | green-35-autoconvolution-cinfty | discovered by scout |
+| green-40-linear-covering-codes-f2 | CANDIDATE | green-40-linear-covering-codes-f2 | discovered by scout |
+| green-61-erdos-newman-squares | CANDIDATE | green-61-erdos-newman-squares | discovered by scout |
+| green-68-four-on-a-line-fp2 | CANDIDATE | green-68-four-on-a-line-fp2 | discovered by scout |
+| green-70-big-line-big-clique-next-case | CANDIDATE | green-70-big-line-big-clique-next-case | discovered by scout |
+| green-72-no-three-in-line-2n | CANDIDATE | green-72-no-three-in-line-2n | discovered by scout |
+| green-75-kupitz-perles-balanced-line | CANDIDATE | green-75-kupitz-perles-balanced-line | discovered by scout |
+| guy-d21-perfect-triangle | CANDIDATE | guy-d21-perfect-triangle | discovered by scout |
+| gyarfas-3-colour-6-chromatic-monochromatic-p3 | CANDIDATE | gyarfas-3-colour-6-chromatic-monochromatic-P3 | discovered by scout |
+| hahn-rainbow-connection-dirac-rc2 | CANDIDATE | hahn-rainbow-connection-dirac-rc2 | discovered by scout |
+| haxell-cycles-plus-k4s-4-colourable | CANDIDATE | haxell-cycles-plus-K4s-4-colourable | discovered by scout |
+| heesch-number-7 | CANDIDATE | heesch-number-7 | discovered by scout |
+| herzog-schonheim-nonsolvable | CANDIDATE | herzog-schonheim-nonsolvable | discovered by scout |
+| horak-rosa-extended-petersen-class-1 | CANDIDATE | horak-rosa-extended-petersen-class-1 | discovered by scout |
+| independence-sequence-trees-unimodal | CANDIDATE | independence-sequence-trees-unimodal | discovered by scout |
+| intersecting-ap-families | CANDIDATE | intersecting-ap-families | discovered by scout |
+| johnson-graph-j2k-k-chromatic | CANDIDATE | johnson-graph-J2k-k-chromatic | discovered by scout |
+| kamatchi-arumugam-distance-antimagic | CANDIDATE | kamatchi-arumugam-distance-antimagic | discovered by scout |
+| kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
+| kobon-triangles-k18 | CANDIDATE | kobon-triangles-k18 | discovered by scout |
+| kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | discovered by scout |
+| kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | discovered by scout |
+| kourovka-14-74-pyber-class-number-sylow-product | CANDIDATE | kourovka-14-74-pyber-class-number-sylow-product | discovered by scout |
+| kourovka-15-29-mann-p-group-iso-aut | CANDIDATE | kourovka-15-29-mann-p-group-iso-aut | discovered by scout |
+| kourovka-15-99-number-of-groups-of-order-n-surjective | CANDIDATE | kourovka-15-99-number-of-groups-of-order-n-surjective | discovered by scout |
+| kourovka-16-3-arad-distinct-class-sizes | CANDIDATE | kourovka-16-3-arad-distinct-class-sizes | discovered by scout |
+| kourovka-16-4-arad-product-of-classes-simple | CANDIDATE | kourovka-16-4-arad-product-of-classes-simple | discovered by scout |
+| kourovka-18-117-shumyatsky-coprime-commutators | CANDIDATE | kourovka-18-117-shumyatsky-coprime-commutators | discovered by scout |
+| kourovka-18-56-cutolo-2-groups-core-index | CANDIDATE | kourovka-18-56-cutolo-2-groups-core-index | discovered by scout |
+| kourovka-19-108-wilde-p-group-character-zero | CANDIDATE | kourovka-19-108-wilde-p-group-character-zero | discovered by scout |
+| kourovka-20-113-vaughan-lee-schur-multiplier-exponent | CANDIDATE | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | discovered by scout |
+| kourovka-20-115-wilde-character-zero-order | CANDIDATE | kourovka-20-115-wilde-character-zero-order | discovered by scout |
+| kourovka-20-21-verret-normal-subgroups-index-12 | CANDIDATE | kourovka-20-21-verret-normal-subgroups-index-12 | discovered by scout |
+| kourovka-20-37-hooshmand-subset-factorization | CANDIDATE | kourovka-20-37-hooshmand-subset-factorization | discovered by scout |
+| kourovka-20-49-lucchini-2-generated-exponent | CANDIDATE | kourovka-20-49-lucchini-2-generated-exponent | discovered by scout |
+| kourovka-20-50-lytkina-involutions-xy4 | CANDIDATE | kourovka-20-50-lytkina-involutions-xy4 | discovered by scout |
+| kourovka-20-78-qian-codegree-element-order | CANDIDATE | kourovka-20-78-qian-codegree-element-order | discovered by scout |
+| kourovka-20-99-sun-disjoint-cosets-gcd | CANDIDATE | kourovka-20-99-sun-disjoint-cosets-gcd | discovered by scout |
+| kourovka-21-109-qian-derived-length-codegrees | CANDIDATE | kourovka-21-109-qian-derived-length-codegrees | discovered by scout |
+| kourovka-21-25-sylow-2-generation-simple | CANDIDATE | kourovka-21-25-sylow-2-generation-simple | discovered by scout |
+| kourovka-21-89-partitions-divide-factorial | CANDIDATE | kourovka-21-89-partitions-divide-factorial | discovered by scout |
+| kourovka-21-93-herzog-schonheim | CANDIDATE | kourovka-21-93-herzog-schonheim | discovered by scout |
+| kourovka-4-13-berkovich-noninner-automorphism | CANDIDATE | kourovka-4-13-berkovich-noninner-automorphism | discovered by scout |
+| kusner-l1-equilateral-dim7 | CANDIDATE | kusner-l1-equilateral-dim7 | discovered by scout |
+| lattice-sensitivity-zd-colorings | CANDIDATE | lattice-sensitivity-zd-colorings | discovered by scout |
+| leader-long-antipodal-geodesic-one-colour-change | CANDIDATE | leader-long-antipodal-geodesic-one-colour-change | discovered by scout |
+| lonely-runner-16 | CANDIDATE | lonely-runner-16 | discovered by scout |
+| luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | CANDIDATE | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | discovered by scout |
+| lyapin-5-1-power-semigroups-finite-tamura | CANDIDATE | lyapin-5-1-power-semigroups-finite-tamura | discovered by scout |
+| mattiolo-5-edge-connected-5-regular-class-2 | CANDIDATE | mattiolo-5-edge-connected-5-regular-class-2 | discovered by scout |
+| mattiolo-poorly-matchable-5-edge-connected-5-graph | CANDIDATE | mattiolo-poorly-matchable-5-edge-connected-5-graph | discovered by scout |
+| meir-moser-reciprocal-rectangles | CANDIDATE | meir-moser-reciprocal-rectangles | discovered by scout |
+| meunier-stable-kneser-chromatic-number | CANDIDATE | meunier-stable-kneser-chromatic-number | discovered by scout |
+| monochromatic-empty-triangles | CANDIDATE | monochromatic-empty-triangles | discovered by scout |
+| most-circular-partition-of-square | CANDIDATE | most-circular-partition-of-square | discovered by scout |
+| murty-simon-diameter-2-critical | CANDIDATE | murty-simon-diameter-2-critical | discovered by scout |
+| nc0-3-permutation-complexity | CANDIDATE | nc0-3-permutation-complexity | discovered by scout |
+| odd-covering-system | CANDIDATE | odd-covering-system | discovered by scout |
+| odd-distinct-covering-system | CANDIDATE | odd-distinct-covering-system | discovered by scout |
+| one-third-two-thirds-conjecture | CANDIDATE | one-third-two-thirds-conjecture | discovered by scout |
+| partition-n-two-sets-avoid-monotone-3ap | CANDIDATE | partition-N-two-sets-avoid-monotone-3ap | discovered by scout |
+| perfect-1-factorization-k64 | CANDIDATE | perfect-1-factorization-K64 | discovered by scout |
+| pierce-expansion-length | CANDIDATE | pierce-expansion-length | discovered by scout |
+| pierce-expansion-length-shallit | CANDIDATE | pierce-expansion-length-shallit | discovered by scout |
+| pointed-pseudotriangulations-vs-triangulations | CANDIDATE | pointed-pseudotriangulations-vs-triangulations | discovered by scout |
+| product-of-linear-polynomials-nlogn | CANDIDATE | product-of-linear-polynomials-nlogn | discovered by scout |
+| propp-benzel-type-013-existence | CANDIDATE | propp-benzel-type-013-existence | discovered by scout |
+| quartic-rationally-derived-polynomial | CANDIDATE | quartic-rationally-derived-polynomial | discovered by scout |
+| rajnik-half-flow-pair-conjecture | CANDIDATE | rajnik-half-flow-pair-conjecture | discovered by scout |
+| ramsey-c4-star | CANDIDATE | ramsey-c4-star | discovered by scout |
+| randomized-vs-quantum-query-gap-total-functions | CANDIDATE | randomized-vs-quantum-query-gap-total-functions | discovered by scout |
+| rectangling-a-rectangle-rational | CANDIDATE | rectangling-a-rectangle-rational | discovered by scout |
+| reflexivity-of-point-sets | CANDIDATE | reflexivity-of-point-sets | discovered by scout |
+| regular-pentagon-faced-sphere-polyhedra | CANDIDATE | regular-pentagon-faced-sphere-polyhedra | discovered by scout |
+| rolling-die-labeled-board-complexity | CANDIDATE | rolling-die-labeled-board-complexity | discovered by scout |
+| salia-double-hall-cycle-covering-a | CANDIDATE | salia-double-hall-cycle-covering-A | discovered by scout |
+| sets-distinct-subset-sums | CANDIDATE | sets-distinct-subset-sums | discovered by scout |
+| seymour-second-neighbourhood | CANDIDATE | seymour-second-neighbourhood | discovered by scout |
+| shannon-capacity-c7 | CANDIDATE | shannon-capacity-C7 | discovered by scout |
+| sidon-with-one-exception | CANDIDATE | sidon-with-one-exception | discovered by scout |
+| sierpinski-2k3l-covering | CANDIDATE | sierpinski-2k3l-covering | discovered by scout |
+| simplexity-of-cube | CANDIDATE | simplexity-of-cube | discovered by scout |
+| star-chromatic-index-subcubic | CANDIDATE | star-chromatic-index-subcubic | discovered by scout |
+| strong-edge-colouring-delta-4 | CANDIDATE | strong-edge-colouring-delta-4 | discovered by scout |
+| szemeredi-distinct-distances-no-three-collinear | CANDIDATE | szemeredi-distinct-distances-no-three-collinear | discovered by scout |
+| szymanski-hypercube-routing-n5 | CANDIDATE | szymanski-hypercube-routing-n5 | discovered by scout |
+| three-longest-paths-common-vertex | CANDIDATE | three-longest-paths-common-vertex | discovered by scout |
+| triangle-free-5n-bipartite-n2 | CANDIDATE | triangle-free-5n-bipartite-n2 | discovered by scout |
+| tuza-type-a-order-complexity | CANDIDATE | tuza-type-A-order-complexity | discovered by scout |
+| ulyanov-bicritical-snarks-almost-group-connected | CANDIDATE | ulyanov-bicritical-snarks-almost-group-connected | discovered by scout |
+| unfair-01-polynomial-conjecture | CANDIDATE | unfair-01-polynomial-conjecture | discovered by scout |
+| union-closed-sets | CANDIDATE | union-closed-sets | discovered by scout |
+| vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
+| word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
+| behague-tournament-inversion-dijoin-constant | SKIPPED | behague-tournament-inversion-dijoin-constant | scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c. |
+| deb-higher-order-stirling-cycle-log-concave | SKIPPED | deb-higher-order-stirling-cycle-log-concave | scout flagged as apparently solved: SOLVED (claimed) Oct 2026, arXiv:2610.09362. |
+| dimitrov-square-patterns-wilf-equivalence | SKIPPED | dimitrov-square-patterns-wilf-equivalence | scout flagged as apparently solved: SOLVED (claimed) Oct 2025, arXiv:2510.18761. Not to be pursued. |
+| dudek-rodl-size-ramsey-k13-minus-edge | SKIPPED | dudek-rodl-size-ramsey-K13-minus-edge | scout flagged as apparently solved: n=4 case SOLVED (McKay 2016). General question open but n>=5 is out of reach (r_3(5,5) unknown). |
+| flag-barnette-conjecture | SKIPPED | FLAG-barnette-conjecture | scout flagged as apparently solved: LIKELY SOLVED: OpenAI-announced proof (2026) with human exposition and strengthening by Li, arXiv 2610.30490 (Oct 2026). Wik |
+| flag-brouwer-conjecture | SKIPPED | FLAG-brouwer-conjecture | scout flagged as apparently solved: LIKELY SOLVED: arXiv 2607.17293 (2026) states the conjecture 'has been confirmed by Kothari and Tudose (2026)'. Wikipedia ar |
+| flag-gamma-theta-eternal-domination | SKIPPED | FLAG-gamma-theta-eternal-domination | scout flagged as apparently solved: DISPROVED 2026 per the dedicated Wikipedia article (complement of the 243-vertex Berlekamp–van Lint–Seidel graph); list page |
+| flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
+| flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
+| flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
+| behague-hypercube-connected-1-factorization-r-d | LITCHECK | behague-hypercube-connected-1-factorization-r-d | lit-check batch 1 dispatched |
+| bmp-unit-distances-u23 | LITCHECK | bmp-unit-distances-u23 | lit-check batch 2 dispatched |
+| cfg-heilbronn-square-n10 | LITCHECK | cfg-heilbronn-square-n10 | lit-check batch 1 dispatched |
+| covering-system-moduli-p-minus-1 | LITCHECK | covering-system-moduli-p-minus-1 | lit-check batch 2 dispatched |
+| factor-difference-sets-intersection | LITCHECK | factor-difference-sets-intersection | lit-check batch 2 dispatched |
+| graham-3-coloring-plane-avoid-triangle | LITCHECK | graham-3-coloring-plane-avoid-triangle | lit-check batch 1 dispatched |
+| great-circle-arrangement-3-colorability | LITCHECK | great-circle-arrangement-3-colorability | lit-check batch 1 dispatched |
+| guy-c8-distinct-subset-sums-a11 | LITCHECK | guy-c8-distinct-subset-sums-a11 | lit-check batch 1 dispatched |
+| hoffman-singleton-decomposition-k50 | LITCHECK | hoffman-singleton-decomposition-K50 | lit-check batch 1 dispatched |
+| intersecting-triangulations-ekr | LITCHECK | intersecting-triangulations-ekr | lit-check batch 1 dispatched |
+| johnson-wickes-six-permutations-shatter-triples | LITCHECK | johnson-wickes-six-permutations-shatter-triples | lit-check batch 2 dispatched |
+| kardos-strong-6-edge-colouring-truncated-cubic | LITCHECK | kardos-strong-6-edge-colouring-truncated-cubic | lit-check batch 1 dispatched |
+| kourovka-20-51-machale-odd-order-class-number | LITCHECK | kourovka-20-51-machale-odd-order-class-number | lit-check batch 2 dispatched |
+| kourovka-20-52-machale-order-minus-classes | LITCHECK | kourovka-20-52-machale-order-minus-classes | lit-check batch 2 dispatched |
+| kourovka-21-130-sun-distinct-cyclic-sums | LITCHECK | kourovka-21-130-sun-distinct-cyclic-sums | lit-check batch 1 dispatched |
+| kourovka-21-27-derangement-products | LITCHECK | kourovka-21-27-derangement-products | lit-check batch 2 dispatched |
+| luzar-sotak-2-homogeneous-cubic-four-colours | LITCHECK | luzar-sotak-2-homogeneous-cubic-four-colours | lit-check batch 1 dispatched |
+| minimum-circles-small-n | LITCHECK | minimum-circles-small-n | lit-check batch 2 dispatched |
+| monotone-ap-permutations-of-z | LITCHECK | monotone-ap-permutations-of-Z | lit-check batch 2 dispatched |
+| propp-benzel-t103-n-2n-3-formula | LITCHECK | propp-benzel-T103-n-2n-3-formula | lit-check batch 1 dispatched |
+| rainbow-multiples-coloring-n-smooth | LITCHECK | rainbow-multiples-coloring-n-smooth | lit-check batch 1 dispatched |
+| rectangle-free-grid-5-coloring | LITCHECK | rectangle-free-grid-5-coloring | lit-check batch 2 dispatched |
+| triangle-into-n-congruent-triangles | LITCHECK | triangle-into-n-congruent-triangles | lit-check batch 2 dispatched |
