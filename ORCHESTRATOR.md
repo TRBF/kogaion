@@ -127,3 +127,13 @@ while true:
 Do not stop after one success. Do not stop because problems are hard. Only pause if blocked on something only the human can provide; write the question at the top of `STATUS.md`.
 
 `STATUS.md` always shows at top: counts per status, current queue with scores, every `SOLVED_*` / `PARTIAL` result with one-line description and verification level.
+
+---
+
+## 9. Budget / abandonment policy (added 2026-11-27 after user request)
+
+- **Per-problem budget:** at most 2 solving rounds (round = 1 computer + ≤3 solvers + 1 critic), ≈1.5M subagent tokens total, unless a round produced a VERIFIED new lemma that changes the attack. A 3rd round only if the critic names a specific unexploited lever.
+- **Stall trigger (overrides budget):** two independent solvers hit the same obstruction, or the critic reports no promising direction → record partials, set STALLED, move on.
+- **Verification is never budget-limited.** Anything claimed gets the full 6.1–6.4 treatment.
+- **Revisit** a STALLED problem only on new external input (new paper, new tool such as GAP) or a concrete new idea — never by rerunning the same strategies.
+- **Computation-only problems** (counterexample hunts, small-case extensions): one round; record the range reached and stop.

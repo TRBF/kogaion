@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-27T19:44+00:00
+# STATUS — regenerated 2026-11-27T20:13+00:00
 
 ## Counts per status
 
@@ -6,13 +6,15 @@
 |---|---|
 | SOLVED_INFORMAL | 1 |
 | PARTIAL | 5 |
-| IN_PROGRESS | 5 |
+| UNVERIFIED | 1 |
+| IN_PROGRESS | 4 |
 | OPEN | 15 |
 | CANDIDATE | 132 |
 | STALLED | 3 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
+| POLICY | 1 |
 
 ## Results (SOLVED_* / PARTIAL)
 
@@ -31,7 +33,7 @@
 | hahn-rainbow-connection-dirac-rc2 | IN_PROGRESS | 3 | 0.25 | 0.75 | hahn-rainbow-connection-dirac-rc2 | arXiv workshop open problem session (Cycles and Colourings 2 |
 | kourovka-20-37-hooshmand-subset-factorization | OPEN | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
-| barat-non-nested-matching-ordered-ramsey | IN_PROGRESS | 2 | 0.35 | 0.7 | barat-non-nested-matching-ordered-ramsey | arXiv workshop open problem session (Cycles and Colourings 2 |
+| barat-non-nested-matching-ordered-ramsey | UNVERIFIED | 2 | 0.35 | 0.7 | barat-non-nested-matching-ordered-ramsey | arXiv workshop open problem session (Cycles and Colourings 2 |
 | meunier-stable-kneser-chromatic-number | IN_PROGRESS | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
@@ -201,3 +203,4 @@
 | flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
+| _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
