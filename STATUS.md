@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-27T20:13+00:00
+# STATUS — regenerated 2026-11-27T20:21+00:00
 
 ## Counts per status
 
@@ -7,8 +7,8 @@
 | SOLVED_INFORMAL | 1 |
 | PARTIAL | 5 |
 | UNVERIFIED | 1 |
-| IN_PROGRESS | 4 |
-| OPEN | 15 |
+| IN_PROGRESS | 7 |
+| OPEN | 12 |
 | CANDIDATE | 132 |
 | STALLED | 3 |
 | ALREADY_SOLVED | 2 |
@@ -31,14 +31,14 @@
 |---|---|---|---|---|---|---|
 | salia-double-hall-cycle-covering-a | IN_PROGRESS | 3 | 0.3 | 0.9 | salia-double-hall-cycle-covering-A | BCC30 problem session (arXiv), Problem 30.19 |
 | hahn-rainbow-connection-dirac-rc2 | IN_PROGRESS | 3 | 0.25 | 0.75 | hahn-rainbow-connection-dirac-rc2 | arXiv workshop open problem session (Cycles and Colourings 2 |
-| kourovka-20-37-hooshmand-subset-factorization | OPEN | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
+| kourovka-20-37-hooshmand-subset-factorization | IN_PROGRESS | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
 | barat-non-nested-matching-ordered-ramsey | UNVERIFIED | 2 | 0.35 | 0.7 | barat-non-nested-matching-ordered-ramsey | arXiv workshop open problem session (Cycles and Colourings 2 |
 | meunier-stable-kneser-chromatic-number | IN_PROGRESS | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
-| kourovka-15-29-mann-p-group-iso-aut | OPEN | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
-| kourovka-21-27-derangement-products | OPEN | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
+| kourovka-15-29-mann-p-group-iso-aut | IN_PROGRESS | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
+| kourovka-21-27-derangement-products | IN_PROGRESS | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
 | kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
