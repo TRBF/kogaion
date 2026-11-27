@@ -1,0 +1,59 @@
+{
+ "n": 14,
+ "counts": {
+  "3|1|0|0": 52,
+  "3|1|0|1": 322,
+  "4|0|0|0": 1,
+  "4|1|0|1": 49,
+  "4|1|0|0": 43,
+  "3|0|0|1": 19,
+  "inf|0|0|1": 4,
+  "3|1|1|0": 7,
+  "4|1|1|0": 6,
+  "4|0|0|1": 5,
+  "inf|1|0|0": 1
+ },
+ "special": [
+  {
+   "g6": "M??CB@P[D_P_B_B_?",
+   "h": "inf",
+   "bridgeless": false,
+   "bipartite": false,
+   "triangles": 1,
+   "cert": null
+  },
+  {
+   "g6": "M??CB@P[@oP_B_`_?",
+   "h": "inf",
+   "bridgeless": false,
+   "bipartite": false,
+   "triangles": 2,
+   "cert": null
+  },
+  {
+   "g6": "M??ED?WDGwH_W_gO?",
+   "h": "inf",
+   "bridgeless": false,
+   "bipartite": false,
+   "triangles": 4,
+   "cert": null
+  },
+  {
+   "g6": "M?AA@ASe?wL?OoGo?",
+   "h": "inf",
+   "bridgeless": false,
+   "bipartite": false,
+   "triangles": 3,
+   "cert": null
+  },
+  {
+   "g6": "M?AAD?oqAa@cI_D_?",
+   "h": "inf",
+   "bridgeless": true,
+   "bipartite": false,
+   "triangles": 0,
+   "cert": null
+  }
+ ],
+ "seconds": 0.5679609775543213
+}

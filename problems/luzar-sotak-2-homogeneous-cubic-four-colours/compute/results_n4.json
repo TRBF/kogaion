@@ -1,0 +1,17 @@
+{
+ "n": 4,
+ "counts": {
+  "inf|1|0|1": 1
+ },
+ "special": [
+  {
+   "g6": "C~",
+   "h": "inf",
+   "bridgeless": true,
+   "bipartite": false,
+   "triangles": 4,
+   "cert": null
+  }
+ ],
+ "seconds": 0.38501644134521484
+}

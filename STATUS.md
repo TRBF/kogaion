@@ -1,12 +1,15 @@
-# STATUS — regenerated 2026-11-27T15:01+00:00
+# STATUS — regenerated 2026-11-27T15:07+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
+| OPEN | 9 |
 | CANDIDATE | 142 |
+| ALREADY_SOLVED | 1 |
+| AMBIGUOUS | 1 |
 | SKIPPED | 10 |
-| LITCHECK | 23 |
+| LITCHECK | 12 |
 
 ## Results (SOLVED_* / PARTIAL)
 
@@ -16,6 +19,15 @@ _none yet_
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| luzar-sotak-2-homogeneous-cubic-four-colours | OPEN | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
+| kourovka-21-130-sun-distinct-cyclic-sums | OPEN | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
+| graham-3-coloring-plane-avoid-triangle | OPEN | 3 | 0.2 | 0.6 | graham-3-coloring-plane-avoid-triangle | TOPP Problem 58 |
+| intersecting-triangulations-ekr | OPEN | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
+| hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
+| kourovka-21-27-derangement-products | OPEN | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
+| great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
+| guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
+| factor-difference-sets-intersection | OPEN | 3 | 0.05 | 0.15 | factor-difference-sets-intersection | erdosproblems.com #885 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -163,6 +175,8 @@ _none yet_
 | union-closed-sets | CANDIDATE | union-closed-sets | discovered by scout |
 | vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
 | word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
+| propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
+| cfg-heilbronn-square-n10 | AMBIGUOUS | cfg-heilbronn-square-n10 | lit-check done. Effectively claimed by another group; demoted. Scout had conflated Sudermann-Merx MINLP (no Lean) with the separate Lean n=9 proof. |
 | behague-tournament-inversion-dijoin-constant | SKIPPED | behague-tournament-inversion-dijoin-constant | scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c. |
 | deb-higher-order-stirling-cycle-log-concave | SKIPPED | deb-higher-order-stirling-cycle-log-concave | scout flagged as apparently solved: SOLVED (claimed) Oct 2026, arXiv:2610.09362. |
 | dimitrov-square-patterns-wilf-equivalence | SKIPPED | dimitrov-square-patterns-wilf-equivalence | scout flagged as apparently solved: SOLVED (claimed) Oct 2025, arXiv:2510.18761. Not to be pursued. |
@@ -175,24 +189,13 @@ _none yet_
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
 | behague-hypercube-connected-1-factorization-r-d | LITCHECK | behague-hypercube-connected-1-factorization-r-d | lit-check batch 1 dispatched |
 | bmp-unit-distances-u23 | LITCHECK | bmp-unit-distances-u23 | lit-check batch 2 dispatched |
-| cfg-heilbronn-square-n10 | LITCHECK | cfg-heilbronn-square-n10 | lit-check batch 1 dispatched |
 | covering-system-moduli-p-minus-1 | LITCHECK | covering-system-moduli-p-minus-1 | lit-check batch 2 dispatched |
-| factor-difference-sets-intersection | LITCHECK | factor-difference-sets-intersection | lit-check batch 2 dispatched |
-| graham-3-coloring-plane-avoid-triangle | LITCHECK | graham-3-coloring-plane-avoid-triangle | lit-check batch 1 dispatched |
-| great-circle-arrangement-3-colorability | LITCHECK | great-circle-arrangement-3-colorability | lit-check batch 1 dispatched |
-| guy-c8-distinct-subset-sums-a11 | LITCHECK | guy-c8-distinct-subset-sums-a11 | lit-check batch 1 dispatched |
-| hoffman-singleton-decomposition-k50 | LITCHECK | hoffman-singleton-decomposition-K50 | lit-check batch 1 dispatched |
-| intersecting-triangulations-ekr | LITCHECK | intersecting-triangulations-ekr | lit-check batch 1 dispatched |
 | johnson-wickes-six-permutations-shatter-triples | LITCHECK | johnson-wickes-six-permutations-shatter-triples | lit-check batch 2 dispatched |
 | kardos-strong-6-edge-colouring-truncated-cubic | LITCHECK | kardos-strong-6-edge-colouring-truncated-cubic | lit-check batch 1 dispatched |
 | kourovka-20-51-machale-odd-order-class-number | LITCHECK | kourovka-20-51-machale-odd-order-class-number | lit-check batch 2 dispatched |
 | kourovka-20-52-machale-order-minus-classes | LITCHECK | kourovka-20-52-machale-order-minus-classes | lit-check batch 2 dispatched |
-| kourovka-21-130-sun-distinct-cyclic-sums | LITCHECK | kourovka-21-130-sun-distinct-cyclic-sums | lit-check batch 1 dispatched |
-| kourovka-21-27-derangement-products | LITCHECK | kourovka-21-27-derangement-products | lit-check batch 2 dispatched |
-| luzar-sotak-2-homogeneous-cubic-four-colours | LITCHECK | luzar-sotak-2-homogeneous-cubic-four-colours | lit-check batch 1 dispatched |
 | minimum-circles-small-n | LITCHECK | minimum-circles-small-n | lit-check batch 2 dispatched |
 | monotone-ap-permutations-of-z | LITCHECK | monotone-ap-permutations-of-Z | lit-check batch 2 dispatched |
-| propp-benzel-t103-n-2n-3-formula | LITCHECK | propp-benzel-T103-n-2n-3-formula | lit-check batch 1 dispatched |
 | rainbow-multiples-coloring-n-smooth | LITCHECK | rainbow-multiples-coloring-n-smooth | lit-check batch 1 dispatched |
 | rectangle-free-grid-5-coloring | LITCHECK | rectangle-free-grid-5-coloring | lit-check batch 2 dispatched |
 | triangle-into-n-congruent-triangles | LITCHECK | triangle-into-n-congruent-triangles | lit-check batch 2 dispatched |
