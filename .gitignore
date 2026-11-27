@@ -7,6 +7,7 @@ tools/cadical/
 tools/drat-trim/
 tools/kissat/
 tools/nauty*/
+tools/gap/
 tools/*.tar.gz
 *.cnf
 *.drat
