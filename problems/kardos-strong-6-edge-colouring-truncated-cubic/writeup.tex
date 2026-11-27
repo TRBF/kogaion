@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline\hline}}
+\IfFileExists{infwarerr.sty}{\usepackage{hyperref}}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{plemma}{Lemma}
+\renewcommand{\theplemma}{P\arabic{plemma}}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\augT}{\mathrm{aug}\text{-}T}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Gw}{\mathcal{G}_w}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\kind}{\mathrm{kind}}
+\newcommand{\Agree}{\mathrm{Agree}}
+
+\title{Strong 6-edge-colourings of truncated cubic graphs:\\ exhaustive verification to 22 vertices and cut reductions}
+\author{Open Problems Hunter (autonomous Claude pipeline: orchestrator Claude Fable 5.1;\\ solver/verifier agents Claude Opus)}
+\date{27 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Kardo\v{s} asked whether $\chi'_s(T(G))=6$ for every cubic graph $G$, where $T(G)$ is the truncation of $G$. For multigraph bases with a bridge the answer is negative (Tanwar, 2026). The question is open for simple bases, both in the literal form (all connected simple cubic $G$) and in the form Kardo\v{s} intended (connected simple \emph{bridgeless} $G$). We report three things. (i) An exhaustive computation: $\chi'_s(T(G))=6$ for every connected simple cubic $G$ on at most $22$ vertices (7{,}875{,}918 graphs) and for every simple cubic $G$ with a bridge on at most $24$ vertices. Every positive answer comes with a machine-checked explicit colouring. (ii) Reductions that stay inside the class of simple graphs: a bridge lemma (standard) and a complete reduction of $2$-edge cuts. Consequently, a minimum counterexample to the literal version is $3$-edge-connected or has the form $P+\text{bridge}+Z_5$. A minimum counterexample to the bridgeless version is $3$-edge-connected, or it yields a strictly smaller bridged counterexample to the literal version. Combined with the computation, a non-$3$-edge-connected minimum counterexample to the bridgeless version has at least $42$ vertices. (iii) For $3$-edge-colourable bases we give a reformulation in terms of ``paired'' colourings, two sufficient criteria, and computational evidence. \textbf{Both versions of the question remain open.}
+\end{abstract}
+
+\section{The problem}
+
+Graphs are finite. Unless stated otherwise they are simple. The \emph{truncation} $T(G)$ of a loopless cubic (multi)graph $G$ has one vertex $(v,e)$ for each incidence of a vertex $v$ with an edge $e$. These vertices are called the \emph{ports} of $v$. The three ports of $v$ span a triangle $\Delta_v$, whose edges are the \emph{internal} edges. Each edge $e=uv$ of $G$ becomes the \emph{external} edge $(u,e)(v,e)$. Thus $T(G)$ is cubic, claw-free and diamond-free, with $3|V(G)|$ vertices. Conversely, every diamond-free claw-free cubic graph is $T(M)$ for a unique loopless cubic multigraph $M$, obtained by contracting the triangles. A \emph{strong edge-colouring} of a graph $H$ colours $E(H)$ so that two edges get distinct colours whenever they share an end, or some edge of $H$ joins an end of one to an end of the other. Equivalently, it is a proper colouring of $L(H)^2$. The least number of colours is the \emph{strong chromatic index} $\chi'_s(H)$.
+
+\begin{question}[Kardo\v{s}, Problem~4.1 in \cite{CC25}, verbatim]
+Is it true that every diamond-free claw-free cubic graph is strongly 6-edge-colorable? In other words, is it true that $\chi'_s(T(G))=6$ for every cubic graph $G$?
+\end{question}
+
+Let $Q_v$ be the set of the three edges of $\Delta_v$ together with the three external edges at the ports of $v$. These six edges pairwise conflict, so $\chi'_s(T(G))\ge 6$ always. We call $T(G)$ (or $G$) \emph{good} if $T(G)$ is strongly $6$-edge-colourable. The first formulation, which allows multigraph bases, is false. The prism $T(3\text{-bond})$ has $\chi'_s=9$, and Tanwar \cite{Tan} gave a non-trivial $18$-vertex example with $\chi'_s=7$ whose base has a bridge and two digons. Two versions survive:
+\begin{itemize}
+\item[\textbf{(B)}] $T(G)$ is good for every connected \emph{simple} cubic $G$ (the literal second formulation; Tanwar's ``narrower version'').
+\item[\textbf{(C)}] $T(G)$ is good for every connected simple \emph{bridgeless} cubic $G$. Labbate and Romaniello \cite{LR} report that Kardo\v{s} confirmed, in a private communication, that this is the intended version.
+\end{itemize}
+A counterexample to (B) with a bridge would not settle (C). A proof of (C) would not settle (B).
+\textbf{Both are open. Nothing in this note settles either one.}
+
+\section{Prior state of knowledge}
+
+\begin{itemize}
+\item \emph{Lower bound} $6$: trivial, as shown above (\cite[eq.~(2.1)]{LR}, \cite[Lemma~1]{Tan}).
+\item \emph{Upper bounds.} Lv, Li and Zhang \cite{LLZ}: $\chi'_s\le 8$ for connected claw-free subcubic graphs other than the triangular prism. Lin and Lin \cite{LinLin}: $\chi'_s\le 7$ for the same class, which is tight. So the question is $6$ versus $7$.
+\item \emph{Han and Cui} \cite{HC}: truncated prisms are strongly $6$-edge-colourable.
+\item \emph{Tanwar} \cite{Tan}: $H=T(M)$ with $\chi'_s(H)=7$, where $M$ is a loopless cubic multigraph on $6$ vertices with two digons and a bridge. $H$ consists of two copies of a $9$-vertex gadget joined by a bridge. His computation covers every diamond-free claw-free cubic graph on fewer than $18$ vertices, that is, bases with at most $4$ vertices. No computation for simple bases beyond $K_4$ was reported.
+\item \emph{Labbate and Romaniello} \cite{LR} ($v2$, 12 Nov 2026): $T(G)$ is good if $G$ is a connected loopless cubic multigraph other than the $3$-bond that is bipartite (Thm~1.1), or bridgeless and claw-free (Thm~1.2). The same holds for every double truncation $T(T(Q))$ (Cor.~4.11). Tools used below: their Lemma~2.1, an interface criterion (our Lemma~\ref{lem:interface}); their Lemma~2.2, which glues two good graphs $P,R$ along edges $e=uv\in E(P)$ and $f=xy\in E(R)$ by replacing $e,f$ with $uy,xv$ (our case $k=0$ below); and their Lemma~3.5, a $(\text{type},\text{bit})$ colouring scheme for bipartite bases (a special case of our \S\ref{sec:class1}). They report no computation.
+\item \emph{Kostochka, Li, Ruksasakchai, Santana, Wang and Yu} \cite{KLRSWY}, Lemmas~5 and 6: in a minimal counterexample for strong edge-colouring of subcubic planar multigraphs, a cut-edge is reducible (colour both sides, permute colours, merge), and so is a matching $2$-edge cut. The proof of the latter attaches a \emph{new vertex adjacent to both ends} of the cut on each side. Our bridge lemma and our ``$w$-gadget'' are these standard devices adapted to $6$ colours and truncations. Lin and Lin \cite[Lemma~3.3]{LinLin} use the same permutation gluing at cut vertices.
+\end{itemize}
+
+\section{Exhaustive computation}
+
+\begin{theorem}[computational]\label{thm:comp}
+$\chi'_s(T(G))=6$ for every connected simple cubic graph $G$ with $|V(G)|\le 22$, and for every connected simple cubic graph $G$ with a bridge and $|V(G)|\le 24$. In addition, every simple $1$-pole (defined in \S\ref{sec:bridge}) on at most $19$ vertices is good.
+\end{theorem}
+
+\paragraph{Method.} All connected simple cubic graphs were generated by \texttt{geng -c -d3 -D3 n} (nauty 2.8.9). For $n=4,6,\dots,22$ the counts are $1,2,5,19,85,509,4060,41301,510489,7319447$, matching the known numbers. The case $n=22$ was split into $240$ chunks, and all of them completed. For each $G$, the program \texttt{tcol.c} builds $T(G)$ and the conflict graph $L(T)^2$. It fixes the six edges of one $6$-clique $Q_{v_0}$ to colours $0,\dots,5$. This colour-symmetry breaking is sound because any strong $6$-colouring can be permuted to agree on that clique. The program then runs DSATUR backtracking with a $50{,}000$-node limit and falls back to CaDiCaL (linked as a library) when the limit is hit. The fallback was needed $1654$ times at $n=20$ and $23013$ times at $n=22$; every fallback instance was satisfiable.
+
+Every colouring found is re-checked by a separate routine that recomputes conflicts from the adjacency of $G$, not from the conflict matrix used in the search. No instance with a simple base was unsatisfiable, so every claim of Theorem~\ref{thm:comp} is certified by an explicit, independently checked colouring. The colourings were not stored; \texttt{tcol -a} regenerates them.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & \#$G$ & bridgeless good & bridged good & bipartite & bridgeless non-bip.\ with claw & bad\\
+\midrule
+10 & 19 & 18 & 1 & 2 & 15 & 0\\
+12 & 85 & 81 & 4 & 5 & 73 & 0\\
+14 & 509 & 480 & 29 & 13 & 465 & 0\\
+16 & 4060 & 3874 & 186 & 38 & 3832 & 0\\
+18 & 41301 & 39866 & 1435 & 149 & 39709 & 0\\
+20 & 510489 & 497818 & 12671 & 703 & 497105 & 0\\
+22 & 7319447 & 7187627 & 131820 & 4132 & 7183479 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Main enumeration ($n\le 8$: all $8$ graphs good). The columns ``bipartite'' and ``bridgeless non-bipartite with claw'' are sub-classes of the bridgeless graphs. The latter is the class not covered by \cite{LR}.}
+\end{table}
+
+\paragraph{Bridged graphs and 1-poles.} By the bridge lemma (Lemma~\ref{lem:bridge} below), a bridged $G$ is good if and only if both sides of some (equivalently, of any) bridge are good $1$-poles. We generated every simple $1$-pole on $k$ vertices with \texttt{geng -c -d2 -D3 k e:e}, where $e=(3k-1)/2$; every such graph has exactly one vertex of degree $2$. Each $1$-pole was closed by a bridge to the $5$-vertex $1$-pole $Z_5$, which is good (see Remark~\ref{rem:Z5}). The resulting graphs were tested:
+
+\begin{center}\small
+\begin{tabular}{r|rrrrrrrr}
+$k$ & 5&7&9&11&13&15&17&19\\\hline
+\#1-poles & 1&4&19&114&839&7618&83134&1059165\\
+bad & 0&0&0&0&0&0&0&0
+\end{tabular}
+\end{center}
+
+A bridged $G$ on $n\le 24$ vertices has, at any bridge, two sides of odd orders $\ge5$ summing to $n$. Both sides therefore have at most $19$ vertices, so both are good and $G$ is good. More generally, if a bridged simple $G$ is bad, then every bridge of $G$ has a bad side with at least $21$ vertices, and $|V(G)|\ge 26$.
+
+\paragraph{Cross-checks and controls.}
+(a) An independent Python pipeline (\texttt{tsat.py}: networkx, its own $T(G)$ construction, CaDiCaL via PySAT) gave identical results for all $n\le 16$.
+(b) A third path (\texttt{indep\_check.py}: $L(T)^2$ via \texttt{networkx.line\_graph} and \texttt{power}, OR-tools CP-SAT plus a separate backtracker) was run on $944$ graphs. These were all graphs with $n\le 14$, every $20$th graph at $n=16$, every $400$th at $n=18$, and $20$ of the hardest fallback cases at $n=18,20$. All $944$ were colourable.
+(c) Controls: $\chi'_s(T(K_4))=6$, $\chi'_s(T(K_{3,3}))=6$, and $\chi'_s(\text{prism})=9$. For Tanwar's $T(M)$ all three code paths report $6$ colours UNSAT and $7$ colours SAT. The $6$-colour unsatisfiability carries a CaDiCaL DRAT proof that \texttt{drat-trim} reports as \texttt{s VERIFIED}. With $5$ colours all $19$ graphs at $n=10$ fail, as they must.
+(d) Consistency with theory: every bipartite base and every bridgeless claw-free base was found good, as \cite{LR} requires.
+(e) The verifier independently recounted the $1$-poles for $k\le 19$ with geng, matching the table. It also re-decided every $1$-pole with $k\le 13$ ($977$ graphs) with its own solver, finding all good. The cases $k=15,17,19$ rest on the main pipeline only.
+
+\begin{remark}[empirical, not used]
+For every $2$-pole $D$ on $m\le 14$ vertices ($8561$ of them) the full boundary-state set $\St(D)$ (defined in \S\ref{sec:2cut}) was computed. Only $6$ distinct sets occur. For $m\ge 8$: all $3600$ states occur when the poles are non-adjacent; all but the $180$ ``partition'' states occur when the poles are adjacent with no common neighbour; and $3240$ states occur when the pole edge lies in a triangle. If this pattern held for all $m$, every $2$-edge cut would reduce directly. We have not proved it.
+\end{remark}
+
+\section{Interface lemma and bridge lemma}\label{sec:bridge}
+
+Let $\Omega$ be a fixed set of $6$ colours. Fix a strong $6$-colouring of $T(G)$ and a vertex $v$. Since the six edges of $Q_v$ form a clique in $L(T)^2$, they receive all six colours. Write $c_v(e)$ for the colour of the external edge at the port $(v,e)$. The \emph{internal palette} is $I_v=\Omega\setminus\{c_v(e):e\ni v\}$. Write $h_v(e)\in I_v$ for the colour of the internal edge opposite the port $(v,e)$, and define the \emph{exposed pair} $P_v(e)=I_v\setminus\{h_v(e)\}$; these are the colours of the two internal edges at $(v,e)$. A \emph{local state} at $v$ is any bijective colouring of $Q_v$ by $\Omega$, or equivalently a choice of the $c_v(\cdot)$ (three distinct colours) together with a bijection $h_v$ onto $I_v$.
+
+\begin{plemma}[conflict structure]\label{lem:conflict}
+Let $G$ be a loopless cubic multigraph. Two distinct edges $f,g$ of $T(G)$ conflict if and only if either (i) $f,g\in Q_v$ for some $v$, or (ii) $f$ is internal in $\Delta_u$, $g$ is internal in $\Delta_v$, and there is an edge $e=uv$ of $G$ with $(u,e)\in f$ and $(v,e)\in g$.
+\end{plemma}
+\begin{proof}
+The edges of $Q_v$ pairwise conflict. Edges of $\Delta_v$ share ends. An external edge at port $P$ shares $P$ with the two edges of $\Delta_v$ at $P$, and is joined to the third edge of $\Delta_v$ by an edge of $\Delta_v$. Two external edges at $v$ have ends at two ports of $v$, which are joined by an edge of $\Delta_v$.
+
+Conversely, let $f,g$ lie in no common $Q_v$. If both are internal, say $f\subseteq\Delta_u$ and $g\subseteq\Delta_v$ with $u\ne v$, they share no end. The only edges of $T$ joining a port of $u$ to a port of $v$ are external edges $(u,e)(v,e)$, so they conflict exactly when (ii) holds. If $f=(u,e)(v,e)$ is external and $g\subseteq\Delta_w$, then $w\notin\{u,v\}$. The neighbours of $(u,e)$ are the other ports of $u$ and $(v,e)$, and similarly for $(v,e)$; none of these is a port of $w$, so there is no conflict. If both are external with disjoint end-vertex pairs in $G$, the same neighbourhood argument shows there is no conflict.
+\end{proof}
+
+\begin{plemma}[interface lemma; {\cite[Lemma~2.1]{LR}}]\label{lem:interface}
+A family of local states $(c_v,h_v)_{v\in V(G)}$ defines a strong $6$-colouring of $T(G)$ if and only if, for every edge $e=uv$, $c_u(e)=c_v(e)$ and $P_u(e)\cap P_v(e)=\emptyset$. Equivalently, $I_u\cap I_v\subseteq\{h_u(e),h_v(e)\}$, since $P_u(e)\cap P_v(e)=(I_u\cap I_v)\setminus\{h_u(e),h_v(e)\}$.
+\end{plemma}
+\begin{proof}
+The condition $c_u(e)=c_v(e)$ says the colour of the external edge $e$ is well defined. By Lemma~\ref{lem:conflict}, conflicts of type (i) are respected because each local state is bijective. The conflicts of type (ii) across $e$ involve exactly the edges coloured by $P_u(e)$ on one side and $P_v(e)$ on the other.
+\end{proof}
+
+\paragraph{Poles.} A \emph{$k$-pole} ($k\in\{1,2\}$) is a connected simple graph with $k$ vertices of degree $2$ (its \emph{poles}) and all other vertices of degree $3$. Its \emph{augmented truncation} $\augT(D)$ is $T(D)$ together with, at each pole $p$, a new third port of $\Delta_p$ and a \emph{pendant edge} from it to a new leaf. A pendant edge at $p$ conflicts exactly with the other five edges of $Q_p$, since the leaf has no other edges. Hence Lemma~\ref{lem:interface} holds for $\augT(D)$ verbatim, with the conditions imposed only on the edges of $D$. We call $D$ \emph{good} if $\augT(D)$ is strongly $6$-colourable.
+
+\noindent$(\ast)$ \emph{Restriction.} Let $D\subseteq H$ with $H$ cubic, where the missing edge at each pole of $D$ goes to a vertex outside $D$. Then $\augT(D)$ is isomorphic to a subgraph of $T(H)$, with each leaf mapped to the far port. A strong colouring of a graph restricts to a strong colouring of any subgraph, because conflicts in a subgraph are conflicts in the graph.
+
+\begin{lemma}[bridge lemma]\label{lem:bridge}
+Let $G$ be a connected cubic graph with a bridge $e=xy$, and let $P\ni x$ and $P'\ni y$ be the components of $G-e$. These are $1$-poles with poles $x$ and $y$. Then $T(G)$ is good if and only if both $P$ and $P'$ are good. (The same proof works for loopless multigraphs.)
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) follows from $(\ast)$. ($\Leftarrow$) Let $\psi,\psi'$ be strong colourings of $\augT(P)$ and $\augT(P')$. Let $(a,A)$ be the colour of the pendant edge and the exposed pair at $x$ under $\psi$, and $(a',A')$ the same at $y$ under $\psi'$. The set $\Omega\setminus(\{a\}\cup A)$ has $3$ elements, and $a'\notin A'$. Hence there is a permutation $\sigma$ of $\Omega$ with $\sigma(a')=a$ and $\sigma(A')\subseteq\Omega\setminus(\{a\}\cup A)$. Then $\sigma\psi'$ is a strong colouring of $\augT(P')$ with data $(a,\sigma A')$ at $y$. Combine the local states of $\psi$ on $P$ with those of $\sigma\psi'$ on $P'$. Across $e$ both external colours equal $a$ and the exposed pairs $A$ and $\sigma A'$ are disjoint. Every other edge lies inside $P$ or $P'$. Lemma~\ref{lem:interface} completes the proof.
+\end{proof}
+
+This is the standard cut-edge gluing step (compare \cite[Lemma~5]{KLRSWY} and \cite[Lemma~3.3]{LinLin}); we do not claim it is new. It shows that (B) restricted to bridged graphs is equivalent to ``every simple $1$-pole is good''. Tanwar's example is two bad \emph{multigraph} $1$-poles joined by a bridge.
+
+\begin{remark}\label{rem:Z5}
+Every $1$-pole has odd order: the degree sum $3k-1$ must be even. A $1$-pole on $3$ vertices is impossible, so the order is at least $5$. Let $Z_5$ be $K_4$ with one edge subdivided. It is the unique $1$-pole on $5$ vertices: the complement of such a graph has degree sequence $(2,1,1,1,1)$, so the complement is $P_3\cup K_2$. $Z_5$ is good, because $T(Z_5+\text{bridge}+Z_5)$ (the unique bridged cubic graph on $10$ vertices) is good, and $(\Rightarrow)$ of Lemma~\ref{lem:bridge} applies.
+\end{remark}
+
+\section{Two-edge cuts}\label{sec:2cut}
+
+\subsection{Boundary states and kinds}
+Let $D$ be a $2$-pole with ordered poles $(p,q)$, and fix a strong colouring of $\augT(D)$. Its \emph{state} is $s=(a,A,b,B)$, where $a,b$ are the colours of the pendant edges at $p,q$, and $A,B$ are the exposed pairs at the pendant ports. Always $a\notin A$ and $b\notin B$. Let $\St(D)$ be the set of states over all strong colourings, a subset of the $3600$ possible states. Two states $s,s'$ are \emph{compatible} if $a=a'$, $b=b'$, $A\cap A'=\emptyset$ and $B\cap B'=\emptyset$.
+
+$\St(D)$ is invariant under the symmetric group $S_6$ acting on $\Omega$. Define
+\[\kind(s)=\bigl([a=b],\ |A\cap B|,\ [a\in B],\ [b\in A]\bigr).\]
+This is permutation-invariant. It determines the sizes of all atoms of the Boolean algebra generated by $\{a\},\{b\},A,B$, so two states of the same kind differ by a permutation. Hence \emph{the $S_6$-orbits on states are exactly the kinds}, and there are $12$ of them. We checked this by exhaustive orbit computation, and it was re-derived by the verifier. The kinds we name are:
+\begin{itemize}
+\item $\cC$, the \emph{closure kind}: $a=b$ and $A\cap B=\emptyset$ ($180$ states).
+\item The \emph{partition kind}: $a\ne b$, $A\cap B=\emptyset$, $a\notin B$, $b\notin A$. Here $\{a\},\{b\},A,B$ partition $\Omega$.
+\item The \emph{equal kind}: $a\ne b$ and $A=B$.
+\item $\Gw$: the other $7$ kinds with $a\ne b$.
+\end{itemize}
+
+\begin{lemma}[gluing, closures]\label{lem:glue}
+(a) Let $G$ consist of a $2$-pole $D$ with poles $(p,q)$, a $2$-pole $D'$ with poles $(x,y)$, and the edges $px,qy$. Then $T(G)$ is good if and only if some $s\in\St(D)$ and $s'\in\St(D')$ are compatible.
+(b) Suppose the poles $p,q$ of $D$ are non-adjacent, and let $\cl(D)=D+pq$, which is simple cubic. If $\cl(D)$ is good, then $\St(D)\supseteq\cC$.
+(c) $\cC$ is compatible with $\cC$; for example, $(0,\{1,2\},0,\{3,4\})$ and $(0,\{3,4\},0,\{1,2\})$ are compatible.
+\end{lemma}
+\begin{proof}
+(a) ($\Rightarrow$) follows from $(\ast)$, and ($\Leftarrow$) from Lemma~\ref{lem:interface}.
+(b) Take a strong colouring of $T(\cl(D))$, keep the local states at all vertices of $D$, and give both pendant edges the colour $a$ of $pq$. By the pole version of Lemma~\ref{lem:interface}, which only constrains the edges of $D$, this is a strong colouring of $\augT(D)$. Its state is $(a,A,a,B)$, and $A\cap B=\emptyset$ by Lemma~\ref{lem:interface} applied to $pq$ in $\cl(D)$. So $\St(D)$ meets the orbit $\cC$, and it contains all of $\cC$ by $S_6$-invariance.
+(c) Immediate.
+\end{proof}
+
+\subsection{The rung operator}
+For a $2$-pole $D$ with poles $(x,y)$, let $D+\text{rung}$ be the $2$-pole obtained by adding new vertices $u,v$ and edges $ux,vy,uv$; its poles are $(u,v)$. For a set $S$ of states, let $\Phi(S)$ be the set of states that arise at the dangling ports of $u,v$ from local states at $u$ and $v$ that satisfy the interface conditions of Lemma~\ref{lem:interface} on $ux$, $vy$ and $uv$ against some $s\in S$. By Lemma~\ref{lem:interface}, $\St(D+\text{rung})\supseteq\Phi(\St(D))$; in fact equality holds. Moreover, $\Phi$ is monotone and commutes with $S_6$.
+
+\begin{proposition}[finite facts]\label{prop:facts}
+\textup{(F1)} $\Phi^2(\cC)\supseteq\cC$ and $\Phi^3(\cC)\supseteq\cC$. Hence $\Phi^k(\cC)\supseteq\cC$ for every $k\ge2$.
+\textup{(F2)} For each kind $t\in\Gw\cup\{\text{equal}\}$ there exist a state $s$ of kind $t$, a state $c\in\cC$, and local states at $u,v$ such that the configuration ($D_1$-state $s$ at $(p,q)$) -- (rung $u,v$ with edges $pu,qv,uv,ux,vy$) -- ($D_2$-state $c$ at $(x,y)$) satisfies the interface conditions on $pu,qv,uv,ux,vy$.
+\end{proposition}
+\begin{proof}
+Explicit witnesses are given in Appendix~\ref{app:wit}. Each can be checked by hand: every local state has three distinct external colours, its three exposed pairs are $I$ minus three distinct elements, and every interface has equal colours and disjoint pairs. Since $\cC$ is a single orbit and $\Phi$ commutes with $S_6$, one witness chain $\cC\ni s_0\mapsto\cdots\mapsto s_k\in\cC$ gives all of $\cC$. For $k\ge4$, monotonicity gives $\Phi^k(\cC)=\Phi^{k-2}(\Phi^2(\cC))\supseteq\Phi^{k-2}(\cC)$, and the result follows by induction from $k=2,3$.
+\end{proof}
+Exhaustive computation (repeated independently by the verifier) gives more: $|\Phi(\cC)|=900$, with no state having $a=b$. Also $\Phi^2(\cC)=\Phi^3(\cC)$ is the set of all $3420$ non-partition states. In (F2), the kinds admitting a witness against $\cC$ are \emph{exactly} $\Gw\cup\{\text{equal}\}$. This is why a single rung is the hard case.
+
+\begin{lemma}[$w$-gadget]\label{lem:w}
+Let $D$ be a $2$-pole with poles $p\ne q$, and let $D+w$ be the $1$-pole obtained by adding a new vertex $w$ adjacent to $p$ and $q$. If $D+w$ is good, then $\St(D)$ contains a state of a kind in $\Gw$.
+\end{lemma}
+The construction is that of \cite[Lemma~6]{KLRSWY}. The kind analysis is ours.
+\begin{proof}
+$\augT(D)$ is a subgraph of $\augT(D+w)$, with the pendant edges ending at the ports $(w,pw)$ and $(w,qw)$, so we may restrict a colouring. Both pendant edges lie in $Q_w$, hence $a\ne b$. Let $w_p,w_q,w_3$ be the ports of $w$, and let $h_p,h_q,h_3$ be the colours of the internal edges opposite them. The exposed pairs at $w_p$ and $w_q$ are $\{h_q,h_3\}$ and $\{h_p,h_3\}$. Lemma~\ref{lem:interface} on $pw$ and $qw$ gives $A\cap\{h_q,h_3\}=\emptyset$ and $B\cap\{h_p,h_3\}=\emptyset$. Since $h_3$ is internal and $a,b$ are external at $w$, $h_3\notin\{a,b\}\cup A\cup B$, so the state is not of partition kind. Suppose $A=B$. Then $A$ is disjoint from $\{h_p,h_q,h_3\}=\Omega\setminus\{a,b,c_3\}$, where $c_3$ is the colour of the third external edge at $w$, so $A\subseteq\{a,b,c_3\}$. But $a\notin A$ and $b\notin B=A$, so $A\subseteq\{c_3\}$, which is impossible since $|A|=2$.
+\end{proof}
+
+\subsection{Ladder decomposition}
+Let $G$ be connected, simple, cubic and bridgeless, with a $2$-edge cut $\delta(S)$. Each shore is connected, since every component of a shore needs at least $2$ boundary edges. The two boundary vertices (\emph{poles}) of a shore are distinct, since otherwise the third edge at that vertex would be a bridge.
+
+\emph{Shift.} Suppose the poles $p,q$ of a shore $S$ are adjacent, and let $p',q'$ be their third neighbours in $S$. Then $p'\ne q'$. Indeed, if $p'=q'$, then the third neighbour $r$ of $p'$ lies in $S$, and $\delta(S\setminus\{p,q,p'\})=\{p'r\}$ would be a bridge. Hence $S\setminus\{p,q\}$ is a smaller nonempty shore with poles $p',q'$ and boundary $\{pp',qq'\}$. Shifting both shores until their poles are non-adjacent gives
+\[ G=D_1 - L_k - D_2, \]
+where $D_1$ (poles $p,q$) and $D_2$ (poles $x,y$) are $2$-poles with \emph{non-adjacent} poles, and there are $k\ge0$ rungs $(u_t,v_t)$. The edges are $u_tv_t$, $u_tu_{t+1}$, $v_tv_{t+1}$, $pu_1$, $qv_1$, $u_kx$ and $v_ky$; for $k=0$ they are just $px$ and $qy$. Each $|D_i|\ge4$ and is even.
+
+The closure $\cl(D_i)$ is simple, connected, smaller than $G$, and \emph{bridgeless}. Suppose $\delta_{\cl(D_1)}(X)=\{b\}$ with $\emptyset\ne X\subsetneq V(D_1)$. If $b\ne pq$, then $p,q$ lie on the same side; complementing within $V(D_1)$ if necessary, $p,q\notin X$, and then $\delta_G(X)=\{b\}$. If $b=pq$, exactly one pole, say $p$, lies in $X$, and $\delta_G(X)$ consists only of the cut edge at $p$. Either way $G$ has a bridge, a contradiction.
+
+\subsection{The reduction theorems}
+
+\begin{theorem}[2-edge-cut reduction]\label{thm:2cut}
+Let $G=D_1-L_k-D_2$ be as above, and suppose $\cl(D_1)$ and $\cl(D_2)$ are good.
+\textup{(i)} If $k\ne1$, then $T(G)$ is good.
+\textup{(ii)} If $k=1$ and $\St(D_1)$ or $\St(D_2)$ contains a $\Gw$-state (for instance, if $D_1+w$ or $D_2+w$ is good), then $T(G)$ is good.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:glue}(b), $\St(D_i)\supseteq\cC$.
+(i) Adding the rungs one at a time to $D_2$ (first $(u_k,v_k)$, last $(u_1,v_1)$) gives $\St(D_2+L_k)\supseteq\Phi^k(\St(D_2))\supseteq\Phi^k(\cC)\supseteq\cC$ by (F1). This is trivial for $k=0$, which is \cite[Lemma~2.2]{LR}. Now glue to $D_1$ using Lemma~\ref{lem:glue}(a),(c).
+(ii) By symmetry, let $\St(D_1)$ contain a state of kind $t\in\Gw$. By $S_6$-invariance it contains the (F2)-witness state of kind $t$. $\St(D_2)\supseteq\cC$ contains the witness $c$. The witness local states at $u$ and $v$ then complete a strong colouring by Lemma~\ref{lem:interface}. The parenthetical claim is Lemma~\ref{lem:w}.
+\end{proof}
+
+\begin{theoremB}[structure of a minimum counterexample to (B)]
+Suppose every connected simple cubic graph with fewer than $n$ vertices is good. Let $G$ be a connected simple cubic graph on $n$ vertices that is not good. Then either $G$ is $3$-edge-connected, or $G$ has a bridge and, for every bridge of $G$, one side is $Z_5$ and the other is a bad $1$-pole. In particular, a minimum counterexample to \textup{(B)} is $3$-edge-connected or of the form $P+\text{bridge}+Z_5$ with $P$ a bad $1$-pole.
+\end{theoremB}
+\begin{proof}
+\emph{Bridged case.} Let $e$ be a bridge with sides $P,P'$. By Lemma~\ref{lem:bridge} one side, say $P$, is bad. Then $H=P+\text{bridge}+Z_5$ is simple, connected and cubic, and it is bad by Lemma~\ref{lem:bridge}. It has $|P|+5$ vertices, so by hypothesis $|P|+5\ge n=|P|+|P'|$. Hence $|P'|\le5$, so $P'=Z_5$ by Remark~\ref{rem:Z5}. Since $Z_5$ is good, $P$ is the bad side.
+
+\emph{Bridgeless case with a $2$-edge cut.} The closures are connected, simple and smaller, hence good. If $k\ne1$, Theorem~\ref{thm:2cut}(i) applies. Let $k=1$. If $|D_2|=4$, then $D_2$ is the diamond $K_4-e$, which is the unique $2$-pole on $4$ vertices. In that case $D_2+w=Z_5$ is good. If $|D_2|\ge6$, then $H_1=(D_1+w)+\text{bridge}+Z_5$ is connected, simple and cubic, with $|D_1|+6<|D_1|+|D_2|+2=n$ vertices. So $H_1$ is good, and $D_1+w$ is good by Lemma~\ref{lem:bridge}. Either way Theorem~\ref{thm:2cut}(ii) applies, so $G$ is good, a contradiction.
+\end{proof}
+
+\begin{theoremC}[structure of a minimum counterexample to (C)]
+Let $G$ be a counterexample to \textup{(C)} of minimum order $n$. If $G$ is not $3$-edge-connected, then:
+\begin{itemize}
+\item every $2$-edge cut of $G$ has a ladder decomposition $G=D_1-\text{rung}-D_2$ with $k=1$;
+\item $|D_1|,|D_2|\ge6$;
+\item both $D_1+w$ and $D_2+w$ are bad $1$-poles;
+\item consequently, $(D_i+w)+\text{bridge}+Z_5$ (of order $|D_i|+6<n$) are \emph{bridged} counterexamples to \textup{(B)}.
+\end{itemize}
+\end{theoremC}
+\begin{proof}
+The closures are simple, connected, bridgeless and smaller than $G$, so they are good by minimality \emph{within (C)}. Theorem~\ref{thm:2cut}(i) excludes $k\ne1$. Theorem~\ref{thm:2cut}(ii) together with Lemma~\ref{lem:w} forces both $D_i+w$ to be bad. The diamond is excluded because diamond$+w=Z_5$ is good. Lemma~\ref{lem:bridge} transfers badness to $(D_i+w)+\text{bridge}+Z_5$.
+\end{proof}
+
+\begin{remark}[correct form of the inductive statement]
+The induction for a bridgeless $G$ uses \emph{both} versions on smaller graphs. It needs (C) below $n$, to make the closures good (these may be $3$-edge-connected), and (B) for \emph{bridged} graphs below $n$, to handle single-rung cuts. The correct statement is: \emph{if \textup{(C)} holds for all graphs on fewer than $n$ vertices and every bridged simple cubic graph on fewer than $n$ vertices is good, then every bridgeless $G$ on $n$ vertices with a $2$-edge cut is good.} The weaker hypothesis ``(B) for bridged graphs below $n$'' alone does \emph{not} suffice, because it says nothing about the closures. The solver's draft overstated this point; the verifier caught it (\S\ref{sec:records}).
+\end{remark}
+
+\begin{corollary}[conditional on the $1$-pole computation]\label{cor:42}
+Assume Theorem~\ref{thm:comp}, specifically that every simple $1$-pole on $k\le19$ vertices is good, as computed for $k=5,7,\dots,19$.
+\begin{enumerate}
+\item A minimum counterexample to \textup{(C)} is either $3$-edge-connected with at least $24$ vertices, or not $3$-edge-connected with at least $42$ vertices, in which case every $2$-edge cut is a single-rung cut with both sides $D_i$ of order at least $20$.
+\item A minimum counterexample to \textup{(B)} is either $3$-edge-connected with at least $24$ vertices, or of the form $P+\text{bridge}+Z_5$ with $|P|\ge21$, hence with at least $26$ vertices.
+\item If \textup{(C)} fails, then either a $3$-edge-connected counterexample to \textup{(C)} exists, or a bridged counterexample to \textup{(B)} on at least $26$ vertices exists.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In Theorem~C, $D_i+w$ is a bad $1$-pole on $|D_i|+1$ (odd) vertices. Hence $|D_i|+1\ge21$, so $|D_i|\ge20$ and $n=|D_1|+|D_2|+2\ge42$. Also $|D_i|+6\ge26$. The bound $24$ comes from the $n\le22$ enumeration. Part 2 follows from Theorem~B in the same way.
+\end{proof}
+
+\begin{remark}[scope of novelty]
+In the multigraph setting of \cite{LR} (bridgeless loopless multigraphs other than the $3$-bond), their Lemma~2.2 reduces a $2$-edge cut with good closures directly. A closure with adjacent poles is then simply a multigraph with a digon. The rung/ladder analysis above is needed \emph{only} because we stay inside simple graphs, as versions (B) and (C) require.
+\end{remark}
+
+\section{Class-1 bases: paired colourings}\label{sec:class1}
+
+Let $G$ be cubic and simple, let $\tau:E(G)\to\{0,1,2\}$ be a proper $3$-edge-colouring (\emph{types}), and let $M_\ell=\tau^{-1}(\ell)$. Given bits $t:E\to\{0,1\}$, put $x_v\in\mathbb Z_2^3$ with $x_v^\ell=t(\text{type-}\ell\text{ edge at }v)$. For an edge $e=uv$ of type $i$, let $\Agree(e)=\{\ell:x_u^\ell=x_v^\ell\}$; note that $i\in\Agree(e)$ always.
+
+\begin{lemma}[paired colourings]\label{lem:paired}
+Suppose permutations $\pi_v\in\mathrm{Sym}\{0,1,2\}$ satisfy
+\[\Agree(e)\subseteq\{\pi_u(i),\pi_v(i)\}\quad\text{for every edge }e=uv\text{ of type }i. \tag{P}\]
+Colour each external edge $e$ by $(\tau(e),t(e))$. Colour the internal edge of $\Delta_v$ opposite the port of type $i$ by $(\pi_v(i),\,1-x_v^{\pi_v(i)})$. This is a strong $6$-colouring of $T(G)$ with colour set $\{0,1,2\}\times\{0,1\}$. Conversely, every strong $6$-colouring whose external colours, after merging each pair $\{(\ell,0),(\ell,1)\}$, form a proper $3$-edge-colouring arises in this way.
+\end{lemma}
+\begin{proof}
+At $v$ the external colours are $(\ell,x_v^\ell)$ and $I_v=\{(\ell,1-x_v^\ell)\}$. The map $h_v(\text{port of type }i)=(\pi_v(i),1-x_v^{\pi_v(i)})$ is a bijection onto $I_v$. Both ends of $e$ see the external colour $(i,t(e))$. For $e=uv$ of type $i$, $I_u\cap I_v=\{(\ell,1-x_u^\ell):\ell\in\Agree(e)\}$. A colour with $\ell=\pi_u(i)$ equals $h_u(e)$, and one with $\ell=\pi_v(i)$ equals $h_v(e)$. So $I_u\cap I_v\subseteq\{h_u(e),h_v(e)\}$, and Lemma~\ref{lem:interface} applies. Conversely, the palette at $v$ is forced to be $\{(\ell,1-x_v^\ell)\}$, $h_v$ defines $\pi_v$, and Lemma~\ref{lem:interface} gives (P).
+\end{proof}
+Labbate and Romaniello's bipartite colouring \cite[Lemma~3.5]{LR} is the instance in which $x_a=(s(a),s(a),s(a))$ and $\pi_a=\mathrm{id}$ on one side $A$, while on the other side $\pi_b$ transposes the two majority coordinates of $x_b$.
+
+\begin{lemma}[graph form]\label{lem:graphform}
+For fixed $\pi$, let $D_\ell=\{e=uv\notin M_\ell:\pi_u(\tau e)=\ell\text{ or }\pi_v(\tau e)=\ell\}$ and $\Gamma_\ell=G/M_\ell$, a $4$-regular loopless multigraph on $M_\ell$. Bits $t$ satisfying (P) exist if and only if (a) every edge $e$ of type $i$ has an endpoint $w$ with $\pi_w(i)=i$, and (b) $\Gamma_\ell-D_\ell$ is bipartite for each $\ell$.
+\end{lemma}
+\begin{proof}
+(P) holds if and only if $i\in\{\pi_u(i),\pi_v(i)\}$ and, for every $\ell\ne i$ with $e\notin D_\ell$, $x_u^\ell\ne x_v^\ell$. The function $x^\ell$ is constant on each edge of $M_\ell$, so it is an arbitrary $2$-colouring of $V(\Gamma_\ell)$. The second condition says that this $2$-colouring is proper on $\Gamma_\ell-D_\ell$. The three coordinates are independent, since they are determined by the bits on the disjoint sets $M_0,M_1,M_2$.
+\end{proof}
+
+\noindent\textbf{Two sufficient criteria.}
+(1) $\pi\equiv\mathrm{id}$ works if and only if every $\Gamma_\ell$ is bipartite. Equivalently, there is $x$ with $x_u+x_v=(1,1,1)+e_{\tau(uv)}$ on every edge; that is, $(G,\tau)$ covers $K_4$ with its $1$-factorisation. This is the (folklore) pull-back of a colouring of $T(K_4)$.
+(2) \emph{Matching criterion.} Suppose bits can be chosen so that $x_u\ne x_v$ on every edge and $F=\{e:|\Agree(e)|=2\}$ is a matching. Then (P) is satisfiable using transpositions only. \emph{Proof.} For $e\in F$ of type $i$ with $\Agree(e)=\{i,\ell\}$, choose a ``helper'' endpoint $u$ and put $\pi_u=(i\,\ell)$; all other $\pi_v=\mathrm{id}$. The helper also moves its $\ell$-edge $g$. Since $F$ is a matching, $g\notin F$. The other end of $e$ is not a helper, since its only $F$-edge is $e$. Each non-$F$ edge is a candidate ``second edge'' for at most one $F$-edge at each of its ends. The two candidates of an $F$-edge are distinct, because otherwise they would be parallel to $e$; here simplicity is used. So the auxiliary graph on non-$F$ edges, with one edge per $F$-edge joining its two candidates, has maximum degree $\le2$. It therefore has an orientation with in-degree $\le1$. Choosing helpers according to this orientation moves no edge at both ends, and (P) holds. \qed
+
+\begin{conjecture}[paired conjecture; \emph{open}]
+For every simple cubic $G$ and every proper $3$-edge-colouring $\tau$ of $G$ there are permutations $\pi_v$ satisfying (a) and (b) of Lemma~\ref{lem:graphform}.
+\end{conjecture}
+The conjecture fails for the $3$-bond, whose truncation is the prism. Even its weaker form (\emph{some} $\tau$ works for each class-1 $G$) would settle (B) and (C) for all $3$-edge-colourable bases.
+
+\emph{Evidence.} We ran a SAT encoding of (P) over $(t,\pi)$:
+\begin{itemize}
+\item For $n\le16$, every proper $3$-edge-colouring of every cubic graph (up to permuting types; $1,3,12,48,307,2258,23420$ colourings for $n=4,\dots,16$) admits a solution.
+\item For $n=18$, every one of the $39687$ class-1 connected cubic graphs has a solution for the first $\tau$ found. Each such solution was converted to an explicit colouring of $T(G)$ and checked pair by pair from scratch.
+\end{itemize}
+The all-$\tau$ runs for $n\le16$ rely on the correctness of the encoding of (P); their solutions were not separately re-verified. Restricted variants fail: transpositions only fail for some $\tau$ at $n=8,12$, and $3$-cycles only fail often. The matching criterion applies to only $10$ of the $475$ class-1 graphs at $n=14$. No proof is known.
+
+\section{Verification and novelty records}\label{sec:records}
+
+\paragraph{Verification.} An independent verifier wrote its own code. That code builds $T(G)$ and the conflict graph from graph distances, \emph{not} from Lemma~\ref{lem:conflict}. It includes a brute-force state-set solver and its own implementation of $\Phi$; none of the solver's code was imported. The verifier re-derived:
+\begin{itemize}
+\item the $12$ orbits, each equal to one kind, with $|\cC|=180$;
+\item $|\Phi(\cC)|=900$ with no $a=b$ state, and $\Phi^2(\cC)=\Phi^3(\cC)=\Phi^4(\cC)$ equal to all $3420$ non-partition states;
+\item the single-rung kinds, exactly $\Gw\cup\{\text{equal}\}$, and the $w$-gadget kinds, exactly $\Gw$;
+\item $\Phi$ against brute-force state sets of concrete $2$-poles: $|\St|=2460,3240,3420,3420$ for the diamond with $0$--$3$ rungs, with $\Phi(\St(D))=\St(D+\text{rung})$, and all $6$-vertex $2$-poles.
+\end{itemize}
+It checked the ladder decomposition, the closure bridgelessness, the well-foundedness of the induction and the simplicity of all auxiliary graphs by hand. It recounted the $1$-poles and re-decided those with $k\le13$.
+
+Verdict: bridge lemma and $2$-edge-cut reduction correct. The ``$\ge42$'' bound is correct conditional on the $1$-pole runs for $k=15,17,19$. One minor misstatement in the draft was found: the inductive corollary needs (C) as well as bridged (B) below $n$, and it is corrected above. The class-1 section was proof-read, with no error found, but its computations were not re-run.
+
+This note's author acted as an additional reader. We re-checked the $\Phi^2$ witness by hand, ran the witness checker, independently confirmed that the eight (F2) witness states have pairwise distinct kinds covering $\Gw\cup\{\text{equal}\}$ (\texttt{writeup\_compute/kinds.py}), re-read every proof above, and checked the $n=18$ class-1 logs (no first-$\tau$ failures; $13223+13234+13230=39687$ class-1 and $1614$ class-2 graphs).
+
+\paragraph{Novelty.} We searched arXiv (listing and abstract queries on strong chromatic index, truncation, claw-free, diamond-free and Kardo\v{s}), web search, Semantic Scholar forward citations of \cite{CC25,Tan,LR,LinLin} and of \cite{HC}, House of Graphs, and an open-problem tracker. We read \cite{LR} (v1 and v2), \cite{Tan}, \cite{LinLin} and \cite{KLRSWY} in the relevant parts. Findings:
+\begin{itemize}
+\item The exhaustive computation (Theorem~\ref{thm:comp}) is \textbf{new}; no prior computation beyond $4$-vertex bases was found.
+\item The bridge lemma is \textbf{routine}.
+\item The $2$-edge-cut reduction is \textbf{partly known}. The case $k=0$ is \cite[Lemma~2.2]{LR}, and the $w$-gadget is from \cite[Lemma~6]{KLRSWY}. What is new is the simple-class ladder analysis (kinds, $\Phi$, the single-rung case) and Theorems~B and~C.
+\item The paired reformulation generalises \cite[Lemma~3.5]{LR}. The graph form, the matching criterion and the data are new but minor.
+\end{itemize}
+\emph{Not covered:} the Han--Cui and Lv--Li--Zhang papers (paywalled; only their abstracts and secondary descriptions were seen), Google Scholar, zbMATH and MathOverflow. Preprints from the last one to two weeks could be missed.
+
+\appendix
+\section{Witnesses for Proposition~\ref{prop:facts}}\label{app:wit}
+A local state is written as external colours $(c_0,c_1,c_2)$ and exposed pairs $[E_0,E_1,E_2]$ in the same port order; $13$ means $\{1,3\}$.
+
+\textbf{(F1)} The rung port order is (dangling, toward $D$, rung). Start from $(0,12,0,34)\in\cC$.
+Rung 1: $u$ $(1,0,2)$ $[45,34,35]$, $v$ $(3,0,2)$ $[45,15,14]$, giving $(1,45,3,45)$.
+Rung 2: $u$ $(4,1,5)$ $[23,02,03]$, $v$ $(4,3,5)$ $[01,02,12]$, giving $(4,23,4,01)\in\cC$. Hence $\Phi^2(\cC)\supseteq\cC$.
+Alternative rung 2: $u$ $(0,1,4)$ $[35,23,25]$, $v$ $(5,3,4)$ $[02,12,01]$, giving $(0,35,5,02)$; then rung 3: $u$ $(2,0,3)$ $[45,14,15]$, $v$ $(2,5,3)$ $[01,14,04]$, giving $(2,45,2,01)\in\cC$. Hence $\Phi^3(\cC)\supseteq\cC$.
+
+\textbf{(F2)} Port order at $u$: (to $p$, to $x$, to $v$); at $v$: (to $q$, to $y$, to $u$). The kind is $([a{=}b],|A\cap B|,[a\in B],[b\in A])$, with F/T for false/true.
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+kind & $D_1$ state at $(p,q)$ & $u$ & $v$ & $D_2$ state $\in\cC$\\
+\midrule
+(F,1,T,T) & $(0,13,1,03)$ & $(0,5,3)\ [24,12,14]$ & $(1,5,3)\ [24,04,02]$ & $(5,04,5,13)$\\
+(F,2,F,F) equal & $(2,01,4,01)$ & $(2,1,0)\ [35,45,34]$ & $(4,1,0)\ [23,35,25]$ & $(1,03,1,24)$\\
+(F,0,F,T) & $(3,15,5,02)$ & $(3,1,2)\ [04,05,45]$ & $(5,1,2)\ [34,04,03]$ & $(1,34,1,25)$\\
+(F,0,T,F) & $(1,23,0,14)$ & $(1,3,4)\ [05,25,02]$ & $(0,3,4)\ [25,12,15]$ & $(3,14,3,05)$\\
+(F,1,T,F) & $(2,45,3,24)$ & $(2,5,4)\ [01,13,03]$ & $(3,5,4)\ [01,02,12]$ & $(5,04,5,13)$\\
+(F,0,T,T) & $(0,15,5,02)$ & $(0,1,2)\ [34,45,35]$ & $(5,1,2)\ [34,03,04]$ & $(1,03,1,24)$\\
+(F,1,F,T) & $(5,03,0,13)$ & $(5,1,3)\ [24,02,04]$ & $(0,1,3)\ [45,24,25]$ & $(1,34,1,05)$\\
+(F,1,F,F) & $(3,15,0,45)$ & $(3,1,5)\ [24,04,02]$ & $(0,1,5)\ [23,24,34]$ & $(1,23,1,05)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows 1 and 3--8 give the $7$ kinds of $\Gw$; row 2 gives the equal kind.
+
+\section{Files and reproduction}
+All paths are relative to \texttt{problems/kardos-strong-6-edge-colouring-truncated-cubic/}.
+\begin{itemize}
+\item \texttt{compute/tcol.c} is the main engine (DSATUR + CaDiCaL, with verifier). Build it with \texttt{gcc -O2 -c tcol.c -Icadical\_local \&\& g++ -o tcol tcol.o cadical\_local/libcadical.a -lstdc++}. The runners are \texttt{run\_c.sh}, \texttt{run\_c22.sh} and \texttt{run\_p.sh} (outputs in \texttt{cruns/}, \texttt{cruns22/}, \texttt{pruns/}); summaries come from \texttt{csummary.py}.
+\item \texttt{compute/tsat.py} and \texttt{compute/indep\_check.py} are the independent pipelines; \texttt{compute/control/} holds the controls, including the Tanwar CNF and its DRAT proof.
+\item \texttt{compute/tpole.c} and \texttt{poles\_analyze.py} compute $2$-pole state sets (\texttt{poles/}).
+\item \texttt{compute/proof/}: \texttt{rung.py}, \texttt{ladder\_facts.py}, \texttt{witnesses.py}, \texttt{check\_witnesses.py} (all witnesses), \texttt{z5check.py}, \texttt{paired*.py} (class-1 experiments and logs).
+\item \texttt{verification\_compute/} holds the verifier's independent code (\texttt{tcore.py}, \texttt{states.py}, \texttt{run1.py}, \texttt{run2.py}, \texttt{poles1.py}); \texttt{writeup\_compute/kinds.py} is the orbit/kind check.
+\item Records: \texttt{compute/report.md}, \texttt{attempts/01-reduction-and-class1.md}, \texttt{verification.md}, \texttt{novelty\_check.md}, \texttt{lit\_check.md}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{CC25} J.~Bar\'at, Z.~Dvo\v{r}\'ak, P.~Haxell, F.~Kardo\v{s}, B.~Lu\v{z}ar, A.~Onderko, J.~Rajn\'ik, R.~Sot\'ak, N.~Ulyanov, \emph{Open problems of the 33rd Workshop on Cycles and Colourings} (Nov\'y Smokovec, 2025), arXiv:2511.02892, Problem~4.1 (F.~Kardo\v{s}).
+\bibitem{HC} Z.~Han, Q.~Cui, A note on strong edge-coloring of claw-free cubic graphs, \emph{J. Appl. Math. Comput.} 69 (2023), 2503--2508.
+\bibitem{KLRSWY} A.~V.~Kostochka, X.~Li, W.~Ruksasakchai, M.~Santana, T.~Wang, G.~Yu, Strong chromatic index of subcubic planar multigraphs, \emph{European J. Combin.} 51 (2016), 380--397; arXiv:1507.08959.
+\bibitem{LR} D.~Labbate, F.~Romaniello, Strong edge-colourings of truncations of cubic graphs, arXiv:2610.41950 (v1 30 Oct 2026, v2 12 Nov 2026).
+\bibitem{LinLin} Y.~Lin, W.~Lin, The tight bound for the strong chromatic indices of claw-free subcubic graphs, \emph{Graphs Combin.} 39 (2023), 58; arXiv:2207.10264.
+\bibitem{LLZ} J.-B.~Lv, J.~Li, X.~Zhang, On strong edge-coloring of claw-free subcubic graphs, \emph{Graphs Combin.} 38 (2022), 63.
+\bibitem{Tan} K.~R.~Tanwar, A diamond-free claw-free cubic graph with strong chromatic index 7, arXiv:2607.23462 (2026).
+\end{thebibliography}
+\end{document}
