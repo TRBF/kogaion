@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-27T21:42+00:00
+# STATUS — regenerated 2026-11-27T22:40+00:00
 
 ## Counts per status
 
@@ -6,15 +6,14 @@
 |---|---|
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 7 |
-| UNVERIFIED | 1 |
-| IN_PROGRESS | 6 |
-| OPEN | 13 |
+| UNVERIFIED | 3 |
+| IN_PROGRESS | 5 |
+| OPEN | 15 |
 | CANDIDATE | 124 |
-| STALLED | 4 |
-| ALREADY_SOLVED | 2 |
+| STALLED | 5 |
+| ALREADY_SOLVED | 3 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
-| LITCHECK | 5 |
 | POLICY | 1 |
 
 ## Results (SOLVED_* / PARTIAL)
@@ -33,14 +32,17 @@
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
 | kamatchi-arumugam-distance-antimagic | IN_PROGRESS | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
-| kourovka-20-37-hooshmand-subset-factorization | IN_PROGRESS | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
-| luzar-sotak-2-homogeneous-cubic-four-colours | IN_PROGRESS | 2 | 0.35 | 0.7 | luzar-sotak-2-homogeneous-cubic-four-colours | arXiv workshop open problem session (Cycles and Colourings 2 |
+| kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
+| horak-rosa-extended-petersen-class-1 | IN_PROGRESS | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | IN_PROGRESS | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | meunier-stable-kneser-chromatic-number | UNVERIFIED | 3 | 0.2 | 0.6 | meunier-stable-kneser-chromatic-number | AIM workshop problem list (AimPL Albertson conjecture and re |
+| kourovka-14-74-pyber-class-number-sylow-product | IN_PROGRESS | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
 | kourovka-15-29-mann-p-group-iso-aut | IN_PROGRESS | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
-| kourovka-21-27-derangement-products | IN_PROGRESS | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
+| kourovka-21-27-derangement-products | UNVERIFIED | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
+| kourovka-20-21-verret-normal-subgroups-index-12 | OPEN | 2 | 0.15 | 0.3 | kourovka-20-21-verret-normal-subgroups-index-12 | Kourovka 20.21 (M. Conder) |
+| avoidability-index-6-pattern | OPEN | 3 | 0.08 | 0.24 | avoidability-index-6-pattern | MO question 93997; WORDS open problems list |
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
 | kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
@@ -182,11 +184,13 @@
 | vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
 | word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
 | graham-3-coloring-plane-avoid-triangle | STALLED | graham-3-coloring-plane-avoid-triangle | Computation: no 4-chromatic T-copy hypergraph found (up to ~11k points). Residue-colouring lemma gives necessary conditions on any counterexample (coordinate fi |
+| luzar-sotak-2-homogeneous-cubic-four-colours | STALLED | luzar-sotak-2-homogeneous-cubic-four-colours | Round complete (computer + 2 solvers). Partials (UNVERIFIED, recorded): exhaustive truth of 5.1 for n<=20 and exactly 6 bridgeless cubic graphs without 2-homog  |
 | monotone-ap-permutations-of-z | STALLED | monotone-ap-permutations-of-Z | Round 1 complete (2 solvers + computer): no progress on k in {3,4}. Partials: no finite-window certificate can exist (2-adic order 3AP-free on finite sets); bou |
 | rainbow-multiples-coloring-n-smooth | STALLED | rainbow-multiples-coloring-n-smooth | n=195 undecided after computation. Finite-interval SAT cannot decide (known-NO cases 205/211 are SAT at same N). Periodic single-prime-quotient colourings exclu |
 | salia-double-hall-cycle-covering-a | STALLED | salia-double-hall-cycle-covering-A | Computation round: |A|=8 not decided (1/19 root cases complete, no counterexample; Hamiltonian-path case killed after 150 nodes). n<=6 independently confirmed b |
 | minimum-circles-small-n | ALREADY_SOLVED | minimum-circles-small-n | lit-check done: already solved. |
 | propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
+| propp-benzel-type-013-existence | ALREADY_SOLVED | propp-benzel-type-013-existence | lit-check done: already solved. Open remainder: counting type-013 tilings. |
 | bmp-unit-distances-u23 | AMBIGUOUS | bmp-unit-distances-u23 | lit-check done. Compute far beyond this machine (AMP: ~5000 CPU-h for n=18-19). Demoted. |
 | cfg-heilbronn-square-n10 | AMBIGUOUS | cfg-heilbronn-square-n10 | lit-check done. Effectively claimed by another group; demoted. Scout had conflated Sudermann-Merx MINLP (no Lean) with the separate Lean n=9 proof. |
 | behague-tournament-inversion-dijoin-constant | SKIPPED | behague-tournament-inversion-dijoin-constant | scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c. |
@@ -200,8 +204,3 @@
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
 | _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
-| avoidability-index-6-pattern | LITCHECK | avoidability-index-6-pattern | lit-check batch 4 dispatched |
-| horak-rosa-extended-petersen-class-1 | LITCHECK | horak-rosa-extended-petersen-class-1 | lit-check batch 4 dispatched |
-| kourovka-14-74-pyber-class-number-sylow-product | LITCHECK | kourovka-14-74-pyber-class-number-sylow-product | lit-check batch 4 dispatched |
-| kourovka-20-21-verret-normal-subgroups-index-12 | LITCHECK | kourovka-20-21-verret-normal-subgroups-index-12 | lit-check batch 4 dispatched |
-| propp-benzel-type-013-existence | LITCHECK | propp-benzel-type-013-existence | lit-check batch 4 dispatched |

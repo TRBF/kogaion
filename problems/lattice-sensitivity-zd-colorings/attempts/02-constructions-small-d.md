@@ -51,7 +51,7 @@ For completeness, here is the special case actually used. P(j) := E_{|y|=j} g(y)
 ### Theorem A (main)
 For every nontrivial 2-colouring C of Z^d:
 d ≤ 2·r(C)^4 ≤ 2·s(C)^4, and therefore s(C) ≥ r(C) ≥ (d/2)^{1/4}.
-With Tal's bound bs(f) ≤ deg(f)^2 (A. Tal, ITCS 2013) this improves to d ≤ r(C)^4. **[GAP — citation only]:** I am recalling Tal's statement from memory and have not re-checked it. Theorem A as stated uses only Nisan–Szegedy.
+With Tal's bound bs(f) ≤ deg(f)^2 (A. Tal, ITCS 2013) this improves to d ≤ r(C)^4. (Tal's statement was confirmed via the abstract of arXiv 2101.08600. Proskurin, arXiv 2101.08600, improves this further to bs ≤ deg^2/(sqrt(10)−2), giving d ≤ r^4/(sqrt(10)−2). Theorem A as stated uses only Nisan–Szegedy.)
 
 The bound does not depend on the min-width k or on where the blue axis points are. It answers Aaronson's question ("any decent lower bound") with a polynomial bound, and proves Boppana's Conjecture 1 (d ≤ c·s(C)^k) with k = 4 and c = 2.
 
@@ -123,4 +123,4 @@ Elementary proof that s = 1 is impossible for d ≥ 2 (independent of the above)
 * telescope_test.py: the identity of Step 2/L3 checked on 300 random colourings with signed a_i.
 * ns_lp.py, ns_cert.py, ns_cert2.py: the LP values d*(D) and the exact certificates of Theorem B.
 * deg_sens_cpsat.py: Boolean g with deg ≤ D and full sensitivity at 0. D = 2: d = 3 feasible, d = 4 infeasible. D = 3: d = 6 feasible, d = 7 infeasible. D = 4: d = 6, 7, 8 feasible; d = 9, 10 not completed.
-* grid_relax.py: CP-SAT on the multilevel grid relaxation. Sanity checks: r = 1 infeasible for d = 2, 3, as it should be; d = 6, r = 2 feasible, consistent with the construction. d = 7, r = 2: RESULT_PLACEHOLDER.
+* grid_relax.py: CP-SAT on the multilevel grid relaxation. Sanity checks: r = 1 infeasible for d = 2, 3, as it should be; d = 6, r = 2 feasible, consistent with the construction. d = 7, r = 2: case a = 0 (all k_i ≥ 2) returned UNKNOWN after the 3600 s limit on a heavily loaded machine (load ~78 on 16 cores). The run was stopped and cases a = 1..7 were not run. **The d = 7, r = 2 question stays open.** Log: grid_d7_r2.log.
