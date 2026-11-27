@@ -1,0 +1,13 @@
+lookup bfout/k9_11.txt: patterns=45 missing=0 ngood_mismatch=0 distinct_orbits_hit=1 (maximal: 1)
+lookup bfout/k9_13.txt: patterns=495 missing=0 ngood_mismatch=0 distinct_orbits_hit=7 (maximal: 7)
+lookup bfout/k9_15.txt: patterns=2991 missing=0 ngood_mismatch=0 distinct_orbits_hit=54 (maximal: 52)
+lookup bfout/k9_17.txt: patterns=12861 missing=0 ngood_mismatch=0 distinct_orbits_hit=95 (maximal: 87)
+lookup bfout/k9_19.txt: patterns=43677 missing=0 ngood_mismatch=0 distinct_orbits_hit=280 (maximal: 235)
+lookup bfout/k9_21.txt: patterns=122701 missing=0 ngood_mismatch=0 distinct_orbits_hit=1166 (maximal: 910)
+lookup bfout/k9_23.txt: patterns=317754 missing=0 ngood_mismatch=0 distinct_orbits_hit=1625 (maximal: 1017)
+lookup bfout/k9_3_3_3.txt: patterns=130598 missing=0 ngood_mismatch=0 distinct_orbits_hit=47 (maximal: 27)
+lookup bfout/k9_3_7.txt: patterns=118991 missing=0 ngood_mismatch=0 distinct_orbits_hit=1166 (maximal: 910)
+lookup bfout/k9_3_9.txt: patterns=187656 missing=0 ngood_mismatch=0 distinct_orbits_hit=1614 (maximal: 737)
+lookup bfout/k9_5_5.txt: patterns=158340 missing=0 ngood_mismatch=0 distinct_orbits_hit=206 (maximal: 102)
+lookup bfout/k9_9.txt: patterns=1 missing=0 ngood_mismatch=0 distinct_orbits_hit=1 (maximal: 1)
+orbits hit 4754 of 212775 ; maximal hit 3159 of 46215

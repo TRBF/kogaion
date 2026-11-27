@@ -1,14 +1,14 @@
-# STATUS — regenerated 2026-11-27T18:02+00:00
+# STATUS — regenerated 2026-11-27T18:06+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
 | UNVERIFIED | 4 |
-| IN_PROGRESS | 3 |
+| IN_PROGRESS | 2 |
 | OPEN | 10 |
 | CANDIDATE | 142 |
-| STALLED | 2 |
+| STALLED | 3 |
 | ALREADY_SOLVED | 2 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
@@ -27,7 +27,6 @@ _none yet_
 | behague-hypercube-connected-1-factorization-r-d | UNVERIFIED | 3 | 0.2 | 0.6 | behague-hypercube-connected-1-factorization-r-d | arXiv workshop/problem collection (Leader 60th birthday), Qu |
 | kourovka-21-130-sun-distinct-cyclic-sums | UNVERIFIED | 3 | 0.2 | 0.6 | kourovka-21-130-sun-distinct-cyclic-sums | Kourovka 21.130 (Z. W. Sun) |
 | intersecting-triangulations-ekr | UNVERIFIED | 3 | 0.15 | 0.45 | intersecting-triangulations-ekr | MO question 114646 |
-| monotone-ap-permutations-of-z | IN_PROGRESS | 3 | 0.15 | 0.45 | monotone-ap-permutations-of-Z | erdosproblems.com #195 |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
 | kourovka-21-27-derangement-products | OPEN | 3 | 0.1 | 0.3 | kourovka-21-27-derangement-products | Kourovka 21.27 (T. C. Burness) |
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
@@ -186,6 +185,7 @@ _none yet_
 | vertex-pi-floodlights | CANDIDATE | vertex-pi-floodlights | discovered by scout |
 | word-representable-rep-number-above-half-n | CANDIDATE | word-representable-rep-number-above-half-n | discovered by scout |
 | graham-3-coloring-plane-avoid-triangle | STALLED | graham-3-coloring-plane-avoid-triangle | Computation: no 4-chromatic T-copy hypergraph found (up to ~11k points). Residue-colouring lemma gives necessary conditions on any counterexample (coordinate fi |
+| monotone-ap-permutations-of-z | STALLED | monotone-ap-permutations-of-Z | Round 1 complete (2 solvers + computer): no progress on k in {3,4}. Partials: no finite-window certificate can exist (2-adic order 3AP-free on finite sets); bou |
 | rainbow-multiples-coloring-n-smooth | STALLED | rainbow-multiples-coloring-n-smooth | n=195 undecided after computation. Finite-interval SAT cannot decide (known-NO cases 205/211 are SAT at same N). Periodic single-prime-quotient colourings exclu |
 | minimum-circles-small-n | ALREADY_SOLVED | minimum-circles-small-n | lit-check done: already solved. |
 | propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
