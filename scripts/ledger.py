@@ -6,6 +6,8 @@ Usage:
   ledger.py status                    # regenerate STATUS.md
   ledger.py show <slug>
   ledger.py list [STATUS]
+  ledger.py scoreboard                # markdown table of SOLVED_*/PARTIAL results
+  ledger.py readme                    # rewrite the scoreboard block in README.md
 """
 import json, sys, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,12 +81,36 @@ def status():
     open(STATUS,'w').write('\n'.join(out)+'\n')
     print(f"STATUS.md written: {len(recs)} records, {counts}")
 
+def scoreboard():
+    """Markdown table of SOLVED_* / PARTIAL results, for README.md."""
+    recs=load()
+    res=[r for r in recs.values() if r.get('status') in ('SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL')]
+    res.sort(key=lambda r:(ORDER.index(r['status']),r['slug']))
+    out=["| status | problem | result | verification |","|---|---|---|---|"]
+    for r in res:
+        summ=r.get('result_summary','').split('. ')[0].rstrip('.').replace('|','\\|')
+        ver=r.get('verification_level','none')
+        for tag,label in (('LEAN COMPLETE','Lean 4, 0 sorry'),('FORMAL (certificates)','Lean 4 certificates'),
+                          ('DRAT','DRAT certificates + independent verifiers'),('independent','independent verifiers')):
+            if tag in ver: ver=label; break
+        else: ver=ver.split(';')[0][:60].replace('|','\\|')
+        out.append(f"| {r['status']} | [`{r['slug']}`](problems/{r['slug']}/) | {summ[:220]} | {ver} |")
+    return '\n'.join(out)
+
+def update_readme(path):
+    txt=open(path).read()
+    a,b='<!-- scoreboard:start -->','<!-- scoreboard:end -->'
+    i,j=txt.index(a)+len(a),txt.index(b)
+    open(path,'w').write(txt[:i]+'\n'+scoreboard()+'\n'+txt[j:])
+
 if __name__=='__main__':
     cmd=sys.argv[1]
     if cmd=='upsert':
         for a in sys.argv[2:]: upsert(json.loads(a))
         status()
     elif cmd=='status': status()
+    elif cmd=='scoreboard': print(scoreboard())
+    elif cmd=='readme': update_readme(os.path.join(ROOT,'README.md')); print('README.md scoreboard updated')
     elif cmd=='show': print(json.dumps(load()[sys.argv[2]],indent=1,ensure_ascii=False))
     elif cmd=='list':
         for r in load().values():
