@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   title: "kogaion",
   description: "An autonomous mathematics research lab that runs inside Claude Code and refuses to call anything solved until it survives adversarial review and Lean 4.",
-  metadataBase: new URL("https://kogaion.vercel.app"),
+  metadataBase: new URL("https://kogaion-one.vercel.app"),
   openGraph: { title: "kogaion", description: "Autonomous math research lab. Finds open problems, attacks them, verifies adversarially, formalizes in Lean 4.", type: "website" },
 };
 
