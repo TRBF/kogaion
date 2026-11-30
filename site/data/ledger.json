@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-30T18:36:47+00:00",
+"generated": "2026-11-30T22:15:19+00:00",
 "counts": {
 "PARTIAL": 7,
 "ALREADY_SOLVED": 3,
@@ -488,7 +488,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:10:09+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -513,6 +513,14 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: verifier + novelty check stopped. TO RESUME: rerun verifier (recheck all results_*.json factorizations with own GAP code; re-derive simple-group list < 29120 and BGV reduction), then PARTIAL + writeup."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted verification re-dispatched (fresh verifier + novelty lit-check where missing)."
+},
+{
+"t": "2026-11-30T22:10:09+00:00",
+"note": "Novelty check done (novelty_check.md): 20.37 still OPEN, unmarked in Kourovka v50 and the Dec-2026 update; no one extended BGV past 10000 (Hooshmand MO 518284, 28 Nov 2026, still calls it open). A8 and U4(2) follow from BGV Prop. 1(ii) (subgroup-divisor filter), not computation -- credit accordingly. M12 a=135,297 are BGV's own (reproduced only). Genuinely NEW: all remaining divisors for L2(29), L2(31), L3(4), L2(37) (these four are what the <29120 bound needs) plus L2(32), L2(41), L2(43), L2(47), U3(4), L2(53), part of L2(49). Must cite withdrawn Gasimli arXiv:2006.06396 (claimed M12 a=270 and L3(4); withdrawn v2). Awaiting verifier."
 }
 ]
 },
@@ -532,7 +540,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:15:19+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -557,6 +565,14 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: verifier + novelty check were stopped before finishing. TO RESUME: rerun verifier (independent GAP recomputation on a sample incl. U4(2), L4(4), 2F4(2)') and novelty check (BF Sec 3 computations; ClassicalMaximals bug report), then PARTIAL + writeup."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted verification re-dispatched (fresh verifier + novelty lit-check where missing)."
+},
+{
+"t": "2026-11-30T22:15:19+00:00",
+"note": "Novelty check done (novelty_check.md): PARTIALLY KNOWN; 21.27 still OPEN and unmarked (v50 + Dec-2026 update). BF = arXiv:2409.01043 / Forum Math. Sigma 13 (2025) e98; LST conjecture is BF Conj 8, strong form Conj 11 (our 'Conj 7' label wrong); Remark 3.17 bound is q <= 7^481 not 7481. NEW: Remark 3.17 P1/P_{n-1} cases (4,3),(4,4),(4,5),(4,9),(5,2),(5,3),(6,2),(7,2),(8,2); all insoluble-stabiliser delta<=1/2 actions of the listed U/S/O/exceptional groups. NOT new: non-P1 L_n actions, soluble stabilisers, delta>1/2 (BF Lemma 3.22), O8+(3) entirely (delta 0.5003 > 1/2). Our-claim defects: S10(2) only 10/12 maximal classes (report says all); O12+(2) partial. ClassicalMaximals bug already fixed upstream (PR #181, v1.2 of 2026-11-27) -> reword; v1.2 also fixes duplicated/missing Omega+- classes for odd q -> rerun O8-(3) and phase-3 groups under v1.2 before PARTIAL. Awaiting verifier."
 }
 ]
 },
@@ -576,7 +592,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:09:12+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -617,6 +633,10 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN 2026-11-27: sk+2 theorem has 2/3 verifiers CORRECT (V1, V3); V2 was stopped mid-run. DRAT instances independently verified CORRECT. Novelty NEW. TO RESUME: rerun one verifier on attempts/01-hilton-milner-sk2.md, then promote to PARTIAL (theorem for all s>=3, 2s>k^2-k-4; plus ~20 instances) and write writeup.tex."
+},
+{
+"t": "2026-11-30T22:09:12+00:00",
+"note": "2026-11-30 session: interrupted verification re-dispatched (fresh verifier + novelty lit-check where missing)."
 }
 ]
 },
@@ -828,7 +848,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:09:13+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -845,6 +865,10 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: counterexample search stopped early (Python 3.14 forkserver __main__ fix pending); check compute/. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
 }
 ]
 },
@@ -896,7 +920,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:09:13+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -913,6 +937,10 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: SAT sweep stopped mid-run (k<=10); check compute/ for partial k-range. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
 }
 ]
 },
@@ -964,7 +992,7 @@
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T22:46:37+00:00",
+"updated": "2026-11-30T22:09:13+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -981,6 +1009,10 @@
 {
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
 }
 ]
 },

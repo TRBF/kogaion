@@ -1,18 +1,49 @@
-# kogaion
+# k ■ kogaion
 
-**Solve maths on your own machine.** https://trbf.github.io/kogaion/
+**Prove math conjectures on your own machine.**
 
-kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
+[![Check](https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg)](https://github.com/TRBF/kogaion/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/site-trbf.github.io%2Fkogaion-black.svg)](https://trbf.github.io/kogaion/)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-black.svg)](#quickstart)
 
-**Easiest, any OS.** Open Claude Code (or another coding agent) anywhere and paste:
+kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. It runs on Claude Code today; Codex and other coding agents are planned. No PhD required.
+
+> **Every result is machine-generated and needs review by a human expert before it is announced, cited, or believed.** The lab's job is to make that review cheap: each result ships with its exact source statement, the full attempt history, reproducible code, independent verifier reports, and, where marked, a kernel-checked Lean proof or a DRAT certificate.
+
+## Contents
+
+- [Quickstart](#quickstart)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Honesty rules](#honesty-rules)
+- [Repository map](#repository-map)
+- [Reproducing a result](#reproducing-a-result)
+- [Website](#website)
+- [Contributing and support](#contributing-and-support)
+- [Citing and license](#citing-and-license)
+
+## Quickstart
+
+**1. Install.** Open your coding agent (Claude Code today) anywhere and paste one sentence:
 
 ```
 Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.
 ```
 
-The agent clones the lab, builds what your machine can build, verifies it, and tells you what to type next. [`INSTALL.md`](INSTALL.md) is written for the agent, with notes for macOS, Linux, and Windows (native Git Bash or WSL2).
+**2. Open the lab.**
 
-**Or as a Claude Code plugin.** Three commands inside Claude Code, from any directory:
+```bash
+cd ~/kogaion
+claude            # your coding agent, started inside the folder
+```
+
+**3. Run it.** Inside the agent, `/hunt` finds and attacks open problems on its own; `/attack "<a conjecture, URL, or arXiv id>"` hands it one.
+
+<details>
+<summary>Other ways to install: Claude Code plugin, one shell line, from source</summary>
+
+As a Claude Code plugin, from any directory (afterwards `/kogaion:hunt` and `/kogaion:attack` work from anywhere):
 
 ```
 /plugin marketplace add TRBF/kogaion
@@ -20,39 +51,28 @@ The agent clones the lab, builds what your machine can build, verifies it, and t
 /kogaion:setup
 ```
 
-After that `/kogaion:hunt` and `/kogaion:attack "<conjecture>"` work from anywhere; they find the lab in `~/kogaion`.
-
-**Or one shell line.**
+One shell line:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash     # Linux / macOS
 irm  https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex           # Windows PowerShell (sets up WSL2)
 ```
 
-Either way you end up with `~/kogaion`. Then:
+From source:
 
 ```bash
-cd ~/kogaion
-claude            # open your coding agent in the folder (Claude Code today; Codex and others coming)
+git clone https://github.com/TRBF/kogaion && cd kogaion
+./setup.sh            # core: Python venv + cadical, kissat, drat-trim, nauty  (~5 min)
+./setup.sh --check    # see which tiers are present (writes tools/manifest.json)
 ```
 
-Optional tiers, large and slow: `./setup.sh --lean` (Lean 4 + Mathlib, for machine-checked proofs) and `./setup.sh --gap` (GAP, for group theory). Without a C compiler the installer skips the compiled solvers and the Python tier still works.
+Optional, large and slow: `./setup.sh --lean` (Lean 4 + Mathlib, ~8 GB, for machine-checked proofs) and `./setup.sh --gap` (GAP, ~1.7 GB, for group theory). Without a C compiler the compiled solvers are skipped and the Python tier still works. Requirements: Linux (macOS best-effort, Windows via Git Bash or WSL2), Python 3.12 or newer, gcc, make, git, curl. Full details, platform notes, cost and permission tips: [INSTALL.md](INSTALL.md) and [docs/RUNNING.md](docs/RUNNING.md).
 
-Then, inside the agent: `/hunt` to let it find and attack open problems on its own, or `/attack "<your conjecture>"` to hand it one.
+</details>
 
-> **Every result is machine-generated and needs review by a human expert before it is announced, cited, or believed.** The lab's job is to make that review cheap: each result ships with its exact source statement, the full attempt history, reproducible code, independent verifier reports, and, where marked, a kernel-checked Lean proof or a DRAT certificate.
+## Results
 
-## Honesty rules
-
-These are the first lines of the orchestrator prompt and override everything else.
-
-1. **A false "solved" is the worst possible outcome.** It is far worse than solving nothing. LLM-generated proofs of open problems are wrong by default. Treat every claimed proof as wrong until it survives verification.
-2. **Statement drift is the #1 failure mode.** Before marking anything solved, confirm that the exact statement proved is the original open problem, not a special case, a weaker variant, a misread quantifier, a different normalization, or a "for sufficiently large n" version of an "all n" claim. If it is a special case, label it PARTIAL.
-3. **"Already known" is the #2 failure mode.** Many "open" problems in lists were solved years ago and the list was never updated. Check thoroughly before and after solving.
-4. Never phrase a result more strongly than its verification status supports. Never delete or downgrade evidence of a failure to make the ledger look better.
-5. If you are unsure, the status is `UNVERIFIED`, not `SOLVED`.
-
-## Results so far
+Each row below is one verified result, generated from the ledger; the wording is the ledger's, and the counts per status are at the top of [STATUS.md](STATUS.md).
 
 <!-- scoreboard:start -->
 | status | problem | result | verification |
@@ -67,29 +87,26 @@ These are the first lines of the orchestrator prompt and override everything els
 | PARTIAL | [`rectangle-free-grid-5-coloring`](problems/rectangle-free-grid-5-coloring/) | Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes | Lean 4 certificates |
 <!-- scoreboard:end -->
 
-`SOLVED_FORMAL` means the full statement is proved and kernel-checked in Lean 4 with Mathlib. `PARTIAL` means a verified result weaker than the full statement: a finite range, a special case, or a bound. The full ledger, including the active queue, stalled problems and rejected attempts, is in [STATUS.md](STATUS.md). Regenerate this table with `.venv/bin/python scripts/ledger.py readme`.
+`SOLVED_FORMAL` means the full statement is proved and kernel-checked in Lean 4 with Mathlib. `PARTIAL` means a verified result weaker than the full statement: a finite range, a special case, or a bound. The ledger entry for the `SOLVED_FORMAL` result ends: "STILL recommend human expert review of novelty before announcement." The full ledger, including the active queue, stalled problems and rejected attempts, is in [STATUS.md](STATUS.md); each problem folder under [`problems/`](problems/) holds the statement, attempts, code, and verifier reports. Regenerate this table with `.venv/bin/python scripts/ledger.py readme`.
 
 ## How it works
 
 ```
- sources ──> scout ──> lit-checker ──> score N×T ──> queue
-                                                      │
-                 ┌────────────────────────────────────┘
-                 v
-        computer ∥ solver ∥ solver ∥ solver ──> critic ──> no claim? ──> STALLED / OPEN
-                                                  │
-                                              claim
-                                                  v
-        statement fidelity ──> novelty re-check ──> three adversarial verifiers
-                                                              │
-                                                      all fail to break it
-                                                              v
-                                   formalizer (Lean 4 / DRAT / independent reimplementation)
-                                                              v
-                                            ledger status + STATUS.md + writeup.tex
+1. find      scout reads curated problem lists and records statements verbatim
+2. check     lit-checker confirms the problem is still open (default: suspicion)
+3. attack    computer + up to three solvers try in parallel; a critic judges
+4. break     statement fidelity, novelty re-check, three adversarial verifiers
+5. certify   formalizer: Lean 4 proof, DRAT certificate, or independent reimplementation
 ```
 
-Six agent roles, each a Markdown prompt in `.claude/agents/`:
+Only after step 5 does a status change land in the ledger. The orchestrator (your coding-agent session) plans, dispatches, and keeps the ledger; it never does the mathematics itself. The six agent roles are Markdown prompts in [`plugin/agents/`](plugin/agents/).
+
+- Human explanation of every stage, status label and verification level: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
+- The exact operating prompt the orchestrator follows: [ORCHESTRATOR.md](ORCHESTRATOR.md)
+- Cost and budget policy: [docs/RUNNING.md](docs/RUNNING.md#what-it-costs) and ORCHESTRATOR.md section 9
+
+<details>
+<summary>The six agent roles</summary>
 
 - **scout** finds candidate problems in curated sources and records statements verbatim.
 - **lit-checker** decides whether a problem is still open, logging every query. Defaults to suspicion.
@@ -98,79 +115,58 @@ Six agent roles, each a Markdown prompt in `.claude/agents/`:
 - **verifier** is told the proof is wrong and hunts for the error. Three of them, independently, before anything counts.
 - **formalizer** writes the Lean 4 proof or checks the certificate.
 
-The orchestrator (your Claude Code session) plans, dispatches, and keeps the ledger. It never does the mathematics itself. Read [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for the human explanation and [ORCHESTRATOR.md](ORCHESTRATOR.md) for the exact operating prompt.
+</details>
 
-## Quickstart
+## Honesty rules
 
-```bash
-git clone https://github.com/TRBF/kogaion && cd kogaion
-./setup.sh            # core: Python venv + cadical, kissat, drat-trim, nauty  (~5 min)
-./setup.sh --lean     # optional: Lean 4 + Mathlib                              (~8 GB, ~15 min)
-./setup.sh --gap      # optional: GAP 4.16 with packages                        (~1.7 GB, ~10 min)
-./setup.sh --check    # see which tiers are present (writes tools/manifest.json)
-claude                # open Claude Code in the repo
-```
+These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override everything else.
 
-Then, inside Claude Code:
+1. **A false "solved" is the worst possible outcome.** It is far worse than solving nothing. LLM-generated proofs of open problems are wrong by default. Treat every claimed proof as wrong until it survives verification.
+2. **Statement drift is the #1 failure mode.** Before marking anything solved, confirm that the exact statement proved is the original open problem, not a special case, a weaker variant, a misread quantifier, a different normalization, or a "for sufficiently large n" version of an "all n" claim. If it is a special case, label it PARTIAL.
+3. **"Already known" is the #2 failure mode.** Many "open" problems in lists were solved years ago and the list was never updated. Check thoroughly before and after solving.
+4. Never phrase a result more strongly than its verification status supports. Never delete or downgrade evidence of a failure to make the ledger look better.
+5. If you are unsure, the status is `UNVERIFIED`, not `SOLVED`.
 
-- `/hunt` runs the autonomous loop: discover, lit-check, prioritize, solve, verify, repeat. `/hunt resume` picks up interrupted work from `RESUME.md`.
-- `/attack <statement | URL | arXiv id>` skips discovery and runs lit-check, solve, and verify on one problem you bring.
-
-Requirements: Linux (macOS with Homebrew is best-effort), Python 3.12 or newer, gcc, make, git, curl. Agents skip strategies whose tool is not installed and say so in their reports.
-
-## What it costs
-
-Agents run on Claude Opus by default; the `model:` line in each `.claude/agents/*.md` file is the knob. A full solving round on one problem (one computer, three solvers, one critic) is on the order of 1.5M subagent tokens, and the budget policy in ORCHESTRATOR.md section 9 caps most problems at two rounds. Verification is never budget-limited. The results above were produced on a 16-core machine with 7 GB of RAM; long SAT sweeps run under `timeout`.
-
-## Repository layout
+## Repository map
 
 | path | what it is |
 |---|---|
-| `ORCHESTRATOR.md` | the operating prompt: discovery, lit-check, scoring, solving, verification, budget |
-| `plugin/agents/` | the six agent prompts (symlinked into `.claude/agents/`) |
-| `plugin/skills/` | `setup`, `hunt`, `attack`: the entry points (symlinked into `.claude/skills/`); `plugin/` is also the Claude Code plugin |
-| `CLAUDE.md` | rules every Claude Code session in this repo follows |
-| `scripts/ledger.py` | ledger upsert, `STATUS.md` and README scoreboard generation |
-| `scripts/new_problem.py` | scaffold a user-supplied problem (used by `/attack`) |
-| `scripts/doctor.py` | tool probe; writes `tools/manifest.json` |
-| `setup.sh` | tiered installer |
-| `problems/<slug>/` | per-problem statement, lit-check, attempts, compute, verification, Lean, write-up |
-| `ledger.jsonl` | append-only record of every status change |
-| `STATUS.md` | generated summary: counts, results, queue, failures |
-| `discovery/` | raw scout output |
-| `lean/OpenProblems/` | Lean 4 project (Mathlib) holding the formal proofs |
+| [`ORCHESTRATOR.md`](ORCHESTRATOR.md) | the operating prompt: discovery, lit-check, scoring, solving, verification, budget |
+| [`plugin/agents/`](plugin/agents/) | the six agent prompts (symlinked into `.claude/agents/`) |
+| [`plugin/skills/`](plugin/skills/) | `setup`, `hunt`, `attack`: the entry points (symlinked into `.claude/skills/`); `plugin/` is also the Claude Code plugin |
+| [`CLAUDE.md`](CLAUDE.md) | rules every Claude Code session in this repo follows |
+| [`scripts/ledger.py`](scripts/ledger.py) | ledger upsert, `STATUS.md` and README scoreboard generation |
+| [`scripts/new_problem.py`](scripts/new_problem.py) | scaffold a user-supplied problem (used by `/attack`) |
+| [`scripts/doctor.py`](scripts/doctor.py) | tool probe; writes `tools/manifest.json` |
+| [`scripts/lint_ledger.py`](scripts/lint_ledger.py) | refuses any ledger status the problem files do not support (runs in CI) |
+| [`setup.sh`](setup.sh), [`install.sh`](install.sh), [`install.ps1`](install.ps1) | tiered installer and the one-line wrappers |
+| [`problems/<slug>/`](problems/) | per-problem statement, lit-check, attempts, compute, verification, Lean, write-up |
+| [`ledger.jsonl`](ledger.jsonl) | append-only record of every status change |
+| [`STATUS.md`](STATUS.md) | generated summary: counts, results, queue, failures |
+| [`discovery/`](discovery/) | raw scout output |
+| [`lean/OpenProblems/`](lean/OpenProblems/) | Lean 4 project (Mathlib) holding the formal proofs |
 | `tools/` | cadical, kissat, drat-trim, nauty, GAP (untracked installs) |
-| `docs/` | methodology, design specs, plans |
-| `site/` | presentation website (Next.js static export), built from `site/data/ledger.json` |
+| [`docs/`](docs/) | [methodology](docs/METHODOLOGY.md), [running the lab](docs/RUNNING.md), design specs, plans |
+| [`site/`](site/) | presentation website (Next.js static export), built from `site/data/ledger.json` |
+| [`.github/`](.github/) | CI ([check.yml](.github/workflows/check.yml)), Pages deploy, issue and PR templates |
 
 ## Reproducing a result
 
 1. Run `./setup.sh` (add `--lean` for the Lean proofs, `--gap` for group-theory computations).
 2. Open `problems/<slug>/compute/report.md`; it records exactly what was computed and the command to rerun it. Outputs over 5 MB are not committed and the report says how to regenerate them.
-3. Read `problems/<slug>/verification.md` for the verifier reports, and run `lake build` in `lean/OpenProblems` to re-check every Lean proof.
+3. Read `problems/<slug>/verification.md` for the verifier reports, and run `lake build` in [`lean/OpenProblems`](lean/OpenProblems/) to re-check every Lean proof.
 
 ## Website
 
-Live at **https://trbf.github.io/kogaion/**. [`site/`](site/) is a static Next.js site (white, black, pixels) that presents the scoreboard, the pipeline, and the install and run instructions. It is built from `site/data/ledger.json`, which `scripts/ledger.py status` writes next to `STATUS.md`, so the site is always in sync with the ledger. The GitHub Actions workflow in `.github/workflows/pages.yml` rebuilds and publishes it to GitHub Pages on every push to `main`.
+Live at **https://trbf.github.io/kogaion/**: the scoreboard, the pipeline, and the install and run instructions, always in sync with the ledger. Building it locally or on a fork: [docs/RUNNING.md](docs/RUNNING.md#website).
 
-```bash
-cd site && npm install && npm run build   # static export in site/out
-```
+## Contributing and support
 
-On a fork: enable Pages with source "GitHub Actions" in the repository settings, and set `NEXT_PUBLIC_BASE_PATH` in the workflow to `/<your-repo-name>`.
-
-## Contributing
-
-If your lab proves something, fork, keep the whole problem folder (statement, attempts, compute report, verifier reports, write-up, Lean or certificates), and open a pull request with one problem per PR. CI runs the tests and `scripts/lint_ledger.py`, which refuses any status the files do not support; a maintainer reads the verification reports before merge. Details in [CONTRIBUTING.md](CONTRIBUTING.md). Unsure? Submit it as `UNVERIFIED`; that is welcome.
-
-## Permissions during long runs
-
-A multi-hour `/hunt` triggers many approval prompts in Claude Code's default mode. The Claude Code docs describe how to pre-approve a project's own commands (the lab's Python, `tools/`, `scripts/`, `git add` and `git commit`) and the maths sites the lit-checker reads; that is your call and is not shipped in this repo.
-
-## Repo history note
-
-History was rewritten on 2026-11-30 to remove an accidentally committed GAP install and superseded raw compute outputs (old head `944a7e27`, new head `283cd6f1`; every commit and the final tree are unchanged). Clones made before that date must be re-cloned.
+- **Your lab proved something?** Fork, keep the whole problem folder (statement, attempts, compute report, verifier reports, write-up, Lean or certificates), and open a pull request with one problem per PR. CI runs the tests and `scripts/lint_ledger.py`, which refuses any status the files do not support; a maintainer reads the verification reports before merge. Unsure? Submit it as `UNVERIFIED`; that is welcome. Details: [CONTRIBUTING.md](CONTRIBUTING.md) and the [PR checklist](.github/PULL_REQUEST_TEMPLATE.md).
+- **Not ready for a PR?** Open a [result issue](.github/ISSUE_TEMPLATE/result.md) with a link to your fork.
+- **Something broke?** Open a [bug issue](.github/ISSUE_TEMPLATE/bug.md) with what you ran, your OS, and the doctor table from `./setup.sh --check`.
+- **Running it for hours?** Approval prompts, cost, and the repo history note are in [docs/RUNNING.md](docs/RUNNING.md).
 
 ## Citing and license
 
-MIT. If you use a result, cite the original problem source given in that problem's `statement.md`, and link this repository at the commit you used. Please do not announce a result from here as proved without an expert having read the write-up and the verifier reports.
+[MIT](LICENSE). If you use a result, cite the original problem source given in that problem's `statement.md`, and link this repository at the commit you used. Please do not announce a result from here as proved without an expert having read the write-up and the verifier reports.
