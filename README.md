@@ -1,4 +1,4 @@
-# conjecturesgobrr
+# kogaion
 
 An autonomous mathematics research lab that runs inside [Claude Code](https://claude.com/claude-code). It finds genuine open problems, checks that they are still open, attacks them with parallel solver and computation agents, and refuses to call anything solved until it survives adversarial review and, where possible, Lean 4 formalization.
 
@@ -65,7 +65,7 @@ The orchestrator (your Claude Code session) plans, dispatches, and keeps the led
 ## Quickstart
 
 ```bash
-git clone https://github.com/TRBF/conjecturesgobrr && cd conjecturesgobrr
+git clone https://github.com/TRBF/kogaion && cd kogaion
 ./setup.sh            # core: Python venv + cadical, kissat, drat-trim, nauty  (~5 min)
 ./setup.sh --lean     # optional: Lean 4 + Mathlib                              (~8 GB, ~15 min)
 ./setup.sh --gap      # optional: GAP 4.16 with packages                        (~1.7 GB, ~10 min)

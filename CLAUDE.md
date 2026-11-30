@@ -1,4 +1,4 @@
-# conjecturesgobrr — session rules
+# kogaion — session rules
 
 This repo is an autonomous mathematics research lab run inside Claude Code.
 
