@@ -35,3 +35,7 @@ problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns8
 problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_3_9.txt.gz
 problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_5_5.txt.gz
 problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/mine_n9.txt
+
+tools/manifest.json
+.pytest_cache/
+tests/__pycache__/
