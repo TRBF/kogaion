@@ -7,6 +7,7 @@ import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence,
 
 const INSTALL = `curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
 cd ~/kogaion`;
+const INSTALL_WIN = `irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex`;
 
 export default function Home() {
   const res = results();
@@ -53,16 +54,17 @@ export default function Home() {
             <div className="steps__n mono">1</div>
             <div className="steps__body">
               <h3>Install</h3>
-              <p>Linux or macOS. On Windows, run <code>irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex</code> in PowerShell instead; it sets up WSL and runs the same installer inside. About five minutes.</p>
-              <CopyBlock label="terminal" code={INSTALL} />
+              <p>One line fetches the lab and builds its tools. About five minutes. Windows runs it inside WSL (Ubuntu), which the PowerShell line sets up for you.</p>
+              <CopyBlock label="linux / macOS · terminal" code={INSTALL} />
+              <CopyBlock label="windows · powershell" code={INSTALL_WIN} />
             </div>
           </li>
           <li data-reveal>
             <div className="steps__n mono">2</div>
             <div className="steps__body">
               <h3>Open the lab</h3>
-              <p>Start your coding agent inside the folder. Claude Code works today; Codex and others are coming.</p>
-              <CopyBlock label="terminal" code={`claude`} />
+              <p>Start your coding agent inside the folder. Claude Code works today; Codex and others are coming. On Windows, type <code>wsl</code> first.</p>
+              <CopyBlock label="terminal" code={`cd ~/kogaion\nclaude`} />
             </div>
           </li>
           <li data-reveal>
