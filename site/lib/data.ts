@@ -104,6 +104,18 @@ const TITLES: Record<string, string> = {
   "rectangle-free-grid-5-coloring": "Rectangle-free 5-colourings of grids (OBS₅)",
 };
 
+// One plain sentence per result, for people who are not mathematicians.
+export const BLURBS: Record<string, string> = {
+  "lattice-sensitivity-zd-colorings": "Proved a 2012 conjecture about colouring the points of a grid in any number of dimensions. The proof is checked by a computer, line by line.",
+  "barat-non-nested-matching-ordered-ramsey": "Computed four numbers from Ramsey theory that nobody had published before, each with a certificate a program can check.",
+  "behague-hypercube-connected-1-factorization-r-d": "Settled a question about the hypercube for every dimension up to 54. It was known for three dimensions before.",
+  "hahn-rainbow-connection-dirac-rc2": "Checked a colouring question on every dense graph with up to 12 vertices, and found the first exceptions just below the threshold.",
+  "intersecting-triangulations-ekr": "Confirmed the Kalai–Meagher conjecture for the 10-sided polygon. Previously known up to 9.",
+  "kardos-strong-6-edge-colouring-truncated-cubic": "Checked a colouring question on all 7.9 million cubic graphs with up to 22 vertices. Previously known up to 4.",
+  "kourovka-21-130-sun-distinct-cyclic-sums": "Proved Sun's conjecture about sums in finite groups for every set of up to 9 elements.",
+  "rectangle-free-grid-5-coloring": "Found 5-colourings with no same-coloured rectangle for four grid sizes that were open. Each one is checked by a proof assistant.",
+};
+
 export function humanTitle(p: Problem): string {
   if (TITLES[p.slug]) return TITLES[p.slug];
   if (p.title && p.title !== p.slug) return p.title;

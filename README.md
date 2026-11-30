@@ -1,10 +1,19 @@
 # kogaion
 
-**Site:** https://kogaion-one.vercel.app
+**Do math research on your own machine.** https://kogaion-one.vercel.app
 
-An autonomous mathematics research lab that runs inside [Claude Code](https://claude.com/claude-code). It finds genuine open problems, checks that they are still open, attacks them with parallel solver and computation agents, and refuses to call anything solved until it survives adversarial review and, where possible, Lean 4 formalization.
+kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
 
-> **Every result below is machine-generated and needs review by a human expert before it is announced, cited, or believed.** The lab's job is to make that review cheap: each result ships with its exact source statement, the full attempt history, reproducible code, independent verifier reports, and, where marked, a kernel-checked Lean proof or a DRAT certificate.
+```bash
+git clone https://github.com/TRBF/kogaion
+cd kogaion
+./setup.sh        # Python venv + SAT solvers; add --lean for machine-checked proofs
+claude            # open your coding agent in the folder (Claude Code today; Codex and others coming)
+```
+
+Then, inside the agent: `/hunt` to let it find and attack open problems on its own, or `/attack "<your conjecture>"` to hand it one.
+
+> **Every result is machine-generated and needs review by a human expert before it is announced, cited, or believed.** The lab's job is to make that review cheap: each result ships with its exact source statement, the full attempt history, reproducible code, independent verifier reports, and, where marked, a kernel-checked Lean proof or a DRAT certificate.
 
 ## Honesty rules
 

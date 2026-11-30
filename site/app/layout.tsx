@@ -21,9 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="nav">
           <a className="nav__brand" href="/"><span className="nav__px" aria-hidden="true" />kogaion</a>
           <nav className="nav__links mono">
-            <a href="/#results">results</a>
-            <a href="/#how">how it works</a>
             <a href="/#run">run it</a>
+            <a href="/#results">what it found</a>
+            <a href="/#how">how it works</a>
             <a href={REPO} rel="noopener">github ↗</a>
           </nav>
         </header>

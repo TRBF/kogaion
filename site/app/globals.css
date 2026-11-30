@@ -167,3 +167,30 @@ h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.0
 .nav__links { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
 .nav__links a { white-space: nowrap; }
 @media (max-width: 480px) { .nav { padding-top: 16px; padding-bottom: 16px; } .nav__links { gap: 14px; font-size: 12px; } }
+
+/* steps */
+.steps { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+.steps li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.steps__n { font-size: 13px; color: var(--muted); padding-top: 6px; }
+.steps__body { min-width: 0; max-width: 720px; }
+.steps h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.steps p { font-size: 16px; margin: 6px 0 14px; max-width: 60ch; }
+
+/* found */
+.found { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+.found li { display: grid; grid-template-columns: 170px 1fr 24px; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.found li > * { min-width: 0; }
+.found__title { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.found__blurb { font-size: 15px; margin-top: 6px; max-width: 64ch; }
+.found__arrow { text-align: right; padding-top: 2px; }
+@media (max-width: 640px) { .found li { grid-template-columns: 1fr; gap: 8px; } .found__arrow { display: none; } }
+
+/* how */
+.how { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); }
+@media (min-width: 700px) { .how { grid-template-columns: repeat(4, 1fr); } }
+.how li { padding: 20px 20px 24px 0; border-bottom: 1px solid var(--rule); }
+.how__px { display: block; width: 16px; height: 16px; background: var(--ink); margin-bottom: 14px; }
+.how h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.how p { font-size: 15px; margin-top: 8px; max-width: 34ch; }
+.promise { margin-top: 40px; max-width: 64ch; display: grid; gap: 10px; font-size: 17px; }
+.promise .muted { font-size: 15px; }
