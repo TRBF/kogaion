@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="nav">
-          <Link className="nav__brand" href="/"><span className="nav__px" aria-hidden="true" /><span className="nav__k">k</span><span className="nav__name">kogaion</span></Link>
+          <Link className="nav__brand" href="/"><span className="nav__k">k</span><span className="nav__px" aria-hidden="true" /><span className="nav__name">kogaion</span></Link>
           <nav className="nav__links mono">
             <Link href="/#run">run it</Link>
             <Link href="/#results">what it found</Link>

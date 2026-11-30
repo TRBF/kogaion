@@ -1,6 +1,6 @@
 # kogaion
 
-**Do math research on your own machine.** https://kogaion-one.vercel.app
+**Do math research on your own machine.** https://trbf.github.io/kogaion/
 
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
 
@@ -124,13 +124,13 @@ Agents run on Claude Opus by default; the `model:` line in each `.claude/agents/
 
 ## Website
 
-Live at **https://kogaion-one.vercel.app**. [`site/`](site/) is a static Next.js site (white, black, pixels) that presents the scoreboard, the pipeline, and the install and run instructions. It is built from `site/data/ledger.json`, which `scripts/ledger.py status` writes next to `STATUS.md`, so the site is always in sync with the ledger and redeploys on every push to `main`.
+Live at **https://trbf.github.io/kogaion/**. [`site/`](site/) is a static Next.js site (white, black, pixels) that presents the scoreboard, the pipeline, and the install and run instructions. It is built from `site/data/ledger.json`, which `scripts/ledger.py status` writes next to `STATUS.md`, so the site is always in sync with the ledger. The GitHub Actions workflow in `.github/workflows/pages.yml` rebuilds and publishes it to GitHub Pages on every push to `main`.
 
 ```bash
 cd site && npm install && npm run build   # static export in site/out
 ```
 
-Deploy: on Vercel, import the repository with **Root Directory** `site`; defaults do the rest. From the CLI: `cd site && vercel link && vercel --prod`.
+On a fork: enable Pages with source "GitHub Actions" in the repository settings, and set `NEXT_PUBLIC_BASE_PATH` in the workflow to `/<your-repo-name>`.
 
 ## Repo history note
 
