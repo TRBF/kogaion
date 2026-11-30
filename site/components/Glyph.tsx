@@ -22,7 +22,7 @@ export default function Glyph({ status, size = 16 }: { status: string; size?: nu
   return (
     <svg className="glyph" width={size} height={size} viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true">
       {rows.flatMap((row, y) =>
-        row.split("").map((b, x) => (b === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#000" /> : null)),
+        row.split("").map((b, x) => (b === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" /> : null)),
       )}
       {px ? null : null}
     </svg>
