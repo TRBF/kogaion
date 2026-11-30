@@ -1,0 +1,18 @@
+s=3 k=2 n=8 |V|=12 expected|V|=12 star={3} C(k+1,2)=3 cond(2s>k^2-k-4)=True h=(0, 'INFEAS(no nonstar family)') predicted=0 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=4 k=2 n=10 |V|=15 expected|V|=15 star={3} C(k+1,2)=3 cond(2s>k^2-k-4)=True h=(0, 'INFEAS(no nonstar family)') predicted=0 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=3 k=3 n=11 |V|=22 expected|V|=22 star={6} C(k+1,2)=6 cond(2s>k^2-k-4)=True h=(5, 'OPT') predicted=5 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=5 k=3 n=17 |V|=34 expected|V|=34 star={6} C(k+1,2)=6 cond(2s>k^2-k-4)=True h=(5, 'OPT') predicted=5 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=7 k=3 n=23 |V|=46 expected|V|=46 star={6} C(k+1,2)=6 cond(2s>k^2-k-4)=True h=(5, 'OPT') predicted=5 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=3 k=4 n=14 |V|=35 expected|V|=35 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=False h=(9, 'OPT') predicted=9
+s=4 k=4 n=18 |V|=45 expected|V|=45 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=False h=(9, 'OPT') predicted=9
+s=5 k=4 n=22 |V|=55 expected|V|=55 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=True h=(9, 'OPT') predicted=9 (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL
+s=6 k=4 n=26 |V|=65 expected|V|=65 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=True h=(9, 'OPT') predicted=9
+s=7 k=4 n=30 |V|=75 expected|V|=75 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=True h=(9, 'OPT') predicted=9
+s=3 k=5 n=17 |V|=51 expected|V|=51 star={15} C(k+1,2)=15 cond(2s>k^2-k-4)=False h=(14, 'OPT') predicted=14
+s=9 k=5 n=47 |V|=141 expected|V|=141 star={15} C(k+1,2)=15 cond(2s>k^2-k-4)=True h=(14, 'OPT') predicted=14
+s=5 k=5 n=27 |V|=81 expected|V|=81 star={15} C(k+1,2)=15 cond(2s>k^2-k-4)=False h=(14, 'OPT') predicted=14
+s=2 k=3 n=8 |V|=16 expected|V|=16 star={6} C(k+1,2)=6 cond(2s>k^2-k-4)=True h=(6, 'OPT') predicted=5
+s=2 k=4 n=10 |V|=25 expected|V|=25 star={10} C(k+1,2)=10 cond(2s>k^2-k-4)=False h=(10, 'OPT') predicted=9
+s=11 k=5 n=57 |V|=171 expected|V|=171 star={15} C(k+1,2)=15 cond(2s>k^2-k-4)=True h=(14, 'OPT') predicted=14
+s=14 k=6 n=86 |V|=301 expected|V|=301 star={21} C(k+1,2)=21 cond(2s>k^2-k-4)=True h=(20, 'OPT') predicted=20
+s=7 k=3 n=23 |V|=46 expected|V|=46 star={6} C(k+1,2)=6 cond(2s>k^2-k-4)=True (s+1)-colorable:INFEASIBLE (s+2)-colorable:OPTIMAL

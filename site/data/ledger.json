@@ -1,14 +1,14 @@
 {
-"generated": "2026-11-30T22:15:19+00:00",
+"generated": "2026-11-30T22:25:12+00:00",
 "counts": {
-"PARTIAL": 7,
+"PARTIAL": 8,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
 "CANDIDATE": 124,
 "OPEN": 20,
-"UNVERIFIED": 3,
 "SKIPPED": 10,
 "AMBIGUOUS": 2,
+"UNVERIFIED": 2,
 "SOLVED_FORMAL": 1,
 "POLICY": 1
 },
@@ -421,6 +421,74 @@
 ]
 },
 {
+"slug": "meunier-stable-kneser-chromatic-number",
+"status": "PARTIAL",
+"title": "meunier-stable-kneser-chromatic-number",
+"N": 3.0,
+"T": 0.2,
+"source_short": "AIM workshop problem list (AimPL Albertson conjecture and re",
+"source": "AimPL: Albertson conjecture and related problems (AIM workshop problem list), http://aimpl.org/albertson/ (Problem 8.1, Shira Zerbib); Meunier's conjecture (2011).",
+"statement": "We define generalized Kneser graph $KG_s(n,k)$ by its vertex set containing every size-$k$ subset $K \\subset [n]$ with $s\\leq |i-j|\\leq n-s$ ($\\forall i,j\\in K$), and its edge set containing every disjoint pair. Is it true that for $n > sk$, the chromatic number $\\chi(KG_s(n,k)) = n - sk +s$?",
+"partial_results": "True for even s (Chen 2015), s >= 4 and n large (Jonsson), k=2 (Daneshpajouh-Meunier-Mizrahi), and (Chen-Parker-Zerbib, arXiv:2607.12912, Jul 2026) s=3 with n large, and k=s=3.",
+"lit_verdict": "PARTIALLY SOLVED / OPEN (high). Known: s=2 (Schrijver); all even s (Chen 2015); k=2 (Daneshpajouh-Meunier-Mizrahi); n=sk, sk+1 (Meunier); s=3,k=3 all n and s=3,k>=4 for n>=k^3+3k^2 (Chen-Parker-Zerbib arXiv:2607.12912); large n for s>=4 (Jonsson, unrefereed). Open: s=3, k>=4, 3k+2<=n<=k^3+3k^2-1; odd s>=5 scattered n (e.g. n=sk+2)",
+"claimed_result": "(A) THEOREM (verified 3/3, conditional on Talbot 2003 Thm 3 uniqueness): for all s >= 3, k >= 2 with 2s > k^2-k-4, chi(KG_s(sk+2,k)) = s+2, i.e. Meunier's conjecture holds at n = sk+2 for this infinite family (all odd s >= 5 with k = 3; k = 4 for s >= 5; k = 5 for s >= 9; k = 6 for s >= 14; ...). Route: h_s(sk+2,k) = C(k+1,2)-1 exactly (upper bound = Talbot uniqueness; lower bound explicit), star-removal lemma + counting, base case n = sk+1 (Meunier). (B) ~20 open small instances settled with DRAT certificates incl. chi(KG_3(15,4)) = chi(KG_3(16,4)) = chi(KG_3(17,4)) = 6 (report.md). Bookkeeping to fix in writeup: results_summary.json vs report.md mismatch; (5,4,25),(7,4,33) are covered by Jonsson and must be labelled so; spurious CHAIN BROKEN line in chain_s7k3.txt.",
+"result_summary": "",
+"verification_level": "",
+"blocked_on_human": "",
+"writeup_pdf": false,
+"updated": "2026-11-30T22:25:12+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T18:07:18+00:00",
+"note": "lit-check batch 3 dispatched"
+},
+{
+"t": "2026-11-27T18:17:24+00:00",
+"note": "lit-check done. AimPL Albertson list Problem 8.1 (Zerbib). Dispatching computer for smallest open instances: chi(KG_3(15,4)) = 6? (vs <=5), chi(KG_5(17,3)) = 7?, and as many s=3,k=4 n-values as SAT allows."
+},
+{
+"t": "2026-11-27T20:59:04+00:00",
+"note": "Computer round done. Dispatching verifier (lemma + sample of certificates + chain logic), novelty check, and one solver round on the h_s(sk+2,k) formula."
+},
+{
+"t": "2026-11-27T21:06:27+00:00",
+"note": "Novelty: (3,4,15),(3,4,16) duplicate informal uncertified SAT claims (OpenTorus repo, Aug 2026) -- ours are the certified version; (3,4,17) NEW; odd s>=5 instances and n=sk+2 family NEW (caveat: under CPZ paraphrase of Jonsson, (5,3,22),(7,3,30) would be known -- state reading used); star-removal + counting = CPZ Lemma 4.1 technique, our all-s inductive version is ROUTINE (must cite CPZ); h_s(n,k) is exactly CPZ open s-stable Hilton-Milner quantity; formula h_s(sk+2,k)=C(k+1,2)-1 NEW (outside CPZ range), probably elementary. Meunier 2011 actual computer checks: s=3 n<=9 (k=2), n<=11 (k=3), n<=14 (k=4); s=4 k=2..4. Awaiting verifier + HM solver."
+},
+{
+"t": "2026-11-27T21:38:10+00:00",
+"note": "Solver 01 (HM) claims full proof of the n=sk+2 family. Dispatching 3 adversarial verifiers (statement + proof only); verifier for the DRAT instances still running."
+},
+{
+"t": "2026-11-27T21:41:07+00:00",
+"note": "sk+2 theorem verifier V3: CORRECT (~90%). Talbot Thm 3 quoted: k>=2 (kappa), r>=1, n>=(k+1)r, uniqueness unconditional in that range (only kappa=1, n=2r+2 exception); s-stable = (s-1)-separated exactly; base case and star-removal checked; CP-SAT/CaDiCaL confirm at (3..7,3),(5..7,4),(3..5,2). Awaiting V1, V2."
+},
+{
+"t": "2026-11-27T21:59:07+00:00",
+"note": "DRAT-instance verifier: CORRECT, high confidence -- all groups reproduced with independent enumerator/CNF/solvers; (3,4,15),(5,3,17) and whole sk+2 family UNSAT with no symmetry breaking; (3,4,17) UNSAT in kissat even without the lemma; chains recomputed with CP-SAT; star-removal lemma re-proved. Bookkeeping fixes needed: results_summary.json vs report.md mismatch; (5,4,25),(7,4,33) covered by Jonsson -> label accordingly; spurious CHAIN BROKEN line in chain_s7k3.txt. Awaiting sk+2 theorem V1, V2 then PARTIAL + writeup."
+},
+{
+"t": "2026-11-27T22:38:28+00:00",
+"note": "sk+2 theorem verifier V1: CORRECT (~90%), Talbot definition/Theorem 3 quoted verbatim, hypotheses met, k=2 handled without Talbot, construction/base case/star removal/counting all checked by hand + CP-SAT/CaDiCaL. Awaiting V2."
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"note": "SESSION SHUTDOWN 2026-11-27: sk+2 theorem has 2/3 verifiers CORRECT (V1, V3); V2 was stopped mid-run. DRAT instances independently verified CORRECT. Novelty NEW. TO RESUME: rerun one verifier on attempts/01-hilton-milner-sk2.md, then promote to PARTIAL (theorem for all s>=3, 2s>k^2-k-4; plus ~20 instances) and write writeup.tex."
+},
+{
+"t": "2026-11-30T22:09:12+00:00",
+"note": "2026-11-30 session: interrupted verification re-dispatched (fresh verifier + novelty lit-check where missing)."
+},
+{
+"t": "2026-11-30T22:25:12+00:00",
+"note": "V2 (fresh verifier) CORRECT ~85%, conditional on Talbot uniqueness; 3/3 verifiers CORRECT -> PARTIAL. Writeup dispatched."
+}
+]
+},
+{
 "slug": "rectangle-free-grid-5-coloring",
 "status": "PARTIAL",
 "title": "rectangle-free-grid-5-coloring",
@@ -573,70 +641,6 @@
 {
 "t": "2026-11-30T22:15:19+00:00",
 "note": "Novelty check done (novelty_check.md): PARTIALLY KNOWN; 21.27 still OPEN and unmarked (v50 + Dec-2026 update). BF = arXiv:2409.01043 / Forum Math. Sigma 13 (2025) e98; LST conjecture is BF Conj 8, strong form Conj 11 (our 'Conj 7' label wrong); Remark 3.17 bound is q <= 7^481 not 7481. NEW: Remark 3.17 P1/P_{n-1} cases (4,3),(4,4),(4,5),(4,9),(5,2),(5,3),(6,2),(7,2),(8,2); all insoluble-stabiliser delta<=1/2 actions of the listed U/S/O/exceptional groups. NOT new: non-P1 L_n actions, soluble stabilisers, delta>1/2 (BF Lemma 3.22), O8+(3) entirely (delta 0.5003 > 1/2). Our-claim defects: S10(2) only 10/12 maximal classes (report says all); O12+(2) partial. ClassicalMaximals bug already fixed upstream (PR #181, v1.2 of 2026-11-27) -> reword; v1.2 also fixes duplicated/missing Omega+- classes for odd q -> rerun O8-(3) and phase-3 groups under v1.2 before PARTIAL. Awaiting verifier."
-}
-]
-},
-{
-"slug": "meunier-stable-kneser-chromatic-number",
-"status": "UNVERIFIED",
-"title": "meunier-stable-kneser-chromatic-number",
-"N": 3.0,
-"T": 0.2,
-"source_short": "AIM workshop problem list (AimPL Albertson conjecture and re",
-"source": "AimPL: Albertson conjecture and related problems (AIM workshop problem list), http://aimpl.org/albertson/ (Problem 8.1, Shira Zerbib); Meunier's conjecture (2011).",
-"statement": "We define generalized Kneser graph $KG_s(n,k)$ by its vertex set containing every size-$k$ subset $K \\subset [n]$ with $s\\leq |i-j|\\leq n-s$ ($\\forall i,j\\in K$), and its edge set containing every disjoint pair. Is it true that for $n > sk$, the chromatic number $\\chi(KG_s(n,k)) = n - sk +s$?",
-"partial_results": "True for even s (Chen 2015), s >= 4 and n large (Jonsson), k=2 (Daneshpajouh-Meunier-Mizrahi), and (Chen-Parker-Zerbib, arXiv:2607.12912, Jul 2026) s=3 with n large, and k=s=3.",
-"lit_verdict": "PARTIALLY SOLVED / OPEN (high). Known: s=2 (Schrijver); all even s (Chen 2015); k=2 (Daneshpajouh-Meunier-Mizrahi); n=sk, sk+1 (Meunier); s=3,k=3 all n and s=3,k>=4 for n>=k^3+3k^2 (Chen-Parker-Zerbib arXiv:2607.12912); large n for s>=4 (Jonsson, unrefereed). Open: s=3, k>=4, 3k+2<=n<=k^3+3k^2-1; odd s>=5 scattered n (e.g. n=sk+2)",
-"claimed_result": "(A) Theorem (claimed): for all s >= 3, k >= 2 with 2s > k^2-k-4, chi(KG_s(sk+2,k)) = s+2 (Meunier conjecture at n = sk+2 for an infinite family incl. all odd s >= 5 with k=3, k=4 for s>=5, k=5 for s>=9, ...). Proof: h_s(sk+2,k) = C(k+1,2)-1 exactly, upper bound = uniqueness part of Talbot 2003 Thm 3 (s-stable = (s-1)-separated, n >= (kappa+1)r), lower bound explicit construction; then star-removal lemma + counting with base case n = sk+1 (Meunier; circular complete graph). (B) ~20 open instances settled by DRAT (see compute/report.md).",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-30T22:09:12+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T18:07:18+00:00",
-"note": "lit-check batch 3 dispatched"
-},
-{
-"t": "2026-11-27T18:17:24+00:00",
-"note": "lit-check done. AimPL Albertson list Problem 8.1 (Zerbib). Dispatching computer for smallest open instances: chi(KG_3(15,4)) = 6? (vs <=5), chi(KG_5(17,3)) = 7?, and as many s=3,k=4 n-values as SAT allows."
-},
-{
-"t": "2026-11-27T20:59:04+00:00",
-"note": "Computer round done. Dispatching verifier (lemma + sample of certificates + chain logic), novelty check, and one solver round on the h_s(sk+2,k) formula."
-},
-{
-"t": "2026-11-27T21:06:27+00:00",
-"note": "Novelty: (3,4,15),(3,4,16) duplicate informal uncertified SAT claims (OpenTorus repo, Aug 2026) -- ours are the certified version; (3,4,17) NEW; odd s>=5 instances and n=sk+2 family NEW (caveat: under CPZ paraphrase of Jonsson, (5,3,22),(7,3,30) would be known -- state reading used); star-removal + counting = CPZ Lemma 4.1 technique, our all-s inductive version is ROUTINE (must cite CPZ); h_s(n,k) is exactly CPZ open s-stable Hilton-Milner quantity; formula h_s(sk+2,k)=C(k+1,2)-1 NEW (outside CPZ range), probably elementary. Meunier 2011 actual computer checks: s=3 n<=9 (k=2), n<=11 (k=3), n<=14 (k=4); s=4 k=2..4. Awaiting verifier + HM solver."
-},
-{
-"t": "2026-11-27T21:38:10+00:00",
-"note": "Solver 01 (HM) claims full proof of the n=sk+2 family. Dispatching 3 adversarial verifiers (statement + proof only); verifier for the DRAT instances still running."
-},
-{
-"t": "2026-11-27T21:41:07+00:00",
-"note": "sk+2 theorem verifier V3: CORRECT (~90%). Talbot Thm 3 quoted: k>=2 (kappa), r>=1, n>=(k+1)r, uniqueness unconditional in that range (only kappa=1, n=2r+2 exception); s-stable = (s-1)-separated exactly; base case and star-removal checked; CP-SAT/CaDiCaL confirm at (3..7,3),(5..7,4),(3..5,2). Awaiting V1, V2."
-},
-{
-"t": "2026-11-27T21:59:07+00:00",
-"note": "DRAT-instance verifier: CORRECT, high confidence -- all groups reproduced with independent enumerator/CNF/solvers; (3,4,15),(5,3,17) and whole sk+2 family UNSAT with no symmetry breaking; (3,4,17) UNSAT in kissat even without the lemma; chains recomputed with CP-SAT; star-removal lemma re-proved. Bookkeeping fixes needed: results_summary.json vs report.md mismatch; (5,4,25),(7,4,33) covered by Jonsson -> label accordingly; spurious CHAIN BROKEN line in chain_s7k3.txt. Awaiting sk+2 theorem V1, V2 then PARTIAL + writeup."
-},
-{
-"t": "2026-11-27T22:38:28+00:00",
-"note": "sk+2 theorem verifier V1: CORRECT (~90%), Talbot definition/Theorem 3 quoted verbatim, hypotheses met, k=2 handled without Talbot, construction/base case/star removal/counting all checked by hand + CP-SAT/CaDiCaL. Awaiting V2."
-},
-{
-"t": "2026-11-27T22:46:37+00:00",
-"note": "SESSION SHUTDOWN 2026-11-27: sk+2 theorem has 2/3 verifiers CORRECT (V1, V3); V2 was stopped mid-run. DRAT instances independently verified CORRECT. Novelty NEW. TO RESUME: rerun one verifier on attempts/01-hilton-milner-sk2.md, then promote to PARTIAL (theorem for all s>=3, 2s>k^2-k-4; plus ~20 instances) and write writeup.tex."
-},
-{
-"t": "2026-11-30T22:09:12+00:00",
-"note": "2026-11-30 session: interrupted verification re-dispatched (fresh verifier + novelty lit-check where missing)."
 }
 ]
 },
