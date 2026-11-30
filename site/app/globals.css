@@ -33,7 +33,7 @@ code, pre, .mono { font-family: var(--mono); }
 .nav__brand:hover { text-decoration: none; }
 .nav__px { width: 16px; height: 16px; background: var(--ink); display: inline-block; }
 .nav__k { font-size: 22px; }
-.nav__name { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav__links { display: flex; gap: 20px; font-size: 13px; }
 .nav__links a { color: var(--muted); }
 .nav__links a:hover { color: var(--ink); }
