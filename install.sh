@@ -7,7 +7,7 @@
 # Options: --dir <path> (default ~/kogaion), --lean, --gap, --all, --no-setup
 # Windows: use install.ps1 (runs this inside WSL2).
 set -euo pipefail
-REPO="https://github.com/TRBF/kogaion"
+REPO="${KOGAION_REPO:-https://github.com/TRBF/kogaion}"
 DIR="${KOGAION_DIR:-$HOME/kogaion}"
 SETUP_FLAGS=()
 RUN_SETUP=1
