@@ -3,7 +3,7 @@
 - **Version**: GAP 4.16.1 (latest stable release as of 2026-11-27), full "core + packages" tarball
   `gap-4.16.1.tar.gz` from https://github.com/gap-system/gap/releases/tag/v4.16.1
   (606 MB, sha256 df7d116f...7f69 verified; tarball deleted after extraction).
-- **Location**: `/data/code/conjecturesgobrr/tools/gap/` (renamed from `gap-4.16.1`; root passed explicitly via `-l`).
+- **Location**: `tools/gap/` (repo-relative) (renamed from `gap-4.16.1`; root passed explicitly via `-l`).
 - **Wrapper**: `tools/gap.sh` = `gap -l <root> -q "$@"`. Use e.g. `tools/gap.sh script.g < /dev/null`
   (end scripts with `QUIT;`), or pipe commands on stdin.
 - **Disk**: 1.7 GB for `tools/gap/` (including build objects). Added `tools/gap/` to `.gitignore`.

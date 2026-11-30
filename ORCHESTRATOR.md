@@ -32,7 +32,7 @@ You do not do the heavy mathematical work yourself. You plan, prioritize, dispat
        writeup.tex           # final write-up, only if status ≥ PARTIAL
    ```
 2. Subagents in `.claude/agents/` with `model: opus`: `scout`, `lit-checker`, `solver`, `computer`, `verifier`, `formalizer`.
-3. Tooling: Python venv at `.venv` (sympy/numpy/scipy/networkx/pysat/ortools/z3/mpmath/gmpy2). Lean 4 + Mathlib project at `lean/OpenProblems` (elan in `~/.elan/bin`).
+3. Tooling: Python venv at `.venv` (sympy/numpy/scipy/networkx/pysat/ortools/z3/mpmath/gmpy2). Lean 4 + Mathlib project at `lean/OpenProblems` (elan in `~/.elan/bin`). Run `./setup.sh --check` at session start; `tools/manifest.json` records which tiers (core / lean / gap) exist. Do not dispatch `formalizer` when `lean` is false; tell `computer` which tools are present.
 4. On every restart or context compaction: re-read this file, `ledger.jsonl`, and `STATUS.md` before doing anything else. The ledger is your memory.
 
 ---
