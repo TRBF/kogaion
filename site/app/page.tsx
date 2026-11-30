@@ -53,7 +53,7 @@ export default function Home() {
             <div className="steps__n mono">1</div>
             <div className="steps__body">
               <h3>Install</h3>
-              <p>Linux or macOS with Python 3.12+. One line fetches the lab and builds its tools, about five minutes.</p>
+              <p>Linux or macOS. On Windows, run <code>irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex</code> in PowerShell instead; it sets up WSL and runs the same installer inside. About five minutes.</p>
               <CopyBlock label="terminal" code={INSTALL} />
             </div>
           </li>

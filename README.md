@@ -10,7 +10,9 @@ cd ~/kogaion
 claude            # open your coding agent in the folder (Claude Code today; Codex and others coming)
 ```
 
-The installer clones only the lab (no website or CI files), builds the Python environment and SAT solvers, and takes about five minutes. Add `--lean` or `--gap` after `bash -s --` for the optional tiers, or run `./setup.sh --lean` later. Prefer a plain clone? `git clone https://github.com/TRBF/kogaion && cd kogaion && ./setup.sh` does the same thing with everything checked out.
+**Windows:** open PowerShell and run `irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex`. It installs Ubuntu under WSL2 if needed (one reboot) and then runs the same installer inside it; use the lab from the `wsl` shell.
+
+The installer clones only the lab (no website or CI files), builds the Python environment and SAT solvers, and takes about five minutes. On Ubuntu and Debian it installs the compiler toolchain with apt first. Add `--lean` or `--gap` after `bash -s --` for the optional tiers, or run `./setup.sh --lean` later. Prefer a plain clone? `git clone https://github.com/TRBF/kogaion && cd kogaion && ./setup.sh` does the same thing with everything checked out.
 
 Then, inside the agent: `/hunt` to let it find and attack open problems on its own, or `/attack "<your conjecture>"` to hand it one.
 

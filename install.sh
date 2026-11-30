@@ -5,6 +5,7 @@
 # Clones only what the lab needs (no website, no CI, no planning docs), builds the core
 # tools, and prints what to do next. Re-running inside an existing install just updates it.
 # Options: --dir <path> (default ~/kogaion), --lean, --gap, --all, --no-setup
+# Windows: use install.ps1 (runs this inside WSL2).
 set -euo pipefail
 REPO="https://github.com/TRBF/kogaion"
 DIR="${KOGAION_DIR:-$HOME/kogaion}"
@@ -20,6 +21,16 @@ esac; shift; done
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 need() { for c in "$@"; do command -v "$c" >/dev/null 2>&1 || { echo "missing: $c. Install it with your package manager and re-run."; exit 1; }; done; }
+# On Debian/Ubuntu (including a fresh WSL), offer to install the build tools we need.
+if command -v apt-get >/dev/null 2>&1; then
+  missing=()
+  for c in git curl python3 gcc make; do command -v "$c" >/dev/null 2>&1 || missing+=("$c"); done
+  python3 -c 'import venv, ensurepip' >/dev/null 2>&1 || missing+=("python3-venv")
+  if [ ${#missing[@]} -gt 0 ]; then
+    say "Installing build tools with apt (needs sudo): ${missing[*]}"
+    sudo apt-get update -qq && sudo apt-get install -y -qq git curl build-essential python3 python3-venv python3-dev
+  fi
+fi
 need git curl python3 gcc make
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,12) else 1)' || { echo "Python 3.12 or newer is required (found $(python3 --version))."; exit 1; }
 
