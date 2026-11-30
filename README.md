@@ -103,12 +103,23 @@ Agents run on Claude Opus by default; the `model:` line in each `.claude/agents/
 | `lean/OpenProblems/` | Lean 4 project (Mathlib) holding the formal proofs |
 | `tools/` | cadical, kissat, drat-trim, nauty, GAP (untracked installs) |
 | `docs/` | methodology, design specs, plans |
+| `site/` | presentation website (Next.js static export), built from `site/data/ledger.json` |
 
 ## Reproducing a result
 
 1. Run `./setup.sh` (add `--lean` for the Lean proofs, `--gap` for group-theory computations).
 2. Open `problems/<slug>/compute/report.md`; it records exactly what was computed and the command to rerun it. Outputs over 5 MB are not committed and the report says how to regenerate them.
 3. Read `problems/<slug>/verification.md` for the verifier reports, and run `lake build` in `lean/OpenProblems` to re-check every Lean proof.
+
+## Website
+
+[`site/`](site/) is a static Next.js site (white, black, pixels) that presents the scoreboard, the pipeline, and the install and run instructions. It is built from `site/data/ledger.json`, which `scripts/ledger.py status` writes next to `STATUS.md`, so the site is always in sync with the ledger and redeploys on every push to `main`.
+
+```bash
+cd site && npm install && npm run build   # static export in site/out
+```
+
+Deploy: on Vercel, import the repository with **Root Directory** `site`; defaults do the rest. From the CLI: `cd site && vercel link && vercel --prod`.
 
 ## Repo history note
 
