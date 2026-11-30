@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Space_Grotesk, Space_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 import Reveal from "@/components/Reveal";
 import { REPO } from "@/lib/data";
 
+const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-grotesk", display: "swap" });
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
+
 export const metadata: Metadata = {
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg` },
   title: "kogaion",
   description: "An autonomous mathematics research lab that runs inside Claude Code and refuses to call anything solved until it survives adversarial review and Lean 4.",
-  metadataBase: new URL("https://kogaion-one.vercel.app"),
+  metadataBase: new URL("https://trbf.github.io/kogaion/"),
   openGraph: { title: "kogaion", description: "Autonomous math research lab. Finds open problems, attacks them, verifies adversarially, formalizes in Lean 4.", type: "website" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${grotesk.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="nav">
-          <a className="nav__brand" href="/"><span className="nav__px" aria-hidden="true" />kogaion</a>
+          <Link className="nav__brand" href="/"><span className="nav__px" aria-hidden="true" /><span className="nav__k">k</span><span className="nav__name">kogaion</span></Link>
           <nav className="nav__links mono">
-            <a href="/#run">run it</a>
-            <a href="/#results">what it found</a>
-            <a href="/#how">how it works</a>
+            <Link href="/#run">run it</Link>
+            <Link href="/#results">what it found</Link>
+            <Link href="/#how">how it works</Link>
             <a href={REPO} rel="noopener">github ↗</a>
           </nav>
         </header>

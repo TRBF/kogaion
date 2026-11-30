@@ -2,6 +2,7 @@ import Certificate from "@/components/Certificate";
 import Counter from "@/components/Counter";
 import Glyph from "@/components/Glyph";
 import CopyBlock from "@/components/CopyBlock";
+import Link from "next/link";
 import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
 const INSTALL = `git clone https://github.com/TRBF/kogaion
@@ -92,10 +93,10 @@ export default function Home() {
             <li key={p.slug} data-reveal>
               <span className="tbl__status"><Glyph status={p.status} size={12} />{STATUS_LABEL[p.status]}</span>
               <div>
-                <a className="found__title" href={`/p/${p.slug}/`}>{humanTitle(p)}</a>
+                <Link className="found__title" href={`/p/${p.slug}/`}>{humanTitle(p)}</Link>
                 <p className="found__blurb">{BLURBS[p.slug] ?? firstSentence(p.result_summary)}</p>
               </div>
-              <a className="found__arrow" href={`/p/${p.slug}/`} aria-label={`Open ${humanTitle(p)}`}>→</a>
+              <Link className="found__arrow" href={`/p/${p.slug}/`} aria-label={`Open ${humanTitle(p)}`}>→</Link>
             </li>
           ))}
         </ul>

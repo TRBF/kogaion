@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import Glyph from "@/components/Glyph";
 import { ledger, REPO, STATUS_LABEL, STATUS_MEANING, bySlug, humanTitle, fmtDate } from "@/lib/data";
 
@@ -30,7 +31,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
   const hist = [...p.history].reverse();
   return (
     <article className="wrap prob">
-      <div className="prob__crumb mono muted"><a href="/#results">results</a> / {p.slug}</div>
+      <div className="prob__crumb mono muted"><Link href="/#results">results</Link> / {p.slug}</div>
       <h1>{humanTitle(p)}</h1>
       <div className="prob__meta">
         <span className="tbl__status"><Glyph status={p.status} size={12} />{STATUS_LABEL[p.status] ?? p.status}</span>
