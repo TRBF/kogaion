@@ -1,0 +1,34 @@
+../compute/results_g1.json PSL(2,29) stated order 12180 generated 12180 OK
+   a=1 b=12180 |A|=1 |B|=12180 |AB|=12180 OK
+   a=2 b=6090 |A|=2 |B|=6090 |AB|=12180 OK
+   a=3 b=4060 |A|=3 |B|=4060 |AB|=12180 OK
+   a=4 b=3045 |A|=4 |B|=3045 |AB|=12180 OK
+   a=5 b=2436 |A|=5 |B|=2436 |AB|=12180 OK
+   a=6 b=2030 |A|=6 |B|=2030 |AB|=12180 OK
+   a=7 b=1740 |A|=7 |B|=1740 |AB|=12180 OK
+   a=10 b=1218 |A|=10 |B|=1218 |AB|=12180 OK
+   a=12 b=1015 |A|=12 |B|=1015 |AB|=12180 OK
+   a=14 b=870 |A|=14 |B|=870 |AB|=12180 OK
+   a=15 b=812 |A|=15 |B|=812 |AB|=12180 OK
+   a=20 b=609 |A|=20 |B|=609 |AB|=12180 OK
+   a=21 b=580 |A|=21 |B|=580 |AB|=12180 OK
+   a=28 b=435 |A|=28 |B|=435 |AB|=12180 OK
+   a=29 b=420 |A|=29 |B|=420 |AB|=12180 OK
+   a=30 b=406 |A|=30 |B|=406 |AB|=12180 OK
+   a=35 b=348 |A|=35 |B|=348 |AB|=12180 OK
+   a=42 b=290 |A|=42 |B|=290 |AB|=12180 OK
+   a=58 b=210 |A|=58 |B|=210 |AB|=12180 OK
+   a=60 b=203 |A|=60 |B|=203 |AB|=12180 OK
+   a=70 b=174 |A|=70 |B|=174 |AB|=12180 OK
+   a=84 b=145 |A|=84 |B|=145 |AB|=12180 OK
+   a=87 b=140 |A|=87 |B|=140 |AB|=12180 OK
+   a=105 b=116 |A|=105 |B|=116 |AB|=12180 OK
+  FILE OK
+../compute/results_rem_g4.json PSL(3,4) stated order 20160 generated 20160 OK
+   a=70 b=288 |A|=70 |B|=288 |AB|=20160 OK
+   a=140 b=144 |A|=140 |B|=144 |AB|=20160 OK
+  FILE OK
+../compute/results_rem2_g4.json PSL(3,4) stated order 20160 generated 20160 OK
+   a=35 b=576 |A|=35 |B|=576 |AB|=20160 OK
+  FILE OK
+V2 ALL OK

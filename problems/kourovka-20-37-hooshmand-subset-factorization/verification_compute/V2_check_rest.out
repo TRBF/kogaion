@@ -1,0 +1,73 @@
+../compute/results_rem_g9.json PSL(2,41) stated order 34440 generated 34440 OK
+   a=35 b=984 |A|=35 |B|=984 |AB|=34440 OK
+   a=56 b=615 |A|=56 |B|=615 |AB|=34440 OK
+   a=70 b=492 |A|=70 |B|=492 |AB|=34440 OK
+   a=105 b=328 |A|=105 |B|=328 |AB|=34440 OK
+   a=120 b=287 |A|=120 |B|=287 |AB|=34440 OK
+   a=123 b=280 |A|=123 |B|=280 |AB|=34440 OK
+   a=140 b=246 |A|=140 |B|=246 |AB|=34440 OK
+  FILE OK
+../compute/results_rem2_g9.json PSL(2,41) stated order 34440 generated 34440 OK
+   a=28 b=1230 |A|=28 |B|=1230 |AB|=34440 OK
+  FILE OK
+../compute/results_rem_g10.json PSL(2,43) stated order 39732 generated 39732 OK
+   a=33 b=1204 |A|=33 |B|=1204 |AB|=39732 OK
+   a=66 b=602 |A|=66 |B|=602 |AB|=39732 OK
+   a=77 b=516 |A|=77 |B|=516 |AB|=39732 OK
+   a=84 b=473 |A|=84 |B|=473 |AB|=39732 OK
+   a=86 b=462 |A|=86 |B|=462 |AB|=39732 OK
+   a=154 b=258 |A|=154 |B|=258 |AB|=39732 OK
+   a=172 b=231 |A|=172 |B|=231 |AB|=39732 OK
+  FILE OK
+../compute/results_rem2_g10.json PSL(2,43) stated order 39732 generated 39732 OK
+   a=28 b=1419 |A|=28 |B|=1419 |AB|=39732 OK
+  FILE OK
+../compute/results_rem_g11.json PSL(2,47) stated order 51888 generated 51888 OK
+   a=92 b=564 |A|=92 |B|=564 |AB|=51888 OK
+   a=94 b=552 |A|=94 |B|=552 |AB|=51888 OK
+   a=138 b=376 |A|=138 |B|=376 |AB|=51888 OK
+   a=141 b=368 |A|=141 |B|=368 |AB|=51888 OK
+   a=184 b=282 |A|=184 |B|=282 |AB|=51888 OK
+   a=188 b=276 |A|=188 |B|=276 |AB|=51888 OK
+  FILE OK
+../compute/results_rem2_g11.json PSL(2,47) stated order 51888 generated 51888 OK
+   a=69 b=752 |A|=69 |B|=752 |AB|=51888 OK
+  FILE OK
+../compute/results_rem2_g12.json PSL(2,49) stated order 58800 generated 58800 OK
+   a=35 b=1680 |A|=35 |B|=1680 |AB|=58800 OK
+  FILE OK
+../compute/results_rem4_g12.json PSL(2,49) stated order 58800 generated 58800 OK
+   a=40 b=1470 |A|=40 |B|=1470 |AB|=58800 OK
+   a=70 b=840 |A|=70 |B|=840 |AB|=58800 OK
+   a=75 b=784 |A|=75 |B|=784 |AB|=58800 OK
+   a=80 b=735 |A|=80 |B|=735 |AB|=58800 OK
+  FILE OK
+../compute/results_rem_g13.json PSU(3,4) stated order 62400 generated 62400 OK
+   a=52 b=1200 |A|=52 |B|=1200 |AB|=62400 OK
+   a=78 b=800 |A|=78 |B|=800 |AB|=62400 OK
+   a=104 b=600 |A|=104 |B|=600 |AB|=62400 OK
+   a=156 b=400 |A|=156 |B|=400 |AB|=62400 OK
+   a=200 b=312 |A|=200 |B|=312 |AB|=62400 OK
+  FILE OK
+../compute/results_rem2_g13.json PSU(3,4) stated order 62400 generated 62400 OK
+   a=26 b=2400 |A|=26 |B|=2400 |AB|=62400 OK
+  FILE OK
+../compute/results_rem_g14.json PSL(2,53) stated order 74412 generated 74412 OK
+   a=39 b=1908 |A|=39 |B|=1908 |AB|=74412 OK
+   a=78 b=954 |A|=78 |B|=954 |AB|=74412 OK
+   a=117 b=636 |A|=117 |B|=636 |AB|=74412 OK
+   a=156 b=477 |A|=156 |B|=477 |AB|=74412 OK
+   a=159 b=468 |A|=159 |B|=468 |AB|=74412 OK
+   a=212 b=351 |A|=212 |B|=351 |AB|=74412 OK
+   a=234 b=318 |A|=234 |B|=318 |AB|=74412 OK
+  FILE OK
+../compute/results_rem2_g14.json PSL(2,53) stated order 74412 generated 74412 OK
+   a=36 b=2067 |A|=36 |B|=2067 |AB|=74412 OK
+  FILE OK
+../compute/found_M12_135.json M12 stated order 95040 generated 95040 OK
+   a=135 b=704 |A|=135 |B|=704 |AB|=95040 OK
+  FILE OK
+../compute/found_M12_297.json M12 stated order 95040 generated 95040 OK
+   a=297 b=320 |A|=297 |B|=320 |AB|=95040 OK
+  FILE OK
+V2 ALL OK

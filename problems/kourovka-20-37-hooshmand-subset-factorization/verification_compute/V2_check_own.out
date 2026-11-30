@@ -1,0 +1,12 @@
+V2_L2_31.json 31 stated order 14880 generated 14880 OK
+   a=40 b=372 |A|=40 |B|=372 |AB|=14880 OK
+   a=48 b=310 |A|=48 |B|=310 |AB|=14880 OK
+   a=62 b=240 |A|=62 |B|=240 |AB|=14880 OK
+   a=80 b=186 |A|=80 |B|=186 |AB|=14880 OK
+   a=120 b=124 |A|=120 |B|=124 |AB|=14880 OK
+  FILE OK
+V2_L2_37.json 37 stated order 25308 generated 25308 OK
+   a=57 b=444 |A|=57 |B|=444 |AB|=25308 OK
+   a=148 b=171 |A|=148 |B|=171 |AB|=25308 OK
+  FILE OK
+V2 ALL OK

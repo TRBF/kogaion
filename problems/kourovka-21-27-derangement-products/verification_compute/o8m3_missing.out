@@ -1,0 +1,37 @@
+     ● G  GAP 4.16.1 of 2026-08-23
+  ● ●  A  https://www.gap-system.org
+     ● P  Architecture: x86_64-pc-linux-gnu-default64-kv11
+ Configuration:  gmp 6.3.0, GASMAN, readline
+ Loading the library and packages ...
+ Packages:   AClib 1.4, Alnuth 4.0.2, AtlasRep 2.1.12, AutoDoc 2026.06.30, 
+             AutPGrp 1.12.0, Browse 1.8.23, CaratInterface 2.3.11, 
+             CRISP 1.4.11, Cryst 4.1.32, CrystCat 1.1.13, CTblLib 1.3.11, 
+             curlInterface 2.4.4, FactInt 1.7.0, FGA 1.5.0, Forms 1.3.0, 
+             GAPDoc 1.6.10, genss 1.6.10, IO 4.10.0, IRREDSOL 1.4.6, 
+             LAGUNA 3.10.1, orb 5.1.0, PackageManager 1.6.4, Polenta 1.3.11, 
+             Polycyclic 2.18, PrimGrp 4.0.3, RadiRoot 2.10, recog 1.5.1, 
+             ResClasses 4.7.4, SmallGrp 1.7.0, Sophus 1.27, SpinSym 1.5.2, 
+             StandardFF 1.0, TomLib 1.2.11, TransGrp 3.6.5, utils 0.98
+ Try '??help' for help. See also '?copyright', '?cite' and '?authors'
+RESULT O8-(3) on nonsingular points Q(v)=Z(3)^0 deg=1107 |G|=
+10151968619520 ncl=112 delta=2507934037/5035698720 ok=true nfailed=0
+RESULT O8-(3) on nonsingular points Q(v)=Z(3) deg=1107 |G|=10151968619520 ncl=
+112 delta=2507934037/5035698720 ok=true nfailed=0
+Syntax warning: Unbound global variable in o8m3_missing.g:19
+  D := Filtered([1..Length(pi)], i -> pi[i] = 0);
+                                      ^^
+Syntax warning: Unbound global variable in o8m3_missing.g:20
+  S := List(irr, chi -> Sum(D, i -> sz[i]*chi[i]));
+                            ^
+Syntax warning: Unbound global variable in o8m3_missing.g:21
+  N := List([1..Length(sz)], k -> Sum([1..Length(irr)], c -> S[c]^2*ComplexCon\
+jugate(irr[c][k])/irr[c][1]) / Size(t));
+                                                             ^
+CTBL O8-(3) O7(3).2 index=1107 delta=2507934037/
+5035698720 allInt=true minN>0=true
+CTBL O8-(3) O8-(3)M3 index=1107 delta=2507934037/
+5035698720 allInt=true minN>0=true
+CTBL O8-(3) S4xU4(2).2 index=8159697 delta=13507396187/
+17624945520 allInt=true minN>0=true
+CTBL O8-(3) O8-(3)M8 index=8159697 delta=13507396187/
+17624945520 allInt=true minN>0=true

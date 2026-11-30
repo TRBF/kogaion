@@ -1,0 +1,102 @@
+     ● G  GAP 4.16.1 of 2026-08-23
+  ● ●  A  https://www.gap-system.org
+     ● P  Architecture: x86_64-pc-linux-gnu-default64-kv11
+ Configuration:  gmp 6.3.0, GASMAN, readline
+ Loading the library and packages ...
+ Packages:   AClib 1.4, Alnuth 4.0.2, AtlasRep 2.1.12, AutoDoc 2026.06.30, 
+             AutPGrp 1.12.0, Browse 1.8.23, CaratInterface 2.3.11, 
+             CRISP 1.4.11, Cryst 4.1.32, CrystCat 1.1.13, CTblLib 1.3.11, 
+             curlInterface 2.4.4, FactInt 1.7.0, FGA 1.5.0, Forms 1.3.0, 
+             GAPDoc 1.6.10, genss 1.6.10, IO 4.10.0, IRREDSOL 1.4.6, 
+             LAGUNA 3.10.1, orb 5.1.0, PackageManager 1.6.4, Polenta 1.3.11, 
+             Polycyclic 2.18, PrimGrp 4.0.3, RadiRoot 2.10, recog 1.5.1, 
+             ResClasses 4.7.4, SmallGrp 1.7.0, Sophus 1.27, SpinSym 1.5.2, 
+             StandardFF 1.0, TomLib 1.2.11, TransGrp 3.6.5, utils 0.98
+ Try '??help' for help. See also '?copyright', '?cite' and '?authors'
+[1m[34mgap> [0m[31m[1m[34mgap> [0m[31mtrue
+[1m[34mgap> [0m[31m[ "L2(41)", "L2(43)", "L2(47)", "L2(49)", "U3(4)", "L2(53)", "M12" ]
+[1m[34mgap> [0m[31m[1m[34m> [0m[31m[1m[34m> [0m[31m[1m[34m> [0m[31m[1m[34m> [0m[31mSyntax warning: Unbound global variable
+  mx := List(MaximalSubgroupsTom(t)[1], i -> OrdersTom(t)[i]);
+                                                       ^
+[1m[34m> [0m[31m[1m[34m> [0m[31mSyntax warning: Unbound global variable
+  cf := List(MaximalSubgroupsTom(t)[1], i -> Maximum(Concatenation([1], List(F\
+iltered(CompositionSeries(RepresentativeTom(t,i)), x->true), x->1))));
+                                                                              \
+                                            ^
+[1m[34m> [0m[31m[1m[34m> [0m[31mSyntax warning: Unbound global variable
+  mcf := Maximum(List(MaximalSubgroupsTom(t)[1], function(i) local S, cs, l, k\
+; S := RepresentativeTom(t,i); cs := CompositionSeries(S); l := [1];
+                                                                              \
+                         ^
+[1m[34m> [0m[31m[1m[34m> [0m[31m[1m[34m> [0m[31mSyntax warning: Unbound global variable
+  R1 := Filtered(D, a -> not (a in ords) and not (n/a in ords));
+                                   ^^^^
+Syntax warning: Unbound global variable
+  R1 := Filtered(D, a -> not (a in ords) and not (n/a in ords));
+                                                  ^
+Syntax warning: Unbound global variable
+  R1 := Filtered(D, a -> not (a in ords) and not (n/a in ords));
+                                                         ^^^^
+[1m[34m> [0m[31mSyntax warning: Unbound global variable
+  R2 := Filtered(D, a -> ForAll(mx, m -> m mod a <> 0 and m mod (n/a) <> 0));
+                                ^^
+Syntax warning: Unbound global variable
+  R2 := Filtered(D, a -> ForAll(mx, m -> m mod a <> 0 and m mod (n/a) <> 0));
+                                                                 ^
+[1m[34m> [0m[31m[1m[34m> [0m[31mSyntax warning: Unbound global variable
+        " maxNonabCF=", mcf, "\n  no-subgroup-of-order-a-or-b (a<=sqrt n): ", \
+Filtered(R1, a->a*a<=n),
+                                                                              \
+                     ^
+[1m[34m> [0m[31mSyntax warning: Unbound global variable
+        "\n  BGV-maximal-filter (a<=sqrt n): ", Filtered(R2, a->a*a<=n), "\n  \
+R2 symmetric under a->n/a: ", Set(R2)=Set(List(R2, a->n/a)), "\n");
+                                                                     ^
+Syntax warning: Unbound global variable
+        "\n  BGV-maximal-filter (a<=sqrt n): ", Filtered(R2, a->a*a<=n), "\n  \
+R2 symmetric under a->n/a: ", Set(R2)=Set(List(R2, a->n/a)), "\n");
+                                                                              \
+                                                      ^
+[1m[34m> [0m[31mL2(41) n=34440 simple=true Size(G)=34440 maxorders=
+[ 24, 24, 40, 42, 60, 60, 820 ] maxNonabCF=60
+  no-subgroup-of-order-a-or-b (a<=sqrt n): 
+[ 15, 28, 30, 35, 56, 70, 105, 120, 123, 140 ]
+  BGV-maximal-filter (a<=sqrt n): [ 28, 35, 56, 70, 105, 120, 123, 140 ]
+  R2 symmetric under a->n/a: true
+L2(43) n=39732 simple=true Size(G)=39732 maxorders=[ 12, 42, 44, 903 
+ ] maxNonabCF=1
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 28, 33, 66, 77, 84, 86, 154, 172 
+ ]
+  BGV-maximal-filter (a<=sqrt n): [ 28, 33, 66, 77, 84, 86, 154, 172 ]
+  R2 symmetric under a->n/a: true
+L2(47) n=51888 simple=true Size(G)=51888 maxorders=[ 24, 24, 46, 48, 1081 
+ ] maxNonabCF=1
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 69, 92, 94, 138, 141, 184, 188 ]
+  BGV-maximal-filter (a<=sqrt n): [ 69, 92, 94, 138, 141, 184, 188 ]
+  R2 symmetric under a->n/a: true
+L2(49) n=58800 simple=true Size(G)=58800 maxorders=
+[ 48, 50, 60, 60, 336, 336, 1176 ] maxNonabCF=168
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 15, 20, 28, 30, 35, 40, 56, 70, 
+  75, 80, 84, 105, 112, 120, 140, 210, 240 ]
+  BGV-maximal-filter (a<=sqrt n): [ 35, 40, 70, 75, 80, 105, 120, 140, 210, 
+  240 ]
+  R2 symmetric under a->n/a: true
+U3(4) n=62400 simple=true Size(G)=62400 maxorders=[ 39, 150, 300, 960 
+ ] maxNonabCF=60
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 24, 26, 40, 52, 78, 80, 96, 100, 
+  104, 120, 130, 156, 160, 200, 240 ]
+  BGV-maximal-filter (a<=sqrt n): [ 26, 52, 78, 104, 156, 200 ]
+  R2 symmetric under a->n/a: true
+L2(53) n=74412 simple=true Size(G)=74412 maxorders=[ 12, 52, 54, 1378 
+ ] maxNonabCF=1
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 36, 39, 78, 117, 156, 159, 212, 
+  234 ]
+  BGV-maximal-filter (a<=sqrt n): [ 36, 39, 78, 117, 156, 159, 212, 234 ]
+  R2 symmetric under a->n/a: true
+M12 n=95040 simple=true Size(G)=95040 maxorders=
+[ 72, 192, 192, 240, 432, 432, 660, 1440, 1440, 7920, 7920 ] maxNonabCF=7920
+  no-subgroup-of-order-a-or-b (a<=sqrt n): [ 15, 22, 30, 33, 44, 45, 80, 88, 
+  90, 99, 110, 135, 160, 165, 176, 180, 198, 270, 288, 297 ]
+  BGV-maximal-filter (a<=sqrt n): [ 135, 270, 297 ]
+  R2 symmetric under a->n/a: true
+[1m[34mgap> [0m[31m

@@ -1,0 +1,47 @@
+     ● G  GAP 4.16.1 of 2026-08-23
+  ● ●  A  https://www.gap-system.org
+     ● P  Architecture: x86_64-pc-linux-gnu-default64-kv11
+ Configuration:  gmp 6.3.0, GASMAN, readline
+ Loading the library and packages ...
+ Packages:   AClib 1.4, Alnuth 4.0.2, AtlasRep 2.1.12, AutoDoc 2026.06.30, 
+             AutPGrp 1.12.0, Browse 1.8.23, CaratInterface 2.3.11, 
+             CRISP 1.4.11, Cryst 4.1.32, CrystCat 1.1.13, CTblLib 1.3.11, 
+             curlInterface 2.4.4, FactInt 1.7.0, FGA 1.5.0, Forms 1.3.0, 
+             GAPDoc 1.6.10, genss 1.6.10, IO 4.10.0, IRREDSOL 1.4.6, 
+             LAGUNA 3.10.1, orb 5.1.0, PackageManager 1.6.4, Polenta 1.3.11, 
+             Polycyclic 2.18, PrimGrp 4.0.3, RadiRoot 2.10, recog 1.5.1, 
+             ResClasses 4.7.4, SmallGrp 1.7.0, Sophus 1.27, SpinSym 1.5.2, 
+             StandardFF 1.0, TomLib 1.2.11, TransGrp 3.6.5, utils 0.98
+ Try '??help' for help. See also '?copyright', '?cite' and '?authors'
+GROUPDONE U4(3) maxes available via AtlasRep: 0
+GROUPDONE L4(4) maxes available via AtlasRep: 0
+RESULT U5(2) max1 |H|=82944 deg=165 |G|=13685760 ncl=47 delta=677/
+1485 ok=true nfailed=0
+RESULT U5(2) max2 |H|=77760 deg=176 |G|=13685760 ncl=47 delta=5593/
+12672 ok=true nfailed=0
+RESULT U5(2) max3 |H|=46080 deg=297 |G|=13685760 ncl=47 delta=1168/
+2673 ok=true nfailed=0
+RESULT U5(2) max4 |H|=9720 deg=1408 |G|=13685760 ncl=47 delta=2819/
+5280 ok=true nfailed=0
+GROUPDONE U5(2) maxes available via AtlasRep: 4
+RESULT G2(3) max1 |H|=12096 deg=351 |G|=4245696 ncl=23 delta=448/
+1053 ok=true nfailed=0
+RESULT G2(3) max2 |H|=12096 deg=351 |G|=4245696 ncl=23 delta=448/
+1053 ok=true nfailed=0
+RESULT G2(3) max3 |H|=11664 deg=364 |G|=4245696 ncl=23 delta=1501/
+2912 ok=true nfailed=0
+RESULT G2(3) max4 |H|=11664 deg=364 |G|=4245696 ncl=23 delta=1501/
+2912 ok=true nfailed=0
+RESULT G2(3) max5 |H|=11232 deg=378 |G|=4245696 ncl=23 delta=2447/
+4536 ok=true nfailed=0
+RESULT G2(3) max6 |H|=11232 deg=378 |G|=4245696 ncl=23 delta=2447/
+4536 ok=true nfailed=0
+RESULT G2(3) max7 |H|=1512 deg=2808 |G|=4245696 ncl=23 delta=103291/
+151632 ok=true nfailed=0
+RESULT G2(3) max8 |H|=1344 deg=3159 |G|=4245696 ncl=23 delta=4955/
+9477 ok=true nfailed=0
+RESULT G2(3) max9 |H|=1092 deg=3888 |G|=4245696 ncl=23 delta=7463/
+11664 ok=true nfailed=0
+RESULT G2(3) max10 |H|=576 deg=7371 |G|=4245696 ncl=23 delta=27145/
+66339 ok=true nfailed=0
+GROUPDONE G2(3) maxes available via AtlasRep: 10

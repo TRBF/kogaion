@@ -1,0 +1,47 @@
+     ● G  GAP 4.16.1 of 2026-08-23
+  ● ●  A  https://www.gap-system.org
+     ● P  Architecture: x86_64-pc-linux-gnu-default64-kv11
+ Configuration:  gmp 6.3.0, GASMAN, readline
+ Loading the library and packages ...
+ Packages:   AClib 1.4, Alnuth 4.0.2, AtlasRep 2.1.12, AutoDoc 2026.06.30, 
+             AutPGrp 1.12.0, Browse 1.8.23, CaratInterface 2.3.11, 
+             CRISP 1.4.11, Cryst 4.1.32, CrystCat 1.1.13, CTblLib 1.3.11, 
+             curlInterface 2.4.4, FactInt 1.7.0, FGA 1.5.0, Forms 1.3.0, 
+             GAPDoc 1.6.10, genss 1.6.10, IO 4.10.0, IRREDSOL 1.4.6, 
+             LAGUNA 3.10.1, orb 5.1.0, PackageManager 1.6.4, Polenta 1.3.11, 
+             Polycyclic 2.18, PrimGrp 4.0.3, RadiRoot 2.10, recog 1.5.1, 
+             ResClasses 4.7.4, SmallGrp 1.7.0, Sophus 1.27, SpinSym 1.5.2, 
+             StandardFF 1.0, TomLib 1.2.11, TransGrp 3.6.5, utils 0.98
+ Try '??help' for help. See also '?copyright', '?cite' and '?authors'
+RESULT 2F4(2)' max1 |H|=11232 deg=1600 |G|=17971200 ncl=22 delta=22549/
+51200 ok=true nfailed=0
+RESULT 2F4(2)' max2 |H|=11232 deg=1600 |G|=17971200 ncl=22 delta=22549/
+51200 ok=true nfailed=0
+RESULT 2F4(2)' max3 |H|=10240 deg=1755 |G|=17971200 ncl=22 delta=145/
+351 ok=true nfailed=0
+RESULT 2F4(2)' max4 |H|=7800 deg=2304 |G|=17971200 ncl=22 delta=1149/
+2048 ok=true nfailed=0
+RESULT 2F4(2)' max5 |H|=6144 deg=2925 |G|=17971200 ncl=22 delta=89/
+325 ok=true nfailed=0
+RESULT 2F4(2)' max6 |H|=1440 deg=12480 |G|=17971200 ncl=22 delta=3199/
+4992 ok=true nfailed=0
+RESULT 2F4(2)' max7 |H|=1440 deg=12480 |G|=17971200 ncl=22 delta=3199/
+4992 ok=true nfailed=0
+RESULT 2F4(2)' max8 |H|=1200 deg=14976 |G|=17971200 ncl=22 delta=997/
+1664 ok=true nfailed=0
+GROUPDONE 2F4(2)' maxes available via AtlasRep: 8
+Error, invalid first argument fail
+*[1] Error( "invalid first argument ", conditions[1] );
+   @ /data/code/conjecturesgobrr/tools/gap/pkg/atlasrep/gap/interfac.gi:1180
+ [2] AGR.AtlasGeneratingSetInfo( arg, "one" )
+   @ /data/code/conjecturesgobrr/tools/gap/pkg/atlasrep/gap/interfac.gi:1312
+ [3] CallFuncList( OneAtlasGeneratingSetInfo, arg{[ 1 .. Length( arg ) - 1 ]} 
+ )
+   @ /data/code/conjecturesgobrr/tools/gap/pkg/atlasrep/gap/interfac.gi:1488
+ [4] AtlasSubgroup( G, k )
+   @ atlas_maxes.g:10
+<function "DoGroup">( <arguments> )
+ called from read-eval loop at atlas_maxes.g:21
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[31mbrk> [0m[31m
