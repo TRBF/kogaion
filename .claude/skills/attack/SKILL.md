@@ -5,6 +5,8 @@ description: Bring one conjecture or open problem (plain statement, URL, or arXi
 
 # /attack <statement | URL | arXiv id[, section]>
 
+**Where:** this skill works inside the lab checkout (the directory containing `ORCHESTRATOR.md`). If the current directory is not one, look for `~/kogaion` and `cd` there; if that does not exist either, run `/setup` first and then continue here.
+
 Run the lab on exactly one user-supplied problem. Read `ORCHESTRATOR.md` first; §0 (honesty), §3, §5, §6 and §9 apply verbatim. Run `./setup.sh --check` so `tools/manifest.json` is fresh.
 
 1. **Intake.**

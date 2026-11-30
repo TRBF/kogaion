@@ -12,6 +12,16 @@ Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTA
 
 The agent clones the lab, builds what your machine can build, verifies it, and tells you what to type next. [`INSTALL.md`](INSTALL.md) is written for the agent, with notes for macOS, Linux, and Windows (native Git Bash or WSL2).
 
+**Or as a Claude Code plugin.** Three commands inside Claude Code, from any directory:
+
+```
+/plugin marketplace add TRBF/kogaion
+/plugin install kogaion@kogaion
+/kogaion:setup
+```
+
+After that `/kogaion:hunt` and `/kogaion:attack "<conjecture>"` work from anywhere; they find the lab in `~/kogaion`.
+
 **Or one shell line.**
 
 ```bash

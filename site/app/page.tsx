@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
 const INSTALL_AGENT = `Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.`;
+const INSTALL_PLUGIN = `/plugin marketplace add TRBF/kogaion\n/plugin install kogaion@kogaion\n/kogaion:setup`;
 const INSTALL = `curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash`;
 const INSTALL_WIN = `irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex`;
 
@@ -56,6 +57,8 @@ export default function Home() {
               <h3>Install</h3>
               <p>Open Claude Code anywhere and paste one sentence. It fetches the lab, builds what your machine can build, and checks it. Works on macOS, Linux and Windows. About five minutes.</p>
               <CopyBlock label="paste into claude code" code={INSTALL_AGENT} />
+              <p className="muted" style={{ fontSize: 14 }}>Or install it as a plugin, then run it from anywhere:</p>
+              <CopyBlock label="claude code · plugin" code={INSTALL_PLUGIN} />
               <p className="muted" style={{ fontSize: 14 }}>Prefer a shell? Same result:</p>
               <CopyBlock label="linux / macOS · terminal" code={INSTALL} />
               <CopyBlock label="windows · powershell (sets up WSL2)" code={INSTALL_WIN} />
@@ -75,6 +78,7 @@ export default function Home() {
               <h3>Point it at a problem</h3>
               <p>Let it hunt for open problems on its own, or hand it a conjecture.</p>
               <CopyBlock label="inside the agent" code={`/hunt\n/attack "Every even number greater than 2 is the sum of two primes."`} />
+              <p className="muted" style={{ fontSize: 14 }}>Installed as a plugin? The same commands are <code>/kogaion:hunt</code> and <code>/kogaion:attack</code>, from any directory.</p>
             </div>
           </li>
         </ol>

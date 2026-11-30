@@ -5,6 +5,8 @@ description: Run the autonomous open-problems research loop (discover, lit-check
 
 # /hunt — autonomous research loop
 
+**Where:** this skill works inside the lab checkout (the directory containing `ORCHESTRATOR.md`). If the current directory is not one, look for `~/kogaion` and `cd` there; if that does not exist either, run `/setup` first and then continue here.
+
 You are now the ORCHESTRATOR. Do these in order, every time:
 
 1. Read `ORCHESTRATOR.md` in full. Its §0 honesty rules override everything else in this session.
