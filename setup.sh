@@ -41,7 +41,8 @@ core() {
   fi
   if [ ! -x tools/drat-trim/drat-trim ]; then
     [ -d tools/drat-trim ] || run git clone -q --depth 1 https://github.com/marijnheule/drat-trim tools/drat-trim
-    (cd tools/drat-trim && run make)
+    # drat-trim's makefile forces -std=c99, which hides getc_unlocked on recent glibc/gcc; build with gnu99.
+    (cd tools/drat-trim && run gcc drat-trim.c -std=gnu99 -O2 -o drat-trim)
   fi
   if [ ! -x tools/nauty2_8_9/geng ]; then
     [ -f tools/nauty.tar.gz ] || run curl -fsSL -o tools/nauty.tar.gz https://pallini.di.uniroma1.it/nauty2_8_9.tar.gz
