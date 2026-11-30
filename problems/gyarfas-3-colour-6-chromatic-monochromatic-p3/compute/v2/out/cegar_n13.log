@@ -1,0 +1,7 @@
+n=13 types=5 start Mo 30. Nov 23:12:20 CET 2026
+n=13 type#4 triangles=0 stars(vertex counts)=[13] -> UNSAT iters=4 time=0.6s
+n=13 type#3 triangles=1 stars(vertex counts)=[10] -> UNSAT iters=29 time=5.9s
+n=13 type#2 triangles=2 stars(vertex counts)=[7] -> UNSAT iters=270 time=61.7s
+n=13 type#0 triangles=4 stars(vertex counts)=[1] -> UNSAT iters=776 time=583.8s
+n=13 type#1 triangles=3 stars(vertex counts)=[4] -> UNSAT iters=1288 time=698.1s
+n=13 done Mo 30. Nov 23:24:00 CET 2026

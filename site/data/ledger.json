@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-30T22:34:12+00:00",
+"generated": "2026-11-30T22:35:14+00:00",
 "counts": {
 "PARTIAL": 8,
 "ALREADY_SOLVED": 3,
@@ -851,12 +851,12 @@
 "statement": "$P_k$ denotes a path of length $k$, i.e., with $k$ edges. \\emph{Fact:} $r(P_3,P_3,P_3) = 6$. Is it true that in any 3-edge-coloring of a graph of chromatic number at least 6, there is a monochromatic path of length 3?",
 "partial_results": "Garrison: for k != 3 colours the analogous statement holds. Reduction: a minimal counterexample with all colour classes unions of triangles would be 6-regular; this requires answering 'Let H be a 3-uniform, 3-regular, 3-partite, linear hypergraph. Is chi'(H) <= 5?' (Garrison Question 1).",
 "lit_verdict": "OPEN (med). AimPL Graph Ramsey Problem 1.04 (Gyarfas), not on C&C lists. Garrison arXiv:1508.01833 proves analogue for all colour numbers except 3; Aharoni et al. EJC 2018 Question 1.8 (union of three triangle factors 5-colourable?) open, chi in {5,6}. Lit-checker: chi can never exceed 6 (P3-free classes have <= n edges), so the question is exactly whether chi = 6 is attainable",
-"claimed_result": "",
+"claimed_result": "UNVERIFIED computation (one round, interrupted for RAM, to resume on the VM): (i) chi <= 6 for every graph decomposable into three P3-free (star+triangle forest) classes, re-derived (6-degenerate + Brooks on a 7-critical subgraph; K7 has no three triangle factors), so the question is exactly whether chi = 6 is attainable. (ii) No 6-chromatic graph on n <= 10 vertices decomposes into three P3-free classes (exhaustive over connected min-degree>=5 graphs; chi>=6 lists 1,2,4,15,176 for n=6..10 agree across three independent colouring checks). (iii) Minimal-counterexample SAT search with 6-critical constraints (min degree 5, Kostochka-Yancey edge bound, K6-free, no dominated vertex) UNSAT for n = 8..13 (CaDiCaL, no proof logs; conditional on Kostochka-Yancey). (iv) No union of three triangle factors on n = 9, 12, 15 (edge-disjoint) or n = 9, 12 (shared edges) is 6-chromatic. K6, K7, C5+K3 do not decompose. Not yet: decomposition test on the complete chi>=6 lists for n = 11 (4,949) and n = 12 (222,159); n = 13 geng; SAT n = 14..16. Resume commands in compute/report.md.",
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-30T22:09:13+00:00",
+"updated": "2026-11-30T22:35:14+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -877,6 +877,10 @@
 {
 "t": "2026-11-30T22:09:13+00:00",
 "note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
+},
+{
+"t": "2026-11-30T22:35:14+00:00",
+"note": "Computer round paused (local RAM): no counterexample up to n=10 exhaustive, SAT-conditional to n=13. Resume on the Azure VM: n=11,12 decomposition test, n=13 geng, SAT n=14-16. Then a verifier on the SAT encoding + DRAT logging before any status change."
 }
 ]
 },

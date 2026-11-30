@@ -1,0 +1,10 @@
+KTARGET=6 n=12 KY=32 Smax=4 class-0 types: 5
+n=12 type#0 triangles=4 stars(vertex counts)=[] -> UNSAT iters=659 time=49.0s
+n=12 type#1 triangles=3 stars(vertex counts)=[3] -> UNSAT iters=898 time=119.8s
+n=12 type#2 triangles=2 stars(vertex counts)=[6] -> UNSAT iters=227 time=19.4s
+n=12 type#3 triangles=1 stars(vertex counts)=[9] -> UNSAT iters=0 time=1.7s
+n=12 type#4 triangles=0 stars(vertex counts)=[12] -> UNSAT iters=0 time=0.2s
+
+real	3m12,129s
+user	0m53,056s
+sys	0m0,268s

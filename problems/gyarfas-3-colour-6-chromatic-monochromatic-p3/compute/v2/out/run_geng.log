@@ -1,0 +1,10 @@
+n=11 read 6937449 non-5-colourable 4949
+
+real	0m5,088s
+user	0m24,248s
+sys	0m0,302s
+n=12 read 1060130460 non-5-colourable 222159
+
+real	17m23,757s
+user	64m45,794s
+sys	1m4,453s

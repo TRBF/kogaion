@@ -1,0 +1,16 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/gyarfas-3-colour-6-chromatic-monochromatic-p3/compute/v2/../../../../.venv
+
+real	11m40,598s
+user	6m44,893s
+sys	0m1,499s
