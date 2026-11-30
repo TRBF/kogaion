@@ -8,6 +8,7 @@ Usage:
   ledger.py list [STATUS]
   ledger.py scoreboard                # markdown table of SOLVED_*/PARTIAL results
   ledger.py readme                    # rewrite the scoreboard block in README.md
+  (status also writes site/data/ledger.json for the website)
 """
 import json, sys, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +41,37 @@ def load():
 def upsert(obj):
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     with open(LEDGER,'a') as f: f.write(json.dumps(obj,ensure_ascii=False)+'\n')
+
+SITE_DATA = os.path.join(ROOT, 'site', 'data', 'ledger.json')
+
+def export_site(recs=None, path=None):
+    """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
+    recs = recs if recs is not None else load()
+    path = path or SITE_DATA
+    counts = {}
+    for r in recs.values(): counts[r.get('status','?')] = counts.get(r.get('status','?'),0)+1
+    out = []
+    for r in recs.values():
+        sr = r.get('scout_record') or {}
+        def num(v):
+            try: return float(v)
+            except (TypeError, ValueError): return None
+        out.append({
+            'slug': r['slug'], 'status': r.get('status'), 'title': r.get('title', r['slug']),
+            'N': num(r.get('N')), 'T': num(r.get('T')),
+            'source_short': r.get('source_short',''), 'source': sr.get('source',''),
+            'statement': sr.get('statement',''), 'partial_results': sr.get('partial_results',''),
+            'lit_verdict': r.get('lit_verdict',''), 'claimed_result': r.get('claimed_result',''),
+            'result_summary': r.get('result_summary',''), 'verification_level': r.get('verification_level',''),
+            'blocked_on_human': r.get('blocked_on_human',''),
+            'updated': r.get('t'), 'history': r.get('history', []),
+        })
+    out.sort(key=lambda r: ((ORDER.index(r['status']) if r['status'] in ORDER else 99), r['slug']))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path,'w') as f:
+        json.dump({'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+                   'counts': counts, 'order': ORDER, 'problems': out}, f, ensure_ascii=False, indent=0)
+        f.write('\n')
 
 def status():
     recs=load()
@@ -79,6 +111,7 @@ def status():
         last=r['history'][-1]['note'] if r.get('history') else ''
         out.append(f"| {r['slug']} | {r['status']} | {r.get('title','')} | {last[:160]} |")
     open(STATUS,'w').write('\n'.join(out)+'\n')
+    export_site(recs)
     print(f"STATUS.md written: {len(recs)} records, {counts}")
 
 def scoreboard():
