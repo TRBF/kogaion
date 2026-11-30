@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-30T22:41:11+00:00",
+"generated": "2026-11-30T22:42:36+00:00",
 "counts": {
 "PARTIAL": 8,
 "ALREADY_SOLVED": 3,
@@ -588,7 +588,7 @@
 },
 {
 "t": "2026-11-30T22:36:26+00:00",
-"note": "Computer round paused (local RAM): k = 2..9 complete with certificates, k = 10 partial. Set UNVERIFIED pending a separate verifier (own graph builder + colouring checker on all certs, re-derive the symmetry reduction) and a novelty check; finish k = 10, 11 on the Azure VM (k = 11 certs ~31 MB: gzip + gitignore). Resume commands in compute/report.md."
+"note": "Computer round paused (local RAM): k = 2..9 complete with certificates, k = 10 partial. Set UNVERIFIED pending a separate verifier (own graph builder + colouring checker on all certs, re-derive the symmetry reduction) and a novelty check; finish k = 10, 11 on the cloud machine (k = 11 certs ~31 MB: gzip + gitignore). Resume commands in compute/report.md."
 }
 ]
 },
@@ -632,7 +632,7 @@
 },
 {
 "t": "2026-11-30T22:36:25+00:00",
-"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the Azure VM."
+"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the cloud machine."
 }
 ]
 },
@@ -972,7 +972,7 @@
 },
 {
 "t": "2026-11-30T22:35:14+00:00",
-"note": "Computer round paused (local RAM): no counterexample up to n=10 exhaustive, SAT-conditional to n=13. Resume on the Azure VM: n=11,12 decomposition test, n=13 geng, SAT n=14-16. Then a verifier on the SAT encoding + DRAT logging before any status change."
+"note": "Computer round paused (local RAM): no counterexample up to n=10 exhaustive, SAT-conditional to n=13. Resume on the cloud machine: n=11,12 decomposition test, n=13 geng, SAT n=14-16. Then a verifier on the SAT encoding + DRAT logging before any status change."
 }
 ]
 },

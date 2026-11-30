@@ -1,9 +1,9 @@
-# RESUME NOTES (written 2026-11-30 ~23:50 UTC at handoff from the laptop to the Azure VM)
+# RESUME NOTES (written 2026-11-30 ~23:50 UTC at handoff from the laptop to the cloud machine)
 
 Read first: ORCHESTRATOR.md (incl. §9 budget policy), ledger.jsonl (via `scripts/ledger.py status|show <slug>`), STATUS.md.
 
 ## Where the lab runs now
-- From this point the hunt loop runs on the Azure VM `kogaion-hunt` (16 vCPU, 64 GB; all tool tiers OK: venv, cadical, kissat, drat-trim, nauty, lean, gap). The laptop that ran earlier sessions has 7 GB RAM and must not run compute agents. Only ONE orchestrator may run at a time on this ledger.
+- From this point the hunt loop runs on a dedicated cloud machine (16 vCPU, 64 GB; all tool tiers OK: venv, cadical, kissat, drat-trim, nauty, lean, gap). The laptop that ran earlier sessions has 7 GB RAM and must not run compute agents. Only ONE orchestrator may run at a time on this ledger.
 - Before dispatching anything: `git pull --ff-only origin main`. Commit after every problem-level event and push (if the push is rejected, pull --rebase and retry; never force-push).
 
 ## Scoreboard at handoff
