@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Glyph from "@/components/Glyph";
+import { ledger, REPO, STATUS_LABEL, STATUS_MEANING, bySlug, humanTitle, fmtDate } from "@/lib/data";
+
+export function generateStaticParams() {
+  return ledger.problems.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = bySlug(slug);
+  return { title: p ? `${humanTitle(p)} · kogaion` : "kogaion" };
+}
+
+function Block({ title, text }: { title: string; text: string }) {
+  if (!text) return null;
+  return (
+    <div className="block">
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+  );
+}
+
+export default async function ProblemPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = bySlug(slug);
+  if (!p) notFound();
+  const hist = [...p.history].reverse();
+  return (
+    <article className="wrap prob">
+      <div className="prob__crumb mono muted"><a href="/#results">results</a> / {p.slug}</div>
+      <h1>{humanTitle(p)}</h1>
+      <div className="prob__meta">
+        <span className="tbl__status"><Glyph status={p.status} size={12} />{STATUS_LABEL[p.status] ?? p.status}</span>
+        <span className="mono muted">{p.source_short}</span>
+        {p.updated && <span className="mono muted">updated {fmtDate(p.updated)}</span>}
+        <a className="mono" href={`${REPO}/tree/main/problems/${p.slug}`} rel="noopener">problems/{p.slug}/ ↗</a>
+      </div>
+      <p className="meaning">{STATUS_MEANING[p.status]}</p>
+
+      <div className="prob__grid">
+        <div>
+          <div className="block">
+            <h2>Statement, as recorded from the source</h2>
+            <p className="statement">{p.statement || "No verbatim statement recorded in the ledger. See statement.md in the repository."}</p>
+            {p.source && <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>{p.source}</p>}
+          </div>
+          <Block title="Result" text={p.result_summary} />
+          <Block title="Verification" text={p.verification_level} />
+          <Block title="Claimed, pending verification" text={p.status === "UNVERIFIED" ? p.claimed_result : ""} />
+          <Block title="Literature check" text={p.lit_verdict} />
+          <Block title="Known partial results at intake" text={p.partial_results} />
+          {p.blocked_on_human && <Block title="Question for a human" text={p.blocked_on_human} />}
+        </div>
+        <aside>
+          <div className="block">
+            <h2>Scores</h2>
+            <ul className="kv">
+              <li><span className="mono muted">notability</span><span>{p.N ?? "—"} / 5</span></li>
+              <li><span className="mono muted">tractability</span><span>{p.T ?? "—"}</span></li>
+              <li><span className="mono muted">priority</span><span>{p.N != null && p.T != null ? Math.round(p.N * p.T * 100) / 100 : "—"}</span></li>
+            </ul>
+          </div>
+          <div className="block">
+            <h2>History</h2>
+            <ol className="hist">
+              {hist.length === 0 && <li>No notes recorded.</li>}
+              {hist.map((h, i) => (
+                <li key={i}><time>{fmtDate(h.t)}</time>{h.note}</li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </article>
+  );
+}
