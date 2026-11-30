@@ -1,4 +1,5 @@
 import raw from "@/data/ledger.json";
+import installsRaw from "@/data/installs.json";
 
 export type HistoryEntry = { t: string | null; note: string };
 export type Problem = {
@@ -22,6 +23,14 @@ export type Problem = {
 export type Ledger = { generated: string; counts: Record<string, number>; order: string[]; problems: Problem[] };
 
 export const ledger = raw as Ledger;
+
+export type Installs = {
+  updated: string;
+  since: string;
+  latest: { date: string; clones: number; unique_clones: number; views: number; unique_views: number };
+  totals: { clones: number; views: number };
+};
+export const installs = installsRaw as Installs;
 export const ORDER = ledger.order;
 export const REPO = "https://github.com/TRBF/kogaion";
 

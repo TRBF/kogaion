@@ -3,7 +3,7 @@ import Counter from "@/components/Counter";
 import Glyph from "@/components/Glyph";
 import CopyBlock from "@/components/CopyBlock";
 import Link from "next/link";
-import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
+import { ledger, installs, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
 const INSTALL_AGENT = `Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.`;
 const INSTALL_PLUGIN = `/plugin marketplace add TRBF/kogaion\n/plugin install kogaion@kogaion\n/kogaion:setup`;
@@ -38,10 +38,11 @@ export default function Home() {
           <span className="muted"><a href={`${REPO}/tree/main/problems/rectangle-free-grid-5-coloring`}>checked by a proof assistant ↗</a></span>
         </div>
 
-        <div className="counts" style={{ ["--n" as string]: 3 }}>
+        <div className="counts" style={{ ["--n" as string]: 4 }}>
           <div className="count"><div className="count__n"><Counter value={formal} /></div><div className="count__l mono"><Glyph status="SOLVED_FORMAL" size={12} />conjecture proved, machine-checked</div></div>
           <div className="count"><div className="count__n"><Counter value={partial} /></div><div className="count__l mono"><Glyph status="PARTIAL" size={12} />new verified results</div></div>
           <div className="count"><div className="count__n"><Counter value={open} /></div><div className="count__l mono"><Glyph status="OPEN" size={12} />problems in the queue</div></div>
+          <div className="count"><div className="count__n"><Counter value={installs.latest.unique_clones} /></div><div className="count__l mono"><span className="count__px" aria-hidden="true" />machines cloned it, last 14 days</div></div>
         </div>
       </section>
 
