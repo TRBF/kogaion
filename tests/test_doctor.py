@@ -18,13 +18,18 @@ def test_doctor_writes_manifest_in_empty_root(tmp_path):
     assert m["venv"] is False and m["cadical"] is False and m["lean"] is False
 
 
-def test_doctor_detects_real_repo_tools():
+def test_doctor_matches_filesystem():
+    """The manifest must agree with what is actually on disk (CI has nothing built; a dev box has everything)."""
+    import os
     r = subprocess.run([sys.executable, str(DOCTOR), "--root", str(ROOT), "--json"],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     m = json.loads(r.stdout)
-    assert m["venv"] is True
-    assert m["cadical"] is True  # tools/cadical/build/cadical is built in this repo
+    cadical = ROOT / "tools" / "cadical" / "build" / "cadical"
+    assert m["cadical"] == (os.access(cadical, os.X_OK) or os.access(str(cadical) + ".exe", os.X_OK))
+    venv = (ROOT / ".venv" / "bin" / "python").exists() or (ROOT / ".venv" / "Scripts" / "python.exe").exists()
+    if not venv:
+        assert m["venv"] is False
 
 
 def test_doctor_table_mode_lists_tools():
