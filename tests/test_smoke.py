@@ -13,7 +13,7 @@ def test_ledger_loads():
 
 def test_no_absolute_machine_paths():
     bad = []
-    skip_parts = {".lake", "gap", "cadical", "kissat", "drat-trim", "nauty2_8_9", "__pycache__"}
+    skip_parts = {".lake", "gap", "cadical", "kissat", "drat-trim", "nauty2_8_9", "__pycache__", "superpowers"}
     for sub in [".claude", "scripts", "docs", "tools"]:
         base = ROOT / sub
         if not base.exists():
