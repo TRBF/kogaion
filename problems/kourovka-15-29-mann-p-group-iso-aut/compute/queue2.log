@@ -10,3 +10,16 @@ sys	3m13,684s
 real	4m46,483s
 user	3m58,874s
 sys	0m24,807s
+./queue2.sh: Zeile 10: 3203432 Getötet                   ./run.sh 512 10494213 2000 filter 6 2046 60903
+
+real	3m8,239s
+user	0m0,005s
+sys	0m0,016s
+
+real	0m1,299s
+user	0m2,970s
+sys	0m0,671s
+
+real	0m33,393s
+user	0m32,604s
+sys	0m0,343s

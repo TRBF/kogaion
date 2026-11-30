@@ -14,3 +14,24 @@ tools/*.tar.gz
 *.npy
 *.lrat
 problems/*/compute/**/parts_*/
+
+# build logs
+tools/*.log
+
+# compute artifacts over 5 MB (regenerable; see each problem's compute/report.md)
+problems/hahn-rainbow-connection-dirac-rc2/compute/fam/cayley.g6
+problems/hahn-rainbow-connection-dirac-rc2/compute/fam/cayley.tags
+problems/hahn-rainbow-connection-dirac-rc2/compute/graphs/n11.g6
+problems/horak-rosa-extended-petersen-class-1/compute/sat/results/k10.jsonl
+problems/horak-rosa-extended-petersen-class-1/compute/sat/results/k9.jsonl
+problems/kourovka-20-37-hooshmand-subset-factorization/compute/results_g2.json
+problems/kourovka-20-37-hooshmand-subset-factorization/compute/results_g5.json
+problems/kourovka-20-37-hooshmand-subset-factorization/compute/results_g8.json
+problems/kourovka-21-130-sun-distinct-cyclic-sums/compute/patterns8/bfout/k8_27.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/compute/patterns8/bfout/k9_23.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_25.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_27.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_29.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_3_9.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/g9/k9_5_5.txt.gz
+problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns89/mine_n9.txt
