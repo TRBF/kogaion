@@ -46,6 +46,8 @@ def export_site(recs=None, path=None):
     """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
     recs = recs if recs is not None else load()
     path = path or os.path.join(ROOT, 'site', 'data', 'ledger.json')  # ROOT may be overridden by callers
+    if path == os.path.join(ROOT, 'site', 'data', 'ledger.json') and not os.path.isdir(os.path.join(ROOT, 'site')):
+        return  # sparse install without the website: nothing to export
     counts = {}
     for r in recs.values(): counts[r.get('status','?')] = counts.get(r.get('status','?'),0)+1
     out = []

@@ -9,7 +9,6 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg` },
   title: "kogaion",
   description: "An autonomous mathematics research lab that runs inside Claude Code and refuses to call anything solved until it survives adversarial review and Lean 4.",
   metadataBase: new URL("https://trbf.github.io/kogaion/"),

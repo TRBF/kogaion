@@ -5,9 +5,8 @@ import CopyBlock from "@/components/CopyBlock";
 import Link from "next/link";
 import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
-const INSTALL = `git clone https://github.com/TRBF/kogaion
-cd kogaion
-./setup.sh`;
+const INSTALL = `curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
+cd ~/kogaion`;
 
 export default function Home() {
   const res = results();
@@ -54,7 +53,7 @@ export default function Home() {
             <div className="steps__n mono">1</div>
             <div className="steps__body">
               <h3>Install</h3>
-              <p>Linux or macOS, Python 3.12+, and a coding agent. Right now that is Claude Code; Codex and others are coming.</p>
+              <p>Linux or macOS with Python 3.12+. One line fetches the lab and builds its tools, about five minutes.</p>
               <CopyBlock label="terminal" code={INSTALL} />
             </div>
           </li>
@@ -62,7 +61,7 @@ export default function Home() {
             <div className="steps__n mono">2</div>
             <div className="steps__body">
               <h3>Open the lab</h3>
-              <p>Start your agent inside the folder. Everything it needs to know is in the repo.</p>
+              <p>Start your coding agent inside the folder. Claude Code works today; Codex and others are coming.</p>
               <CopyBlock label="terminal" code={`claude`} />
             </div>
           </li>

@@ -9,10 +9,7 @@
   --mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --max: 1120px;
   --gutter: clamp(16px, 4vw, 48px);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #000000; --ink: #ffffff; --muted: #9a9a9a; --rule: #262626; }
+  color-scheme: light only;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }

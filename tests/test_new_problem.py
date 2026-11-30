@@ -10,6 +10,7 @@ def run(args, root):
 
 def test_scaffold_and_refuse_overwrite(tmp_path):
     (tmp_path / "ORCHESTRATOR.md").write_text("x")
+    (tmp_path / "site").mkdir()  # a full checkout has the website; export must land here, not in the real repo
     r = run(["toy-sum-of-two-squares", "--title", "Toy", "--source", "user, 2026-11-30",
              "--statement", "Every prime p = 1 mod 4 is a sum of two squares.", "--N", "1", "--T", "0.9"], tmp_path)
     assert r.returncode == 0, r.stderr

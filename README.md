@@ -5,11 +5,12 @@
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
 
 ```bash
-git clone https://github.com/TRBF/kogaion
-cd kogaion
-./setup.sh        # Python venv + SAT solvers; add --lean for machine-checked proofs
+curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
+cd ~/kogaion
 claude            # open your coding agent in the folder (Claude Code today; Codex and others coming)
 ```
+
+The installer clones only the lab (no website or CI files), builds the Python environment and SAT solvers, and takes about five minutes. Add `--lean` or `--gap` after `bash -s --` for the optional tiers, or run `./setup.sh --lean` later. Prefer a plain clone? `git clone https://github.com/TRBF/kogaion && cd kogaion && ./setup.sh` does the same thing with everything checked out.
 
 Then, inside the agent: `/hunt` to let it find and attack open problems on its own, or `/attack "<your conjecture>"` to hand it one.
 
