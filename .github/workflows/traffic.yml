@@ -19,11 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Record clones and views
         env:
-          # GitHub's traffic API needs push access. The default token has it for this repo;
-          # if GitHub ever refuses, add a fine-grained PAT with "Administration: read" as TRAFFIC_TOKEN.
-          GITHUB_TOKEN: ${{ secrets.TRAFFIC_TOKEN || github.token }}
+          # GitHub's traffic API refuses the default Actions token (403). TRAFFIC_TOKEN must be a
+          # fine-grained PAT for this repo with "Administration: read-only".
+          GITHUB_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 scripts/record_traffic.py
+        run: |
+          echo "TRAFFIC_TOKEN length: ${#GITHUB_TOKEN}"
+          if [ -z "$GITHUB_TOKEN" ]; then echo "::error::secret TRAFFIC_TOKEN is empty or missing"; exit 1; fi
+          python3 scripts/record_traffic.py
       - name: Commit
         run: |
           git config user.name "kogaion-bot"
