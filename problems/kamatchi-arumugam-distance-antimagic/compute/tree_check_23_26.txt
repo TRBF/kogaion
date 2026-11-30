@@ -1,0 +1,11 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+23 twin lines not stored | twinfree certified 528196 A002988 528196 ok
+24 twin lines not stored | twinfree certified 1232541 A002988 1232541 ok
+25 twin lines not stored | twinfree certified 2888142 A002988 2888142 ok
+26 twin lines not stored | twinfree certified 6798293 A002988 6798293 ok
+bad lines 0
+
+real	15m30,108s
+user	0m0,726s
+sys	0m0,385s

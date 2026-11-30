@@ -1,0 +1,32 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+n10/part4.txt.xz 324920 68926 255994 0 324920 [10] badlines: []
+n9/part0.txt.xz 47195 11604 35591 0 47195 [9] badlines: []
+n9/part1.txt.xz 38989 10775 28214 0 38989 [9] badlines: []
+n9/part2.txt.xz 40688 15556 25132 0 40688 [9] badlines: []
+n9/part3.txt.xz 19296 8812 10484 0 19296 [9] badlines: []
+n9/part4.txt.xz 21359 5572 15787 0 21359 [9] badlines: []
+n10/part1.txt.xz 528303 121527 406776 0 528303 [10] badlines: []
+n9/part5.txt.xz 12122 4076 8046 0 12122 [9] badlines: []
+n9/part7.txt.xz 36517 6709 29808 0 36517 [9] badlines: []
+/data/tmp/claude-1000/-data-code-conjecturesgobrr/e3295010-38a5-48ff-9d99-0613bc9dc51c/scratchpad/c8.txt.xz 8047 0 8047 0 8047 [8] badlines: []
+n9/part6.txt.xz 58502 5650 52852 0 58502 [9] badlines: []
+n10/part2.txt.xz 588483 102970 485513 0 588483 [10] badlines: []
+n10/part7.txt.xz 620737 158325 462412 0 620737 [10] badlines: []
+n10/part0.txt.xz 607550 128505 479045 0 607550 [10] badlines: []
+n10/part3.txt.xz 613588 75901 537687 0 613588 [10] badlines: []
+n10/part5.txt.xz 605991 117280 488711 0 605991 [10] badlines: []
+n10/part8.txt.xz 702248 140320 561928 0 702248 [10] badlines: []
+n10/part9.txt.xz 853770 190426 663344 0 853770 [10] badlines: []
+n10/part14.txt.xz 775387 123135 652252 0 775387 [10] badlines: []
+n10/part15.txt.xz 783264 149986 633278 0 783264 [10] badlines: []
+n10/part13.txt.xz 802672 79585 723087 0 802672 [10] badlines: []
+n10/part10.txt.xz 838123 77312 760811 0 838123 [10] badlines: []
+n10/part6.txt.xz 890507 101968 788539 0 890507 [10] badlines: []
+n10/part11.txt.xz 1100691 157914 942777 0 1100691 [10] badlines: []
+n10/part12.txt.xz 1368934 196206 1172728 0 1368934 [10] badlines: []
+TOTAL lines 12287883 twin 2059040 certified 10228843 FAIL 0 distinct_g6(sum over files) 12287883
+
+real	2m55,317s
+user	0m0,278s
+sys	0m0,098s

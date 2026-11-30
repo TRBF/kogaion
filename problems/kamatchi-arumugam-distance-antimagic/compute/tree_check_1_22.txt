@@ -1,0 +1,29 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /data/code/conjecturesgobrr/.venv, got /data/code/conjecturesgobrr/problems/kamatchi-arumugam-distance-antimagic/compute/../../../.venv
+1 trees 1 A000055 1 ok | twinfree certified 1 A002988 1 ok
+2 trees 1 A000055 1 ok | twinfree certified 1 A002988 1 ok
+3 trees 1 A000055 1 ok | twinfree certified 0 A002988 0 ok
+4 trees 2 A000055 2 ok | twinfree certified 1 A002988 1 ok
+5 trees 3 A000055 3 ok | twinfree certified 1 A002988 1 ok
+6 trees 6 A000055 6 ok | twinfree certified 2 A002988 2 ok
+7 trees 11 A000055 11 ok | twinfree certified 3 A002988 3 ok
+8 trees 23 A000055 23 ok | twinfree certified 6 A002988 6 ok
+9 trees 47 A000055 47 ok | twinfree certified 10 A002988 10 ok
+10 trees 106 A000055 106 ok | twinfree certified 21 A002988 21 ok
+11 trees 235 A000055 235 ok | twinfree certified 39 A002988 39 ok
+12 trees 551 A000055 551 ok | twinfree certified 82 A002988 82 ok
+13 trees 1301 A000055 1301 ok | twinfree certified 167 A002988 167 ok
+14 trees 3159 A000055 3159 ok | twinfree certified 360 A002988 360 ok
+15 trees 7741 A000055 7741 ok | twinfree certified 766 A002988 766 ok
+16 trees 19320 A000055 19320 ok | twinfree certified 1692 A002988 1692 ok
+17 trees 48629 A000055 48629 ok | twinfree certified 3726 A002988 3726 ok
+18 trees 123867 A000055 123867 ok | twinfree certified 8370 A002988 8370 ok
+19 trees 317955 A000055 317955 ok | twinfree certified 18866 A002988 18866 ok
+20 trees 823065 A000055 823065 ok | twinfree certified 43029 A002988 43029 ok
+21 trees 2144505 A000055 2144505 ok | twinfree certified 98581 A002988 98581 ok
+22 trees 5623756 A000055 5623756 ok | twinfree certified 227678 A002988 227678 ok
+bad lines 0
+
+real	10m4,568s
+user	0m0,613s
+sys	0m0,308s

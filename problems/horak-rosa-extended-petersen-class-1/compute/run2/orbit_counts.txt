@@ -1,0 +1,11 @@
+k=1 n=5 |G|=4 subsets=2 orbits_burnside=1 orbits_enum=1
+k=2 n=9 |G|=6 subsets=6 orbits_burnside=1 orbits_enum=1
+k=3 n=13 |G|=12 subsets=20 orbits_burnside=3 orbits_enum=3
+k=4 n=17 |G|=16 subsets=70 orbits_burnside=7 orbits_enum=7
+k=5 n=21 |G|=12 subsets=252 orbits_burnside=23 orbits_enum=23
+k=6 n=25 |G|=20 subsets=924 orbits_burnside=52 orbits_enum=52
+k=7 n=29 |G|=28 subsets=3432 orbits_burnside=128 orbits_enum=128
+k=8 n=33 |G|=20 subsets=12870 orbits_burnside=659 orbits_enum=659
+k=9 n=37 |G|=36 subsets=48620 orbits_burnside=1367 orbits_enum=1367
+k=10 n=41 |G|=40 subsets=184756 orbits_burnside=4654 orbits_enum=4654
+k=11 n=45 |G|=24 subsets=705432 orbits_burnside=29520 orbits_enum=29520

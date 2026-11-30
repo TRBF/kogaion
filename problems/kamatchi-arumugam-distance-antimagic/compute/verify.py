@@ -42,7 +42,7 @@ def check_file(fn):
 if __name__ == '__main__':
     files = sys.argv[1:]
     tot = [0, 0, 0, 0, 0]
-    with Pool(min(8, len(files))) as p:
+    with Pool(min(16, len(files))) as p:
         for r in p.imap_unordered(check_file, files):
             print(*r[:7], 'badlines:', r[7], flush=True)
             for i in range(5): tot[i] += r[1 + i]

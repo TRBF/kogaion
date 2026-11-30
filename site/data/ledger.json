@@ -1,14 +1,14 @@
 {
-"generated": "2026-11-30T22:35:14+00:00",
+"generated": "2026-11-30T22:36:26+00:00",
 "counts": {
 "PARTIAL": 8,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
 "CANDIDATE": 124,
-"OPEN": 20,
+"UNVERIFIED": 4,
+"OPEN": 18,
 "SKIPPED": 10,
 "AMBIGUOUS": 2,
-"UNVERIFIED": 2,
 "SOLVED_FORMAL": 1,
 "POLICY": 1
 },
@@ -545,6 +545,94 @@
 ]
 },
 {
+"slug": "horak-rosa-extended-petersen-class-1",
+"status": "UNVERIFIED",
+"title": "horak-rosa-extended-petersen-class-1",
+"N": 2.0,
+"T": 0.35,
+"source_short": "arXiv workshop open problem session (Cycles and Colourings 2",
+"source": "Onderko (ed.), Open problems of the 32nd Workshop on Cycles and Colourings (Poprad, Sept 2024), arXiv:2411.10046 (Nov 2024). https://arxiv.org/abs/2411.10046 (Conjecture 3.1, Geňa Hahn); originally Horák and Rosa, Extended Petersen graphs, Discrete Math. 299 (2005) 129-140.",
+"statement": "Let $n = 4k + 1$ for some integer $k \\geq 1$, and let $S \\subseteq \\{1,2, \\dots, 2k\\}$ such that $|S| = k$. The extended Petersen graph $\\mathrm{XP}(2n,S)$ is a graph with the vertex set $V = \\mathbb{Z}_n \\times \\{1,2\\}$, and the edge set $E = \\{x_1y_1 \\colon d(x_1,y_1) \\in S\\} \\cup \\{x_2y_2 \\colon d(x_2,y_2) \\in \\overline{S} \\} \\cup \\{x_1x_2 \\colon x \\in \\mathbb{Z}_n\\}$, where $\\overline{S} = \\{1, \\dots, 2k \\} \\setminus S$ and $d(x,y) = \\min\\{|x-y| , n - |x-y|\\}$. [...] Every extended Petersen graph, except Petersen graph itself, is of Class 1.",
+"partial_results": "Horák-Rosa (2005) presumably verified small cases (not re-checked here). The graphs are (2k+1)-regular on 2n=8k+2 vertices.",
+"lit_verdict": "OPEN (med). Horak-Rosa DM 299 (2005) conjecture: every XP(2n,S), n=4k+1, |S|=k, except Petersen is Class 1 ((2k+1)-edge-colourable). Only citation in 21 years is C&C 2024 (Hahn). No published verification. Lit-checker naive check: k=2,3 all Class 1; k=4: 68/70, two cases (S={1,2,3,4},{1,2,6,7}) hit node limit",
+"claimed_result": "Horak-Rosa conjecture (every XP(2n,S), n = 4k+1, |S| = k, except Petersen is Class 1) verified for all k = 2..9, i.e. every k-subset S (orbit counts under units-multiplication and complementation: 1, 3, 7, 23, 52, 128, 659, 1367; Burnside count agrees, also 4654 at k = 10, 29520 at k = 11): explicit (2k+1)-edge-colourings from CaDiCaL (compute/run2/certs/k{K}.txt), each checked by verify_independent.py (rebuilds the graph from the definition, checks properness and coverage of all C(2k,k) subsets; isomorphism maps checked edge by edge). Control: k = 1 is the Petersen graph, UNSAT with a drat-trim-verified DRAT proof. nauty countg agrees Class 1 wherever it finished (k <= 6). k = 10: 793 of 4654 orbits Class 1, none UNSAT, not yet independently checked; k = 11 not started. Structural note: a layer has odd order, so the Class 1 colourings must miss the same colour at each x in both layers; rotation-invariant colourings ruled out when the induced permutation fixes a colour; reflection-symmetric colourings seen for k = 2, 4 and none for k = 3, 5, 7 (pattern untested for even k >= 6).",
+"result_summary": "",
+"verification_level": "",
+"blocked_on_human": "",
+"writeup_pdf": false,
+"updated": "2026-11-30T22:36:26+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T21:28:59+00:00",
+"note": "lit-check batch 4 dispatched"
+},
+{
+"t": "2026-11-27T21:51:02+00:00",
+"note": "lit-check done. Dispatching one computation round: exhaustive SAT over S up to symmetry for k <= ~10, with DRAT for any Class 2 case (= counterexample)."
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"note": "SESSION SHUTDOWN: SAT sweep stopped mid-run (k<=10); check compute/ for partial k-range. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
+},
+{
+"t": "2026-11-30T22:36:26+00:00",
+"note": "Computer round paused (local RAM): k = 2..9 complete with certificates, k = 10 partial. Set UNVERIFIED pending a separate verifier (own graph builder + colouring checker on all certs, re-derive the symmetry reduction) and a novelty check; finish k = 10, 11 on the Azure VM (k = 11 certs ~31 MB: gzip + gitignore). Resume commands in compute/report.md."
+}
+]
+},
+{
+"slug": "kamatchi-arumugam-distance-antimagic",
+"status": "UNVERIFIED",
+"title": "kamatchi-arumugam-distance-antimagic",
+"N": 3.0,
+"T": 0.25,
+"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
+"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
+"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
+"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
+"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
+"claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
+"result_summary": "",
+"verification_level": "",
+"blocked_on_human": "",
+"writeup_pdf": false,
+"updated": "2026-11-30T22:36:25+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"note": "lit-check batch 4 dispatched"
+},
+{
+"t": "2026-11-27T21:41:55+00:00",
+"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
+},
+{
+"t": "2026-11-30T22:36:25+00:00",
+"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the Azure VM."
+}
+]
+},
+{
 "slug": "kourovka-20-37-hooshmand-subset-factorization",
 "status": "UNVERIFIED",
 "title": "kourovka-20-37-hooshmand-subset-factorization",
@@ -917,46 +1005,6 @@
 ]
 },
 {
-"slug": "horak-rosa-extended-petersen-class-1",
-"status": "OPEN",
-"title": "horak-rosa-extended-petersen-class-1",
-"N": 2.0,
-"T": 0.35,
-"source_short": "arXiv workshop open problem session (Cycles and Colourings 2",
-"source": "Onderko (ed.), Open problems of the 32nd Workshop on Cycles and Colourings (Poprad, Sept 2024), arXiv:2411.10046 (Nov 2024). https://arxiv.org/abs/2411.10046 (Conjecture 3.1, Geňa Hahn); originally Horák and Rosa, Extended Petersen graphs, Discrete Math. 299 (2005) 129-140.",
-"statement": "Let $n = 4k + 1$ for some integer $k \\geq 1$, and let $S \\subseteq \\{1,2, \\dots, 2k\\}$ such that $|S| = k$. The extended Petersen graph $\\mathrm{XP}(2n,S)$ is a graph with the vertex set $V = \\mathbb{Z}_n \\times \\{1,2\\}$, and the edge set $E = \\{x_1y_1 \\colon d(x_1,y_1) \\in S\\} \\cup \\{x_2y_2 \\colon d(x_2,y_2) \\in \\overline{S} \\} \\cup \\{x_1x_2 \\colon x \\in \\mathbb{Z}_n\\}$, where $\\overline{S} = \\{1, \\dots, 2k \\} \\setminus S$ and $d(x,y) = \\min\\{|x-y| , n - |x-y|\\}$. [...] Every extended Petersen graph, except Petersen graph itself, is of Class 1.",
-"partial_results": "Horák-Rosa (2005) presumably verified small cases (not re-checked here). The graphs are (2k+1)-regular on 2n=8k+2 vertices.",
-"lit_verdict": "OPEN (med). Horak-Rosa DM 299 (2005) conjecture: every XP(2n,S), n=4k+1, |S|=k, except Petersen is Class 1 ((2k+1)-edge-colourable). Only citation in 21 years is C&C 2024 (Hahn). No published verification. Lit-checker naive check: k=2,3 all Class 1; k=4: 68/70, two cases (S={1,2,3,4},{1,2,6,7}) hit node limit",
-"claimed_result": "",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-30T22:09:13+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T21:28:59+00:00",
-"note": "lit-check batch 4 dispatched"
-},
-{
-"t": "2026-11-27T21:51:02+00:00",
-"note": "lit-check done. Dispatching one computation round: exhaustive SAT over S up to symmetry for k <= ~10, with DRAT for any Class 2 case (= counterexample)."
-},
-{
-"t": "2026-11-27T22:46:37+00:00",
-"note": "SESSION SHUTDOWN: SAT sweep stopped mid-run (k<=10); check compute/ for partial k-range. One computation round was in progress; resume or re-dispatch."
-},
-{
-"t": "2026-11-30T22:09:13+00:00",
-"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
-}
-]
-},
-{
 "slug": "johnson-wickes-six-permutations-shatter-triples",
 "status": "OPEN",
 "title": "johnson-wickes-six-permutations-shatter-triples",
@@ -985,46 +1033,6 @@
 {
 "t": "2026-11-27T15:12:06+00:00",
 "note": "lit-check done. Experts actively closing the 0.43% gap; small-n computation useless for the limit. Park."
-}
-]
-},
-{
-"slug": "kamatchi-arumugam-distance-antimagic",
-"status": "OPEN",
-"title": "kamatchi-arumugam-distance-antimagic",
-"N": 3.0,
-"T": 0.25,
-"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
-"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
-"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
-"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
-"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
-"claimed_result": "",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-30T22:09:13+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T21:28:58+00:00",
-"note": "lit-check batch 4 dispatched"
-},
-{
-"t": "2026-11-27T21:41:55+00:00",
-"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
-},
-{
-"t": "2026-11-27T22:46:37+00:00",
-"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
-},
-{
-"t": "2026-11-30T22:09:13+00:00",
-"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
 }
 ]
 },

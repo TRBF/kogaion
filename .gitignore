@@ -40,3 +40,7 @@ tools/manifest.json
 .pytest_cache/
 tests/__pycache__/
 .playwright-mcp/
+
+# kamatchi-arumugam: large compute artifacts (regenerate: see problems/kamatchi-arumugam-distance-antimagic/compute/report.md)
+problems/kamatchi-arumugam-distance-antimagic/compute/n10/*.txt.xz
+problems/kamatchi-arumugam-distance-antimagic/compute/trees/*.txt.xz

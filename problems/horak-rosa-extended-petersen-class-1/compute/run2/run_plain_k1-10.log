@@ -1,0 +1,22 @@
+k=1 n=5 orbits=1 SAT=0 UNSAT=[(1,)] new_max_time=0.01s at S=(1,) wall=0.7s mode=plain
+k=1 wall 2s
+k=2 n=9 orbits=1 SAT=1 UNSAT=[] new_max_time=0.05s at S=(1, 2) wall=1.4s mode=plain
+k=2 wall 2s
+k=3 n=13 orbits=3 SAT=3 UNSAT=[] new_max_time=0.07s at S=(1, 2, 4) wall=0.9s mode=plain
+k=3 wall 1s
+k=4 n=17 orbits=7 SAT=7 UNSAT=[] new_max_time=0.34s at S=(1, 2, 3, 8) wall=1.4s mode=plain
+k=4 wall 2s
+k=5 n=21 orbits=23 SAT=23 UNSAT=[] new_max_time=0.65s at S=(1, 2, 3, 4, 5) wall=2.8s mode=plain
+k=5 wall 4s
+k=6 n=25 orbits=52 SAT=52 UNSAT=[] new_max_time=1.34s at S=(1, 2, 3, 4, 5, 12) wall=7.4s mode=plain
+k=6 wall 8s
+k=7 n=29 orbits=128 SAT=128 UNSAT=[] new_max_time=4.72s at S=(1, 2, 3, 7, 10, 11, 12) wall=26.3s mode=plain
+k=7 wall 28s
+k=8 n=33 orbits=659 SAT=659 UNSAT=[] new_max_time=6.79s at S=(1, 2, 3, 6, 9, 10, 12, 16) wall=210.9s mode=plain
+k=8 wall 216s
+k=9 n=37 orbits=1367 SAT=1367 UNSAT=[] new_max_time=13.10s at S=(1, 2, 3, 4, 5, 6, 7, 8, 10) wall=559.9s mode=plain
+k=9 wall 581s
+Beendet                    /data/code/conjecturesgobrr/.venv/bin/python solve.py $k 8 plain
+k=10 wall 668s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-u27gw157', '/mp-vaqqhki7', '/mp-4bi9fwuo', '/mp-6l5ckpvv', '/mp-pkhjem9y', '/mp-sghu7nj8'}
+  warnings.warn(

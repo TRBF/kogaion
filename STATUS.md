@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-30T22:35+00:00
+# STATUS — regenerated 2026-11-30T22:36+00:00
 
 ## Counts per status
 
@@ -6,8 +6,8 @@
 |---|---|
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 8 |
-| UNVERIFIED | 2 |
-| OPEN | 20 |
+| UNVERIFIED | 4 |
+| OPEN | 18 |
 | CANDIDATE | 124 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 3 |
@@ -31,9 +31,9 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| kamatchi-arumugam-distance-antimagic | OPEN | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
+| kamatchi-arumugam-distance-antimagic | UNVERIFIED | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
-| horak-rosa-extended-petersen-class-1 | OPEN | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
+| horak-rosa-extended-petersen-class-1 | UNVERIFIED | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | kourovka-14-74-pyber-class-number-sylow-product | OPEN | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
