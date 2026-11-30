@@ -2,23 +2,225 @@
  "definitions": "KG_s(n,k): k-subsets of Z_n with pairwise cyclic distance >= s, edges = disjoint pairs. claim chi = n-sk+s. 'lower' = proof that n-sk+s-1 colours do not suffice.",
  "lemma_star_removal": "If chi(KG_s(n-1,k)) = n-1-sk+s then in every (n-sk+s-1)-colouring of KG_s(n,k) no colour class lies in a star. Base n-1=sk: KG_s(sk,k)=K_s.",
  "settled_open_instances": [
-  {"s":3,"k":4,"n":15,"chi":6,"cert":"direct SAT, DRAT verified (runs/s3_k4_n15_c5.*), 0.26s"},
-  {"s":3,"k":4,"n":16,"chi":7,"cert":"direct SAT, DRAT verified (runs/s3_k4_n16_c6.*), 8.9s"},
-  {"s":3,"k":4,"n":17,"chi":8,"cert":"SAT+nostar lemma (uses n=16), cube-and-conquer 120 leaves + 31 UP-closed, every leaf DRAT verified; cube_check.py OK; 993s solve CPU"},
-  {"s":5,"k":3,"n":17,"chi":7,"cert":"direct SAT DRAT; also counting chain n=16,17"},
-  {"s":5,"k":3,"n":22,"chi":12,"cert":"counting chain n=16..22, exact h DRAT-certified (hmv_s5k3.txt)"},
-  {"s":7,"k":3,"n":23,"chi":9,"cert":"direct SAT DRAT; also counting chain"},
-  {"s":7,"k":3,"n":30,"chi":16,"cert":"counting chain n=22..30 (chain_s7k3.txt), DRAT each step"},
-  {"s":9,"k":3,"n":29,"chi":11,"cert":"direct SAT DRAT; counting chain"},
-  {"s":9,"k":3,"n":38,"chi":20,"cert":"counting chain n=28..38 (chain_s9k3.txt)"},
-  {"s":11,"k":3,"n":35,"chi":13,"cert":"direct SAT DRAT; counting chain"},
-  {"s":5,"k":4,"n":22,"chi":7,"cert":"direct SAT DRAT; counting chain"},
-  {"s":5,"k":4,"n":24,"chi":9,"cert":"direct SAT DRAT; counting chain 21..24"},
-  {"s":5,"k":5,"n":27,"chi":7,"cert":"direct SAT DRAT"},
-  {"s":5,"k":5,"n":29,"chi":9,"cert":"direct SAT DRAT (17s); also mixed chain"},
-  {"s":5,"k":6,"n":32,"chi":7,"cert":"direct SAT DRAT"},
-  {"s":5,"k":6,"n":34,"chi":9,"cert":"mixed chain 31..34 (counting at 31, SAT+nostar 32,33,34), DRAT"},
-  {"s":7,"k":4,"n":30,"chi":9,"cert":"direct SAT DRAT; counting chain 29..33"},
-  {"s":7,"k":4,"n":33,"chi":12,"cert":"counting chain 29..33 (mchain_s7k4.txt) -- 33 not in lit_check open list"}
- ]
+  {
+   "s": 3,
+   "k": 4,
+   "n": 15,
+   "chi": 6,
+   "cert": "direct SAT, DRAT verified (runs/s3_k4_n15_c5.*), 0.26s"
+  },
+  {
+   "s": 3,
+   "k": 4,
+   "n": 16,
+   "chi": 7,
+   "cert": "direct SAT, DRAT verified (runs/s3_k4_n16_c6.*), 8.9s"
+  },
+  {
+   "s": 3,
+   "k": 4,
+   "n": 17,
+   "chi": 8,
+   "cert": "SAT+nostar lemma (uses n=16), cube-and-conquer 120 leaves + 31 UP-closed, every leaf DRAT verified; cube_check.py OK; 993s solve CPU"
+  },
+  {
+   "s": 5,
+   "k": 3,
+   "n": 17,
+   "chi": 7,
+   "cert": "direct SAT DRAT; also counting chain n=16,17"
+  },
+  {
+   "s": 5,
+   "k": 3,
+   "n": 22,
+   "chi": 12,
+   "cert": "counting chain n=16..22, exact h DRAT-certified (hmv_s5k3.txt)"
+  },
+  {
+   "s": 5,
+   "k": 4,
+   "n": 22,
+   "chi": 7,
+   "cert": "direct SAT DRAT; counting chain"
+  },
+  {
+   "s": 5,
+   "k": 4,
+   "n": 24,
+   "chi": 9,
+   "cert": "direct SAT DRAT; counting chain 21..24"
+  },
+  {
+   "s": 5,
+   "k": 4,
+   "n": 25,
+   "chi": 10,
+   "cert": "SAT+nostar lemma (uses n=24), DRAT verified (runs/s5_k4_n25_c9_nostar.*); also counting with CP-SAT h=38 (verification.md)",
+   "literature": "covered by Jonsson 2012 Thm 1.3 (unrefereed); not new if Jonsson is accepted"
+  },
+  {
+   "s": 5,
+   "k": 5,
+   "n": 27,
+   "chi": 7,
+   "cert": "direct SAT DRAT"
+  },
+  {
+   "s": 5,
+   "k": 5,
+   "n": 29,
+   "chi": 9,
+   "cert": "direct SAT DRAT (17s); also mixed chain"
+  },
+  {
+   "s": 5,
+   "k": 6,
+   "n": 32,
+   "chi": 7,
+   "cert": "direct SAT DRAT"
+  },
+  {
+   "s": 5,
+   "k": 6,
+   "n": 34,
+   "chi": 9,
+   "cert": "mixed chain 31..34 (counting at 31, SAT+nostar 32,33,34), DRAT"
+  },
+  {
+   "s": 7,
+   "k": 3,
+   "n": 23,
+   "chi": 9,
+   "cert": "direct SAT DRAT; also counting chain"
+  },
+  {
+   "s": 7,
+   "k": 3,
+   "n": 30,
+   "chi": 16,
+   "cert": "counting chain n=22..30 (chain_s7k3.txt), DRAT each step"
+  },
+  {
+   "s": 7,
+   "k": 4,
+   "n": 30,
+   "chi": 9,
+   "cert": "direct SAT DRAT; counting chain 29..33"
+  },
+  {
+   "s": 7,
+   "k": 4,
+   "n": 33,
+   "chi": 12,
+   "cert": "counting chain 29..33 (mchain_s7k4.txt) -- 33 not in lit_check open list",
+   "literature": "covered by Jonsson 2012 Thm 1.3 (unrefereed); not new if Jonsson is accepted. Listed here but omitted from report.md; verified in verification.md."
+  },
+  {
+   "s": 7,
+   "k": 5,
+   "n": 37,
+   "chi": 9,
+   "cert": "direct SAT, DRAT verified (runs/s7_k5_n37_c8.*); n=sk+2 family"
+  },
+  {
+   "s": 7,
+   "k": 6,
+   "n": 44,
+   "chi": 9,
+   "cert": "direct SAT, DRAT verified (runs/s7_k6_n44_c8.*); n=sk+2 family"
+  },
+  {
+   "s": 9,
+   "k": 3,
+   "n": 29,
+   "chi": 11,
+   "cert": "direct SAT DRAT; counting chain"
+  },
+  {
+   "s": 9,
+   "k": 3,
+   "n": 38,
+   "chi": 20,
+   "cert": "counting chain n=28..38 (chain_s9k3.txt)"
+  },
+  {
+   "s": 9,
+   "k": 4,
+   "n": 38,
+   "chi": 11,
+   "cert": "direct SAT, DRAT verified (runs/s9_k4_n38_c10.*); n=sk+2 family"
+  },
+  {
+   "s": 9,
+   "k": 5,
+   "n": 47,
+   "chi": 11,
+   "cert": "direct SAT, DRAT verified (runs/s9_k5_n47_c10.*); n=sk+2 family"
+  },
+  {
+   "s": 9,
+   "k": 6,
+   "n": 56,
+   "chi": 11,
+   "cert": "direct SAT, DRAT verified (runs/s9_k6_n56_c10.*); n=sk+2 family"
+  },
+  {
+   "s": 11,
+   "k": 3,
+   "n": 35,
+   "chi": 13,
+   "cert": "direct SAT DRAT; counting chain"
+  },
+  {
+   "s": 11,
+   "k": 4,
+   "n": 46,
+   "chi": 13,
+   "cert": "direct SAT, DRAT verified (runs/s11_k4_n46_c12.*); n=sk+2 family"
+  },
+  {
+   "s": 11,
+   "k": 5,
+   "n": 57,
+   "chi": 13,
+   "cert": "direct SAT, DRAT verified (runs/s11_k5_n57_c12.*); n=sk+2 family"
+  },
+  {
+   "s": 11,
+   "k": 6,
+   "n": 68,
+   "chi": 13,
+   "cert": "direct SAT, DRAT verified (runs/s11_k6_n68_c12.*); n=sk+2 family"
+  },
+  {
+   "s": 13,
+   "k": 3,
+   "n": 41,
+   "chi": 15,
+   "cert": "direct SAT, DRAT verified (runs/s13_k3_n41_c14.*); n=sk+2 family"
+  },
+  {
+   "s": 13,
+   "k": 4,
+   "n": 54,
+   "chi": 15,
+   "cert": "direct SAT, DRAT verified (runs/s13_k4_n54_c14.*); n=sk+2 family"
+  },
+  {
+   "s": 13,
+   "k": 5,
+   "n": 67,
+   "chi": 15,
+   "cert": "direct SAT, DRAT verified (runs/s13_k5_n67_c14.*); n=sk+2 family"
+  },
+  {
+   "s": 13,
+   "k": 6,
+   "n": 80,
+   "chi": 15,
+   "cert": "direct SAT, DRAT verified (runs/s13_k6_n80_c14.*); n=sk+2 family"
+  }
+ ],
+ "corrections": "2026-11-30 (write-up): entries added so that this file lists every instance claimed in report.md ((5,4,25), (9,4,38), (11,4,46) and the n=sk+2 family s in {5,7,9,11,13}, k in {3..6}); (7,4,33) kept (it is in this file but not in report.md, and is verified in verification.md); (5,4,25) and (7,4,33) labelled as covered by Jonsson 2012. Original version preserved in git history."
 }

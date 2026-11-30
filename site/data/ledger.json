@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-30T22:25:12+00:00",
+"generated": "2026-11-30T22:34:12+00:00",
 "counts": {
 "PARTIAL": 8,
 "ALREADY_SOLVED": 3,
@@ -431,12 +431,12 @@
 "statement": "We define generalized Kneser graph $KG_s(n,k)$ by its vertex set containing every size-$k$ subset $K \\subset [n]$ with $s\\leq |i-j|\\leq n-s$ ($\\forall i,j\\in K$), and its edge set containing every disjoint pair. Is it true that for $n > sk$, the chromatic number $\\chi(KG_s(n,k)) = n - sk +s$?",
 "partial_results": "True for even s (Chen 2015), s >= 4 and n large (Jonsson), k=2 (Daneshpajouh-Meunier-Mizrahi), and (Chen-Parker-Zerbib, arXiv:2607.12912, Jul 2026) s=3 with n large, and k=s=3.",
 "lit_verdict": "PARTIALLY SOLVED / OPEN (high). Known: s=2 (Schrijver); all even s (Chen 2015); k=2 (Daneshpajouh-Meunier-Mizrahi); n=sk, sk+1 (Meunier); s=3,k=3 all n and s=3,k>=4 for n>=k^3+3k^2 (Chen-Parker-Zerbib arXiv:2607.12912); large n for s>=4 (Jonsson, unrefereed). Open: s=3, k>=4, 3k+2<=n<=k^3+3k^2-1; odd s>=5 scattered n (e.g. n=sk+2)",
-"claimed_result": "(A) THEOREM (verified 3/3, conditional on Talbot 2003 Thm 3 uniqueness): for all s >= 3, k >= 2 with 2s > k^2-k-4, chi(KG_s(sk+2,k)) = s+2, i.e. Meunier's conjecture holds at n = sk+2 for this infinite family (all odd s >= 5 with k = 3; k = 4 for s >= 5; k = 5 for s >= 9; k = 6 for s >= 14; ...). Route: h_s(sk+2,k) = C(k+1,2)-1 exactly (upper bound = Talbot uniqueness; lower bound explicit), star-removal lemma + counting, base case n = sk+1 (Meunier). (B) ~20 open small instances settled with DRAT certificates incl. chi(KG_3(15,4)) = chi(KG_3(16,4)) = chi(KG_3(17,4)) = 6 (report.md). Bookkeeping to fix in writeup: results_summary.json vs report.md mismatch; (5,4,25),(7,4,33) are covered by Jonsson and must be labelled so; spurious CHAIN BROKEN line in chain_s7k3.txt.",
+"claimed_result": "(A) THEOREM (verified 3/3, conditional on Talbot 2003 Thm 3 uniqueness): for all s >= 3, k >= 2 with 2s > k^2-k-4, chi(KG_s(sk+2,k)) = s+2, i.e. Meunier's conjecture holds at n = sk+2 for this infinite family (all odd s >= 5 with k = 3; k = 4 for s >= 5; k = 5 for s >= 9; k = 6 for s >= 14; ...). Route: h_s(sk+2,k) = C(k+1,2)-1 exactly (upper bound = Talbot uniqueness; lower bound explicit), star-removal lemma + counting, base case n = sk+1 (Meunier). (B) 31 SAT instances incl. ~20 previously open ones settled with DRAT certificates incl. chi(KG_3(15,4)) = 6, chi(KG_3(16,4)) = 7, chi(KG_3(17,4)) = 8 (report.md). Bookkeeping (handled in writeup.tex): results_summary.json corrected to the 31-instance union with a corrections field; results_summary.json vs report.md mismatch; (5,4,25),(7,4,33) are covered by Jonsson and must be labelled so; spurious CHAIN BROKEN line in chain_s7k3.txt.",
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-30T22:25:12+00:00",
+"writeup_pdf": true,
+"updated": "2026-11-30T22:34:12+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -485,6 +485,10 @@
 {
 "t": "2026-11-30T22:25:12+00:00",
 "note": "V2 (fresh verifier) CORRECT ~85%, conditional on Talbot uniqueness; 3/3 verifiers CORRECT -> PARTIAL. Writeup dispatched."
+},
+{
+"t": "2026-11-30T22:34:12+00:00",
+"note": "writeup.tex/pdf written (16 pp.; conditional-on-Talbot stated in abstract; (5,4,25),(7,4,33) labelled Jonsson-covered; Talbot Lemma 12 defect shown to occur also at n=(kappa+1)r+2). Ledger typo fixed: chi values 6,7,8 for (3,4,15..17). Remaining open for s=3: k=4, 18<=n<=111; k>=5, 3k+2<=n<=k^3+3k^2-1."
 }
 ]
 },
