@@ -1,10 +1,12 @@
 {
   "name": "kogaion",
-  "owner": { "name": "TRBF" },
+  "owner": {
+    "name": "TRBF"
+  },
   "plugins": [
     {
       "name": "kogaion",
-      "source": "./",
+      "source": "./plugin",
       "description": "Solve maths on your own machine: an autonomous research lab that finds open problems, attacks them, and verifies adversarially."
     }
   ]

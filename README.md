@@ -127,8 +127,8 @@ Agents run on Claude Opus by default; the `model:` line in each `.claude/agents/
 | path | what it is |
 |---|---|
 | `ORCHESTRATOR.md` | the operating prompt: discovery, lit-check, scoring, solving, verification, budget |
-| `.claude/agents/` | the six agent prompts |
-| `.claude/skills/hunt`, `.claude/skills/attack` | the two entry points |
+| `plugin/agents/` | the six agent prompts (symlinked into `.claude/agents/`) |
+| `plugin/skills/` | `setup`, `hunt`, `attack`: the entry points (symlinked into `.claude/skills/`); `plugin/` is also the Claude Code plugin |
 | `CLAUDE.md` | rules every Claude Code session in this repo follows |
 | `scripts/ledger.py` | ledger upsert, `STATUS.md` and README scoreboard generation |
 | `scripts/new_problem.py` | scaffold a user-supplied problem (used by `/attack`) |

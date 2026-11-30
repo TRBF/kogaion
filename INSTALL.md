@@ -29,7 +29,7 @@ Clone only what the lab needs (no website, no CI):
 ```bash
 git clone --filter=blob:none --sparse https://github.com/TRBF/kogaion ~/kogaion
 cd ~/kogaion
-git sparse-checkout set .claude scripts tests tools lean problems discovery docs
+git sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs
 ```
 
 A plain `git clone https://github.com/TRBF/kogaion` also works and checks out everything.
