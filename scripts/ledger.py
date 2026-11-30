@@ -64,6 +64,7 @@ def export_site(recs=None, path=None):
             'lit_verdict': r.get('lit_verdict',''), 'claimed_result': r.get('claimed_result',''),
             'result_summary': r.get('result_summary',''), 'verification_level': r.get('verification_level',''),
             'blocked_on_human': r.get('blocked_on_human',''),
+            'writeup_pdf': os.path.exists(os.path.join(ROOT,'problems',r['slug'],'writeup.pdf')),
             'updated': r.get('t'), 'history': r.get('history', []),
         })
     out.sort(key=lambda r: ((ORDER.index(r['status']) if r['status'] in ORDER else 99), r['slug']))

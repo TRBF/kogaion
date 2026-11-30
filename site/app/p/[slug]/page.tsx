@@ -38,6 +38,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
         <span className="mono muted">{p.source_short}</span>
         {p.updated && <span className="mono muted">updated {fmtDate(p.updated)}</span>}
         <a className="mono" href={`${REPO}/tree/main/problems/${p.slug}`} rel="noopener">problems/{p.slug}/ ↗</a>
+        {p.writeup_pdf && <a className="mono" href={`${REPO}/blob/main/problems/${p.slug}/writeup.pdf`} rel="noopener">write-up (PDF) ↗</a>}
       </div>
       <p className="meaning">{STATUS_MEANING[p.status]}</p>
 

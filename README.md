@@ -159,6 +159,14 @@ cd site && npm install && npm run build   # static export in site/out
 
 On a fork: enable Pages with source "GitHub Actions" in the repository settings, and set `NEXT_PUBLIC_BASE_PATH` in the workflow to `/<your-repo-name>`.
 
+## Contributing
+
+If your lab proves something, fork, keep the whole problem folder (statement, attempts, compute report, verifier reports, write-up, Lean or certificates), and open a pull request with one problem per PR. CI runs the tests and `scripts/lint_ledger.py`, which refuses any status the files do not support; a maintainer reads the verification reports before merge. Details in [CONTRIBUTING.md](CONTRIBUTING.md). Unsure? Submit it as `UNVERIFIED`; that is welcome.
+
+## Permissions during long runs
+
+A multi-hour `/hunt` triggers many approval prompts in Claude Code's default mode. The Claude Code docs describe how to pre-approve a project's own commands (the lab's Python, `tools/`, `scripts/`, `git add` and `git commit`) and the maths sites the lit-checker reads; that is your call and is not shipped in this repo.
+
 ## Repo history note
 
 History was rewritten on 2026-11-30 to remove an accidentally committed GAP install and superseded raw compute outputs (old head `944a7e27`, new head `283cd6f1`; every commit and the final tree are unchanged). Clones made before that date must be re-cloned.

@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-30T17:42:38+00:00",
+"generated": "2026-11-30T18:36:47+00:00",
 "counts": {
 "PARTIAL": 7,
 "ALREADY_SOLVED": 3,
@@ -43,6 +43,7 @@
 "result_summary": "PROVED (exactly as stated): Boppana arXiv:1207.1824 Conjecture 1 (attributed to Aaronson) -- there exist constants c, k such that every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) satisfies d <= c s(C)^k -- holds with c = 2, k = 4; equivalently s(C) >= r(C) >= (d/2)^{1/4} where r(C) = max number of axes with a differently coloured neighbour. Two independent derivations (corner function + Nisan-Szegedy + telescoping + Huang; and the dual). Exact small cases: min s = 2 for d <= 6, >= 3 for d >= 11, >= 4 for d >= 48 (tight for the degree method); d = 7..10 open. NOT proved: the k*sqrt(d) example from MO 31482, which is conditionally FALSE given the 2026 superquadratic bs/s separation. True exponent in [1/4, 1/alpha].",
 "verification_level": "6.1 fidelity: Boppana Conj 1 quoted verbatim and matched; 6.2 novelty NEW (med-high); 6.3 three independent adversarial verifiers + two further readers, two independent derivations; 6.4 LEAN COMPLETE: lattice_sensitivity_lower_bound (exists x, d <= 3 * sens C x ^ 4), 0 sorry, axioms propext/Classical.choice/Quot.sound, Huang byte-identical to Mathlib Archive, Nisan-Szegedy variant proved in Lean; Lean statement fidelity FAITHFUL (separate verifier, 97%). Constant 2 informal only, constant 3 formal. STILL recommend human expert review of novelty before announcement.",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T20:45:50+00:00",
 "history": [
 {
@@ -110,6 +111,7 @@
 "result_summary": "Barat-Gyarfas-Toth Conjecture 2.5 (R(n) = 3n-1 for monochromatic non-nested n-matchings in 2-coloured ordered K_m) verified for n = 4, 5, 6, 7: R(4)=11, R(5)=14, R(6)=17, R(7)=20, each with an explicit lower-bound colouring of K_{3n-2} and a DRAT-certified UNSAT proof at K_{3n-1} (n=7 via an exhaustive 4-way case split). First public certified values beyond n=3 (a Hungarian group privately checked up to 5 or 6; n=7 new beyond any claim). Extremal colourings: Cockayne-Lorimer with the (n-1)^2 edges between the first n-1 and last n-1 vertices (which nest over the middle block) coloured freely -- a mild order-based relaxation, >= 2^{(n-1)^2} extremal colourings. R(8): only the general bound >= 23; upper bound unfinished.",
 "verification_level": "6.1 fidelity MATCHES (BGT arXiv:2210.10135 definitions, Conj 2.5, Thms 2.9/2.10); 6.2 novelty: NEW as public certified values (med-high), n=7 new beyond any claim; 6.3: independent verifier -- own DP checker (cross-checked vs brute force) on all lower bounds, clause-by-clause validation of all 18 certificate CNFs against the definition, all 17 DRAT proofs re-run (VERIFIED), own complete formulas for n<=6 UNSAT in kissat with own DRAT; 6.4: DRAT proofs = formal certificates (Lean not attempted)",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T20:40:16+00:00",
 "history": [
 {
@@ -157,6 +159,7 @@
 "result_summary": "r(d) = 3 for every 3 <= d <= 54 (previously known only for d = 3, 4, 6): there is a 1-factorization of Q_d in which every 3 perfect matchings have connected union. Certificates are 1-factorizations invariant under a subgroup ker L, lifted from 1-factorizations of Cayley graphs Cay(F_2^m, {L e_i}) on 32-256 vertices, checked via the standard voltage-graph covering criterion (components of the lifted union = sum over base components of 2^{(d-m)-rank of cycle voltages}). Also: a reduction of the full question (is r(d) bounded?) to well-mixed 1-factorizations of poly(d)-vertex Cayley bases; obstruction lemmas for product/doubling constructions. The general question remains open.",
 "verification_level": "6.1 fidelity CORRECT (Behague Q5 as stated); 6.2 novelty: values and lift-based attack NEW, covering lemma = standard Gross-Tucker (attributed); 6.3: certificate verifier (independent reimplementation: explicit all-triples check d<=20, covering criterion d<=54, d=22 sampled) + two independent lemma verifiers CORRECT (~95%) + second solver independently reproduced d<=24; 6.4 Lean formalization in progress",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -216,6 +219,7 @@
 "result_summary": "Caro-Lev-Roditty-Tuza-Yuster Problem 4.3 / Hahn: every non-complete graph with delta >= ceil(n/2) has rc = 2 for all n <= 12 (exhaustive; n <= 11 independently re-verified by a second exact solver; n = 12 (495,369,039 graphs) by one pipeline with in-program certificate checks, 4.7% + all 6-regular graphs independently replicated); all n=13 graphs with degrees in {7,8}; ~205k structured graphs to n=32. Below the threshold (delta = ceil(n/2)-1, diameter 2) graphs with rc >= 3 exist for every n = 5..11 (counts 1,3,1,22,4,195,5; independently confirmed, DRAT for n=9..11), including n = 7 and 11, so extremal examples are not only the circulants C_{4k+1}^k. Question remains open.",
 "verification_level": "6.1 fidelity MATCHES (arXiv:2411.10046 Problem 4.1 = CLRTY Problem 4.3; reduction to 2-path colouring condition verified); 6.2 novelty: lit-check found no exhaustive small-n search in print (BBF 2026 mention only small Cayley experiments); 6.3: independent exact solver confirms n<=11 exhaustively and all below-threshold examples (brute force n<=9, DRAT n=9..11); n=12 partially replicated; 6.4: not applicable beyond DRAT for the rc>=3 examples",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T21:32:46+00:00",
 "history": [
 {
@@ -259,6 +263,7 @@
 "result_summary": "Kalai-Meagher conjecture holds for N = 10: every intersecting family of triangulations of a convex 10-gon has at most C_7 = 429 members, and the only maximum families are the 10 ear-stars (Ellis uniqueness version). Independently certified by two different exact pipelines (CP-SAT+RC2; fresh CaDiCaL encoding with DRAT proofs accepted by drat-trim). Previously known: N <= 9. N = 11 (alpha = 1430, uniqueness) is CLAIMED by a single RC2 run with no certificate; independent CaDiCaL runs in progress.",
 "verification_level": "6.1 fidelity MATCHES; 6.2 novelty NEW (med-high: OSSS one-sentence computation covers N<=9 only, no data; no other source has small-N values); 6.3 independent reimplementation with DRAT certificates (drat-trim VERIFIED) for size bound and uniqueness at N<=10; HiGHS MIP agrees N<=9; 6.4: DRAT = formal certificate (Lean not attempted). N=11 uncertified.",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T19:17:26+00:00",
 "history": [
 {
@@ -306,6 +311,7 @@
 "result_summary": "Kardos question (chi_s(T(G)) = 6 for every simple cubic G): verified for all 7,875,918 connected simple cubic G with n <= 22 and all bridged G with n <= 24 (previously: bases <= 4 vertices). Cut reductions for simple graphs (bridge lemma = standard; 2-edge-cut reduction via 12 boundary-state kinds, rung operator, w-gadget). Conditional on our 1-pole computation (k <= 19): a minimum counterexample to (C) is 3-edge-connected with >= 24 vertices or not 3-edge-connected with >= 42; to (B): 3-edge-connected >= 24 or P + bridge + Z5 with >= 26. Question open in both versions.",
 "verification_level": "6.1 fidelity: reductions stated for simple G (PARTIAL by design); 6.2 novelty: computation NEW, ladder/rung analysis NEW, bridge lemma and gadget ROUTINE/KNOWN (credited); 6.3: one independent verifier recomputed every finite fact (state kinds, closure operator, witnesses, 1-poles k<=13) CORRECT ~90%; three computational pipelines agree on samples; 6.4 not attempted (certificates = colourings regenerable by tcol -a)",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T19:36:17+00:00",
 "history": [
 {
@@ -357,6 +363,7 @@
 "result_summary": "Sun conjecture (Kourovka 21.130) proved in new cases: (R1) all |A| <= 9 in every finite abelian group of odd order (exhaustive universal relation-pattern certificate up to S_n symmetry: 5,096 orbits at n=8, 212,775 at n=9; realisability lemma makes the certificate exact; n<=5 was known); (R2) all |A| <= 12 in every elementary abelian group Z_p^k, p odd (Combinatorial Nullstellensatz certificates); (R3) every arithmetic progression of every length in every odd-order abelian group (new range: even L with (m+1)/2 < L <= m-5). Extremal data: fewest good cycles at n=8 is Z_3^2 minus a point (6), at n=9 is Z_9 (180); hardest sets are near-cosets. Exhaustive group verification extended to |G| <= 39. Full conjecture open.",
 "verification_level": "6.1 fidelity: verbatim Kourovka v50 = Sun Conj 3.3(i); 6.2 novelty NEW for R1 (n=6..9), R2, R3 middle range; 6.3: R1 n<=9 -- two fully independent enumerations (different closure algorithms and canonical encodings) agree on every orbit, |Aut| and good-cycle count; realisability lemma proved independently; group brute force over 16 groups; R2 -- all certificate coefficients independently recomputed; R3 -- independently re-implemented; 6.4 Lean: not attempted (R2 certificates and R3 orderings formalizable)",
 "blocked_on_human": "",
+"writeup_pdf": true,
 "updated": "2026-11-27T21:27:50+00:00",
 "history": [
 {
@@ -428,6 +435,7 @@
 "result_summary": "Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes) are new members of OBS_5. Remaining open cells: 11x39, 16-20x31, 16x32-33, 17x32, 26x26-29, 27x27-29.",
 "verification_level": "FORMAL (certificates): Lean 4 + Mathlib kernel-checked colourability of 11x36, 11x37, 11x38, 12x36 (decide +kernel, 0 sorry, axioms propext/Classical.choice/Quot.sound); Lean statement fidelity confirmed FAITHFUL by separate verifier; 6.1 fidelity CORRECT; 6.2 novelty NEW (med-high); 6.3 three independent checkers; OBS_5 corollaries rest on exact counting (verified, not formalized)",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T19:08:05+00:00",
 "history": [
 {
@@ -479,6 +487,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -522,6 +531,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -565,6 +575,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -624,6 +635,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T21:45:08+00:00",
 "history": [
 {
@@ -655,6 +667,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T18:16:24+00:00",
 "history": [
 {
@@ -686,6 +699,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:12:06+00:00",
 "history": [
 {
@@ -717,6 +731,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:07:55+00:00",
 "history": [
 {
@@ -748,6 +763,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:04:18+00:00",
 "history": [
 {
@@ -779,6 +795,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:04:18+00:00",
 "history": [
 {
@@ -810,6 +827,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -845,6 +863,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:04:18+00:00",
 "history": [
 {
@@ -876,6 +895,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -911,6 +931,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:12:06+00:00",
 "history": [
 {
@@ -942,6 +963,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -977,6 +999,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T18:16:24+00:00",
 "history": [
 {
@@ -1008,6 +1031,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -1043,6 +1067,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:46:37+00:00",
 "history": [
 {
@@ -1082,6 +1107,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T21:38:44+00:00",
 "history": [
 {
@@ -1113,6 +1139,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:40:19+00:00",
 "history": [
 {
@@ -1144,6 +1171,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T18:27:19+00:00",
 "history": [
 {
@@ -1175,6 +1203,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:31:11+00:00",
 "history": [
 {
@@ -1206,6 +1235,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:31:12+00:00",
 "history": [
 {
@@ -1237,6 +1267,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:10:02+00:00",
 "history": [
 {
@@ -1268,6 +1299,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1291,6 +1323,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1314,6 +1347,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1337,6 +1371,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1360,6 +1395,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1383,6 +1419,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1406,6 +1443,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1429,6 +1467,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1452,6 +1491,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1475,6 +1515,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1498,6 +1539,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1521,6 +1563,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1544,6 +1587,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1567,6 +1611,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1590,6 +1635,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1613,6 +1659,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1636,6 +1683,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1659,6 +1707,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1682,6 +1731,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1705,6 +1755,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1728,6 +1779,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1751,6 +1803,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1774,6 +1827,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1797,6 +1851,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1820,6 +1875,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1843,6 +1899,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1866,6 +1923,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1889,6 +1947,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1912,6 +1971,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -1935,6 +1995,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1958,6 +2019,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -1981,6 +2043,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2004,6 +2067,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2027,6 +2091,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2050,6 +2115,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2073,6 +2139,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2096,6 +2163,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2119,6 +2187,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2142,6 +2211,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2165,6 +2235,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2188,6 +2259,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2211,6 +2283,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2234,6 +2307,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2257,6 +2331,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2280,6 +2355,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2303,6 +2379,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2326,6 +2403,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2349,6 +2427,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2372,6 +2451,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2395,6 +2475,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2418,6 +2499,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2441,6 +2523,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2464,6 +2547,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2487,6 +2571,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2510,6 +2595,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2533,6 +2619,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2556,6 +2643,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2579,6 +2667,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2602,6 +2691,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -2625,6 +2715,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2648,6 +2739,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2671,6 +2763,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2694,6 +2787,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2717,6 +2811,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2740,6 +2835,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2763,6 +2859,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2786,6 +2883,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2809,6 +2907,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2832,6 +2931,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2855,6 +2955,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2878,6 +2979,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2901,6 +3003,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2924,6 +3027,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2947,6 +3051,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2970,6 +3075,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -2993,6 +3099,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3016,6 +3123,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3039,6 +3147,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3062,6 +3171,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3085,6 +3195,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3108,6 +3219,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3131,6 +3243,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3154,6 +3267,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3177,6 +3291,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3200,6 +3315,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3223,6 +3339,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3246,6 +3363,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3269,6 +3387,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3292,6 +3411,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3315,6 +3435,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3338,6 +3459,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3361,6 +3483,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3384,6 +3507,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3407,6 +3531,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3430,6 +3555,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3453,6 +3579,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3476,6 +3603,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3499,6 +3627,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3522,6 +3651,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3545,6 +3675,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3568,6 +3699,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3591,6 +3723,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3614,6 +3747,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3637,6 +3771,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3660,6 +3795,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3683,6 +3819,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3706,6 +3843,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3729,6 +3867,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3752,6 +3891,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3775,6 +3915,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3798,6 +3939,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3821,6 +3963,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3844,6 +3987,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3867,6 +4011,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3890,6 +4035,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3913,6 +4059,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3936,6 +4083,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -3959,6 +4107,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:00:47+00:00",
 "history": [
 {
@@ -3982,6 +4131,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4005,6 +4155,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4028,6 +4179,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4051,6 +4203,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4074,6 +4227,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4097,6 +4251,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4120,6 +4275,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T18:00:13+00:00",
 "history": [
 {
@@ -4155,6 +4311,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:23:55+00:00",
 "history": [
 {
@@ -4198,6 +4355,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T18:06:12+00:00",
 "history": [
 {
@@ -4241,6 +4399,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T17:57:14+00:00",
 "history": [
 {
@@ -4276,6 +4435,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T20:46:05+00:00",
 "history": [
 {
@@ -4311,6 +4471,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:10:02+00:00",
 "history": [
 {
@@ -4342,6 +4503,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:06:39+00:00",
 "history": [
 {
@@ -4373,6 +4535,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T22:23:55+00:00",
 "history": [
 {
@@ -4404,6 +4567,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:09:10+00:00",
 "history": [
 {
@@ -4435,6 +4599,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T15:04:18+00:00",
 "history": [
 {
@@ -4466,6 +4631,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4489,6 +4655,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4512,6 +4679,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4535,6 +4703,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4558,6 +4727,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4581,6 +4751,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4604,6 +4775,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4627,6 +4799,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4650,6 +4823,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4673,6 +4847,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T14:58:09+00:00",
 "history": [
 {
@@ -4696,6 +4871,7 @@
 "result_summary": "",
 "verification_level": "",
 "blocked_on_human": "",
+"writeup_pdf": false,
 "updated": "2026-11-27T20:13:05+00:00",
 "history": [
 {

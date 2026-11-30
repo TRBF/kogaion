@@ -17,6 +17,7 @@ export type Problem = {
   result_summary: string;
   verification_level: string;
   blocked_on_human: string;
+  writeup_pdf?: boolean;
   updated: string | null;
   history: HistoryEntry[];
 };

@@ -83,6 +83,9 @@ export default function Home() {
             </div>
           </li>
         </ol>
+        <p className="after">
+          <strong>What it costs.</strong> The agents run on Claude Opus by default. One solving round on one problem is on the order of 1.5 million tokens, and most problems are capped at two rounds; verification adds more. Expect a real API bill if you leave <code>/hunt</code> running. The <code>model:</code> line in each agent file is the knob.
+        </p>
         <p className="after muted">
           Optional: <code>./setup.sh --lean</code> adds the Lean proof assistant so results can be machine-checked. Runs on an ordinary machine; the results below came from a 16-core desktop with 7 GB of RAM.
         </p>
@@ -103,6 +106,10 @@ export default function Home() {
               <div>
                 <Link className="found__title" href={`/p/${p.slug}/`}>{humanTitle(p)}</Link>
                 <p className="found__blurb">{BLURBS[p.slug] ?? firstSentence(p.result_summary)}</p>
+                <p className="found__links mono">
+                  {p.writeup_pdf && <a href={`${REPO}/blob/main/problems/${p.slug}/writeup.pdf`} rel="noopener">write-up (PDF) ↗</a>}
+                  <a href={`${REPO}/tree/main/problems/${p.slug}`} rel="noopener">files ↗</a>
+                </p>
               </div>
               <Link className="found__arrow" href={`/p/${p.slug}/`} aria-label={`Open ${humanTitle(p)}`}>→</Link>
             </li>

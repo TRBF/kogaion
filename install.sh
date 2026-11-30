@@ -27,8 +27,15 @@ if command -v apt-get >/dev/null 2>&1; then
   for c in git curl python3 gcc make; do command -v "$c" >/dev/null 2>&1 || missing+=("$c"); done
   python3 -c 'import venv, ensurepip' >/dev/null 2>&1 || missing+=("python3-venv")
   if [ ${#missing[@]} -gt 0 ]; then
-    say "Installing build tools with apt (needs sudo): ${missing[*]}"
-    sudo apt-get update -qq && sudo apt-get install -y -qq git curl build-essential python3 python3-venv python3-dev
+    cmd="sudo apt-get update && sudo apt-get install -y git curl build-essential python3 python3-venv python3-dev"
+    say "Missing build tools: ${missing[*]}"
+    echo "This needs:  $cmd"
+    ans=""
+    if [ -r /dev/tty ]; then printf "Run it now? [y/N] "; read -r ans < /dev/tty; fi
+    case "$ans" in
+      y|Y|yes) eval "$cmd";;
+      *) echo "Not running it. Install those tools yourself, then re-run this installer."; exit 1;;
+    esac
   fi
 fi
 need git curl python3 gcc make
