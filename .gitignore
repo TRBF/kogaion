@@ -39,3 +39,4 @@ problems/kourovka-21-130-sun-distinct-cyclic-sums/verification_compute/patterns8
 tools/manifest.json
 .pytest_cache/
 tests/__pycache__/
+.playwright-mcp/
