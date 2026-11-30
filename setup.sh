@@ -22,15 +22,24 @@ esac; done
 run() { echo "+ $*"; [ "$DRY" = 1 ] || "$@"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 need() { for c in "$@"; do have "$c" || { echo "missing system tool: $c (install it with your package manager)"; exit 1; }; done; }
-PY="${PYTHON:-python3}"
+# python3 on Linux/macOS; plain python on Windows (Git Bash). Venv layout differs too.
+PY="${PYTHON:-}"
+if [ -z "$PY" ]; then for c in python3 python; do command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys; sys.exit(0 if sys.version_info>=(3,12) else 1)" 2>/dev/null && { PY="$c"; break; }; done; fi
+[ -n "$PY" ] || { echo "Python 3.12 or newer is required (python3/python not found or too old)."; exit 1; }
+venv_py() { if [ -x .venv/bin/python ]; then echo .venv/bin/python; elif [ -x .venv/Scripts/python.exe ]; then echo .venv/Scripts/python.exe; fi; }
 JOBS="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 
 core() {
-  need git gcc make "$PY"
-  "$PY" -c 'import sys; assert sys.version_info >= (3,12), "Python >= 3.12 required"'
-  [ -x .venv/bin/python ] || run "$PY" -m venv .venv
-  run .venv/bin/pip install -q -r requirements.txt
+  need git "$PY"
+  [ -n "$(venv_py)" ] || run "$PY" -m venv .venv
+  VPY="$(venv_py)"
+  run "$VPY" -m pip install -q -r requirements.txt
   mkdir -p tools
+  if ! have gcc || ! have make; then
+    echo "gcc/make not found: skipping the compiled solvers (cadical, kissat, drat-trim, nauty)."
+    echo "The Python tier still works (pysat bundles CaDiCaL); agents read tools/manifest.json and adapt."
+    return 0
+  fi
   if [ ! -x tools/cadical/build/cadical ]; then
     [ -d tools/cadical ] || run git clone -q --depth 1 https://github.com/arminbiere/cadical tools/cadical
     (cd tools/cadical && run ./configure && run make -j"$JOBS")
@@ -81,4 +90,4 @@ if [ "$CHECK_ONLY" = 0 ]; then
   [ "$GAP" = 1 ] && gap
 fi
 echo
-if [ -x .venv/bin/python ]; then .venv/bin/python scripts/doctor.py; else "$PY" scripts/doctor.py; fi
+VPY="$(venv_py)"; if [ -n "$VPY" ]; then "$VPY" scripts/doctor.py; else "$PY" scripts/doctor.py; fi

@@ -28,9 +28,15 @@ def runs(cmd):
         return False
 
 
+def exe(path):
+    return os.access(path, os.X_OK) or os.access(path + ".exe", os.X_OK)
+
+
 def probe(root):
     T = os.path.join(root, "tools")
     venv_py = os.path.join(root, ".venv", "bin", "python")
+    if not os.path.exists(venv_py):  # Windows layout
+        venv_py = os.path.join(root, ".venv", "Scripts", "python.exe")
     venv_ok = os.path.exists(venv_py) and runs([venv_py, "-c", "import pysat, ortools, sympy, networkx"])
     lean_dir = os.path.join(root, "lean", "OpenProblems")
     lake = os.path.expanduser("~/.elan/bin/lake")
@@ -38,12 +44,12 @@ def probe(root):
     return {
         "python": sys.version.split()[0],
         "venv": bool(venv_ok),
-        "cadical": os.access(os.path.join(T, "cadical", "build", "cadical"), os.X_OK),
-        "kissat": os.access(os.path.join(T, "kissat", "build", "kissat"), os.X_OK),
-        "drat_trim": os.access(os.path.join(T, "drat-trim", "drat-trim"), os.X_OK),
-        "nauty": os.access(os.path.join(T, "nauty2_8_9", "geng"), os.X_OK),
+        "cadical": exe(os.path.join(T, "cadical", "build", "cadical")),
+        "kissat": exe(os.path.join(T, "kissat", "build", "kissat")),
+        "drat_trim": exe(os.path.join(T, "drat-trim", "drat-trim")),
+        "nauty": exe(os.path.join(T, "nauty2_8_9", "geng")),
         "lean": bool(lean_ok),
-        "gap": os.access(os.path.join(T, "gap", "gap"), os.X_OK),
+        "gap": exe(os.path.join(T, "gap", "gap")),
         "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     }
 

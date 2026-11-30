@@ -4,15 +4,29 @@
 
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
 
+**Easiest, any OS.** Open Claude Code (or another coding agent) anywhere and paste:
+
+```
+Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.
+```
+
+The agent clones the lab, builds what your machine can build, verifies it, and tells you what to type next. [`INSTALL.md`](INSTALL.md) is written for the agent, with notes for macOS, Linux, and Windows (native Git Bash or WSL2).
+
+**Or one shell line.**
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash     # Linux / macOS
+irm  https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex           # Windows PowerShell (sets up WSL2)
+```
+
+Either way you end up with `~/kogaion`. Then:
+
+```bash
 cd ~/kogaion
 claude            # open your coding agent in the folder (Claude Code today; Codex and others coming)
 ```
 
-**Windows:** open PowerShell and run `irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex`. It installs Ubuntu under WSL2 if needed (one reboot) and then runs the same installer inside it; use the lab from the `wsl` shell.
-
-The installer clones only the lab (no website or CI files), builds the Python environment and SAT solvers, and takes about five minutes. On Ubuntu and Debian it installs the compiler toolchain with apt first. Add `--lean` or `--gap` after `bash -s --` for the optional tiers, or run `./setup.sh --lean` later. Prefer a plain clone? `git clone https://github.com/TRBF/kogaion && cd kogaion && ./setup.sh` does the same thing with everything checked out.
+Optional tiers, large and slow: `./setup.sh --lean` (Lean 4 + Mathlib, for machine-checked proofs) and `./setup.sh --gap` (GAP, for group theory). Without a C compiler the installer skips the compiled solvers and the Python tier still works.
 
 Then, inside the agent: `/hunt` to let it find and attack open problems on its own, or `/attack "<your conjecture>"` to hand it one.
 

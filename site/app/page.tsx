@@ -5,8 +5,8 @@ import CopyBlock from "@/components/CopyBlock";
 import Link from "next/link";
 import { ledger, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
-const INSTALL = `curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
-cd ~/kogaion`;
+const INSTALL_AGENT = `Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.`;
+const INSTALL = `curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash`;
 const INSTALL_WIN = `irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex`;
 
 export default function Home() {
@@ -54,16 +54,18 @@ export default function Home() {
             <div className="steps__n mono">1</div>
             <div className="steps__body">
               <h3>Install</h3>
-              <p>One line fetches the lab and builds its tools. About five minutes. Windows runs it inside WSL (Ubuntu), which the PowerShell line sets up for you.</p>
+              <p>Open Claude Code anywhere and paste one sentence. It fetches the lab, builds what your machine can build, and checks it. Works on macOS, Linux and Windows. About five minutes.</p>
+              <CopyBlock label="paste into claude code" code={INSTALL_AGENT} />
+              <p className="muted" style={{ fontSize: 14 }}>Prefer a shell? Same result:</p>
               <CopyBlock label="linux / macOS · terminal" code={INSTALL} />
-              <CopyBlock label="windows · powershell" code={INSTALL_WIN} />
+              <CopyBlock label="windows · powershell (sets up WSL2)" code={INSTALL_WIN} />
             </div>
           </li>
           <li data-reveal>
             <div className="steps__n mono">2</div>
             <div className="steps__body">
               <h3>Open the lab</h3>
-              <p>Start your coding agent inside the folder. Claude Code works today; Codex and others are coming. On Windows, type <code>wsl</code> first.</p>
+              <p>Start your coding agent inside the folder. Claude Code works today; Codex and others are coming.</p>
               <CopyBlock label="terminal" code={`cd ~/kogaion\nclaude`} />
             </div>
           </li>
