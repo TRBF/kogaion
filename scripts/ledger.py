@@ -42,12 +42,10 @@ def upsert(obj):
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     with open(LEDGER,'a') as f: f.write(json.dumps(obj,ensure_ascii=False)+'\n')
 
-SITE_DATA = os.path.join(ROOT, 'site', 'data', 'ledger.json')
-
 def export_site(recs=None, path=None):
     """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
     recs = recs if recs is not None else load()
-    path = path or SITE_DATA
+    path = path or os.path.join(ROOT, 'site', 'data', 'ledger.json')  # ROOT may be overridden by callers
     counts = {}
     for r in recs.values(): counts[r.get('status','?')] = counts.get(r.get('status','?'),0)+1
     out = []

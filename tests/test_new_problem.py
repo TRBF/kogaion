@@ -21,6 +21,9 @@ def test_scaffold_and_refuse_overwrite(tmp_path):
     assert rec["slug"] == "toy-sum-of-two-squares"
     assert rec["status"] == "CANDIDATE" and rec["N"] == 1 and rec["T"] == 0.9
     assert (tmp_path / "STATUS.md").exists()
+    assert (tmp_path / "site" / "data" / "ledger.json").exists(), "site export must follow --root"
+    real = (ROOT / "site" / "data" / "ledger.json").read_text()
+    assert "toy-sum-of-two-squares" not in real, "must not touch the real site data"
     r2 = run(["toy-sum-of-two-squares", "--title", "Toy", "--source", "s", "--statement", "x"], tmp_path)
     assert r2.returncode == 2 and "exists" in r2.stderr
 
