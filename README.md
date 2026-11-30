@@ -134,7 +134,7 @@ On a fork: enable Pages with source "GitHub Actions" in the repository settings,
 
 ## Repo history note
 
-(pending)
+History was rewritten on 2026-11-30 to remove an accidentally committed GAP install and superseded raw compute outputs (old head `944a7e27`, new head `283cd6f1`; every commit and the final tree are unchanged). Clones made before that date must be re-cloned.
 
 ## Citing and license
 
