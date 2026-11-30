@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero">
-        <h1>Do math research on your own machine.</h1>
+        <h1>Solve maths on your own machine.</h1>
         <div className="hero__sub">
           <p>
             kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything.

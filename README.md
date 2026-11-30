@@ -1,6 +1,6 @@
 # kogaion
 
-**Do math research on your own machine.** https://trbf.github.io/kogaion/
+**Solve maths on your own machine.** https://trbf.github.io/kogaion/
 
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. No PhD required.
 
