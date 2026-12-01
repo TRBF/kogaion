@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
+import { sharedFor, ageDays, SHARED_STATUS_LABEL } from "@/lib/shared";
 import { ledger, REPO, STATUS_LABEL, STATUS_MEANING, bySlug, humanTitle, fmtDate } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -29,6 +30,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
   const p = bySlug(slug);
   if (!p) notFound();
   const hist = [...p.history].reverse();
+  const s = sharedFor(p);
   return (
     <article className="wrap prob">
       <div className="prob__crumb mono muted"><Link href="/#results">results</Link> / {p.slug}</div>
@@ -65,6 +67,17 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
               <li><span className="mono muted">priority</span><span>{p.N != null && p.T != null ? Math.round(p.N * p.T * 100) / 100 : "—"}</span></li>
             </ul>
           </div>
+          {s && (
+            <div className="block">
+              <h2>Shared ledger</h2>
+              <ul className="kv">
+                <li><span className="mono muted">status</span><span>{SHARED_STATUS_LABEL[s.status] ?? s.status.toLowerCase()}</span></li>
+                <li><span className="mono muted">claims</span><span>{s.claims.length === 0 ? "none live" : s.claims.map((c) => `${c.lab} (${ageDays(c.since)} d)`).join(", ")}</span></li>
+                {s.accepted && <li><span className="mono muted">accepted</span><span>from {s.accepted.lab}{s.accepted.flags.length ? ` · ${s.accepted.flags.join(", ")}` : ""}</span></li>}
+                {s.assessment && s.assessment.labs > 0 && <li><span className="mono muted">labs</span><span>{s.assessment.labs} assessed it</span></li>}
+              </ul>
+            </div>
+          )}
           <div className="block">
             <h2>History</h2>
             <ol className="hist">

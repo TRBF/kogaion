@@ -3,6 +3,9 @@ import Counter from "@/components/Counter";
 import Glyph from "@/components/Glyph";
 import CopyBlock from "@/components/CopyBlock";
 import Link from "next/link";
+import SharedBadge from "@/components/SharedBadge";
+import SharedLine from "@/components/SharedLine";
+import { unreviewed, sharedProblemById, gateText, safeUrl } from "@/lib/shared";
 import { ledger, installs, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
 
 const INSTALL_AGENT = `Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.`;
@@ -14,6 +17,7 @@ export default function Home() {
   const res = results();
   const formal = ledger.counts.SOLVED_FORMAL ?? 0;
   const partial = ledger.counts.PARTIAL ?? 0;
+  const pending = unreviewed(); // shared board only; never added to the counts below
   const open = (ledger.counts.OPEN ?? 0) + (ledger.counts.UNVERIFIED ?? 0) + (ledger.counts.IN_PROGRESS ?? 0);
 
   return (
@@ -110,15 +114,56 @@ export default function Home() {
                   {p.writeup_pdf && <a href={`${REPO}/blob/main/problems/${p.slug}/writeup.pdf`} rel="noopener">write-up (PDF) ↗</a>}
                   <a href={`${REPO}/tree/main/problems/${p.slug}`} rel="noopener">files ↗</a>
                 </p>
+                <SharedLine p={p} />
               </div>
               <Link className="found__arrow" href={`/p/${p.slug}/`} aria-label={`Open ${humanTitle(p)}`}>→</Link>
             </li>
           ))}
         </ul>
         <p className="after muted">
-          {ledger.problems.length} problems tracked as of {fmtDate(ledger.generated)}, including the ones it failed on. <a href={`${REPO}/blob/main/STATUS.md`}>Full ledger ↗</a>
+          {ledger.problems.length} problems tracked as of {fmtDate(ledger.generated)}, including the ones it failed on. <a href={`${REPO}/blob/main/STATUS.md`}>Full ledger ↗</a> <SharedBadge />
         </p>
       </section>
+
+      {pending.length > 0 && (
+        <section className="wrap section" id="submitted">
+          <div className="section__head">
+            <span className="eyebrow">submitted, not yet reviewed</span>
+            <div>
+              <h2>Claims waiting for the three gates.</h2>
+              <p className="lede" style={{ marginTop: 12 }}>Nothing here is a result yet. Each row is a submission being rebuilt and reviewed; it moves up only when the build, the statement-fidelity review and the novelty review all pass.</p>
+            </div>
+          </div>
+          <div className="sub__scroll" role="region" aria-label="Submitted, not yet reviewed" tabIndex={0}>
+            <table className="sub">
+              <thead>
+                <tr><th scope="col">problem</th><th scope="col">source</th><th scope="col">kind</th><th scope="col">claimed</th><th scope="col">submitted</th><th scope="col">build</th><th scope="col">fidelity</th><th scope="col">novelty</th><th scope="col">archive</th></tr>
+              </thead>
+              <tbody>
+                {pending.map((s) => {
+                  const p = sharedProblemById(s.problem_id);
+                  const src = safeUrl(p?.source_url);
+                  const pr = safeUrl(s.archive_pr);
+                  return (
+                    <tr key={s.id}>
+                      <td>{p?.title ?? s.problem_id.slice(0, 8)}</td>
+                      <td className="mono">{src ? <a href={src} rel="noopener nofollow">{p?.source_key ?? "source ↗"}</a> : (p?.source_key ?? "—")}</td>
+                      <td className="mono">{s.kind}</td>
+                      <td className="mono">{s.claimed_status.toLowerCase()}</td>
+                      <td className="mono">{fmtDate(s.created_at)}</td>
+                      <td className="mono">{gateText(s.gates.build)}</td>
+                      <td className="mono">{gateText(s.gates.fidelity)}</td>
+                      <td className="mono">{gateText(s.gates.novelty)}</td>
+                      <td className="mono">{pr ? <a href={pr} rel="noopener">pull request ↗</a> : "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="after muted">Structured fields only; no text written by the submitter is shown. These rows are not counted anywhere on this page.</p>
+        </section>
+      )}
 
       <section className="wrap section" id="how">
         <div className="section__head">
