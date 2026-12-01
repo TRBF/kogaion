@@ -1,0 +1,11 @@
+# User unit for a dedicated review user (separate uid from the worker; same install recipe as kogaion-worker.service).
+[Unit]
+Description=kogaion headless fidelity/novelty reviews (writes reports; applies nothing)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/kogaion/review.env
+WorkingDirectory=/opt/kogaion/kogaion
+ExecStart=/usr/bin/python3 -m worker.review_job --pending
+TimeoutStartSec=4h
+NoNewPrivileges=yes
