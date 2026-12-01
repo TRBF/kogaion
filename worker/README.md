@@ -24,6 +24,7 @@ about the submission. The lease then runs out and the API hands the job out agai
 
 ## Setup
 
+- `/usr/bin/python3` on the host must be Python 3.12 or newer (the runner is plain stdlib Python 3.12+, no venv).
 - A dedicated unprivileged user (say `kogaion-worker`) for which `podman run --rm docker.io/library/debian:bookworm-slim true` works.
 - `KOGAION_LEAN_ROOT`: a checkout of this repository's `lean/OpenProblems` on `main`. Only `lakefile.toml`,
   `lake-manifest.json` and `lean-toolchain` are read.

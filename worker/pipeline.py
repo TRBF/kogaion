@@ -8,6 +8,7 @@ Two kinds of failure, never mixed up:
   `process` raises `InfraError`. The runner posts nothing, so the lease expires and the API re-queues the job
   (and marks it dead after 3 leases)."""
 import json, shutil, time
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from .config import read_pins, toolchain_string
@@ -52,7 +53,7 @@ def validate_manifest(manifest) -> list[str]:
     bad = [n for n in names if not DOTTED_NAME.fullmatch(n)]
     if bad:
         raise PayloadError(f"manifest theorem names must be ASCII Lean names (letters, digits, _ ' ! ? and dots): {[b[:200] for b in bad[:5]]}")
-    dups = sorted({n for n in names if names.count(n) > 1})
+    dups = sorted(n for n, c in Counter(names).items() if c > 1)
     if dups:
         raise PayloadError(f"duplicate theorem names in the manifest: {dups[:5]}")
     slug = manifest.get("slug")
@@ -107,6 +108,7 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
         return Result(verdict, toolchain=toolchain, log=truncate_log("\n".join(log)))
 
     tag = None
+    sandbox_started = False
     try:
         try:
             tag = job_tag(job.id)
@@ -132,6 +134,7 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
             raise InfraError(f"job dir {Path(cfg.job_dir) / tag}: {e!r}")
 
         _remove_container(exec_fn, tag)
+        sandbox_started = True
         try:
             ex = run_sandbox(cfg, job_dir, tag, exec_fn)
         except OSError as e:
@@ -142,7 +145,8 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
         v = decide(job.manifest, ex, cfg.build_timeout_s)
         statement = v.checked_statement
         if len(statement) > MAX_STATEMENT:
-            statement = statement[:MAX_STATEMENT]
+            marker = f"\n[... truncated by the worker at {MAX_STATEMENT} characters; see log ...]"
+            statement = statement[:MAX_STATEMENT - len(marker)] + marker
             log.append(f"checked statement truncated to {MAX_STATEMENT} characters (was {len(v.checked_statement)})")
         log += [f"sandbox exit {ex.exit_code} timed_out={ex.timed_out} truncated={ex.truncated} after {time.monotonic() - t0:.0f}s",
                 "", ex.output, "", f"verdict {v.build_verdict}: {v.detail}"]
@@ -151,4 +155,6 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
         return Result(v.build_verdict, statement, list(v.axioms), toolchain, text)
     finally:
         if tag:
+            if sandbox_started:   # SIGTERM or any exception once the container may have started: no orphan
+                _remove_container(exec_fn, tag)
             shutil.rmtree(Path(cfg.job_dir) / tag, ignore_errors=True)

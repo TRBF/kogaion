@@ -10,7 +10,8 @@ from worker.jobdir import job_tag
 from worker.config import read_pins
 from worker.sandbox import ExecResult
 from worker import pipeline, runner
-from worker.api_client import ApiClient
+from worker.api_client import ApiClient, ApiUnavailable
+from worker.runner import Outcome
 
 SID = "3f9a1b2c-4d5e-4f60-8a71-9b82c93d04e5"
 TAG = job_tag(SID)
@@ -43,6 +44,13 @@ def json_len(s): return len(json.dumps(s)) - 2
 def test_validate_manifest_accepts_ascii_dotted_names():
     assert validate_manifest({"theorems": ["A.b'", "Nat.succ_le_succ", "X.y!", "X.z?"], "slug": "p1"}) == ["A.b'", "Nat.succ_le_succ", "X.y!", "X.z?"]
     assert validate_manifest({"theorems": ["A.b"], "slug": "p1", "bounded_computation": True}) == ["A.b"]
+
+def test_validate_manifest_duplicate_check_lists_all_dup_names_sorted():
+    with pytest.raises(PayloadError) as e:
+        validate_manifest({"theorems": ["B.b", "B.b", "A.a", "A.a", "C.c"], "slug": "p1"})
+    msg = str(e.value)
+    assert "A.a" in msg and "B.b" in msg and "C.c" not in msg
+    assert msg.index("A.a") < msg.index("B.b")
 
 @pytest.mark.parametrize("bad", [
     {"theorems": [], "slug": "p1"}, {"theorems": ["Fixture.goldbаch"], "slug": "p1"}, {"theorems": "A.b", "slug": "p1"},
@@ -85,6 +93,15 @@ def test_huge_statement_shrinks_the_log_budget(cfg):
     body = {"id": SID, "lease_token": "tok", "build_verdict": r.build_verdict, "toolchain": r.toolchain,
             "checked_statement": r.checked_statement, "axioms": r.axioms, "log": r.log}
     assert len(r.checked_statement) <= MAX_STATEMENT and len(json.dumps(body).encode()) <= VERDICT_BODY_LIMIT
+    assert "checked statement truncated" in r.log
+
+def test_checked_statement_truncation_leaves_a_visible_marker(cfg):
+    ty = "x" * (MAX_STATEMENT + 500)
+    out = PRE + "KOGAION_STEP check\n" + recs("Foo.t", ty=ty, raw=ty, axioms="") + "KOGAION_EXIT check 0\n"
+    r = process(job(), cfg, exec_fn=fake_exec(out))
+    marker = f"[... truncated by the worker at {MAX_STATEMENT} characters; see log ...]"
+    assert len(r.checked_statement) <= MAX_STATEMENT
+    assert r.checked_statement.endswith(marker)
     assert "checked statement truncated" in r.log
 
 # ---- process ----
@@ -150,6 +167,18 @@ def test_timeout_is_a_verdict_not_infrastructure(cfg):
     def f(cmd, timeout_s, on_timeout): return ExecResult(None, "KOGAION_STEP build\n", True) if is_run(cmd) else ExecResult(0, "", False)
     assert process(job(), cfg, exec_fn=f).build_verdict == "fail:timeout"
 
+def test_container_removed_in_finally_if_exception_after_sandbox_started(cfg):
+    calls = []
+    def f(cmd, timeout_s, on_timeout):
+        calls.append(cmd)
+        if is_run(cmd):
+            raise RuntimeError("boom after the container started")
+        return ExecResult(0, "", False)
+    with pytest.raises(RuntimeError):
+        process(job(), cfg, exec_fn=f)
+    assert calls.count(["podman", "rm", "-f", f"kogaion-{TAG}"]) >= 2   # leftover cleanup, then the finally cleanup
+    assert not any(cfg.job_dir.iterdir())
+
 # ---- runner ----
 
 class FakeTransport:
@@ -184,48 +213,110 @@ def test_loop_once_posts_verdict_with_lease_token(cfg):
 
 def test_payload_error_posts_fail_payload_with_the_lease_token(cfg):
     t = FakeTransport()
-    assert runner.handle(_raw(theorems=["Foo.tа"]), api_for(cfg, t), cfg, boom, sleep=lambda s: None) is True
+    assert runner.handle(_raw(theorems=["Foo.tа"]), api_for(cfg, t), cfg, boom, sleep=lambda s: None) is Outcome.VERDICT_POSTED
     assert [(v["build_verdict"], v["lease_token"]) for v in t.verdicts] == [("fail:payload", "tok-123")]
     assert "payload rejected" in t.verdicts[0]["log"]
 
 def test_sha_mismatch_and_bad_base64_leave_the_lease_to_expire(cfg):
     t = FakeTransport()
-    assert runner.handle(_raw(sha="0" * 64), api_for(cfg, t), cfg, boom) is False
+    assert runner.handle(_raw(sha="0" * 64), api_for(cfg, t), cfg, boom) is Outcome.NO_VERDICT
     bad = {**_raw(), "payload_b64": "!!not base64!!"}
-    assert runner.handle(bad, api_for(cfg, t), cfg, boom) is False
+    assert runner.handle(bad, api_for(cfg, t), cfg, boom) is Outcome.NO_VERDICT
     missing = {k: v for k, v in _raw().items() if k != "lease_token"}
-    assert runner.handle(missing, api_for(cfg, t), cfg, boom) is False
+    assert runner.handle(missing, api_for(cfg, t), cfg, boom) is Outcome.NO_VERDICT
     assert t.verdicts == []
 
 @pytest.mark.parametrize("code", [70, 125])
 def test_infrastructure_failure_posts_no_verdict(cfg, code):
     t = FakeTransport()
-    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec("Error\n", exit_code=code)) is False
+    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec("Error\n", exit_code=code)) is Outcome.INFRA
     assert t.verdicts == [] and not any(cfg.job_dir.iterdir())
 
 def test_unexpected_exception_posts_no_verdict(cfg, monkeypatch):
     def bug(*a, **k): raise RuntimeError("bug")
     monkeypatch.setattr(runner, "process", bug)
     t = FakeTransport()
-    assert runner.handle(_raw(), api_for(cfg, t), cfg, boom) is False and t.verdicts == []
+    assert runner.handle(_raw(), api_for(cfg, t), cfg, boom) is Outcome.NO_VERDICT and t.verdicts == []
 
 def test_stale_lease_409_is_dropped_without_retry(cfg):
     t = FakeTransport(verdict_responses=[(409, {"error": "no_live_lease"})])
     slept = []
-    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is False
+    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is Outcome.NO_VERDICT
     assert len(t.verdicts) == 1 and slept == []
 
 def test_verdict_5xx_and_network_errors_are_retried_with_backoff(cfg):
     t = FakeTransport(verdict_responses=[(503, {"error": "db"}), (0, {"error": "network"}), (200, {"ok": True, "accepted": True})])
     slept = []
-    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is True
+    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is Outcome.VERDICT_POSTED
     assert len(t.verdicts) == 3 and slept == [5, 10] and t.verdicts[0] == t.verdicts[2]
 
 def test_verdict_persistent_5xx_is_dropped_after_a_few_tries(cfg):
     t = FakeTransport(verdict_responses=[(502, None)] * 10)
     slept = []
-    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is False
+    assert runner.handle(_raw(), api_for(cfg, t), cfg, fake_exec(), sleep=slept.append) is Outcome.NO_VERDICT
     assert len(t.verdicts) == runner.VERDICT_ATTEMPTS and len(slept) == runner.VERDICT_ATTEMPTS - 1
+
+def test_post_verdict_raising_is_treated_as_a_retryable_network_failure(cfg):
+    calls = []
+    def flaky(method, url, body, headers):
+        if url.endswith("/worker/verdict"):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("transport blew up")
+            return 200, {"ok": True, "accepted": True}
+        return 404, {}
+    api = ApiClient(cfg.api_url, cfg.worker_key, transport=flaky)
+    slept = []
+    assert runner.handle(_raw(), api, cfg, fake_exec(), sleep=slept.append) is Outcome.VERDICT_POSTED
+    assert len(calls) == 2 and slept == [5]
+
+def test_lease_wraps_arbitrary_exceptions_as_api_unavailable(cfg):
+    def boom_transport(method, url, body, headers): raise ValueError("bad json body")
+    api = ApiClient(cfg.api_url, cfg.worker_key, transport=boom_transport)
+    with pytest.raises(ApiUnavailable):
+        runner._lease(api)
+
+def test_loop_treats_non_api_unavailable_lease_exceptions_as_unavailable(cfg):
+    calls = []
+    def flaky_transport(method, url, body, headers):
+        calls.append(url)
+        if url.endswith("/worker/lease"):
+            if len(calls) == 1:
+                raise ValueError("bad json body")
+            return 204, None
+        return 404, {}
+    api = ApiClient(cfg.api_url, cfg.worker_key, transport=flaky_transport)
+    slept = []
+    runner.loop(api, cfg, exec_fn=boom, sleep=slept.append, max_polls=2)
+    assert slept == [cfg.poll_s, cfg.poll_s]
+
+def test_loop_backs_off_after_infra_failure_without_posting(cfg):
+    t = FakeTransport([(200, _raw()), (200, _raw())])
+    def f(cmd, timeout_s, on_timeout):
+        return ExecResult(70, "Error\n", False) if is_run(cmd) else ExecResult(0, "", False)
+    slept = []
+    runner.loop(api_for(cfg, t), cfg, exec_fn=f, sleep=slept.append, max_polls=2)
+    assert slept[0] == cfg.poll_s   # a sleep happens between the two leases
+    assert t.verdicts == []
+
+def test_loop_infra_backoff_grows_and_resets_on_a_successful_handle(cfg):
+    t = FakeTransport([(200, _raw())] * 4)
+    codes = iter([70, 70, 70, 0])
+    def f(cmd, timeout_s, on_timeout):
+        return ExecResult(next(codes), PASS_LOG, False) if is_run(cmd) else ExecResult(0, "", False)
+    slept = []
+    runner.loop(api_for(cfg, t), cfg, exec_fn=f, sleep=slept.append, max_polls=4)
+    assert slept == [cfg.poll_s, cfg.poll_s * 2, cfg.poll_s * 4]
+    assert [v["build_verdict"] for v in t.verdicts] == ["pass"]
+
+def test_loop_exits_with_a_distinct_code_after_5_consecutive_infra_failures(cfg):
+    t = FakeTransport([(200, _raw())] * 5)
+    def f(cmd, timeout_s, on_timeout):
+        return ExecResult(70, "Error\n", False) if is_run(cmd) else ExecResult(0, "", False)
+    with pytest.raises(SystemExit) as e:
+        runner.loop(api_for(cfg, t), cfg, exec_fn=f, sleep=lambda s: None, max_polls=10)
+    assert e.value.code == runner.INFRA_EXIT_CODE == 75
+    assert t.verdicts == []
 
 def test_loop_sleeps_on_empty_queue_and_api_errors(cfg):
     slept = []

@@ -4,7 +4,7 @@ Run as `python3 -m worker.runner` under systemd (worker/systemd/kogaion-worker.s
 No verdict is ever posted for a job the worker could not judge: a payload whose sha256 does not match, a malformed
 lease, an infrastructure failure (pipeline.InfraError) or a bug. The lease then expires and the API re-queues the
 job (dead after 3 leases)."""
-import base64, binascii, hashlib, signal, sys, threading, time
+import base64, binascii, enum, hashlib, signal, sys, threading, time
 from .api_client import ApiClient, ApiUnavailable
 from .config import from_env, read_pins
 from .pipeline import InfraError, Job, process
@@ -13,7 +13,15 @@ from .sandbox import subprocess_exec
 HEARTBEAT_S = 60
 VERDICT_ATTEMPTS = 4
 VERDICT_BACKOFF_S = 5      # 5, 10, 20 s between verdict attempts
-MAX_BACKOFF_S = 600        # cap on the lease back-off while the API is unavailable
+MAX_BACKOFF_S = 600        # cap on the lease back-off while the API is unavailable, or while infrastructure is failing
+MAX_CONSECUTIVE_INFRA = 5  # after this many infra failures in a row, exit so systemd restarts the process
+INFRA_EXIT_CODE = 75       # distinct from the config-error code (2); shows up in the journal
+
+class Outcome(enum.Enum):
+    """What `handle` did with one leased job."""
+    VERDICT_POSTED = "verdict_posted"   # the API accepted a verdict
+    NO_VERDICT = "no_verdict"           # nothing to post, or posting failed/was dropped; the lease will expire
+    INFRA = "infra"                     # pipeline.InfraError: not the submission's fault, back off before leasing more
 
 def log(msg: str):
     print(time.strftime("%Y-%m-%dT%H:%M:%S%z"), msg, flush=True)
@@ -22,7 +30,10 @@ def _post_verdict(api: ApiClient, job: Job, r, sleep) -> bool:
     for attempt in range(VERDICT_ATTEMPTS):
         if attempt:
             sleep(VERDICT_BACKOFF_S * 2 ** (attempt - 1))
-        st, j = api.verdict(job.id, job.lease_token, r.build_verdict, r.toolchain, r.checked_statement, r.axioms, r.log)
+        try:
+            st, j = api.verdict(job.id, job.lease_token, r.build_verdict, r.toolchain, r.checked_statement, r.axioms, r.log)
+        except Exception as e:  # noqa: BLE001 - a transport raise is a network failure, not a crash: retry it
+            st, j = 0, {"error": "unexpected", "detail": repr(e)}
         if st == 200:
             log(f"job {job.id}: {r.build_verdict} -> API 200 {j}")
             return True
@@ -36,35 +47,51 @@ def _post_verdict(api: ApiClient, job: Job, r, sleep) -> bool:
     log(f"job {job.id}: verdict dropped after {VERDICT_ATTEMPTS} attempts; the lease will expire and the job will be re-leased")
     return False
 
-def handle(raw: dict, api: ApiClient, cfg, exec_fn, sleep=time.sleep) -> bool:
-    """Process one leased job. True iff the API accepted a verdict for it."""
+def handle(raw: dict, api: ApiClient, cfg, exec_fn, sleep=time.sleep) -> Outcome:
+    """Process one leased job. VERDICT_POSTED iff the API accepted a verdict for it; INFRA iff the pipeline
+    raised InfraError (the caller should back off before leasing more); NO_VERDICT otherwise (the lease is
+    left to expire, or a verdict was attempted and dropped)."""
     try:
         payload = base64.b64decode(raw["payload_b64"], validate=True)
         job = Job(raw["id"], raw["problem_id"], raw["manifest"], payload, raw["payload_sha256"], raw["lease_token"])
     except (KeyError, TypeError, ValueError, binascii.Error) as e:
         log(f"job {raw.get('id') if isinstance(raw, dict) else '?'}: malformed lease ({e!r}); not building, the lease will expire")
-        return False
+        return Outcome.NO_VERDICT
     if hashlib.sha256(payload).hexdigest() != job.payload_sha256:
         log(f"job {job.id}: payload sha256 mismatch; not building, the lease will expire and the job will be re-queued")
-        return False
+        return Outcome.NO_VERDICT
     log(f"job {job.id}: building ({len(payload)} bytes gzip)")
     try:
         r = process(job, cfg, exec_fn)
     except InfraError as e:
         log(f"job {job.id}: infrastructure failure, no verdict posted (the lease will expire): {e}")
-        return False
+        return Outcome.INFRA
     except Exception as e:  # noqa: BLE001 - a worker bug must never become a verdict
         log(f"job {job.id}: unexpected error, no verdict posted (the lease will expire): {e!r}")
-        return False
-    return _post_verdict(api, job, r, sleep)
+        return Outcome.NO_VERDICT
+    return Outcome.VERDICT_POSTED if _post_verdict(api, job, r, sleep) else Outcome.NO_VERDICT
+
+def _lease(api: ApiClient):
+    """api.lease(), except any transport-level raise other than ApiUnavailable (e.g. http.client.HTTPException,
+    a response body that fails json.JSONDecodeError) is treated the same way: the API could not be reached."""
+    try:
+        return api.lease()
+    except ApiUnavailable:
+        raise
+    except Exception as e:  # noqa: BLE001 - a lease call must never kill the loop
+        raise ApiUnavailable(f"lease: unexpected error {e!r}") from e
 
 def loop(api: ApiClient, cfg, exec_fn=subprocess_exec, sleep=time.sleep, max_polls=None):
-    """Poll forever, one job at a time; `max_polls` bounds the number of lease attempts (tests only)."""
-    polls = failures = 0
+    """Poll forever, one job at a time; `max_polls` bounds the number of lease attempts (tests only).
+    Backs off on the same capped exponential schedule for API unavailability and for repeated infrastructure
+    failures (pipeline.InfraError), so a lasting fault does not burn one lease per queued job. After
+    MAX_CONSECUTIVE_INFRA infra failures in a row it exits with INFRA_EXIT_CODE so systemd restarts the
+    process and the journal shows a distinct code."""
+    polls = failures = infra_failures = 0
     while max_polls is None or polls < max_polls:
         polls += 1
         try:
-            raw = api.lease()
+            raw = _lease(api)
         except ApiUnavailable as e:
             failures += 1
             wait = min(cfg.poll_s * 2 ** (failures - 1), MAX_BACKOFF_S)
@@ -75,7 +102,17 @@ def loop(api: ApiClient, cfg, exec_fn=subprocess_exec, sleep=time.sleep, max_pol
         if raw is None:
             sleep(cfg.poll_s)
             continue
-        handle(raw, api, cfg, exec_fn, sleep=sleep)
+        outcome = handle(raw, api, cfg, exec_fn, sleep=sleep)
+        if outcome is Outcome.INFRA:
+            infra_failures += 1
+            if infra_failures >= MAX_CONSECUTIVE_INFRA:
+                log(f"infrastructure failing {infra_failures} times in a row; exiting ({INFRA_EXIT_CODE}) for systemd to restart")
+                raise SystemExit(INFRA_EXIT_CODE)
+            wait = min(cfg.poll_s * 2 ** (infra_failures - 1), MAX_BACKOFF_S)
+            log(f"infrastructure failure ({infra_failures} in a row), backing off {wait}s before leasing more")
+            sleep(wait)
+        else:
+            infra_failures = 0
 
 def heartbeat_forever(api: ApiClient, cfg, stop: threading.Event, interval: float = HEARTBEAT_S):
     while not stop.is_set():
