@@ -1,4 +1,5 @@
 import os
+import warnings
 import psycopg
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
@@ -40,9 +41,21 @@ class BodyCap:
             return await resp(scope, receive, send)
         return await self.app(scope, receive, send)
 
+def database_url() -> str:
+    """The Postgres connection string from DATABASE_URL (any PostgreSQL 16; add sslmode=require for a remote server)."""
+    dsn = os.environ.get("DATABASE_URL")
+    if dsn:
+        return dsn
+    # Deprecated 2026-12-01: NEON_DSN is the pre-amendment name. Accepted for one release, then removed.
+    dsn = os.environ.get("NEON_DSN")
+    if dsn:
+        warnings.warn("NEON_DSN is deprecated; set DATABASE_URL instead", DeprecationWarning, stacklevel=2)
+        return dsn
+    raise RuntimeError("DATABASE_URL is not set (a postgresql:// connection string)")
+
 def create_app(dsn: str | None = None, db: Db | None = None, github=None) -> FastAPI:
     app = FastAPI(title="kogaion shared ledger", version="1")
-    app.state.db = db or Db(dsn or os.environ["NEON_DSN"])
+    app.state.db = db or Db(dsn or database_url())
     app.state.github = github if github is not None else github_app.from_env()   # None: archive disabled
     app.add_exception_handler(ApiError, api_error_handler)
     app.add_exception_handler(RequestValidationError, validation_error_handler)
