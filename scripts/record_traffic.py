@@ -20,8 +20,16 @@ def api(repo, kind, token):
         f"https://api.github.com/repos/{repo}/traffic/{kind}",
         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # 202 = GitHub is still computing the stats, 429 = rate limited, 5xx = GitHub trouble: all transient, and a
+        # failed run emails the maintainer, so leave the file alone and let the next hourly run try again.
+        if e.code == 202 or e.code == 429 or e.code >= 500:
+            print(f"::notice::traffic API returned HTTP {e.code} for {kind}; retrying next run")
+            sys.exit(0)
+        raise
 
 
 def main():
