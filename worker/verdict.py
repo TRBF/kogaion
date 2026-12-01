@@ -30,8 +30,13 @@ from dataclasses import dataclass, field
 from .jobdir import EXTERNAL_ROOTS, IDENT
 from .sandbox import ExecResult
 
-ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-BOUNDED_AXIOM = "Lean.ofReduceBool"
+# Version 1 accepts kernel-checked proofs only: the allowed set is the same for every submission, and
+# `bounded_computation: true` unlocks nothing. On Lean v4.37 `native_decide` no longer reports `Lean.ofReduceBool`;
+# it mints per-theorem axioms `<thm>._native.native_decide.ax_<n>`, which a submission could declare itself, so
+# allowing them by name would be unsafe (spec, Worker and sandbox step 4, amendment 2026-12-01).
+ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+V1_SCOPE = ("native_decide / bounded computation proofs are not accepted in version 1 "
+            "(kernel-checked proofs only; allowed axioms: Classical.choice, Quot.sound, propext)")
 OOM_EXIT = 137
 STEPS = ("build", "checker", "check")
 MARKER_PREFIX = "KOGAION_"
@@ -284,9 +289,10 @@ def decide(manifest: dict, ex: ExecResult, timeout_s: int, tag: str | None = Non
     not_thm = {n: recs[n]["KIND"] for n in names if recs[n]["KIND"] != "theorem"}
     if not_thm:
         return _fail("axioms", f"only plain (safe, non-partial) theorems are accepted; got {not_thm}")
-    allowed = ALLOWED_AXIOMS | ({BOUNDED_AXIOM} if manifest.get("bounded_computation") is True else set())
     used = set().union(*(axioms_in(recs[n]["AXIOMS"]) for n in names))
-    bad = sorted(used - allowed)
+    bad = sorted(used - ALLOWED_AXIOMS)
     if bad:
-        return _fail("axioms", f"disallowed axioms: {bad} (allowed: {sorted(allowed)})")
+        return _fail("axioms", f"disallowed axioms: {bad}; {V1_SCOPE}")
+    if manifest.get("bounded_computation") is True:   # pipeline.validate_manifest rejects this before the sandbox
+        return _fail("axioms", f"manifest sets bounded_computation: true; {V1_SCOPE}")
     return Verdict("pass", statement_of(recs, names), sorted(used), "all gates passed")

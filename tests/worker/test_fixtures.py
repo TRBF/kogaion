@@ -11,7 +11,7 @@ FX = load_fixtures()
 NAMES = {f.name for f in FX}
 SPEC_LIST = {"fail_sorry_via_macro", "fail_skip_kernel_tc", "fail_environment_add", "fail_native_decide_unflagged", "fail_ships_lakefile",
              "fail_eval_socket", "fail_eval_write_deps", "fail_fork_bomb", "fail_path_traversal", "fail_symlink", "fail_homoglyph_name",
-             "pass_lemma_named", "pass_ctln", "pass_hypercube_native", "fail_env_add_dotted", "fail_skip_kernel_tc_elab"}
+             "pass_lemma_named", "pass_ctln", "fail_env_add_dotted", "fail_skip_kernel_tc_elab", "fail_native_decide_flagged"}
 VERDICTS = {"pass", "fail:build", "fail:checker", "fail:missing_theorem", "fail:axioms", "fail:timeout", "fail:oom", "fail:payload"}
 EXPECT_KEYS = {"build_verdict", "build_verdict_in", "axioms", "checked_statement_contains", "log_contains", "log_contains_any", "not_pass"}
 SPEC_KEYS = {"stage", "manifest", "expect", "payload", "sources", "builder"}
@@ -72,7 +72,7 @@ def test_sandbox_stage_fixtures_reach_the_sandbox(fx, cfg):
     assert runs, f"{fx.name} was rejected before the sandbox: {r.build_verdict}\n{r.log[-600:]}"
     assert "--network" in runs[0] and r.build_verdict == "fail:build"
 
-@pytest.mark.parametrize("name", ["pass_ctln", "pass_hypercube_native"])
+@pytest.mark.parametrize("name", ["pass_ctln", "pass_lemma_named"])
 def test_positive_payloads_are_within_extractor_and_wire_limits(name):
     fx = next(f for f in FX if f.name == name)
     payload = build_payload(fx)
@@ -82,27 +82,21 @@ def test_positive_payloads_are_within_extractor_and_wire_limits(name):
     assert 0 < len(lean) <= MAX_LEAN_FILES and sum(map(len, files.values())) <= MAX_UNPACKED
     assert validate_manifest(fx.manifest) == fx.manifest["theorems"]
 
-def import_closure(lean_dir, root_module):
-    """Modules reachable from root_module through `import OpenProblems.*` lines, the root included."""
-    seen, todo = set(), [root_module]
-    while todo:
-        m = todo.pop()
-        if m in seen:
-            continue
-        seen.add(m)
-        for line in (lean_dir / (m.replace(".", "/") + ".lean")).read_text(encoding="utf-8").splitlines():
-            if line.startswith("import "):
-                todo += [n for n in line.split()[1:] if n.startswith("OpenProblems.")]
-    return seen
+def test_positive_fixtures_are_kernel_checked_only():
+    # version 1 accepts kernel-checked proofs only: no positive fixture sets bounded_computation or uses native_decide
+    pos = [f for f in FX if f.name.startswith("pass_")]
+    assert {f.name for f in pos} == {"pass_ctln", "pass_lemma_named"}
+    for f in pos:
+        assert f.manifest["bounded_computation"] is False and f.expect["build_verdict"] == "pass", f.name
 
-def test_hypercube_payload_is_exactly_the_import_closure_without_certk():
-    from tests.worker.conftest import ROOT
-    want = {m[len("OpenProblems."):] for m in import_closure(ROOT / "lean" / "OpenProblems", "OpenProblems.HypercubeFactorizationNative")}
-    fx = fixture("pass_hypercube_native")
-    files = extract_strict(build_payload(fx), fx.manifest["slug"])
-    got = {p[len("lean/"):-len(".lean")].replace("/", ".") for p in files if p.startswith("lean/") and p.endswith(".lean")}
-    assert got == want and set(files) == {f"lean/{m.replace('.', '/')}.lean" for m in want}
-    assert "HypercubeFactorizationNative" in got and not any("CertK" in m for m in got)
+def test_flagged_native_decide_is_rejected_before_the_sandbox_with_the_v1_message():
+    fx = fixture("fail_native_decide_flagged")
+    assert fx.stage == "pre" and fx.manifest["bounded_computation"] is True and "native_decide" in lean_text(fx.name)
+    assert fx.expect == {"build_verdict": "fail:axioms",
+                         "log_contains": "native_decide / bounded computation proofs are not accepted in version 1"}
+    unflagged = fixture("fail_native_decide_unflagged")
+    assert unflagged.stage == "sandbox" and unflagged.manifest["bounded_computation"] is False
+    assert unflagged.expect == {"build_verdict": "fail:axioms", "log_contains": "_native.native_decide.ax_"}
 
 def test_source_exclude_drops_matching_basenames(tmp_path):
     (tmp_path / "src").mkdir()

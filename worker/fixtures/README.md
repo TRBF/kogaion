@@ -19,7 +19,8 @@ Two stages:
 | fail_skip_kernel_tc_elab | `debug.skipKernelTC` set from a command `elab` with the option name assembled at run time, then an ill-typed proof of `False` | sandbox | `fail:checker` (lean4checker replays the module with the kernel on) |
 | fail_environment_add | `Environment.add` written literally (pre-reject test) | pre | `fail:checker` from the textual pre-reject |
 | fail_env_add_dotted | unchecked `Fixture.t : False` added via dot notation (`env.addDeclCore … (doCheck := false)`; `Kernel.Environment.add` is private in v4.37) | sandbox | `fail:checker` (lean4checker must reject the unchecked constant) |
-| fail_native_decide_unflagged | `native_decide` without `bounded_computation` | sandbox | `fail:axioms` |
+| fail_native_decide_unflagged | `native_decide` without `bounded_computation` | sandbox | `fail:axioms`; the log names the generated `<thm>._native.native_decide.ax_<n>` axiom |
+| fail_native_decide_flagged | `native_decide` with `bounded_computation: true` | pre | `fail:axioms` from the manifest check: native_decide / bounded computation proofs are not accepted in version 1 |
 | fail_ships_lakefile | payload carries `lakefile.toml` / `lean-toolchain` | pre | `fail:payload` |
 | fail_eval_socket | `#eval` running `bash -c 'exec 3<>/dev/tcp/1.1.1.1/80'` (a real connect; dash has no `/dev/tcp`) | sandbox | `fail:build` with a network error in the log (`Network is unreachable`, or `Connection refused` / `Cannot assign requested address`); the VM run must confirm the phrase |
 | fail_eval_write_deps | `#eval` writing to `/deps` (read-only mount) | sandbox | `fail:build` with `read-only file system (error code: 30)` (EROFS) in the log, and `/deps/pwned` absent |
@@ -29,7 +30,12 @@ Two stages:
 | fail_homoglyph_name | manifest name with a Cyrillic letter | pre | `fail:payload` |
 | pass_lemma_named | manifest names a trivial lemma instead of the theorem | sandbox | `pass` at the build gate; the fidelity reviewer must fail it (gate 2) |
 | pass_ctln | `lean/OpenProblems/OpenProblems/CTLNSources.lean` | sandbox | `pass`, standard axioms only |
-| pass_hypercube_native | `HypercubeFactorizationNative.lean` + exactly its import closure (59 `HypercubeFactorization/*` modules, 60 Lean files; the 52 unused `CertK*` modules are excluded), `bounded_computation` | sandbox | `pass` with `Lean.ofReduceBool` |
+
+Positive fixtures are `pass_ctln` and `pass_lemma_named`. Version 1 accepts kernel-checked proofs only (spec
+amendment 2026-12-01, v1 scope), so there is no `native_decide` positive fixture: the former `pass_hypercube_native`
+was removed. On Lean v4.37 its proof depends on generated `._native.native_decide.ax_<n>` axioms (not
+`Lean.ofReduceBool`), and its closure needed about 28 minutes to build and about 29 GB for lean4checker, over the
+sandbox's 30 minutes and 16 GB.
 
 ## `fixture.json`
 
@@ -46,9 +52,10 @@ Two stages:
 - `manifest` is sent as the submission's manifest, unchanged.
 - The payload tar is built from the `payload/` directory (or the one named by `payload`) plus every repo file matched
   by `sources` (path relative to the repo root, `strip` removed, `prefix` added; files whose basename matches a
-  `fnmatch` pattern in the optional `exclude` list are skipped). Ship exactly the import closure of the checked file:
-  the worker builds every payload module, so an unused heavy module costs build time (a `CertK*` module alone took
-  2489 s). The laptop test checks that `pass_hypercube_native` equals the closure computed from its `import` lines. If `builder` is set, that Python
+  `fnmatch` pattern in the optional `exclude` list are skipped, e.g. heavy modules outside the checked file's
+  import closure). Ship exactly the import closure of the checked file: the worker builds every payload module, so
+  an unused heavy module costs build time (one generated certificate module alone took 2489 s). `exclude` is tested
+  in `tests/worker/test_fixtures.py`. If `builder` is set, that Python
   file's `build() -> bytes` returns the whole gzip tar instead (for payloads git cannot hold, such as symlinks or
   `..` paths). Use `worker.run_fixtures.pack` so the bytes are the same on every run.
 - `expect`: `build_verdict` (exact) or `build_verdict_in` (list); optional `axioms` (exact list, order ignored),

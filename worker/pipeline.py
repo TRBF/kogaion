@@ -16,7 +16,7 @@ from .extractor import SEGMENT, PayloadError, extract_strict
 from .jobdir import DOTTED_NAME, RewriteError, job_tag, write_job_dir
 from .prereject import scan
 from .sandbox import container_name, run_sandbox, subprocess_exec
-from .verdict import decide
+from .verdict import V1_SCOPE, decide
 
 MAX_STATEMENT = 65536          # characters; the API's Verdict.checked_statement max_length
 LOG_HEAD, LOG_TAIL = 50_000, 850_000
@@ -26,6 +26,12 @@ _RM_TIMEOUT_S = 60
 
 class InfraError(Exception):
     """Not the submission's fault. No verdict may be posted for it."""
+
+class NotAcceptedError(Exception):
+    """A well-formed manifest that version 1 does not accept; `cls` is the fail class (decided before the sandbox)."""
+    def __init__(self, cls: str, msg: str):
+        super().__init__(msg)
+        self.cls = cls
 
 @dataclass
 class Job:
@@ -61,6 +67,8 @@ def validate_manifest(manifest) -> list[str]:
         raise PayloadError(f"manifest.slug is missing or not a plain path segment: {str(slug)[:200]!r}")
     if not isinstance(manifest.get("bounded_computation", False), bool):
         raise PayloadError("manifest.bounded_computation must be a boolean")
+    if manifest.get("bounded_computation") is True:   # kept in the schema; rejected early so no build time is spent
+        raise NotAcceptedError("axioms", f"manifest sets bounded_computation: true; {V1_SCOPE}")
     return names
 
 def _json_len(s: str) -> int:
@@ -124,6 +132,8 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
                 return result(f"fail:{findings[0].cls}", "pre-reject:\n" + "\n".join(f"  {f.msg}" for f in findings[:200]))
             shutil.rmtree(Path(cfg.job_dir) / tag, ignore_errors=True)   # left by a crashed earlier attempt
             job_dir = write_job_dir(cfg.job_dir, tag, lean, names, cfg.lean_root)
+        except NotAcceptedError as e:
+            return result(f"fail:{e.cls}", f"rejected before the sandbox: {e}")
         except PayloadError as e:
             return result("fail:payload", f"payload rejected: {e}")
         except RewriteError as e:

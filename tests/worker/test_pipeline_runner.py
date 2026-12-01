@@ -43,7 +43,19 @@ def json_len(s): return len(json.dumps(s)) - 2
 
 def test_validate_manifest_accepts_ascii_dotted_names():
     assert validate_manifest({"theorems": ["A.b'", "Nat.succ_le_succ", "X.y!", "X.z?"], "slug": "p1"}) == ["A.b'", "Nat.succ_le_succ", "X.y!", "X.z?"]
-    assert validate_manifest({"theorems": ["A.b"], "slug": "p1", "bounded_computation": True}) == ["A.b"]
+    assert validate_manifest({"theorems": ["A.b"], "slug": "p1", "bounded_computation": False}) == ["A.b"]
+
+def test_validate_manifest_rejects_bounded_computation_in_v1():
+    from worker.pipeline import NotAcceptedError
+    with pytest.raises(NotAcceptedError) as e:
+        validate_manifest({"theorems": ["A.b"], "slug": "p1", "bounded_computation": True})
+    assert e.value.cls == "axioms" and "not accepted in version 1" in str(e.value) and "native_decide" in str(e.value)
+    with pytest.raises(PayloadError):   # still a schema error first: the flag must be a bool
+        validate_manifest({"theorems": ["A.b"], "slug": "p1", "bounded_computation": "true"})
+
+def test_bounded_computation_true_fails_axioms_before_the_sandbox(cfg):
+    r = process(job(bounded_computation=True), cfg, boom)
+    assert r.build_verdict == "fail:axioms" and "not accepted in version 1" in r.log and r.axioms == []
 
 def test_validate_manifest_duplicate_check_lists_all_dup_names_sorted():
     with pytest.raises(PayloadError) as e:

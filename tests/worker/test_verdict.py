@@ -131,14 +131,15 @@ def test_kind_must_be_theorem_without_suffix():
     v = bv(with_check(A_RECS + B_RECS.replace(":: theorem", ":: definition")), {**M, "bounded_computation": True})
     assert v.build_verdict == "fail:axioms"
 
-# ---- axiom policy (unchanged) ----
+# ---- axiom policy (version 1: kernel-checked proofs only) ----
+
+V1 = "not accepted in version 1"
+NATIVE_AX = f"{B}._native.native_decide.ax_1_1"
 
 def test_axiom_policy():
     sorry = PASS.replace("propext, Classical.choice, Quot.sound", "propext, sorryAx")
     v = bv(sorry); assert v.build_verdict == "fail:axioms" and "sorryAx" in v.detail
-    native = PASS.replace("propext, Classical.choice, Quot.sound", "propext, Lean.ofReduceBool")
-    assert bv(native).build_verdict == "fail:axioms"
-    assert bv(native, {**M, "bounded_computation": True}).build_verdict == "pass"
+    assert bv(PASS).build_verdict == "pass"
 
 def test_sorry_in_any_axiom_list_and_unknown_axioms():
     s = PASS.replace(f"KOGAION_AXIOMS {B} ::", f"KOGAION_AXIOMS {B} :: sorryAx")
@@ -148,14 +149,25 @@ def test_sorry_in_any_axiom_list_and_unknown_axioms():
     v = bv(u); assert v.build_verdict == "fail:axioms" and "myAxiom" in v.detail
     assert bv(u, {**M, "bounded_computation": True}).build_verdict == "fail:axioms"
 
-def test_of_reduce_bool_needs_bounded_computation_true_exactly():
-    native = PASS.replace("propext, Classical.choice, Quot.sound", "propext, Lean.ofReduceBool")
-    for flag in (None, False, "true", 1, "yes"):
-        assert bv(native, {**M, "bounded_computation": flag}).build_verdict == "fail:axioms", flag
+@pytest.mark.parametrize("flag", [True, False, None, "true", 1])
+def test_native_axioms_never_pass_whatever_the_flag(flag):
+    for ax in ("Lean.ofReduceBool", NATIVE_AX, "Lean.trustCompiler"):
+        out = PASS.replace(f"KOGAION_AXIOMS {B} ::", f"KOGAION_AXIOMS {B} :: {ax}")
+        v = bv(out, {**M, "bounded_computation": flag})
+        assert v.build_verdict == "fail:axioms" and ax in v.detail and V1 in v.detail and "native_decide" in v.detail, (ax, flag)
+        assert v.checked_statement == "" and v.axioms == []
+
+def test_bounded_computation_true_fails_even_with_standard_axioms():
+    v = bv(PASS, {**M, "bounded_computation": True})
+    assert v.build_verdict == "fail:axioms" and V1 in v.detail and "bounded_computation" in v.detail
+    assert bv(PASS, {**M, "bounded_computation": False}).build_verdict == "pass"
     m = dict(M); del m["bounded_computation"]
-    assert bv(native, m).build_verdict == "fail:axioms"
-    v = bv(native, {**M, "bounded_computation": True})
-    assert v.build_verdict == "pass" and "Lean.ofReduceBool" in v.axioms
+    assert bv(PASS, m).build_verdict == "pass"
+
+def test_allowed_axioms_are_exactly_the_three_standard_ones():
+    import worker.verdict as wv
+    assert wv.ALLOWED_AXIOMS == {"propext", "Classical.choice", "Quot.sound"}
+    assert not hasattr(wv, "BOUNDED_AXIOM")
 
 # ---- anti-spoofing (markers and record placement) ----
 

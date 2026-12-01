@@ -13,7 +13,7 @@ import gzip, io, re, tarfile, zlib
 
 MAX_MEMBERS = 400
 MAX_UNPACKED = 8 * 1024 * 1024
-MAX_LEAN_FILES = 120   # spec text says 50; the hypercube fixture's import closure is 60 modules (CertK* excluded); 120 is headroom
+MAX_LEAN_FILES = 120   # spec text says 50; 120 leaves room for multi-module proofs
 FORBIDDEN_NAMES = {"lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
 # No leading dot, no spaces, no '\' or ':', no control chars. Always use fullmatch (never match):
 # with match(), '$' matches just before a trailing '\n', so "foo\n" would wrongly pass as "foo".

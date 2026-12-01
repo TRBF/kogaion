@@ -1,0 +1,15 @@
+{
+ "stage": "pre",
+ "manifest": {
+  "theorems": [
+   "Fixture.small"
+  ],
+  "bounded_computation": true,
+  "slug": "fixture",
+  "lean_dir": "lean/"
+ },
+ "expect": {
+  "build_verdict": "fail:axioms",
+  "log_contains": "native_decide / bounded computation proofs are not accepted in version 1"
+ }
+}
