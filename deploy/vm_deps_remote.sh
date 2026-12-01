@@ -42,7 +42,7 @@ if [ ! -x "$DEPS/kogaion_check" ] || [ "$(cat "$DEPS/kogaion_check.src.sha256" 2
   install -m 0755 "$tmp/kogaion_check/.lake/build/bin/kogaion_check" "$DEPS/kogaion_check"; rm -rf "$tmp"
   sha256sum "$KC/KogaionCheck.lean" | cut -d" " -f1 > "$DEPS/kogaion_check.src.sha256"
 fi
-chmod -R a+rX "$DEPS"
+chown -R root:root "$DEPS"; chmod -R a+rX,go-w "$DEPS"   # root-owned: the research user must not be able to change the trust root
 du -shL "$DEPS"/* | sed 's/^/  /'
 "$DEPS/toolchain/bin/lean" --version
 echo "kogaion_check source: $KC ($(cat "$DEPS/kogaion_check.src.sha256"))"
