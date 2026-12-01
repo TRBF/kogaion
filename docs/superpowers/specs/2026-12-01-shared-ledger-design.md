@@ -18,6 +18,10 @@ Fixed owner decisions: hosted shared ledger on Neon Postgres; results flow throu
 
 Vercel or any cloud vendor other than Azure and GitHub; moving the site off GitHub Pages; object storage, presigned uploads, multipart; git-ref submissions (fork + commit); exclusive claims and renewal logic; `tier` column; `lean_state` column (derived); client-side live fetch on the site; third-party fidelity verdicts; lab-writable `status_change`/`verifier_verdict` events; lemma text injected into solver prompts by default; a web UI for review; CI rebuilding Mathlib; a general certificate checker beyond what Lean's kernel checks (DRAT etc. stays on the manual PR path).
 
+## Open source and self-hosting (requirement)
+
+Everything in this design is open source and lives in the public repo: the API (`api/`), the worker (`worker/`), the client commands in `scripts/ledger.py`, the schema and migrations, the snapshot workflow, and the deployment scripts. Only secrets and the owner's concrete resource names stay out of the repo (private ops notes). Azure is where the **reference instance** runs, not a dependency: the API is a plain container that needs one Postgres DSN and runs on any container host; the worker is a plain systemd service that needs podman and a Mathlib checkout; Neon is used as "a Postgres", with no Neon-only features. Anyone can run their own instance, and any lab can point `.kogaion/lab.toml` at any instance URL. `docs/SELF-HOSTING.md` (to be written with the implementation) documents a from-scratch deployment on a generic Linux box with Docker Compose for the API and Postgres, so the reference instance is reproducible by a third party.
+
 ## Architecture
 
 Five pieces, all inside the owner's Azure subscription plus GitHub:
