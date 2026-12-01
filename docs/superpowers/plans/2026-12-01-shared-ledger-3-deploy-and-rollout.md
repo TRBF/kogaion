@@ -1498,10 +1498,11 @@ fi
 KC="$HUNT/worker/lean/kogaion_check"
 [ -f "$KC/lakefile.toml" ] || { echo "no $KC; pull main (plan 2) in $HUNT first" >&2; exit 3; }
 cmp -s "$KC/lean-toolchain" "$LEAN/lean-toolchain" || { echo "$KC/lean-toolchain differs from the pinned $LEAN/lean-toolchain" >&2; exit 3; }
-if [ ! -x "$DEPS/kogaion_check" ]; then
+if [ ! -x "$DEPS/kogaion_check" ] || [ "$(cat "$DEPS/kogaion_check.src.sha256" 2>/dev/null)" != "$(sha256sum "$KC/KogaionCheck.lean" | cut -d" " -f1)" ]; then  # rebuild when the source changed
   tmp="$(mktemp -d)"; cp -a "$KC" "$tmp/kogaion_check"; rm -rf "$tmp/kogaion_check/.lake"
   (cd "$tmp/kogaion_check" && PATH="$DEPS/toolchain/bin:$PATH" lake build kogaion_check >/dev/null)
   install -m 0755 "$tmp/kogaion_check/.lake/build/bin/kogaion_check" "$DEPS/kogaion_check"; rm -rf "$tmp"
+  sha256sum "$KC/KogaionCheck.lean" | cut -d" " -f1 > "$DEPS/kogaion_check.src.sha256"
 fi
 chmod -R a+rX "$DEPS"
 du -sh "$DEPS"/* | sed 's/^/  /'
@@ -1854,7 +1855,7 @@ curl -s -H "Authorization: Bearer $MAINT_KEY" "https://api.kogaion-lab.com/probl
 curl -s -H "Authorization: Bearer $MAINT_KEY" "https://api.kogaion-lab.com/submissions?public=1" | jq -r '.submissions[] | "\(.id[0:8]) \(.claimed_status) accepted=\(.accepted_at != null) archive=\(.archive_pr)"'
 gh pr list --repo TRBF/kogaion --label bot --json number,title,headRefName
 ```
-Expected: `SOLVED_FORMAL` for ctln (novelty `independent_reproof`, lab `kogaion`, the verified name now that the lab has an accepted result) and lattice; `PARTIAL` for rectangle-free and hypercube; all four submissions `accepted=true`; four `bot/<slug>-<id6>` PRs. Read each PR (`gh pr diff <n> --stat`): the only changes should be additions under `problems/<slug>/submissions/<id6>/` (the payload copy, `review/{fidelity,novelty}.md`, `verification-shared.md`) and one appended `ledger.jsonl` line; nothing at the top level of `problems/<slug>/`, because `statement.md`, `writeup.tex` and a `verification*.md` are already committed there (the bot adds those only when absent on `main`). Let CI (`check.yml` + `scripts/check_archive_pr.py`) pass and let `archive-merge.yml` merge them after the veto window, or stop one with the label `veto`. If the archive bot is not yet enabled (plan 2), the board already shows `accepted`; only the archive waits, as the spec says.
+Expected: `SOLVED_FORMAL` for ctln (novelty `independent_reproof`, lab `kogaion`, the verified name now that the lab has an accepted result) and lattice; `PARTIAL` for rectangle-free and hypercube; all four submissions `accepted=true`; four `bot/<slug>-<id6>` PRs. Read each PR (`gh pr diff <n> --stat`): the only changes should be additions under `problems/<slug>/submissions/<id6>/` (the payload copy, `review/{fidelity,novelty}.md`, `verification-shared.md`) and one appended `ledger.jsonl` line; at the top level of `problems/<slug>/` only a new `verification-shared.md` pointer (the bot adds `statement.md`, `writeup.tex` and `verification-shared.md` when absent by that exact name on `main`; these four problems already have `statement.md` and `writeup.tex` but their verification files are named `verification.md`/`verification_V*.md`, so the pointer is added and is expected, not a reason to veto). Let CI (`check.yml` + `scripts/check_archive_pr.py`) pass and let `archive-merge.yml` merge them after the veto window, or stop one with the label `veto`. If the archive bot is not yet enabled (plan 2), the board already shows `accepted`; only the archive waits, as the spec says.
 
 - [ ] **Step 8: Record and commit**
 
