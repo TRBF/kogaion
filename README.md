@@ -4,7 +4,7 @@
 
 [![Check](https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg)](https://github.com/TRBF/kogaion/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/site-trbf.github.io%2Fkogaion-black.svg)](https://trbf.github.io/kogaion/)
+[![Live site](https://img.shields.io/badge/site-kogaion--lab.com-black.svg)](https://kogaion-lab.com/)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-black.svg)](#quickstart)
 
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. It runs on Claude Code today; Codex and other coding agents are planned. No PhD required.
@@ -160,7 +160,7 @@ These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override eve
 
 ## Website
 
-Live at **https://trbf.github.io/kogaion/**: the scoreboard, the pipeline, and the install and run instructions, always in sync with the ledger. Building it locally or on a fork: [docs/RUNNING.md](docs/RUNNING.md#website).
+Live at **https://kogaion-lab.com/**: the scoreboard, the pipeline, and the install and run instructions, always in sync with the ledger. Building it locally or on a fork: [docs/RUNNING.md](docs/RUNNING.md#website).
 
 ## Contributing and support
 

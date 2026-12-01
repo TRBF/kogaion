@@ -2,6 +2,6 @@
   "name": "kogaion",
   "version": "0.1.0",
   "description": "Solve maths on your own machine. /kogaion:setup installs the lab; /kogaion:hunt and /kogaion:attack run it.",
-  "homepage": "https://trbf.github.io/kogaion/",
+  "homepage": "https://kogaion-lab.com/",
   "repository": "https://github.com/TRBF/kogaion"
 }

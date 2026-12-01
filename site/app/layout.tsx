@@ -11,7 +11,7 @@ const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: 
 export const metadata: Metadata = {
   title: "kogaion",
   description: "An autonomous mathematics research lab that runs inside Claude Code and refuses to call anything solved until it survives adversarial review and Lean 4.",
-  metadataBase: new URL("https://trbf.github.io/kogaion/"),
+  metadataBase: new URL("https://kogaion-lab.com/"),
   openGraph: { title: "kogaion", description: "Autonomous math research lab. Finds open problems, attacks them, verifies adversarially, formalizes in Lean 4.", type: "website" },
 };
 

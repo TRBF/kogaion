@@ -110,7 +110,7 @@ shipped in this repo.
 
 ## Website
 
-Live at https://trbf.github.io/kogaion/. [`site/`](../site/) is a static
+Live at https://kogaion-lab.com/. [`site/`](../site/) is a static
 Next.js site (white, black, pixels) that presents the scoreboard, the
 pipeline, and the install and run instructions. It is built from
 `site/data/ledger.json`, which `scripts/ledger.py status` writes next to
