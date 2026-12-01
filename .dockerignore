@@ -2,4 +2,4 @@ api/__pycache__/
 api/*.pyc
 api/.env
 api/.env.*
-api/!.env.example
+!api/.env.example
