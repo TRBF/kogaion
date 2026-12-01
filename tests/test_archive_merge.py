@@ -1,0 +1,53 @@
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
+import archive_merge as am
+from api.github_client import GitHubClient
+
+NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+def _pr(n, labels, hours_old, draft=False):
+    return {"number": n, "labels": [{"name": l} for l in labels], "created_at": (NOW - timedelta(hours=hours_old)).isoformat().replace("+00:00", "Z"),
+            "draft": draft, "head": {"sha": f"sha{n}"}}
+
+class FakeGH:
+    def __init__(self, pulls, states=None, runs=None):
+        self.pulls, self.states, self.runs, self.merged = pulls, states or {}, runs or {}, []
+    def __call__(self, method, url, body, headers):
+        path = url.split("api.github.com", 1)[1]
+        if path.endswith("/pulls?state=open&per_page=100"): return 200, self.pulls
+        if "/pulls/" in path and path.endswith("/merge"): self.merged.append((int(path.split("/")[-2]), body)); return 200, {"merged": True}
+        if "/pulls/" in path:
+            n = int(path.rsplit("/", 1)[1]); pr = next(p for p in self.pulls if p["number"] == n)
+            return 200, {**pr, "mergeable_state": self.states.get(n, "clean")}
+        if "/check-runs" in path:
+            sha = path.split("/commits/")[1].split("/")[0]
+            return 200, {"check_runs": self.runs.get(sha, [{"name": "check", "status": "completed", "conclusion": "success"}])}
+        return 500, {"message": path}
+
+def _client(fake): return GitHubClient("o/r", "tok", transport=fake)
+
+def test_eligibility_rules():
+    assert am.eligible(_pr(1, ["bot"], 25), NOW) == (True, "eligible")
+    assert am.eligible(_pr(2, ["bot"], 23), NOW)[0] is False
+    assert am.eligible(_pr(3, ["bot", "veto"], 48), NOW) == (False, "vetoed")
+    assert am.eligible(_pr(4, ["bot", "informal"], 48), NOW) == (False, "informal: never auto-merged")
+    assert am.eligible(_pr(5, ["enhancement"], 48), NOW) == (False, "not a bot PR")
+    assert am.eligible(_pr(6, ["bot"], 48, draft=True), NOW) == (False, "draft")
+
+def test_run_merges_only_old_green_clean_bot_prs():
+    fake = FakeGH([_pr(1, ["bot"], 25), _pr(2, ["bot"], 1), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30)],
+                  states={4: "blocked"}, runs={"sha5": [{"name": "check", "status": "completed", "conclusion": "failure"}]})
+    out = am.run(_client(fake), now=NOW)
+    assert fake.merged == [(1, {"merge_method": "squash", "sha": "sha1"})]
+    assert any("#2 skip: veto window open" in l for l in out) and any("#3 skip: informal" in l for l in out)
+    assert any("#4 skip: mergeable_state blocked" in l for l in out) and any("#5 skip: not green" in l for l in out)
+
+def test_dry_run_merges_nothing():
+    fake = FakeGH([_pr(1, ["bot"], 25)])
+    assert am.run(_client(fake), now=NOW, dry=True) == ["#1 would merge"] and fake.merged == []
+
+def test_main_needs_token(monkeypatch):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert am.main(["--repo", "o/r"]) == 2
