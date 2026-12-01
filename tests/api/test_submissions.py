@@ -132,3 +132,19 @@ def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, mainta
     assert try_accept(db, sid)
     assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] == "proof"
     assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] == "proof"
+
+def test_fidelity_fail_drops_problem_back_to_open(client, lab, maintainer):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "UNVERIFIED_EXTERNAL"
+    r = client.post(f"/submissions/{sid}/review", json={"gate": "fidelity", "verdict": "fail", "report": "proves a weaker statement"}, headers=maintainer["headers"])
+    assert r.status_code == 200 and r.json()["accepted"] is False
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "OPEN"
+
+def test_build_fail_drops_problem_back_to_open(client, lab, worker):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    job = client.post("/worker/lease", headers=worker["headers"]).json()
+    v = {"id": sid, "build_verdict": "fail", "toolchain": "t", "checked_statement": "", "axioms": [], "log": "error", "lease_token": job["lease_token"]}
+    assert client.post("/worker/verdict", json=v, headers=worker["headers"]).status_code == 200
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "OPEN"

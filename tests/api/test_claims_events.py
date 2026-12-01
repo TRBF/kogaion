@@ -63,3 +63,10 @@ def test_event_oversize_payload_is_422_and_not_charged(client, lab, db):
     r = client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "note", "text": "x", "payload": payload}, headers=lab["headers"])
     assert r.status_code == 422 and r.json()["error"] == "payload_too_large"
     assert _writes(db, lab) == before
+
+def test_releasing_another_labs_claim_is_404_and_claim_stays_live(client, lab, lab2):
+    pid = _problem(client, lab)
+    cid = client.post("/claims", json={"problem_id": pid}, headers=lab["headers"]).json()["claim_id"]
+    r = client.post(f"/claims/{cid}/release", headers=lab2["headers"])
+    assert r.status_code == 404 and r.json()["error"] == "not_found"
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "CLAIMED"

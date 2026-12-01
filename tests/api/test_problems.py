@@ -58,3 +58,51 @@ def test_rejected_requests_do_not_consume_budget(client, lab, db):
     assert r_dup.status_code == 409
 
     assert db.one("SELECT writes FROM budgets WHERE lab_id=%s", (lab["id"],))["writes"] == 1
+
+# ---- real near-duplicates from this repo's ledger.jsonl must be caught by the fuzzy check
+
+def _ledger_records():
+    import json
+    from pathlib import Path
+    recs = {}
+    for line in (Path(__file__).resolve().parents[2] / "ledger.jsonl").read_text().splitlines():
+        if line.strip():
+            r = json.loads(line); recs.setdefault(r["slug"], {}).update(r)  # same merge rule as scripts/ledger.py load()
+    return recs
+
+def _as_client_sends(slug, r):
+    """The POST /problems body the client builds from a ledger record (kogaion_sync._assess_intent/_push_one), with
+    source_key left out so the similarity check alone is exercised (kobon's two records share oeis:A006066)."""
+    sr = r.get("scout_record") or {}
+    return {"statement_verbatim": sr.get("statement") or "(statement missing)", "source_citation": sr.get("source") or "(source missing)",
+            "title": r.get("title") or slug, "local_slug": slug, "source_key": None}
+
+import pytest
+@pytest.mark.parametrize("first,second", [("kobon-triangles-k18", "kobon-triangles-18-lines"),
+                                          ("pierce-expansion-length", "pierce-expansion-length-shallit")])
+def test_real_ledger_duplicate_pairs_are_409(client, lab, first, second):
+    recs = _ledger_records()
+    r1 = client.post("/problems", json={**_as_client_sends(first, recs[first]), "confirm_new": True}, headers=lab["headers"])
+    assert r1.status_code == 201
+    r2 = client.post("/problems", json=_as_client_sends(second, recs[second]), headers=lab["headers"])
+    assert r2.status_code == 409 and r2.json()["error"] == "possible_duplicates", r2.json()
+    dup = r2.json()["possible_duplicates"][0]
+    assert dup["id"] == r1.json()["problem_id"] and dup["similarity"] >= 0.45
+
+# ---- list filters
+
+def test_list_filters_by_status(client, lab):
+    a = client.post("/problems", json={**P, "local_slug": "a", "source_key": "other:a", "title": "Alpha problem", "confirm_new": True}, headers=lab["headers"]).json()["problem_id"]
+    b = client.post("/problems", json={**P, "local_slug": "b", "source_key": "other:b", "title": "Beta problem", "confirm_new": True}, headers=lab["headers"]).json()["problem_id"]
+    client.post("/claims", json={"problem_id": a}, headers=lab["headers"])
+    ids = lambda st: [p["id"] for p in client.get("/problems", params={"status": st}, headers=lab["headers"]).json()["problems"]]
+    assert ids("CLAIMED") == [a] and ids("OPEN") == [b] and ids("SOLVED_FORMAL") == []
+
+def test_list_filters_by_since(client, lab, db):
+    old = client.post("/problems", json={**P, "local_slug": "old", "source_key": "other:old", "title": "Old problem", "confirm_new": True}, headers=lab["headers"]).json()["problem_id"]
+    new = client.post("/problems", json={**P, "local_slug": "new", "source_key": "other:new", "title": "New problem", "confirm_new": True}, headers=lab["headers"]).json()["problem_id"]
+    db.exec("UPDATE problems SET created_at = now() - interval '10 days' WHERE id=%s", (old,))
+    cut = db.one("SELECT (now() - interval '1 day')::timestamptz AS t")["t"].isoformat()
+    got = [p["id"] for p in client.get("/problems", params={"since": cut}, headers=lab["headers"]).json()["problems"]]
+    assert got == [new]
+    assert len(client.get("/problems", headers=lab["headers"]).json()["problems"]) == 2
