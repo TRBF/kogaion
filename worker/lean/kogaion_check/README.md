@@ -20,21 +20,48 @@ constant map and nothing else.
 | record | payload |
 | --- | --- |
 | `KOGAION_KIND <name> :: <kind>` | `theorem`, `definition`, `axiom`, `opaque`, `quot`, `inductive`, `constructor` or `recursor`, plus ` unsafe` or ` partial` when that applies |
-| `KOGAION_TYPE <name> :: <type>` | the type, pretty printed with default options (readable form) |
-| `KOGAION_TYPE_RAW <name> :: <type>` | the type with `pp.all true`, `pp.notation false`, `pp.unicode.fun false` (reference form) |
-| `KOGAION_TYPE_HASH <name> :: <hex>` | `Expr.hash` of the type, lowercase hex |
+| `KOGAION_TYPE <name> :: <type>` | the type, pretty printed with default options (readable form; may be cut) |
+| `KOGAION_TYPE_RAW <name> :: <type>` | the type with `pp.all true`, `pp.notation false`, `pp.unicode.fun false` (reference form; never cut) |
+| `KOGAION_TYPE_HASH <name> :: <hex>` | `Expr.hash` of the type, lowercase hex: a 32-bit non-cryptographic hint, not a fingerprint |
 | `KOGAION_AXIOMS <name> :: a, b, c` | the sorted axioms the constant depends on (`collectAxioms`), nothing after `::` when there are none |
+| `KOGAION_CONSTS <name> :: c1@M1, c2@M2` | every constant in the type with the module that declares it (`getModuleIdxFor?`); nothing after `::` when there are none |
 
 or `KOGAION_MISSING <name>` when the constant does not exist, or `KOGAION_BADNAME <raw>` when the argument is not a
-plain dotted name. Any exception prints `KOGAION_ERROR <message>` and exits 3. Exit codes: 0 all found, 1 some
-name missing or malformed, 2 bad usage, 3 error.
+plain dotted name. After all names, once per constant:
 
-Every record is exactly one line (line breaks and the indentation after them become one space). Lines over
-20,000 characters are cut and end in ` …`; the hash and axiom lines are never cut.
+| record | payload |
+| --- | --- |
+| `KOGAION_LOCAL_DEF <c> :: <kind> : <type> := <value>` | a constant declared in a module under `OpenProblems.Sub.` (the submission's own), with type and value in `pp.all`; the value is `-` for anything but a definition |
+
+`LOCAL_DEF` covers every submission-local constant in any statement, plus one level deeper: the local constants
+used by those declarations' types and values and an inductive's constructors. More than 50 is an error
+(`KOGAION_ERROR too many local definitions`). Names print with Lean's `«»` escaping. Any exception prints
+`KOGAION_ERROR <message>` and exits 3. Exit codes: 0 all found, 1 some name missing or malformed, 2 bad usage,
+3 error.
+
+Every record is exactly one line (line breaks and the indentation after them become one space). Only the readable
+`TYPE` and `LOCAL_DEF` lines may be cut at 20,000 characters (they then end in ` …`); `TYPE_RAW`, the hash, the
+axioms and `CONSTS` are never cut.
+
+## What the verdict does with the records
+
+`worker/verdict.py` (record names in `RECORDS`/`SIGNALS`; a test checks this file uses exactly those):
+- `fail:checker` when a `TYPE_RAW` line ends in the cut marker, when `TYPE` or `TYPE_RAW` is Lean's pretty-print
+  failure placeholder, when a `CONSTS` module is outside `Init`, `Lean`, `Std`, `Mathlib`, `Batteries`, `Aesop`,
+  `Plausible`, `ProofWidgets`, `Qq`, `LeanSearchClient`, `ImportGraph`, `Cli` and `OpenProblems.Sub.<tag>.*` (one tag),
+  or when a submission-local constant in `CONSTS` has no `LOCAL_DEF`;
+- `fail:payload` when a submission-local constant's name is not a plain ASCII dotted identifier (homoglyph
+  defence: `Nat.Prіme` with a Cyrillic `і`). Library constants may have any name; their module proves where they
+  come from.
+- the checked statement shows, per name, the readable form, `raw:`, `raw_sha256:` (computed by the worker from the
+  raw line), `expr_hash32: <hex> (hint only)` and `consts:`, then one `local <kind> <c> : <type> := <value>` line per
+  `LOCAL_DEF`.
 
 Because extensions are not loaded, the readable form uses Lean's builtin delaborators only: notation declared in
 Lean's own `Init` or in Mathlib (for example `+` or `∑`) may print as the underlying function application. The
-reviewer sees it as the "readable form"; the raw form and the hash are the reference.
+reviewer compares the raw form (not the hash, not the readable form) with the source, and checks each `local`
+definition: a statement `T : Erdos.Statement` where the submission defines `Erdos.Statement := True` reads
+plausibly by name only.
 
 ## What counts as a pass
 
@@ -51,7 +78,7 @@ copy of `lean/OpenProblems/lean-toolchain`):
     lake build kogaion_check
     install -m 0755 .lake/build/bin/kogaion_check "$KOGAION_DEPS_DIR/kogaion_check"
 
-`run.sh` calls it as `lake env /deps/kogaion_check OpenProblems.Sub.<tag> <names...>` from a fresh project
+`run.sh` calls it as `lake env /deps/kogaion_check OpenProblems.Sub.<tag> "<name>"...` (each name double-quoted) from a fresh project
 directory holding only the worker's pins, the read-only packages and the submission's module `.olean` files, after
 lean4checker has re-checked those same files. Rebuild it whenever the pinned toolchain changes.
 
@@ -59,11 +86,30 @@ lean4checker has re-checked those same files. Rebuild it whenever the pinned too
 
 The program was written without a Lean toolchain at hand. On the first build, confirm:
 
-1. It compiles with the pinned toolchain; fix any moved API name (the header of `KogaionCheck.lean` lists them).
+1. It compiles with the pinned toolchain; fix any moved API name (the header of `KogaionCheck.lean` lists them,
+   including `getUsedConstants`, `getModuleIdxFor?` and `ModuleIdx.toNat`).
 2. `importModules (loadExts := false)` loads a Mathlib-importing module, and `PrettyPrinter.ppExpr` works in that
    environment for both option sets (no panic, no "unknown ... extension" error).
-3. On a small fixture: a theorem prints `KIND theorem`, a `def` prints `definition`, an `axiom` prints `axiom`,
-   a `partial def` and an `unsafe def` carry their suffix, a missing name prints the missing record and exit 1.
-4. `KOGAION_AXIOMS` matches `#print axioms` for the same constant (including `sorryAx` and `Lean.ofReduceBool`).
-5. The output dir assumption in `worker/jobdir.py` (`OLEAN_DIR = .lake/build/lib/lean`) matches where Lake writes
-   the root package's `.olean` files for this toolchain, and `lake env` works in the fresh `/work/check` project.
+3. `loadExts := false` really skips `finalizePersistentExtensions`: build a fixture whose module declares an
+   `app_unexpander` (or delaborator) for a constant used in a theorem's type, and confirm the readable form does not
+   use it. (Pre-reject also blocks these forms, so build the fixture outside the worker.)
+4. KIND values on fixtures: a theorem prints `theorem`, a `def` `definition`, an `axiom` `axiom`, an `unsafe def`
+   `definition unsafe`; a `partial def` may compile to an `opaque` plus an implementation, so it may print as
+   `opaque` (or `opaque partial`) rather than `definition partial`; record what it prints. A missing name prints the
+   missing record and exit 1.
+5. `KOGAION_AXIOMS` equals `#print axioms` for the same constant, including `sorryAx`, `Lean.ofReduceBool`, and
+   whether `native_decide` on v4.37 also reports `Lean.trustCompiler`. If it does, the allowed set under
+   `bounded_computation` in `worker/verdict.py` and the Native fixture need updating.
+6. `KOGAION_CONSTS` on a fixture: Mathlib constants print `@Mathlib.<module>`, core ones `@Init...`, the
+   submission's own `@OpenProblems.Sub.<tag>.<M>`; a submission `def` used in a statement produces a `LOCAL_DEF` with
+   its unfolded value; a homoglyph name (`Nat.Prіme`) ends `fail:payload`; 51 local definitions print the error.
+7. `OLEAN_DIR = .lake/build/lib/lean` in `worker/jobdir.py` is where Lake writes the root package's `.olean` files
+   for this toolchain (if a module needs more files than its `.olean` to import, extend `_carry_olean`), and
+   `lake env` works in the fresh `/work/check` project.
+8. lean4checker accepts several module names on one command line (`lake env /deps/lean4checker
+   OpenProblems.Sub.<tag> OpenProblems.Sub.<tag>.<M>...`) and checks each; if it takes one, loop in `run.sh`.
+9. In the sandbox `run.sh` is PID 1 with a POSIX shell: `kill -9 -1` kills every other process and spares the
+   script, and `sleep` exists in the image.
+10. The host has `kernel.yama.ptrace_scope` ≥ 1, so a process left by the build cannot attach to the checker.
+11. Primed, `!` and `?` theorem names (`foo'`, `bar!`, `baz?`) go end to end: quoted in `run.sh`, found by the
+    checker, `pass` in the verdict.

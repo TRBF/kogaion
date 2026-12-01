@@ -15,12 +15,19 @@ checker record (its payload may mention anything). Records anywhere else are mar
 Record grammar (one line each, printed by KogaionCheck.lean; RECORDS and SIGNALS are the single source of truth and a
 test checks that the Lean source uses exactly these keywords):
   KOGAION_KIND <name> :: theorem|definition|axiom|opaque|quot|inductive|constructor|recursor[ unsafe| partial]
-  KOGAION_TYPE <name> :: <readable type>        KOGAION_TYPE_RAW <name> :: <pp.all type>
-  KOGAION_TYPE_HASH <name> :: <hex Expr.hash>   KOGAION_AXIOMS <name> ::[ a, b, c]
+  KOGAION_TYPE <name> :: <readable type, may be cut with " …">
+  KOGAION_TYPE_RAW <name> :: <pp.all type, never cut>
+  KOGAION_TYPE_HASH <name> :: <hex Expr.hash: 32-bit, non-cryptographic, a hint only>
+  KOGAION_AXIOMS <name> ::[ a, b, c]
+  KOGAION_CONSTS <name> ::[ c1@Module1, c2@Module2, ...]     every constant in the type, with its declaring module
+  KOGAION_LOCAL_DEF <c> :: <kind> : <type pp.all> := <value pp.all, or - for non-definitions>
   KOGAION_MISSING <name>   KOGAION_BADNAME <raw>   KOGAION_ERROR <message>
-Every manifest name needs each RECORDS kind exactly once (or one MISSING/BADNAME line)."""
-import re
+Every manifest name needs each PER_NAME kind exactly once (or one MISSING/BADNAME line). LOCAL_DEF is keyed by
+constant, once each: one per submission-local constant in any CONSTS record, plus those used by these definitions
+(one level). The statement the reviewer sees is built from these records; RAW's sha256 is computed here."""
+import hashlib, re
 from dataclasses import dataclass, field
+from .jobdir import EXTERNAL_ROOTS, IDENT
 from .sandbox import ExecResult
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -29,13 +36,26 @@ OOM_EXIT = 137
 STEPS = ("build", "checker", "check")
 MARKER_PREFIX = "KOGAION_"
 EXIT_LINE = re.compile(r"KOGAION_EXIT (build|checker|check) ([0-9]{1,3})")
-RECORDS = ("KIND", "TYPE", "TYPE_RAW", "TYPE_HASH", "AXIOMS")   # each exactly once per manifest name
+PER_NAME = ("KIND", "TYPE", "TYPE_RAW", "TYPE_HASH", "AXIOMS", "CONSTS")   # each exactly once per manifest name
+GLOBAL = ("LOCAL_DEF",)                                                    # once per submission-local constant
+RECORDS = PER_NAME + GLOBAL
 SIGNALS = ("MISSING", "BADNAME", "ERROR")
 _RECORD_START = re.compile(r"KOGAION_(?:%s) " % "|".join(RECORDS + SIGNALS))
 _RECORD_LINE = re.compile(r"KOGAION_(%s) (\S+) ::(?: (.+))?" % "|".join(RECORDS))
 _SIGNAL_LINE = re.compile(r"KOGAION_(%s) (.*)" % "|".join(SIGNALS))
 KIND_RE = re.compile(r"(theorem|definition|axiom|opaque|quot|inductive|constructor|recursor)(?: (unsafe|partial))?")
 HASH_RE = re.compile(r"[0-9a-f]{1,16}")
+CUT_MARK = " \u2026"   # what KogaionCheck.clip appends to a cut line
+PP_FAILURES = ("<failed to pretty print", "failed to pretty print", "[Error pretty printing")
+_NAME_TOKEN = r"(?:\u00ab[^\u00bb]*\u00bb|[^\s,@\u00ab\u00bb])+"   # a Name as Lean prints it (escaped parts in «»)
+_CONST_ITEM = re.compile(rf"({_NAME_TOKEN})@({_NAME_TOKEN})")
+_CONSTS_PAYLOAD = re.compile(rf"(?:{_CONST_ITEM.pattern}(?:, {_CONST_ITEM.pattern})*)?")
+_LOCAL_DEF_PAYLOAD = re.compile(r"(\S+(?: (?:unsafe|partial))?) : (.+ := .+)")
+ALLOWED_MODULE_ROOTS = frozenset(EXTERNAL_ROOTS)   # imports the rewriter keeps; plus the submission's own modules
+LOCAL_MODULE = re.compile(r"OpenProblems\.Sub\.(S[0-9a-f]+)(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
+# Submission-local constant names must be plain ASCII (homoglyph defence). Numeric parts are allowed for the
+# compiler's own names (`_private.<module>.0.<name>`); «»-escaped parts never match.
+LOCAL_NAME = re.compile(rf"(?:{IDENT}|[0-9]+)(?:\.(?:{IDENT}|[0-9]+))*")
 
 @dataclass
 class Verdict:
@@ -96,12 +116,17 @@ class RecordError(ValueError):
         super().__init__(msg)
         self.cls, self.absent = cls, absent   # absent: records simply missing (no MISSING/BADNAME line said why)
 
-def parse_records(section: str, names: list[str]) -> dict[str, dict[str, str]]:
+class Records(dict):
+    """name -> {PER_NAME kind -> payload}; `local_defs` maps each submission-local constant to its LOCAL_DEF payload."""
+    local_defs: dict[str, str]
+
+def parse_records(section: str, names: list[str]) -> Records:
     """name -> {record kind -> payload} from the check window. Raises RecordError: `checker` for an ERROR line, a
     malformed/duplicate record or a record for a name not in the manifest; `missing_theorem` for MISSING/BADNAME or
     any absent record kind."""
     wanted = set(names)
     recs: dict[str, dict[str, str]] = {n: {} for n in names}
+    local_defs: dict[str, str] = {}
     missing: list[str] = []
     for line in section.split("\n"):
         if not _RECORD_START.match(line):
@@ -121,6 +146,14 @@ def parse_records(section: str, names: list[str]) -> dict[str, dict[str, str]]:
         if not m:
             raise RecordError("checker", f"malformed checker record: {line[:200]!r}")
         kind, name, payload = m.group(1), m.group(2), m.group(3) or ""
+        if kind == "LOCAL_DEF":
+            if name in local_defs:
+                raise RecordError("checker", f"duplicate KOGAION_LOCAL_DEF record for {name[:200]!r}")
+            lm = _LOCAL_DEF_PAYLOAD.fullmatch(payload)
+            if not lm or not KIND_RE.fullmatch(lm.group(1)) or lm.group(2).startswith(":= ") or " := " not in lm.group(2):
+                raise RecordError("checker", f"bad KOGAION_LOCAL_DEF payload for {name[:200]!r}: {payload[:200]!r}")
+            local_defs[name] = payload
+            continue
         if name not in wanted:
             raise RecordError("checker", f"KOGAION_{kind} for a name not in the manifest: {name[:200]!r}")
         if kind in recs[name] or name in missing:
@@ -131,16 +164,65 @@ def parse_records(section: str, names: list[str]) -> dict[str, dict[str, str]]:
             raise RecordError("checker", f"bad KOGAION_TYPE_HASH payload for {name}: {payload[:100]!r}")
         if kind in ("TYPE", "TYPE_RAW") and not payload:
             raise RecordError("checker", f"empty KOGAION_{kind} record for {name}")
+        if kind in ("TYPE", "TYPE_RAW") and payload.startswith(PP_FAILURES):
+            raise RecordError("checker", f"KOGAION_{kind} for {name} is a failed to pretty print placeholder: {payload[:200]!r}")
+        if kind == "TYPE_RAW" and payload.endswith(CUT_MARK):
+            raise RecordError("checker", f"KOGAION_TYPE_RAW for {name} was cut (it must be complete)")
+        if kind == "CONSTS" and not _CONSTS_PAYLOAD.fullmatch(payload):
+            raise RecordError("checker", f"bad KOGAION_CONSTS list for {name}: {payload[:200]!r}")
         if kind == "AXIOMS" and payload and not all(a.strip() for a in payload.split(",")):
             raise RecordError("checker", f"bad KOGAION_AXIOMS list for {name}: {payload[:200]!r}")
         recs[name][kind] = payload
     if missing:
         raise RecordError("missing_theorem", f"kogaion_check found no constant for: {missing}")
-    absent = {n: [k for k in RECORDS if k not in recs[n]] for n in names}
+    absent = {n: [k for k in PER_NAME if k not in recs[n]] for n in names}
     absent = {n: ks for n, ks in absent.items() if ks}
     if absent:
         raise RecordError("missing_theorem", f"no checker records for: {absent}", absent=True)
-    return recs
+    out = Records(recs)
+    out.local_defs = local_defs
+    return out
+
+def consts_in(payload: str) -> list[tuple[str, str]]:
+    return _CONST_ITEM.findall(payload)
+
+def check_provenance(recs: Records, names: list[str]) -> tuple[str, str] | None:
+    """(fail class, detail) when the constants' provenance is unacceptable, else None. Checker-class problems (the
+    checker printed something it should not) come before the payload-class homoglyph rule."""
+    local_defs = recs.local_defs
+    tags, local = set(), []
+    for n in names:
+        for c, mod in consts_in(recs[n]["CONSTS"]):
+            lm = LOCAL_MODULE.fullmatch(mod)
+            if lm:
+                tags.add(lm.group(1))
+                local.append(c)
+            elif mod.split(".")[0] not in ALLOWED_MODULE_ROOTS:
+                return "checker", f"{n} uses {c!r} from module {mod!r}, which a submission cannot import"
+    if len(tags) > 1:
+        return "checker", f"submission-local constants come from more than one job tag: {sorted(tags)}"
+    unshown = [c for c in dict.fromkeys(local) if c not in local_defs]
+    if unshown:
+        return "checker", f"no KOGAION_LOCAL_DEF for submission-local constants {unshown[:20]}"
+    bad = [c for c in dict.fromkeys(local + list(local_defs)) if not LOCAL_NAME.fullmatch(c)]
+    if bad:
+        return "payload", f"submission-local constant names must be plain ASCII dotted identifiers: {[c[:100] for c in bad[:20]]}"
+    return None
+
+def statement_of(recs: Records, names: list[str]) -> str:
+    out = []
+    for n in names:
+        r = recs[n]
+        raw_sha = hashlib.sha256(r["TYPE_RAW"].encode("utf-8")).hexdigest()
+        out += [f"{n} : {r['TYPE']}", f"  raw: {r['TYPE_RAW']}", f"  raw_sha256: {raw_sha}",
+                f"  expr_hash32: {r['TYPE_HASH']} (hint only)", f"  consts: {r['CONSTS']}"]
+    local_defs = recs.local_defs
+    if local_defs:
+        out.append("local definitions from the submission's modules (pp.all; used by the statements above, one level deep):")
+        for c, payload in local_defs.items():
+            kind, rest = payload.split(" : ", 1)
+            out.append(f"  local {kind} {c} : {rest}")
+    return "\n".join(out)
 
 def axioms_in(payload: str) -> set[str]:
     return {a.strip() for a in payload.split(",") if a.strip()}
@@ -186,6 +268,9 @@ def decide(manifest: dict, ex: ExecResult, timeout_s: int) -> Verdict:
         if killed:
             return _fail("oom", f"container exited {OOM_EXIT} after all steps reported 0")
         return _fail("checker", f"untrusted transcript: all steps reported 0 but the container exited {ex.exit_code}")
+    prov = check_provenance(recs, names)
+    if prov:
+        return _fail(*prov)
     not_thm = {n: recs[n]["KIND"] for n in names if recs[n]["KIND"] != "theorem"}
     if not_thm:
         return _fail("axioms", f"only plain (safe, non-partial) theorems are accepted; got {not_thm}")
@@ -194,5 +279,4 @@ def decide(manifest: dict, ex: ExecResult, timeout_s: int) -> Verdict:
     bad = sorted(used - allowed)
     if bad:
         return _fail("axioms", f"disallowed axioms: {bad} (allowed: {sorted(allowed)})")
-    statement = "\n".join(f"{n} : {recs[n]['TYPE']}\n  raw: {recs[n]['TYPE_RAW']}\n  hash: {recs[n]['TYPE_HASH']}" for n in names)
-    return Verdict("pass", statement, sorted(used), "all gates passed")
+    return Verdict("pass", statement_of(recs, names), sorted(used), "all gates passed")

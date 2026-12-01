@@ -2,7 +2,7 @@
 kogaion_check: the worker-owned statement and axiom checker. See README.md next to this file.
 
   usage: kogaion_check <module> <theorem>...
-  run as `lake env /deps/kogaion_check OpenProblems.Sub.<tag> <names...>` so LEAN_PATH covers the job's build
+  run as `lake env /deps/kogaion_check OpenProblems.Sub.<tag> "<name>"...` so LEAN_PATH covers the job's build
   output and the pinned packages.
 
 Output: one record per line; the grammar and the record keywords are defined in worker/verdict.py (RECORDS,
@@ -22,6 +22,9 @@ Lean API notes for the VM build (written against Lean core as of v4.37; adjust h
 - `Lean.PrettyPrinter.ppExpr : Expr → MetaM Format`, run via `Lean.Meta.MetaM.run'` and
   `Lean.Core.CoreM.toIO` with a `Core.Context` that sets only `fileName`, `fileMap` and `options`.
 - `Lean.KVMap.setBool` for the options (`Options` is a `KVMap`).
+- `Lean.Expr.getUsedConstants : Expr → Array Name` (Lean/Util/FoldConsts); fallback: `e.foldConsts #[] (·.push ·)`.
+- `Lean.Environment.getModuleIdxFor? : Name → Option ModuleIdx` and `env.header.moduleNames : Array Name`;
+  `ModuleIdx` is a structure with `toNat` here; if it is still `abbrev ModuleIdx := Nat`, drop the `.toNat`.
 -/
 import Lean
 
@@ -29,7 +32,9 @@ open Lean
 
 namespace KogaionCheck
 
-/-- Record lines longer than this many characters are cut and end in ` …` (never the hash or axioms lines). -/
+/-- Record lines longer than this many characters are cut and end in ` …`. Only the readable `KOGAION_TYPE` and
+`KOGAION_LOCAL_DEF` lines may be cut; `TYPE_RAW`, `TYPE_HASH`, `AXIOMS` and `CONSTS` never are (the verdict rejects a
+RAW line ending in the cut marker). -/
 def maxLine : Nat := 20000
 
 private def oneLineStep (acc : String × Bool) (c : Char) : String × Bool :=
@@ -88,41 +93,102 @@ def axiomsOf (env : Environment) (n : Name) : IO (Array String) := do
 def hex (h : UInt64) : String :=
   String.mk (Nat.toDigits 16 h.toNat)
 
-/-- Print the records for one manifest name; false when the name is malformed or not in the environment. -/
-def checkName (env : Environment) (raw : String) : IO Bool := do
+/-- The module that declares `c`. A constant without a module index would be declared by the module given on argv
+itself; an index outside the header prints `[anonymous]`, which the verdict rejects. -/
+def moduleOf (env : Environment) (modName c : Name) : Name :=
+  match env.getModuleIdxFor? c with
+  | some idx => (env.header.moduleNames[idx.toNat]?).getD Name.anonymous
+  | none => modName
+
+/-- Declared in one of the submission's own modules (everything under `OpenProblems.Sub`). -/
+def isLocal (env : Environment) (modName c : Name) : Bool :=
+  (`OpenProblems.Sub).isPrefixOf (moduleOf env modName c)
+
+/-- At most this many `KOGAION_LOCAL_DEF` records; more is an error (`fail:checker`). -/
+def maxLocalDefs : Nat := 50
+
+def valueOf? : ConstantInfo → Option Expr
+  | .defnInfo v => some v.value
+  | _ => none
+
+/-- The constants a local declaration's meaning depends on: its type, a definition's value, an inductive's
+constructors. -/
+def refsOf (ci : ConstantInfo) : Array Name :=
+  let fromValue := match valueOf? ci with
+    | some v => v.getUsedConstants
+    | none => #[]
+  let ctors := match ci with
+    | .inductInfo v => v.ctors.toArray
+    | _ => #[]
+  ci.type.getUsedConstants ++ fromValue ++ ctors
+
+def pushNew (acc xs : Array Name) : Array Name :=
+  xs.foldl (fun a x => if a.contains x then a else a.push x) acc
+
+/-- `c1@Module1, c2@Module2, …`; names print with Lean's «» escaping, so a non-identifier part is visible. -/
+def constsPayload (env : Environment) (modName : Name) (cs : Array Name) : String :=
+  ", ".intercalate (cs.toList.map fun c => s!"{c}@{moduleOf env modName c}")
+
+/-- Print the records for one manifest name and return the submission-local constants of its type; none when the
+name is malformed or not in the environment. -/
+def checkName (env : Environment) (modName : Name) (raw : String) : IO (Option (Array Name)) := do
   let n := raw.toName
   -- The worker only passes ASCII dotted identifiers, so this round trip (without «» escaping) holds for every
   -- name it sends; anything else (empty components, spaces, «») is reported rather than guessed at.
   if n.isAnonymous || n.toString (escape := false) != raw then
     emit s!"KOGAION_BADNAME {raw}"
-    return false
+    return none
   match env.find? n with
   | none =>
     emit s!"KOGAION_MISSING {raw}"
-    return false
+    return none
   | some ci =>
+    let cs := ci.type.getUsedConstants
     record "KOGAION_KIND" raw (kindRecord ci)
     record "KOGAION_TYPE" raw (← ppType env Options.empty ci.type)
-    record "KOGAION_TYPE_RAW" raw (← ppType env rawOptions ci.type)
+    record "KOGAION_TYPE_RAW" raw (← ppType env rawOptions ci.type) (cut := false)
     record "KOGAION_TYPE_HASH" raw (hex ci.type.hash) (cut := false)
     record "KOGAION_AXIOMS" raw (", ".intercalate (← axiomsOf env n).toList) (cut := false)
-    return true
+    record "KOGAION_CONSTS" raw (constsPayload env modName cs) (cut := false)
+    return some (cs.filter (isLocal env modName))
+
+/-- One `KOGAION_LOCAL_DEF` per submission-local constant used by a statement, plus (one level deeper) the local
+constants those declarations use, so the reviewer sees what a statement's own definitions unfold to. -/
+def emitLocalDefs (env : Environment) (modName : Name) (level0 : Array Name) : IO Unit := do
+  let mut all := level0
+  for c in level0 do
+    if let some ci := env.find? c then
+      all := pushNew all ((refsOf ci).filter (isLocal env modName))
+  if all.size > maxLocalDefs then
+    throw <| IO.userError "too many local definitions"
+  for c in all do
+    let some ci := env.find? c
+      | throw <| IO.userError s!"local constant {c} is not in the environment"
+    let ty ← ppType env rawOptions ci.type
+    let val ← (match valueOf? ci with
+      | some v => ppType env rawOptions v
+      | none => pure "-")
+    record "KOGAION_LOCAL_DEF" (toString c) s!"{kindRecord ci} : {ty} := {val}"
 
 end KogaionCheck
 
 open KogaionCheck in
 def main (args : List String) : IO UInt32 := do
   match args with
-  | modName :: names@(_ :: _) =>
+  | modStr :: names@(_ :: _) =>
     try
       initSearchPath (← findSysroot)   -- toolchain lib dir plus every LEAN_PATH entry set by `lake env`
+      let modName := modStr.toName
       -- loadExts := false: initializers and extension states of imported modules are not loaded, so no code
       -- from the submission (or any import) is evaluated; only the constant map is read.
-      let env ← importModules #[{ module := modName.toName }] Options.empty (trustLevel := 0) (loadExts := false)
+      let env ← importModules #[{ module := modName }] Options.empty (trustLevel := 0) (loadExts := false)
       let mut allFound := true
+      let mut level0 : Array Name := #[]
       for raw in names do
-        if !(← checkName env raw) then
-          allFound := false
+        match (← checkName env modName raw) with
+        | some locals => level0 := pushNew level0 locals
+        | none => allFound := false
+      emitLocalDefs env modName level0
       return (if allFound then 0 else 1)
     catch e =>
       emit s!"KOGAION_ERROR {e}"

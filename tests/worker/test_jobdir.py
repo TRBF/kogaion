@@ -1,6 +1,8 @@
 import os, re
 import pytest
-from worker.jobdir import (job_tag, module_of, resolve_import, rewrite_imports, umbrella, run_script, write_job_dir, RewriteError, DOTTED_NAME)
+import subprocess
+from worker.jobdir import (job_tag, module_of, resolve_import, rewrite_imports, umbrella, run_script, write_job_dir, RewriteError, DOTTED_NAME,
+                           checker_argv, BOM)
 from worker.extractor import PayloadError
 from tests.worker.conftest import ROOT
 
@@ -33,7 +35,7 @@ def test_umbrella_and_run_script():
     assert umbrella("S1", {"Z", "A.B"}) == "import OpenProblems.Sub.S1.A.B\nimport OpenProblems.Sub.S1.Z\n"
     sh = run_script("S1", {"A.B"}, ["A.b", "C.d"])
     assert "lake build OpenProblems.Sub.S1" in sh and "/deps/lean4checker OpenProblems.Sub.S1 OpenProblems.Sub.S1.A.B" in sh
-    assert "lake env /deps/kogaion_check OpenProblems.Sub.S1 A.b C.d 2>&1" in sh
+    assert 'lake env /deps/kogaion_check OpenProblems.Sub.S1 "A.b" "C.d" 2>&1' in sh
     assert "Check" not in sh.replace("KOGAION_STEP check", "").replace("KOGAION_EXIT check", "")
     assert sh.count("KOGAION_EXIT") == 3 and "ln -s /deps/packages .lake/packages" in sh
 
@@ -45,7 +47,7 @@ def test_write_job_dir_copies_pins_and_lays_out_modules(tmp_path):
     assert (d / "OpenProblems/Sub/S1/Foo.lean").read_text().splitlines()[1] == "import OpenProblems.Sub.S1.Bar.Baz"
     assert (d / "OpenProblems/Sub/S1/Bar/Baz.lean").exists() and (d / "OpenProblems/Sub/S1.lean").exists()
     assert not (d / "CheckS1.lean").exists() and (d / "run.sh").exists()
-    assert "/deps/kogaion_check OpenProblems.Sub.S1 Foo.t 2>&1" in (d / "run.sh").read_text()
+    assert '/deps/kogaion_check OpenProblems.Sub.S1 "Foo.t" 2>&1' in (d / "run.sh").read_text()
     assert oct(os.stat(d / "run.sh").st_mode & 0o777) == "0o644" and oct(os.stat(d / "OpenProblems").st_mode & 0o777) == "0o755"
     with pytest.raises(RewriteError):
         write_job_dir(tmp_path, "S2", {"lean/Foo.lean": "import Nope.X\n"}, ["Foo.t"], ROOT / "lean" / "OpenProblems")
@@ -109,7 +111,7 @@ def test_run_script_refuses_non_ascii_dotted_identifiers(bad):
 @pytest.mark.parametrize("good", ["Foo.t'_2", "Foo.t!", "Nat.lt_irrefl?", "x", "_a.b_'!?"])
 def test_names_accept_primes_bang_question_underscore(good):
     assert DOTTED_NAME.fullmatch(good)
-    assert f" {good} 2>&1" in run_script("S1", {"A"}, ["Ok.name", good])
+    assert f' "{good}" 2>&1' in run_script("S1", {"A"}, ["Ok.name", good])
 
 def test_duplicate_manifest_names_are_rejected(tmp_path):
     with pytest.raises(PayloadError, match="duplicate"):
@@ -153,9 +155,9 @@ def test_run_script_env_and_infrastructure_exit_code():
 def test_run_script_checks_in_a_fresh_dir_after_killing_leftovers():
     sh = run_script("S1", {"A.B"}, ["Foo.t"])
     step = sh.index('echo "KOGAION_STEP checker"')
-    kill, fresh = sh.index("kill -9 -1"), sh.index("fresh_check_dir 2>/dev/null && cd /work/check")
+    kill, fresh = sh.index("kill -9 -1"), sh.index("\nfresh_check_dir 2>&1\n")
     assert sh.index("rm -rf /work/check") < step   # defined before use, called only after the kill
-    l4c, kc = sh.index("/deps/lean4checker"), sh.index("/deps/kogaion_check")
+    l4c, kc = sh.index("lake env /deps/lean4checker"), sh.index("lake env /deps/kogaion_check")
     assert step < kill < fresh < l4c < kc
     # only the submission's module oleans are carried over, regular files only, plus worker-owned pins
     for mod in ("OpenProblems/Sub/S1.olean", "OpenProblems/Sub/S1/A/B.olean"):
@@ -169,8 +171,8 @@ def test_run_script_shape():
     sh = run_script("S1", {"A"}, ["Foo.t"])
     assert "set -u" in sh and "set -e" not in sh
     order = [sh.index(s) for s in ("KOGAION_STEP build", "lake build OpenProblems.Sub.S1", "KOGAION_EXIT build",
-                                     "KOGAION_STEP checker", "/deps/lean4checker", "KOGAION_EXIT checker",
-                                     'KOGAION_STEP check"', "/deps/kogaion_check OpenProblems.Sub.S1 Foo.t", "KOGAION_EXIT check ")]
+                                     "KOGAION_STEP checker", "lake env /deps/lean4checker", "KOGAION_EXIT checker",
+                                     'KOGAION_STEP check"', "/deps/kogaion_check OpenProblems.Sub.S1 \"Foo.t\"", "KOGAION_EXIT check ")]
     assert order == sorted(order)
     # a non-zero step stops the script right after its exit marker
     assert sh.count('|| exit 0') == 2
@@ -218,3 +220,64 @@ def test_lakefile_lib_root_covers_sub_modules():
     text = (LEAN_ROOT / "lakefile.toml").read_text()
     lib = text.split("[[lean_lib]]", 1)[1]
     assert 'name = "OpenProblems"' in lib and "roots" not in lib and "globs" not in lib
+
+# ---- fix round: quoted names, argv, infrastructure reasons ----
+
+def test_dotted_name_cannot_contain_shell_specials_inside_double_quotes():
+    for ch in '$`\\"':
+        assert not DOTTED_NAME.fullmatch(f"Foo.t{ch}") and not DOTTED_NAME.fullmatch(f"Foo{ch}.t")
+    # nothing DOTTED_NAME accepts is special inside "...": no printable ASCII char it allows is $ ` \\ "
+    assert not (set('$`\\"') & {c for c in map(chr, range(32, 127)) if DOTTED_NAME.fullmatch("a" + c)})
+
+NAMES = ["foo'", "bar!", "baz?", "Ns.qux'_2"]
+
+def test_run_script_with_primed_bang_question_names_is_valid_sh(tmp_path):
+    p = tmp_path / "run.sh"
+    p.write_text(run_script("S1", {"A"}, NAMES))
+    r = subprocess.run(["sh", "-n", str(p)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+def test_checker_argv_is_exactly_the_module_and_the_names(tmp_path):
+    stub = tmp_path / "stub.sh"
+    stub.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\"\n")
+    stub.chmod(0o755)
+    (tmp_path / "bazz").write_text("")   # `baz?` would glob to this if unquoted
+    (tmp_path / "foo'x").write_text("")
+    sh = run_script("S1", {"A"}, NAMES)
+    line = next(l for l in sh.splitlines() if "lake env /deps/kogaion_check" in l)
+    assert line == f"LEAN_ABORT_ON_PANIC=1 lake env /deps/kogaion_check {checker_argv('S1', NAMES)} 2>&1"
+    cmd = line.replace("lake env /deps/kogaion_check", str(stub))
+    r = subprocess.run(["sh", "-c", cmd], capture_output=True, text=True, cwd=tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.splitlines() == ["OpenProblems.Sub.S1"] + NAMES
+
+def test_fresh_check_dir_failures_print_a_reason():
+    sh = run_script("S1", {"A.B"}, ["Foo.t"])
+    assert "fresh_check_dir 2>/dev/null" not in sh
+    assert "2>/dev/null &&" not in sh
+    step = sh.index('echo "KOGAION_STEP checker"')
+    after = sh[step + len("echo \"KOGAION_STEP checker\""):sh.index('echo "KOGAION_EXIT checker')]
+    # setup failure: a reason line, then the infrastructure exit; a missing/symlinked module olean is the submission's doing
+    reasons = re.findall(r'echo "([^"]*)"', after)
+    assert reasons and all("KOGAION_" not in r for r in reasons)
+    assert "exit 70" in after and "c=1" in after
+    fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
+    assert fn.count("|| return 2") == 2   # one per carried olean (umbrella + A.B)
+
+def test_bom_constant_is_an_escape_not_a_literal():
+    assert BOM == "\ufeff"
+    src = (ROOT / "worker" / "jobdir.py").read_text(encoding="utf-8")
+    assert "\ufeff" not in src
+
+def test_missing_deps_are_infrastructure_before_the_build(tmp_path):
+    sh = run_script("S1", {"A"}, ["Foo.t"])
+    build = sh.index('echo "KOGAION_STEP build"')
+    pre = sh[:build]
+    for exe in ("/deps/toolchain/bin/lake", "/deps/toolchain/bin/lean", "/deps/lean4checker", "/deps/kogaion_check"):
+        assert f"[ -x {exe} ]" in pre and f"[ -f {exe} ]" in pre, exe
+    assert "[ -d /deps/packages ]" in pre
+    check = next(l for l in pre.splitlines() if "[ -d /deps/packages ]" in l)
+    assert check.endswith("exit 70; }") and "KOGAION_" not in check and 'echo "' in check
+    # the rendered check really fails (70, with a reason) when /deps is absent
+    r = subprocess.run(["sh", "-c", check], capture_output=True, text=True, cwd=tmp_path)
+    assert r.returncode == 70 and r.stdout.strip() and "KOGAION_" not in r.stdout

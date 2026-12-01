@@ -1,18 +1,23 @@
-import re
+import hashlib, re
+import pytest
 from worker.sandbox import ExecResult
-from worker.verdict import decide, step_exits, parse_records, RecordError, RECORDS, SIGNALS
+from worker.verdict import decide, step_exits, parse_records, RecordError, RECORDS, SIGNALS, PER_NAME, ALLOWED_MODULE_ROOTS
 from tests.worker.conftest import ROOT
 
 A, B = "CTLN.proper_source_dies_legal", "Fixture.helper"
 
-def recs(name, kind="theorem", ty="True", raw="True", h="1f2e3d4c5b6a7980", axioms="propext, Classical.choice, Quot.sound"):
+def recs(name, kind="theorem", ty="True", raw="True", h="1f2e3d4c5b6a7980", axioms="propext, Classical.choice, Quot.sound",
+         consts="True@Init.Prelude"):
     lines = [f"KOGAION_KIND {name} :: {kind}", f"KOGAION_TYPE {name} :: {ty}", f"KOGAION_TYPE_RAW {name} :: {raw}",
-             f"KOGAION_TYPE_HASH {name} :: {h}", f"KOGAION_AXIOMS {name} ::" + (f" {axioms}" if axioms else "")]
+             f"KOGAION_TYPE_HASH {name} :: {h}", f"KOGAION_AXIOMS {name} ::" + (f" {axioms}" if axioms else ""),
+             f"KOGAION_CONSTS {name} ::" + (f" {consts}" if consts else "")]
     return "".join(l + "\n" for l in lines)
 
 A_RECS = recs(A, ty="∀ {ι : Type u_1} [inst : Fintype ι], 0 < 1 → True", raw="forall {ι : Type.{u_1}} [inst : Fintype.{u_1} ι], True",
-              h="a1b2c3d4e5f60718")
-B_RECS = recs(B, ty="1 + 1 = 2", raw="@Eq.{1} Nat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) 1 1) 2", h="ff00", axioms="")
+              h="a1b2c3d4e5f60718", consts="Fintype@Mathlib.Data.Fintype.Defs, LT.lt@Init.Prelude, True@Init.Prelude")
+B_RAW = "@Eq.{1} Nat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) 1 1) 2"
+B_CONSTS = "Eq@Init.Prelude, HAdd.hAdd@Init.Prelude, Nat@Init.Prelude, instHAdd@Init.Prelude, instAddNat@Init.Prelude"
+B_RECS = recs(B, ty="1 + 1 = 2", raw=B_RAW, h="ff00", axioms="", consts=B_CONSTS)
 CHECK = "KOGAION_STEP check\n" + A_RECS + B_RECS + "KOGAION_EXIT check 0\n"
 PRE = "KOGAION_STEP build\nBuild completed successfully.\nKOGAION_EXIT build 0\nKOGAION_STEP checker\nKOGAION_EXIT checker 0\n"
 PASS = PRE + CHECK
@@ -27,20 +32,27 @@ def with_check(body, code=0):
 def test_step_exits_and_records():
     assert step_exits(PASS) == {"build": 0, "checker": 0, "check": 0}
     r = parse_records(A_RECS + B_RECS, M["theorems"])
-    assert r[B] == {"KIND": "theorem", "TYPE": "1 + 1 = 2", "TYPE_RAW": B_RECS.split("TYPE_RAW " + B + " :: ")[1].split("\n")[0],
-                    "TYPE_HASH": "ff00", "AXIOMS": ""}
+    assert r[B] == {"KIND": "theorem", "TYPE": "1 + 1 = 2", "TYPE_RAW": B_RAW, "TYPE_HASH": "ff00", "AXIOMS": "", "CONSTS": B_CONSTS}
     assert r[A]["AXIOMS"] == "propext, Classical.choice, Quot.sound" and r[A]["TYPE"].startswith("∀ {ι : Type u_1}")
 
-def test_pass_verdict_has_type_raw_hash_and_sorted_axioms():
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def test_pass_verdict_has_type_raw_sha256_hint_hash_consts_and_sorted_axioms():
     v = bv(PASS)
     assert v.build_verdict == "pass" and v.axioms == ["Classical.choice", "Quot.sound", "propext"]
+    a_raw = "forall {ι : Type.{u_1}} [inst : Fintype.{u_1} ι], True"
     assert v.checked_statement == (
         f"{A} : ∀ {{ι : Type u_1}} [inst : Fintype ι], 0 < 1 → True\n"
-        f"  raw: forall {{ι : Type.{{u_1}}}} [inst : Fintype.{{u_1}} ι], True\n"
-        f"  hash: a1b2c3d4e5f60718\n"
+        f"  raw: {a_raw}\n"
+        f"  raw_sha256: {sha(a_raw)}\n"
+        f"  expr_hash32: a1b2c3d4e5f60718 (hint only)\n"
+        f"  consts: Fintype@Mathlib.Data.Fintype.Defs, LT.lt@Init.Prelude, True@Init.Prelude\n"
         f"{B} : 1 + 1 = 2\n"
-        f"  raw: @Eq.{{1}} Nat (@HAdd.hAdd.{{0, 0, 0}} Nat Nat Nat (@instHAdd.{{0}} Nat instAddNat) 1 1) 2\n"
-        f"  hash: ff00")
+        f"  raw: {B_RAW}\n"
+        f"  raw_sha256: {sha(B_RAW)}\n"
+        f"  expr_hash32: ff00 (hint only)\n"
+        f"  consts: {B_CONSTS}")
 
 def test_fail_classes():
     assert bv("KOGAION_STEP build\n", exit_code=None, timed_out=True).build_verdict == "fail:timeout"
@@ -60,7 +72,8 @@ def test_missing_line_and_badname_are_missing_theorem():
     assert bv(with_check(A_RECS + f"KOGAION_MISSING {B}\n")).build_verdict == "fail:missing_theorem"
 
 def test_each_absent_record_kind_is_missing_theorem():
-    for rec in RECORDS:
+    assert set(PER_NAME) < set(RECORDS) and {"CONSTS", "LOCAL_DEF"} <= set(RECORDS) and "LOCAL_DEF" not in PER_NAME
+    for rec in PER_NAME:
         body = "".join(l + "\n" for l in B_RECS.splitlines() if not l.startswith(f"KOGAION_{rec} "))
         v = bv(with_check(A_RECS + body))
         assert v.build_verdict == "fail:missing_theorem", rec
@@ -88,7 +101,9 @@ def test_malformed_records_are_checker():
     bad = [B_RECS.replace(":: theorem", ":: lemma"), B_RECS.replace(":: theorem", ":: theorem noncomputable"),
            B_RECS.replace(":: ff00", ":: FF00"), B_RECS.replace(":: ff00", ":: 0123456789abcdef0"),
            B_RECS.replace(":: ff00", "::"), B_RECS.replace(":: 1 + 1 = 2", "::"), B_RECS.replace(f"KOGAION_TYPE {B} ::", f"KOGAION_TYPE {B}"),
-           B_RECS.replace(f"KOGAION_AXIOMS {B} ::", f"KOGAION_AXIOMS {B} :: propext, , Quot.sound")]
+           B_RECS.replace(f"KOGAION_AXIOMS {B} ::", f"KOGAION_AXIOMS {B} :: propext, , Quot.sound"),
+           B_RECS.replace(B_CONSTS, "Eq@"), B_RECS.replace(B_CONSTS, "Eq"), B_RECS.replace(B_CONSTS, "Eq@Init.Prelude,, Nat@Init.Prelude"),
+           B_RECS.replace(B_CONSTS, "Eq@Init.Prelude Nat@Init.Prelude"), B_RECS.replace(B_CONSTS, "@Init.Prelude")]
     for body in bad:
         assert bv(with_check(A_RECS + body)).build_verdict == "fail:checker", body
 
@@ -244,3 +259,95 @@ def test_lean_checker_project_pins_the_lab_toolchain():
     assert "[[require]]" not in toml   # Lean core only
     src = LEAN_SRC.read_text(encoding="utf-8")
     assert "loadExts := false" in src and "pp.all" in src and "collectAxioms" in src.replace("CollectAxioms.collect", "collectAxioms")
+
+# ---- fix round: RAW is never cut and is sha256'd; pretty-print failures; constant provenance ----
+
+def test_cut_raw_is_checker_but_cut_readable_type_is_fine():
+    v = bv(with_check(A_RECS + B_RECS.replace(B_RAW, B_RAW[:30] + " …")))
+    assert v.build_verdict == "fail:checker" and "cut" in v.detail
+    v = bv(with_check(A_RECS + B_RECS.replace(":: 1 + 1 = 2", ":: 1 + 1 = 2 …")))
+    assert v.build_verdict == "pass" and f"{B} : 1 + 1 = 2 …" in v.checked_statement
+
+def test_pretty_print_failure_placeholder_is_checker():
+    for ph in ("<failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)>",
+               "failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)",
+               "[Error pretty printing expression: boom. Falling back to raw printer.] x"):
+        for field_ in (":: 1 + 1 = 2", f":: {B_RAW}"):
+            v = bv(with_check(A_RECS + B_RECS.replace(field_, f":: {ph}")))
+            assert v.build_verdict == "fail:checker" and "pretty print" in v.detail, (ph, field_)
+
+def test_allowed_module_roots():
+    assert ALLOWED_MODULE_ROOTS == {"Init", "Lean", "Std", "Mathlib", "Batteries", "Aesop", "Plausible", "ProofWidgets", "Qq",
+                                    "LeanSearchClient", "ImportGraph", "Cli"}
+
+@pytest.mark.parametrize("mod", ["Lake.Util.Foo", "OpenProblems.Basic", "OpenProblems.Sub", "MathlibX.Foo", "Mathlib_.Foo",
+                                 "OpenProblems.Sub.Sxyz.Foo", "OpenProblems.Sub.S1.", "Foo"])
+def test_consts_from_a_module_outside_the_allowlist_are_checker(mod):
+    v = bv(with_check(A_RECS + B_RECS.replace(B_CONSTS, f"{B_CONSTS}, X.y@{mod}")))
+    assert v.build_verdict == "fail:checker" and mod in v.detail
+
+LOCAL_MOD = "OpenProblems.Sub.S3f9a1b2c4d5e.Erdos"
+def local_def(c, rest="definition : Prop := True"):
+    return f"KOGAION_LOCAL_DEF {c} :: {rest}\n"
+
+def test_local_constant_is_shown_unfolded():
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"Erdos.Statement@{LOCAL_MOD}, Erdos.helper@OpenProblems.Sub.S3f9a1b2c4d5e")
+    body += local_def("Erdos.Statement", "definition : Prop := @Eq.{1} Nat Erdos.helper 2") + local_def("Erdos.helper", "definition : Nat := 2")
+    body += local_def("Erdos.level1", "theorem : True := -")
+    v = bv(with_check(body))
+    assert v.build_verdict == "pass", v.detail
+    st = v.checked_statement
+    assert f"  consts: Erdos.Statement@{LOCAL_MOD}, Erdos.helper@OpenProblems.Sub.S3f9a1b2c4d5e" in st
+    assert "  local definition Erdos.Statement : Prop := @Eq.{1} Nat Erdos.helper 2" in st
+    assert "  local definition Erdos.helper : Nat := 2" in st and "  local theorem Erdos.level1 : True := -" in st
+    assert st.index("local definition Erdos.Statement") > st.index(f"{B} : ")
+
+def test_local_constant_without_its_local_def_is_checker():
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"Erdos.Statement@{LOCAL_MOD}")
+    v = bv(with_check(body))
+    assert v.build_verdict == "fail:checker" and "Erdos.Statement" in v.detail
+
+@pytest.mark.parametrize("c", ["Nat.Pr\u0456me", "Nat.\u00abPr\u0456me\u00bb", "Nat.\u00abPrime\u00bb", "Nat.Prime\u200b"])
+def test_non_ascii_submission_local_constant_is_payload(c):
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"{c}@{LOCAL_MOD}") + local_def(c)
+    v = bv(with_check(body))
+    assert v.build_verdict == "fail:payload" and "ASCII" in v.detail
+    # a level-1 local definition (not in any theorem's consts) is checked too
+    v = bv(with_check(A_RECS + B_RECS + local_def(c)))
+    assert v.build_verdict == "fail:payload"
+
+def test_mathlib_constants_may_be_non_ascii_and_private_local_names_are_ascii():
+    priv = "_private.OpenProblems.Sub.S3f9a1b2c4d5e.Erdos.0.Erdos.aux"
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"{B_CONSTS}, Nat.\u00abterm_!\u00bb@Mathlib.Data.Nat.Factorial.Basic, "
+                                              f"Real.\u03c0x@Mathlib.Analysis.Foo, {priv}@{LOCAL_MOD}") + local_def(priv)
+    v = bv(with_check(body))
+    assert v.build_verdict == "pass", v.detail
+
+def test_local_def_records_are_unique_and_well_formed():
+    base = A_RECS + B_RECS
+    assert bv(with_check(base + local_def("X.y") + local_def("X.y"))).build_verdict == "fail:checker"
+    for rest in ("lemma : Prop := True", "definition : Prop", "definition Prop := True", "", "definition : := True"):
+        v = bv(with_check(base + (f"KOGAION_LOCAL_DEF X.y :: {rest}\n" if rest else "KOGAION_LOCAL_DEF X.y ::\n")))
+        assert v.build_verdict == "fail:checker", rest
+    assert bv(with_check(base + local_def("X.y", "definition unsafe : Nat := 1"))).build_verdict == "pass"
+
+def test_local_modules_must_share_one_tag():
+    body = A_RECS.replace("True@Init.Prelude", "X.a@OpenProblems.Sub.S1.Foo") + B_RECS.replace(B_CONSTS, "X.b@OpenProblems.Sub.S2.Foo")
+    body += local_def("X.a") + local_def("X.b")
+    v = bv(with_check(body))
+    assert v.build_verdict == "fail:checker" and "tag" in v.detail
+
+def test_local_def_outside_the_check_window_is_conflict():
+    out = PRE.replace("Build completed successfully.", "KOGAION_LOCAL_DEF X.y :: definition : Prop := True") + CHECK
+    assert bv(out).build_verdict == "fail:checker"
+
+def test_too_many_local_definitions_error_is_checker():
+    v = bv(with_check(A_RECS + "KOGAION_ERROR too many local definitions\n", code=3))
+    assert v.build_verdict == "fail:checker" and "too many local definitions" in v.detail
+
+def test_lean_checker_source_never_cuts_raw_and_records_provenance():
+    src = LEAN_SRC.read_text(encoding="utf-8")
+    assert re.search(r'record "KOGAION_TYPE_RAW" .*\(cut := false\)', src)
+    assert "getUsedConstants" in src and "getModuleIdxFor?" in src
+    assert re.search(r"def maxLocalDefs : Nat := 50\b", src) and "too many local definitions" in src
+    assert "`OpenProblems.Sub" in src

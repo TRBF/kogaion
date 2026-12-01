@@ -139,7 +139,9 @@ def test_novelty_prompt_fence_defaults_to_three_backticks_without_injection():
     assert fence_lines and all(len(l) == 3 for l in fence_lines)
 
 def test_checked_statement_and_theorem_names_are_capped():
-    long_statement = "x" * 25_000
+    # the whole worker statement (raw forms, provenance, local definitions) fits: the API caps it at 65,536 chars
+    assert rj.CHECKED_STATEMENT_CAP == 65_536
+    long_statement = "x" * (rj.CHECKED_STATEMENT_CAP + 5_000)
     long_name = "Foo." + "y" * 300
     sub = {**SUB, "checked_statement": long_statement, "manifest": {"theorems": [long_name], "bounded_computation": True}}
     f = rj.fidelity_prompt(sub, PROB)
@@ -156,3 +158,16 @@ def test_main_api_failure_returns_1(monkeypatch):
     import worker.review_job as rjmod
     monkeypatch.setattr(rjmod, "ApiClient", lambda api_url, key: ApiClient(api_url, key, transport=always_404))
     assert rj.main(["s1", "--gate", "fidelity"]) == 1
+
+def test_reviewer_text_points_at_the_raw_form_not_the_hash(tmp_path):
+    f = rj.fidelity_prompt(SUB, PROB)
+    assert "#check" not in f
+    assert "raw:" in f and "pp.all" in f and "raw_sha256" in f and "expr_hash32" in f and "hint" in f
+    assert "Mathlib notation" in f and "extensions" in f            # why the readable form looks plain
+    assert "consts:" in f and "local" in f and "OpenProblems.Sub" in f  # provenance and unfolded local definitions
+    n = rj.novelty_prompt(SUB, PROB)
+    assert "#check" not in n and "raw:" in n
+    def fake_run(prompt): return "FIDELITY: MATCHES\n"
+    path = rj.review("s1", "fidelity", _api(), tmp_path, run=fake_run)
+    header = path.read_text().split("---", 1)[0]
+    assert "#check" not in header and "raw form" in header and "kogaion_check" in header

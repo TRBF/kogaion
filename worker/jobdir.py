@@ -14,7 +14,9 @@ Security notes.
   comments on an import line) fail closed. A leading U+FEFF (BOM) is dropped before the scan, and the first
   non-whitespace character must be ASCII, so no invisible prefix can hide an `import` line from the scan.
 - Every name written into run.sh is validated against a strict ASCII regex first (DOTTED_NAME, which
-  worker/pipeline.py imports), so no shell quoting is needed and Unicode homoglyphs cannot reach the checker's argv.
+  worker/pipeline.py imports), so Unicode homoglyphs cannot reach the checker's argv, and is then written inside
+  double quotes: DOTTED_NAME's alphabet (letters, digits, `_ ' ! ? .`) has none of the characters that are special
+  inside "..." (`$`, backtick, `\\`, `"`), and the quotes stop `'` from opening a quote and `?` from globbing.
 - run.sh treats everything the build step leaves under /work as hostile (the build elaborates submission code, which
   can write files and leave processes behind). Before lean4checker it kills every other process in the container
   and builds a fresh /work/check project from the worker-owned pins, the read-only packages, and only the
@@ -33,7 +35,7 @@ IMPORT_NAME = re.compile(rf"{_MOD_IDENT}(?:\.{_MOD_IDENT})*")                 # 
 TAG = re.compile(r"S[0-9a-f]+")
 PIN_FILES = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
 OLEAN_DIR = ".lake/build/lib/lean"   # Lake's olean output dir for the root package (checked by the VM fixture run)
-BOM = "﻿"
+BOM = "\ufeff"
 _IMPORT_KW = re.compile(r"import(?![A-Za-z0-9_'.!?])")
 _UNSUPPORTED_HEADER = re.compile(r"(?:module|prelude)(?![A-Za-z0-9_'.!?])|(?:(?:public|private|meta)\s+)+import(?![A-Za-z0-9_'.!?])")
 
@@ -145,13 +147,26 @@ def umbrella(tag: str, local_modules: set[str]) -> str:
     return "".join(f"import OpenProblems.Sub.{tag}.{m}\n" for m in _check_modules(local_modules))
 
 def _carry_olean(rel: str) -> str:
+    """Return 2 (the submission's doing: the build left no regular file there) or 1 (setup failure)."""
     src, dst = f"/work/proj/{OLEAN_DIR}/{rel}", f"/work/check/{OLEAN_DIR}/{rel}"
-    return (f"  [ -f {src} ] && [ ! -L {src} ] || return 1\n"
+    return (f"  [ -f {src} ] && [ ! -L {src} ] || return 2\n"
             f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src} {dst} || return 1\n")
 
-def run_script(tag: str, local_modules: set[str], theorems: list[str]) -> str:
+DEPS_EXECUTABLES = ("/deps/toolchain/bin/lake", "/deps/toolchain/bin/lean", "/deps/lean4checker", "/deps/kogaion_check")
+
+def _deps_check() -> str:
+    tests = " && ".join([f"[ -f {e} ] && [ -x {e} ]" for e in DEPS_EXECUTABLES] + ["[ -d /deps/packages ]"])
+    return (f'{{ {tests}; }} || {{ echo "sandbox setup failed: /deps is incomplete (toolchain lake/lean, lean4checker, '
+            f'kogaion_check or packages missing)"; exit 70; }}')
+
+def checker_argv(tag: str, theorems: list[str]) -> str:
+    """The checker's arguments as shell words: the umbrella module, then each validated name in double quotes."""
     _check_tag(tag)
-    names = " ".join(_check_names(theorems))
+    return " ".join([f"OpenProblems.Sub.{tag}"] + [f'"{t}"' for t in _check_names(theorems)])
+
+def run_script(tag: str, local_modules: set[str], theorems: list[str]) -> str:
+    argv = checker_argv(tag, theorems)
+    deps_check = _deps_check()
     mod_names = [f"OpenProblems.Sub.{tag}"] + [f"OpenProblems.Sub.{tag}.{m}" for m in _check_modules(local_modules)]
     mods = " ".join(mod_names)
     carry = "".join(_carry_olean(m.replace(".", "/") + ".olean") for m in mod_names)
@@ -165,6 +180,8 @@ export PATH=/deps/toolchain/bin:$PATH
 export LD_LIBRARY_PATH=/deps/toolchain/lib/lean
 export HOME=/work/home
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+# A missing or incomplete /deps mount is infrastructure (exit 70), never a verdict about the submission.
+{deps_check}
 mkdir -p /work/home /work/proj || exit 70
 cp -r /job/. /work/proj/ || exit 70
 cd /work/proj || exit 70
@@ -172,8 +189,10 @@ mkdir -p .lake && ln -s /deps/packages .lake/packages || exit 70
 # The build elaborates submission code, which can write anywhere under /work and leave processes behind. Nothing it
 # left is trusted: fresh_check_dir runs only after every other process is killed, and gives lean4checker and
 # kogaion_check a new project holding the worker's pins, the read-only packages, and the submission's module oleans.
+# fresh_check_dir returns 2 when a module olean is missing or not a regular file (the build's doing: fail:checker),
+# 1 when the directory itself cannot be set up (infrastructure: exit 70).
 fresh_check_dir() {{
-  rm -rf /work/check && mkdir /work/check /work/check/.home /work/check/.lake || return 1
+  chmod -R u+rwx /work/check 2>/dev/null; rm -rf /work/check && mkdir /work/check /work/check/.home /work/check/.lake || return 1
   cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/ || return 1
   ln -s /deps/packages /work/check/.lake/packages || return 1
 {carry}}}
@@ -187,14 +206,24 @@ echo "KOGAION_EXIT build $b"
 printf '\\n'
 echo "KOGAION_STEP checker"
 kill -9 -1 2>/dev/null; sleep 1; kill -9 -1 2>/dev/null
-fresh_check_dir 2>/dev/null && cd /work/check && export HOME=/work/check/.home && lake env /deps/lean4checker {mods} 2>&1
-c=$?
+fresh_check_dir 2>&1
+f=$?
+[ "$f" -eq 0 ] || [ "$f" -eq 2 ] || {{ echo "sandbox setup failed: cannot create the fresh /work/check project"; exit 70; }}
+cd /work/check || {{ echo "sandbox setup failed: cannot enter /work/check"; exit 70; }}
+export HOME=/work/check/.home
+if [ "$f" -eq 2 ]; then
+  echo "a submission module .olean is missing or not a regular file after the build"
+  c=1
+else
+  lake env /deps/lean4checker {mods} 2>&1
+  c=$?
+fi
 printf '\\n'
 echo "KOGAION_EXIT checker $c"
 [ "$c" -eq 0 ] || exit 0
 printf '\\n'
 echo "KOGAION_STEP check"
-LEAN_ABORT_ON_PANIC=1 lake env /deps/kogaion_check OpenProblems.Sub.{tag} {names} 2>&1
+LEAN_ABORT_ON_PANIC=1 lake env /deps/kogaion_check {argv} 2>&1
 k=$?
 printf '\\n'
 echo "KOGAION_EXIT check $k"
