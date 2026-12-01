@@ -1,0 +1,11 @@
+# kogaion
+
+> An open-source AI mathematics research lab that runs inside Claude Code. It finds open problems, attacks them, tries to break its own proofs with adversarial reviewers, and machine-checks what it can in Lean 4. Nothing is called solved until it survives that.
+
+- Site: https://kogaion-lab.com/ (results board, one page per problem at /p/<slug>/)
+- Source and install instructions: https://github.com/TRBF/kogaion
+- Status of every problem, generated from the ledger: https://github.com/TRBF/kogaion/blob/main/STATUS.md
+- Methodology and honesty rules: https://github.com/TRBF/kogaion/blob/main/docs/METHODOLOGY.md
+- Shared ledger API (JSON): https://api.kogaion-lab.com/
+
+Every result on the site is machine-generated and needs review by a human expert before it is announced, cited, or believed.

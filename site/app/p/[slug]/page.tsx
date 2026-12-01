@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
+import JsonLd from "@/components/JsonLd";
+import { problemDescription, problemJsonLd } from "@/lib/seo";
 import { sharedFor, ageDays, SHARED_STATUS_LABEL } from "@/lib/shared";
 import { ledger, REPO, STATUS_LABEL, STATUS_MEANING, bySlug, humanTitle, fmtDate } from "@/lib/data";
 
@@ -9,10 +11,22 @@ export function generateStaticParams() {
   return ledger.problems.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const p = bySlug(slug);
-  return { title: p ? `${humanTitle(p)} · kogaion` : "kogaion" };
+  if (!p) return { title: "Not in the ledger", robots: { index: false } };
+  const title = humanTitle(p);
+  const description = problemDescription(p);
+  // A page-level openGraph/twitter object replaces the layout's instead of merging with it, so the site image,
+  // site name and card type are carried over from the resolved parent metadata.
+  const { openGraph, twitter } = await parent;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/p/${p.slug}/` },
+    openGraph: { ...openGraph, type: "article", title, description, url: `/p/${p.slug}/`, ...(p.updated ? { modifiedTime: p.updated } : {}) },
+    twitter: { ...twitter, card: "summary_large_image", title, description },
+  };
 }
 
 function Block({ title, text }: { title: string; text: string }) {
@@ -33,6 +47,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
   const s = sharedFor(p);
   return (
     <article className="wrap prob">
+      <JsonLd data={problemJsonLd(p)} />
       <div className="prob__crumb mono muted"><Link href="/#results">results</Link> / {p.slug}</div>
       <h1>{humanTitle(p)}</h1>
       <div className="prob__meta">

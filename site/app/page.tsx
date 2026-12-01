@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Certificate from "@/components/Certificate";
 import Counter from "@/components/Counter";
 import Glyph from "@/components/Glyph";
@@ -7,6 +8,8 @@ import SharedBadge from "@/components/SharedBadge";
 import SharedLine from "@/components/SharedLine";
 import { unreviewed, sharedProblemById, gateText, safeUrl } from "@/lib/shared";
 import { ledger, installs, REPO, STATUS_LABEL, BLURBS, results, humanTitle, firstSentence, fmtDate } from "@/lib/data";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const INSTALL_AGENT = `Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.`;
 const INSTALL_PLUGIN = `/plugin marketplace add TRBF/kogaion\n/plugin install kogaion@kogaion\n/kogaion:setup`;

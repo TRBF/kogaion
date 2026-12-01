@@ -131,9 +131,10 @@ h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.0
 .req { font-size: 14px; margin-top: 20px; }
 
 /* reveal */
-[data-reveal] { opacity: 0; transform: translateY(var(--px)); transition: opacity 0.5s ease, transform 0.5s ease; }
-[data-reveal].is-visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+/* Scroll reveal: hidden only once the inline script in layout.tsx has marked the document as scripted (html.js). */
+.js [data-reveal] { opacity: 0; transform: translateY(var(--px)); transition: opacity 0.5s ease, transform 0.5s ease; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 /* problem page */
 .prob { padding: 24px 0 0; }
