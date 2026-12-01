@@ -7,8 +7,9 @@ def test_ledger_loads():
     sys.path.insert(0, str(ROOT / "scripts"))
     import ledger
     recs = ledger.load()
-    assert "lattice-sensitivity-zd-colorings" in recs
-    assert recs["lattice-sensitivity-zd-colorings"]["status"] == "SOLVED_FORMAL"
+    # a shared-ledger verdict may lower a local status (last ledger line wins), so pin a stable formal result
+    assert "ctln-proper-sources-die" in recs
+    assert recs["ctln-proper-sources-die"]["status"] == "SOLVED_FORMAL"
 
 
 def test_no_absolute_machine_paths():

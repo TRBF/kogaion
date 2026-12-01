@@ -35,7 +35,7 @@ def test_export_site_json(tmp_path):
     slugs = [p["slug"] for p in d["problems"]]
     n_formal = d["counts"]["SOLVED_FORMAL"]
     assert all(p["status"] == "SOLVED_FORMAL" for p in d["problems"][:n_formal])  # SOLVED_FORMAL sorts first
-    assert "lattice-sensitivity-zd-colorings" in slugs[:n_formal]
+    assert "ctln-proper-sources-die" in slugs[:n_formal]
     p = next(p for p in d["problems"] if p["slug"] == "rectangle-free-grid-5-coloring")
     assert p["statement"].startswith("Consider a $k$-coloring")
     assert p["N"] == 3.0 and isinstance(p["history"], list) and p["history"]

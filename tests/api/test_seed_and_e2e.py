@@ -28,7 +28,7 @@ RECS = [{"slug": "kourovka-21-27", "status": "OPEN", "N": 3, "T": 0.1, "lit_verd
          "scout_record": {"statement": "Some statement long enough to pass", "source": "erdosproblems.com #999", "source_type": "erdosproblems.com #999"}}]
 
 def _seed(ledger, api, key, aliases, *extra):
-    return subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", api, "--key", key,
+    return subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", api, f"--key={key}",  # keys may start with "-"
                            "--aliases", str(aliases), *extra], cwd=ROOT, capture_output=True, text=True)
 
 def test_seed_three_records_and_sync_round_trip(live_api, maintainer, tmp_path, db, monkeypatch):
