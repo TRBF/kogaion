@@ -2,13 +2,13 @@ import os
 from fastapi import FastAPI
 from .db import Db
 from .errors import ApiError, api_error_handler
-from .routes import health, labs, problems
+from .routes import health, labs, problems, claims, events
 
 def create_app(dsn: str | None = None, db: Db | None = None) -> FastAPI:
     app = FastAPI(title="kogaion shared ledger", version="1")
     app.state.db = db or Db(dsn or os.environ["NEON_DSN"])
     app.add_exception_handler(ApiError, api_error_handler)
-    for r in (health, labs, problems):
+    for r in (health, labs, problems, claims, events):
         app.include_router(r.router)
     return app
 
