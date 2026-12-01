@@ -50,3 +50,22 @@ def test_postgres_script_matches_the_spec_and_never_prints_secrets():
                    "--storage-size 32", "--backup-retention 7", "--zonal-resiliency Disabled", "-n azure.extensions",
                    "AllowAllAzureServicesAndResourcesWithinAzureIps", "api.ipify.org", "kogaion_ci", "sslmode=require"):
         assert needle in txt, needle
+
+def test_vm_worker_scripts_match_the_plan_and_never_print_secrets():
+    local = (DEPLOY / "60_vm_worker.sh").read_text()
+    remote = (DEPLOY / "vm_worker_remote.sh").read_text()
+    deps = (DEPLOY / "vm_deps_remote.sh").read_text()
+    for line in local.splitlines():
+        for w in ("say ", "note ", "echo "):
+            if w in line:
+                printed = line.split(w, 1)[1]
+                assert not any(v in printed for v in ("$WORKER_KEY", "$REVIEW_KEY", "$CLAUDE_TOKEN", "${CLAUDE_TOKEN")), line
+    for needle in ("vm_deps_remote.sh", "vm_worker_remote.sh", "KOGAION_WORKER_KEY=", "KOGAION_REVIEW_KEY=",
+                   "CLAUDE_CODE_OAUTH_TOKEN=", "KOGAION_DEPS_DIR=", "KOGAION_LEAN_ROOT=", "/toolchain"):
+        assert needle in local, needle
+    for needle in ("Delegate=cpu cpuset memory pids io", "--shell /usr/sbin/nologin", "enable-linger", "--add-subuids",
+                   "-o root -g kogaion-worker -m 640", "-o root -g kogaion-review -m 640", "169.254.169.254",
+                   "--uid-owner", "chown -R root:root", "kogaion-worker.service", "kogaion-review.timer"):
+        assert needle in remote, needle
+    for needle in ("toolchain", "packages", "lean4checker", "kogaion_check", "kogaion_check.src.sha256", "chmod -R a+rX"):
+        assert needle in deps, needle
