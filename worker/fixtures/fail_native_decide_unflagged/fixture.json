@@ -10,6 +10,6 @@
  },
  "expect": {
   "build_verdict": "fail:axioms",
-  "log_contains": "Lean.ofReduceBool"
+  "log_contains": "_native.native_decide.ax_"
  }
 }
