@@ -123,8 +123,18 @@ def statement_md(problem) -> str:
 def pr_title(sub, problem) -> str:
     return f"archive: {problem['canonical_slug']} ({status_for(sub)}) from {lab_tag(sub['lab_id'])}"
 
+def pr_marker(sid) -> str:
+    """The exact first line every bot-authored PR body starts with. `_open_or_find_pull` uses this -- and only
+    this, matched against the first line alone -- to decide whether an existing open PR belongs to `sid`. It
+    must not fall back to searching the whole body, because the body also carries the submitting lab's
+    untrusted `summary` (see `_untrusted` below): a lab could plant the text `submission <some-uuid>` inside its
+    own summary, and a later, unrelated submission that collides on the truncated branch name would then be
+    free to adopt that PR. The marker line is written only by this module, never by submitter-controlled text."""
+    return f"<!-- kogaion-archive submission {sid} -->"
+
 def pr_body(sub, problem, files: dict[str, bytes], line: dict) -> str:
-    out = [f"Automated archive PR for shared-ledger submission `{sub['id']}` ({sub['kind']}) by `{lab_tag(sub['lab_id'])}`.", "",
+    out = [pr_marker(sub["id"]), "",
+           f"Automated archive PR for shared-ledger submission `{sub['id']}` ({sub['kind']}) by `{lab_tag(sub['lab_id'])}`.", "",
            f"- problem: `{problem['canonical_slug']}`: {_untrusted(problem.get('title'), 300)}", f"- source: {_untrusted(problem.get('source_citation'), 500)}",
            f"- gates: build `{sub.get('build_verdict')}`, fidelity `{sub['fidelity_verdict']}`, novelty `{sub['novelty_verdict']}`"
            + (f" ({_untrusted(sub['novelty_citation'], 500)})" if sub.get("novelty_citation") else ""),
@@ -188,9 +198,12 @@ def open_archive_pr(db, gh: GitHubClient, sid) -> str:
     return pr["html_url"]
 
 def _belongs_to_submission(sid, text) -> bool:
-    """True when `text` (a PR body or a commit message) marks itself as belonging to submission `sid`, allowing
-    for the backtick the bot itself wraps ids in. `branch_name` truncates the id to 6 hex characters, so two
-    different submissions can share a branch name; this is what tells a legitimate retry apart from that collision."""
+    """True when `text` (a commit message written by this module, via `create_commit`) marks itself as belonging
+    to submission `sid`, allowing for the backtick the bot itself wraps ids in. `branch_name` truncates the id to
+    6 hex characters, so two different submissions can share a branch name; this is what tells a legitimate retry
+    apart from that collision. Only used by `_push_branch`: a commit message is never submitter-controlled text.
+    `_open_or_find_pull` cannot use this -- a PR body embeds the submitter's untrusted `summary`, so it instead
+    matches the bot-authored marker line (`pr_marker`) against the body's first line alone."""
     return bool(re.search(rf"submission\s*`?{re.escape(str(sid))}`?", text or ""))
 
 def _push_branch(gh, branch, commit, sid):
@@ -209,17 +222,22 @@ def _push_branch(gh, branch, commit, sid):
         gh.update_ref(branch, commit, force=True)
 
 def _open_or_find_pull(gh, branch, title, body, sid) -> dict:
-    """A retry after a crash may find the PR already open for this branch: reuse it. Same collision guard as
-    `_push_branch`: only adopt a PR that says it is for this submission."""
+    """A retry after a crash may find the PR already open for this branch: reuse it. Unlike `_push_branch`'s
+    commit-message check, this must not search the whole PR body for `submission <sid>` -- the body embeds the
+    submitting lab's untrusted `summary`, and a lab could plant that exact text in its own summary to make a
+    later, branch-colliding submission adopt its PR. Instead, only the body's FIRST LINE is checked, and only
+    for an exact match against the bot-authored marker (`pr_marker`), which submitter text can never produce."""
     try:
         return gh.create_pull(title, branch, BASE_BRANCH, body)
     except GitHubError as e:
         if e.status != 422:
             raise
         owner = gh.repo.split("/", 1)[0]
+        marker = pr_marker(sid)
         for pr in gh.list_pulls("open", head=f"{owner}:{branch}"):
             if (pr.get("head") or {}).get("ref") == branch:
-                if not _belongs_to_submission(sid, pr.get("body")):
+                first_line = (pr.get("body") or "").split("\n", 1)[0]
+                if first_line != marker:
                     raise ArchiveError("branch name collision")
                 return pr
         raise

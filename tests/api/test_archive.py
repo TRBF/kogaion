@@ -334,7 +334,7 @@ def test_open_archive_pr_is_idempotent_once_opened(client_gh, lab, worker, maint
     assert len(gh.pulls) == 1
 
 def test_stale_opening_is_retried_after_ten_minutes_and_reuses_branch_and_pr(client, lab, worker, maintainer, db):
-    from api.archive import run_pending, branch_name
+    from api.archive import run_pending, branch_name, pr_marker
     from api.github_client import GitHubClient
     pid, sid = _accepted_submission(client, lab, worker, maintainer)
     client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
@@ -355,7 +355,7 @@ def test_stale_opening_is_retried_after_ten_minutes_and_reuses_branch_and_pr(cli
             if method == "GET" and "/pulls?" in path:
                 self.calls.append((method, url, body)); self.listed = path
                 return 200, [{"number": 7, "html_url": "https://github.com/o/r/pull/7", "head": {"ref": branch_name("p1", sid)},
-                              "body": f"Automated archive PR for shared-ledger submission `{sid}` (lean) ..."}]
+                              "body": f"{pr_marker(sid)}\n\nAutomated archive PR for shared-ledger submission `{sid}` (lean) ..."}]
             return super().__call__(method, url, body, headers)
     g = Crashed()
     out = run_pending(db, GitHubClient("o/r", "tok", transport=g))
@@ -454,3 +454,42 @@ def test_failure_records_error_without_the_token(client, lab, worker, maintainer
     run_pending(db, GitHubClient("o/r", "ghs_TOPSECRET", transport=FakeGitHub(fail_on="/pulls")))
     row = db.one("SELECT archive_state, archive_attempts, archive_error FROM submissions WHERE id=%s", (sid,))
     assert row["archive_state"] == "failed" and row["archive_attempts"] == 1 and "502" in row["archive_error"] and "ghs_" not in row["archive_error"]
+
+class _FakeGHPulls:
+    """Duck-typed GitHub stand-in for exactly what `_open_or_find_pull` calls: `create_pull` always collides
+    (422), and `list_pulls` returns one open PR for the branch with a caller-supplied body."""
+    repo = "o/r"
+    def __init__(self, body): self.body = body
+    def create_pull(self, title, head, base, body):
+        from api.github_client import GitHubError
+        raise GitHubError(422, "A pull request already exists")
+    def list_pulls(self, state="open", head=None):
+        return [{"number": 7, "html_url": "https://github.com/o/r/pull/7", "head": {"ref": "bot/p1-abc123"}, "body": self.body}]
+
+def test_open_or_find_pull_refuses_a_marker_spoofed_via_the_summary():
+    """The summer-spoof: a lab's untrusted `summary` could contain the literal text `submission <sid>` further
+    down the body. That must not be enough -- only an exact match on the body's FIRST LINE against the
+    bot-authored marker for THIS sid may cause the PR to be adopted."""
+    from api.archive import _open_or_find_pull, ArchiveError, pr_marker
+    sid = "11111111-2222-3333-4444-555555555555"
+    other_sid = "99999999-9999-9999-9999-999999999999"
+    spoofed = f"{pr_marker(other_sid)}\n\nSome submitter text that happens to mention submission `{sid}` right here."
+    with pytest.raises(ArchiveError, match="branch name collision"):
+        _open_or_find_pull(_FakeGHPulls(spoofed), "bot/p1-abc123", "title", "body", sid)
+
+def test_open_or_find_pull_accepts_when_the_first_line_is_the_matching_marker():
+    from api.archive import _open_or_find_pull, pr_marker
+    sid = "11111111-2222-3333-4444-555555555555"
+    body = f"{pr_marker(sid)}\n\nAutomated archive PR for shared-ledger submission `{sid}` (lean) by `lab-aaaaaa`."
+    pr = _open_or_find_pull(_FakeGHPulls(body), "bot/p1-abc123", "title", "body", sid)
+    assert pr == {"number": 7, "html_url": "https://github.com/o/r/pull/7", "head": {"ref": "bot/p1-abc123"}, "body": body}
+
+def test_pr_body_starts_with_the_bot_authored_marker_line():
+    from api.archive import pr_body, ledger_line, pr_marker
+    sub = {"id": "11111111-2222-3333-4444-555555555555", "lab_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", "kind": "lean",
+           "summary": f"submission {'11111111-2222-3333-4444-555555555555'}", "manifest": {"theorems": ["Foo.t"]},
+           "build_verdict": "pass", "toolchain": "t", "axioms": [], "fidelity_verdict": "pass", "novelty_verdict": "new",
+           "accepted_at": "x", "checked_statement": "Foo.t : True"}
+    prob = {"canonical_slug": "p1", "title": "P", "source_citation": "S"}
+    body = pr_body(sub, prob, {"problems/p1/a.md": b"a"}, ledger_line(sub, prob))
+    assert body.splitlines()[0] == pr_marker(sub["id"]) == "<!-- kogaion-archive submission 11111111-2222-3333-4444-555555555555 -->"
