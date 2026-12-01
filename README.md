@@ -1,6 +1,8 @@
-# k ■ kogaion
+<img src="site/app/icon.png" width="72" alt="kogaion logo">
 
-**Prove math conjectures on your own machine.**
+# kogaion
+
+**Prove math conjectures on your own machine.** Live at **[kogaion-lab.com](https://kogaion-lab.com/)**.
 
 [![Check](https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg)](https://github.com/TRBF/kogaion/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
