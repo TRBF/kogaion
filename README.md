@@ -1,13 +1,23 @@
-<img src="site/app/icon.png" width="72" alt="kogaion logo">
+<div align="center">
 
-# kogaion
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/logo-white.png">
+  <img src="site/public/logo-black.png" width="120" alt="kogaion logo">
+</picture>
 
-**Prove math conjectures on your own machine.** Live at **[kogaion-lab.com](https://kogaion-lab.com/)**.
+<h1>kogaion</h1>
 
-[![Check](https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg)](https://github.com/TRBF/kogaion/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/site-kogaion--lab.com-black.svg)](https://kogaion-lab.com/)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-black.svg)](#quickstart)
+<p><strong>Prove math conjectures on your own machine.</strong></p>
+
+<p><a href="https://kogaion-lab.com/"><strong>kogaion-lab.com</strong></a></p>
+
+<p>
+<a href="https://github.com/TRBF/kogaion/actions/workflows/check.yml"><img src="https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg" alt="Check"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black.svg" alt="License: MIT"></a>
+<a href="#quickstart"><img src="https://img.shields.io/badge/Claude%20Code-plugin-black.svg" alt="Claude Code plugin"></a>
+</p>
+
+</div>
 
 kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. It runs on Claude Code today; Codex and other coding agents are planned. No PhD required.
 
