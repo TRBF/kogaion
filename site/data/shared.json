@@ -1,1 +1,811 @@
-{"fetched_at": null, "problems": [], "submissions": []}
+{
+"fetched_at": "2026-12-01T20:52:07+00:00",
+"problems": [
+{
+"id": "4a038339-086a-44c1-ab8a-c2d3d2ac3c44",
+"slug": "avoidability-index-6-pattern",
+"title": "avoidability-index-6-pattern",
+"source_key": "mo:93997",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.08,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "0dc7bbca-7425-4c3c-acee-ef9e33272757",
+"slug": "barat-non-nested-matching-ordered-ramsey",
+"title": "barat-non-nested-matching-ordered-ramsey",
+"source_key": "arxiv:2511.02892#P1.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.35,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "34651081-c36c-4125-ba38-051ee64315d0",
+"slug": "behague-hypercube-connected-1-factorization-r-d",
+"title": "behague-hypercube-connected-1-factorization-r-d",
+"source_key": "arxiv:2310.18163#Q2.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "19a5535b-9131-4497-bdd0-552ad4f78bd5",
+"slug": "binary-determinant-spectrum",
+"title": "binary-determinant-spectrum",
+"source_key": "arxiv:1112.4160",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.08,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "995bf99b-441c-4dc2-a874-c0707eba4e1b",
+"slug": "bmp-unit-distances-u23",
+"title": "bmp-unit-distances-u23",
+"source_key": "oeis:A186705",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 4.0,
+"T": 0.02,
+"labs": 0,
+"lit_verdict": "ambiguous",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "0739a7a1-ddca-4cd4-a787-189dce1fdd93",
+"slug": "cfg-heilbronn-square-n10",
+"title": "cfg-heilbronn-square-n10",
+"source_key": "arxiv:2603.11107",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 4.0,
+"T": 0.02,
+"labs": 0,
+"lit_verdict": "ambiguous",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "4958b669-63f4-41fb-acca-5bbd13a708f9",
+"slug": "covering-system-moduli-p-minus-1",
+"title": "covering-system-moduli-p-minus-1",
+"source_key": "erdos:273",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.05,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "aa7d28a5-dd21-45cc-b8e3-ed604d8b5b0e",
+"slug": "ctln-proper-sources-die",
+"title": "Proper sources of CTLNs die",
+"source_key": null,
+"source_url": null,
+"status": "UNVERIFIED_EXTERNAL",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.85,
+"labs": 0,
+"lit_verdict": "no",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "e9cd3292-92df-481c-8e74-dcc6711fc62f",
+"slug": "factor-difference-sets-intersection",
+"title": "factor-difference-sets-intersection",
+"source_key": "erdos:885",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.05,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "4afb5848-58c9-4deb-992b-8c602b85cd74",
+"slug": "graham-3-coloring-plane-avoid-triangle",
+"title": "graham-3-coloring-plane-avoid-triangle",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "95bd101d-03ab-4d71-8f2b-7e43f53a63ba",
+"slug": "great-circle-arrangement-3-colorability",
+"title": "great-circle-arrangement-3-colorability",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.08,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "4188e031-a367-4127-8b4e-d15e60dcbf15",
+"slug": "guy-c8-distinct-subset-sums-a11",
+"title": "guy-c8-distinct-subset-sums-a11",
+"source_key": "oeis:A276661",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 4.0,
+"T": 0.04,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "a6f58073-f98e-45e5-b664-b95131c720f9",
+"slug": "gyarfas-3-colour-6-chromatic-monochromatic-p3",
+"title": "gyarfas-3-colour-6-chromatic-monochromatic-P3",
+"source_key": "arxiv:1508.01833#P1.04",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "67eaf6c8-da00-461c-9a3c-d5217aa8cd7c",
+"slug": "hahn-rainbow-connection-dirac-rc2",
+"title": "hahn-rainbow-connection-dirac-rc2",
+"source_key": "arxiv:2411.10046#P4.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.25,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "8d0d7a55-1ea8-4e60-af7c-cb2532c7d1ab",
+"slug": "hoffman-singleton-decomposition-k50",
+"title": "hoffman-singleton-decomposition-K50",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.12,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "2586006d-52d6-4739-8ac1-47e12be3d3d8",
+"slug": "horak-rosa-extended-petersen-class-1",
+"title": "horak-rosa-extended-petersen-class-1",
+"source_key": "arxiv:2411.10046#C3.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.35,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "25a6f783-34d6-4b23-890c-7e5b19ffa2db",
+"slug": "intersecting-triangulations-ekr",
+"title": "intersecting-triangulations-ekr",
+"source_key": "mo:114646",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.15,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "3f7a99e7-bead-47c0-86de-d0d71fa9ddd5",
+"slug": "johnson-wickes-six-permutations-shatter-triples",
+"title": "johnson-wickes-six-permutations-shatter-triples",
+"source_key": "arxiv:2409.07216#P30.14",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.05,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "a7e9447c-a313-4ea3-a90a-0b17bc20c63e",
+"slug": "kamatchi-arumugam-distance-antimagic",
+"title": "kamatchi-arumugam-distance-antimagic",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.25,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "afe63f70-f91f-46cc-b819-4c58280b6f93",
+"slug": "kardos-strong-6-edge-colouring-truncated-cubic",
+"title": "kardos-strong-6-edge-colouring-truncated-cubic",
+"source_key": "arxiv:2511.02892#P4.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.35,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "a31075bf-055a-496f-b95d-1a79db532035",
+"slug": "kobon-triangles-k18",
+"title": "kobon-triangles-k18",
+"source_key": "oeis:A006066",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.03,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "9106c226-0935-4f51-bef5-b31c63d9a99a",
+"slug": "kourovka-14-74-pyber-class-number-sylow-product",
+"title": "kourovka-14-74-pyber-class-number-sylow-product",
+"source_key": "kourovka:14.74",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "5bab0667-1bfd-47e1-8e0d-73d89713710f",
+"slug": "kourovka-15-29-mann-p-group-iso-aut",
+"title": "kourovka-15-29-mann-p-group-iso-aut",
+"source_key": "kourovka:15.29",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.1,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "46ac88f7-d6a4-444a-935f-8c38a352c07b",
+"slug": "kourovka-20-115-wilde-character-zero-order",
+"title": "kourovka-20-115-wilde-character-zero-order",
+"source_key": "kourovka:20.115",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.05,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "7ee2421e-c83c-44fb-9fae-9133d2305c8b",
+"slug": "kourovka-20-21-verret-normal-subgroups-index-12",
+"title": "kourovka-20-21-verret-normal-subgroups-index-12",
+"source_key": "kourovka:20.21",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.15,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "e1625da3-4123-449d-a2a5-e0072f3d89ce",
+"slug": "kourovka-20-37-hooshmand-subset-factorization",
+"title": "kourovka-20-37-hooshmand-subset-factorization",
+"source_key": "kourovka:20.37",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.25,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "a947b1dc-f395-4ed7-8d93-c14ca26e7c6d",
+"slug": "kourovka-20-50-lytkina-involutions-xy4",
+"title": "kourovka-20-50-lytkina-involutions-xy4",
+"source_key": "kourovka:20.50",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.12,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "151dbdbc-7559-47fb-992a-58a2a5f5c82d",
+"slug": "kourovka-20-51-machale-odd-order-class-number",
+"title": "kourovka-20-51-machale-odd-order-class-number",
+"source_key": "kourovka:20.51",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.05,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "653693d8-22ac-4736-a369-9d3bf5d13c97",
+"slug": "kourovka-20-52-machale-order-minus-classes",
+"title": "kourovka-20-52-machale-order-minus-classes",
+"source_key": "kourovka:20.52",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.08,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "7e0a8575-2853-4faa-8e6c-66eaf787b7fe",
+"slug": "kourovka-21-130-sun-distinct-cyclic-sums",
+"title": "kourovka-21-130-sun-distinct-cyclic-sums",
+"source_key": "kourovka:21.130",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "aabff470-59ac-4c64-a87e-531bc97e954c",
+"slug": "kourovka-21-27-derangement-products",
+"title": "kourovka-21-27-derangement-products",
+"source_key": "kourovka:21.27",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.1,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "ae89c986-549e-4210-8bd8-b37b2b9929aa",
+"slug": "lattice-sensitivity-zd-colorings",
+"title": "lattice-sensitivity-zd-colorings",
+"source_key": "mo:31482",
+"source_url": null,
+"status": "UNVERIFIED_EXTERNAL",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "897959a5-8268-4f4e-9713-eca697e155e3",
+"slug": "luzar-sotak-2-homogeneous-cubic-four-colours",
+"title": "luzar-sotak-2-homogeneous-cubic-four-colours",
+"source_key": "arxiv:2511.02892#P5.1",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.35,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "24439d56-a89c-4096-844a-f44fc96ad8cb",
+"slug": "meunier-stable-kneser-chromatic-number",
+"title": "meunier-stable-kneser-chromatic-number",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "13d14af1-b8b1-49fb-a535-25f4c116dea5",
+"slug": "minimum-circles-small-n",
+"title": "minimum-circles-small-n",
+"source_key": "erdos:506",
+"source_url": null,
+"status": "ALREADY_SOLVED",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.0,
+"labs": 0,
+"lit_verdict": "already_solved",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "3a955a6f-bba3-477b-a659-3b6be1e5818d",
+"slug": "monotone-ap-permutations-of-z",
+"title": "monotone-ap-permutations-of-Z",
+"source_key": "erdos:195",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.15,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "038ac463-8dc7-4ec5-a081-20684f7b76de",
+"slug": "propp-benzel-t103-n-2n-3-formula",
+"title": "propp-benzel-T103-n-2n-3-formula",
+"source_key": "arxiv:2206.06472#P6",
+"source_url": null,
+"status": "ALREADY_SOLVED",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.0,
+"labs": 0,
+"lit_verdict": "already_solved",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "06fa9fe8-5427-44b2-8940-53c0b346955a",
+"slug": "propp-benzel-type-013-existence",
+"title": "propp-benzel-type-013-existence",
+"source_key": "arxiv:2206.06472#P4",
+"source_url": null,
+"status": "ALREADY_SOLVED",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 2.0,
+"T": 0.0,
+"labs": 0,
+"lit_verdict": "already_solved",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "b9fa1fc1-d6b9-4f3c-9e64-fbfc952f1eb3",
+"slug": "rainbow-multiples-coloring-n-smooth",
+"title": "rainbow-multiples-coloring-n-smooth",
+"source_key": "mo:26358",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.2,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "6d80af0a-ed34-4836-8322-a2e0870d291d",
+"slug": "rectangle-free-grid-5-coloring",
+"title": "rectangle-free-grid-5-coloring",
+"source_key": "arxiv:1005.3750#Q791",
+"source_url": null,
+"status": "UNVERIFIED_EXTERNAL",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.3,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "a31fcc1d-62e1-4010-91b0-72592a2d802e",
+"slug": "salia-double-hall-cycle-covering-a",
+"title": "salia-double-hall-cycle-covering-A",
+"source_key": "arxiv:2409.07216#P30.19",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.3,
+"labs": 0,
+"lit_verdict": "open",
+"maintainer": true
+},
+"accepted": null
+},
+{
+"id": "d117f0bc-c5e9-4fce-93c1-cf90e59f56c1",
+"slug": "triangle-into-n-congruent-triangles",
+"title": "triangle-into-n-congruent-triangles",
+"source_key": "erdos:634",
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": 3.0,
+"T": 0.03,
+"labs": 0,
+"lit_verdict": "partially",
+"maintainer": true
+},
+"accepted": null
+}
+],
+"submissions": [
+{
+"id": "e311c37a-db61-47df-b295-cb1fdccc5fcd",
+"problem_id": "ae89c986-549e-4210-8bd8-b37b2b9929aa",
+"lab": "lab-75e3f3",
+"kind": "lean",
+"claimed_status": "SOLVED_FORMAL",
+"created_at": "2026-12-01T20:16:39.517011+00:00",
+"accepted_at": null,
+"gates": {
+"build": "pass",
+"fidelity": null,
+"novelty": null
+},
+"worker_state": "done",
+"archive_pr": null
+},
+{
+"id": "634dec1b-f094-4a0b-81e8-7ea705af82d5",
+"problem_id": "6d80af0a-ed34-4836-8322-a2e0870d291d",
+"lab": "lab-75e3f3",
+"kind": "lean",
+"claimed_status": "PARTIAL",
+"created_at": "2026-12-01T19:55:13.608920+00:00",
+"accepted_at": null,
+"gates": {
+"build": "pass",
+"fidelity": null,
+"novelty": null
+},
+"worker_state": "done",
+"archive_pr": null
+},
+{
+"id": "6e804299-0097-46e3-9737-e7c1e9ba58ce",
+"problem_id": "aa7d28a5-dd21-45cc-b8e3-ed604d8b5b0e",
+"lab": "lab-75e3f3",
+"kind": "lean",
+"claimed_status": "SOLVED_FORMAL",
+"created_at": "2026-12-01T19:55:06.680513+00:00",
+"accepted_at": null,
+"gates": {
+"build": "pass",
+"fidelity": null,
+"novelty": null
+},
+"worker_state": "done",
+"archive_pr": null
+}
+]
+}
