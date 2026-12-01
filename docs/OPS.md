@@ -66,7 +66,7 @@ Lab-role bots — `review-bot` (headless `claude -p` fidelity/novelty reports) a
 | lab key | the lab calls `POST /labs/rotate` (`scripts/ledger.py` has no command for it yet; `curl -X POST -H "Authorization: Bearer <old>" .../labs/rotate`) |
 | maintainer / worker key | `scripts/mint_key.py --rotate <lab id>`, then `deploy/70_secrets.sh <maintainer-key|worker-key>`, `.kogaion/lab.toml` or `WORKER_KEY=... deploy/60_vm_worker.sh` |
 | snapshot key | rotate as a lab key, then `gh secret set KOGAION_SNAPSHOT_KEY` and `deploy/70_secrets.sh snapshot-key` |
-| review key / Claude token | rotate the `review-bot` lab key; `claude setup-token` for a new OAuth token; `REVIEW_KEY=... CLAUDE_TOKEN=... WORKER_KEY=... deploy/60_vm_worker.sh` rewrites both env files and restarts the units |
+| review key / Claude token | rotate the `review-bot` lab key; `claude setup-token` for a new OAuth token; `REVIEW_KEY=... CLAUDE_TOKEN=... WORKER_KEY=... deploy/60_vm_worker.sh` rewrites both env files and restarts the units (the worker restart is skipped while a sandbox job runs; restart it by hand afterwards, or the old key stays in use) |
 | Postgres admin password | `deploy/10_postgres.sh --rotate-password` (new password into Key Vault `pg-admin-password` first, then onto the server, then a new `pg-dsn`), then `az containerapp revision restart -g <rg> -n <app> --revision "$(az containerapp show -g <rg> -n <app> --query properties.latestRevisionName -o tsv)"` so the pool reconnects with the new secret; if the server update fails half-way, run `--rotate-password` again |
 | GitHub App key | App settings > Private keys > Generate, `deploy/80_github_app_check.sh`, `deploy/70_secrets.sh github-app-private-key < new.pem`, `deploy/30_containerapp.sh`, delete the local file |
 

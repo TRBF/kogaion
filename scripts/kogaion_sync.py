@@ -496,6 +496,8 @@ def cmd_review(args):
                 print(f"{f('id')}  {f('lab')}  {f('claimed_status')}  fidelity={f('fidelity_verdict') or None} novelty={f('novelty_verdict') or None}  {f('summary')[:80]}")
         return 0
     if not (args.fidelity or args.novelty):
+        if args.report or args.citation:
+            print("review: --report/--citation need --fidelity or --novelty"); return 2
         return _show_submission(args.id, cfg)
     gate = "fidelity" if args.fidelity else "novelty"
     verdict = args.fidelity or args.novelty

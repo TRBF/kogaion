@@ -37,6 +37,7 @@ jobs:
       # set the variable only if that App's slug ever changes.
       - name: Merge archive PRs past the veto window
         id: merge
+        shell: bash   # GitHub adds -eo pipefail, so a failing archive_merge.py is not hidden by tee
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARCHIVE_BOT_LOGIN: ${{ vars.ARCHIVE_BOT_LOGIN || 'kogaion-archive-bot[bot]' }}
