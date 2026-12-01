@@ -1,7 +1,7 @@
 import hashlib, re
 import pytest
 from worker.sandbox import ExecResult
-from worker.verdict import decide, step_exits, parse_records, RecordError, RECORDS, SIGNALS, PER_NAME, ALLOWED_MODULE_ROOTS
+from worker.verdict import decide, step_exits, parse_records, RecordError, RECORDS, SIGNALS, PER_NAME, ALLOWED_MODULE_ROOTS, CUT_MARK
 from tests.worker.conftest import ROOT
 
 A, B = "CTLN.proper_source_dies_legal", "Fixture.helper"
@@ -344,6 +344,34 @@ def test_local_def_outside_the_check_window_is_conflict():
 def test_too_many_local_definitions_error_is_checker():
     v = bv(with_check(A_RECS + "KOGAION_ERROR too many local definitions\n", code=3))
     assert v.build_verdict == "fail:checker" and "too many local definitions" in v.detail
+
+# ---- fix round 2: LOCAL_DEF cut/pp-failure detection, tolerant record-name parsing ----
+
+def test_local_def_cut_before_walrus_is_checker_with_a_clear_detail():
+    # a LOCAL_DEF line cut (by the Lean-side 20,000-char clip) before it ever reaches " := " is an incomplete
+    # record, not generic malformance
+    body = A_RECS + B_RECS + f"KOGAION_LOCAL_DEF Erdos.Statement :: definition : Nat{CUT_MARK}\n"
+    v = bv(with_check(body))
+    assert v.build_verdict == "fail:checker" and "cut" in v.detail
+
+def test_local_def_pretty_print_failure_placeholder_is_checker():
+    ph = "<failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)>"
+    for rest in (f"definition : {ph} := True", f"definition : Nat := {ph}"):
+        v = bv(with_check(A_RECS + B_RECS + local_def("Erdos.Statement", rest)))
+        assert v.build_verdict == "fail:checker" and "pretty print" in v.detail, rest
+
+def test_local_def_name_with_space_in_guillemets_is_payload():
+    # «has space» cannot be captured by a bare \S+ name pattern; it must still parse and then fail LOCAL_NAME
+    name = "«has space»"
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"{B_CONSTS}, {name}@{LOCAL_MOD}") + local_def(name)
+    v = bv(with_check(body))
+    assert v.build_verdict == "fail:payload" and "ASCII" in v.detail
+
+def test_local_def_name_with_macro_scope_marker_is_not_a_parse_failure():
+    # an unusual (but space-free) name must still parse as a complete record, not be rejected as malformed
+    name = "foo.«_@».Mathlib.Tactic.Ring._hyg.42"
+    r = parse_records(A_RECS + B_RECS + local_def(name), M["theorems"])
+    assert r.local_defs[name] == "definition : Prop := True"
 
 def test_lean_checker_source_never_cuts_raw_and_records_provenance():
     src = LEAN_SRC.read_text(encoding="utf-8")

@@ -147,10 +147,11 @@ def umbrella(tag: str, local_modules: set[str]) -> str:
     return "".join(f"import OpenProblems.Sub.{tag}.{m}\n" for m in _check_modules(local_modules))
 
 def _carry_olean(rel: str) -> str:
-    """Return 2 (the submission's doing: the build left no regular file there) or 1 (setup failure)."""
+    """Every failure here happens strictly after the build, so it is the submission's doing (fail:checker, code 2),
+    never infrastructure: a hostile build can fill the tmpfs or leave something that races this copy."""
     src, dst = f"/work/proj/{OLEAN_DIR}/{rel}", f"/work/check/{OLEAN_DIR}/{rel}"
     return (f"  [ -f {src} ] && [ ! -L {src} ] || return 2\n"
-            f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src} {dst} || return 1\n")
+            f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src} {dst} || return 2\n")
 
 DEPS_EXECUTABLES = ("/deps/toolchain/bin/lake", "/deps/toolchain/bin/lean", "/deps/lean4checker", "/deps/kogaion_check")
 
@@ -189,13 +190,16 @@ mkdir -p .lake && ln -s /deps/packages .lake/packages || exit 70
 # The build elaborates submission code, which can write anywhere under /work and leave processes behind. Nothing it
 # left is trusted: fresh_check_dir runs only after every other process is killed, and gives lean4checker and
 # kogaion_check a new project holding the worker's pins, the read-only packages, and the submission's module oleans.
-# fresh_check_dir returns 2 when a module olean is missing or not a regular file (the build's doing: fail:checker),
-# 1 when the directory itself cannot be set up (infrastructure: exit 70).
+# Every step here runs strictly after the build, so every failure (a missing/symlinked module olean, ENOSPC on the
+# tmpfs, a leftover process racing one of these writes) is the submission's doing: fresh_check_dir returns 2 and
+# run.sh reports it as fail:checker, never infrastructure (exit 70 is reserved for the pre-build /job and /deps
+# checks above).
 fresh_check_dir() {{
-  chmod -R u+rwx /work/check 2>/dev/null; rm -rf /work/check && mkdir /work/check /work/check/.home /work/check/.lake || return 1
-  cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/ || return 1
-  ln -s /deps/packages /work/check/.lake/packages || return 1
-{carry}}}
+  chmod -R u+rwx /work/check 2>/dev/null; rm -rf /work/check && mkdir /work/check /work/check/.home /work/check/.lake || return 2
+  cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/ || return 2
+  ln -s /deps/packages /work/check/.lake/packages || return 2
+{carry}  cd /work/check || return 2
+}}
 printf '\\n'
 echo "KOGAION_STEP build"
 lake build OpenProblems.Sub.{tag} 2>&1
@@ -208,15 +212,13 @@ echo "KOGAION_STEP checker"
 kill -9 -1 2>/dev/null; sleep 1; kill -9 -1 2>/dev/null
 fresh_check_dir 2>&1
 f=$?
-[ "$f" -eq 0 ] || [ "$f" -eq 2 ] || {{ echo "sandbox setup failed: cannot create the fresh /work/check project"; exit 70; }}
-cd /work/check || {{ echo "sandbox setup failed: cannot enter /work/check"; exit 70; }}
-export HOME=/work/check/.home
-if [ "$f" -eq 2 ]; then
-  echo "a submission module .olean is missing or not a regular file after the build"
-  c=1
-else
+if [ "$f" -eq 0 ]; then
+  export HOME=/work/check/.home
   lake env /deps/lean4checker {mods} 2>&1
   c=$?
+else
+  echo "the fresh /work/check project could not be set up after the build (a missing/symlinked module olean, or a copy/link failure)"
+  c=1
 fi
 printf '\\n'
 echo "KOGAION_EXIT checker $c"

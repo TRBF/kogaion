@@ -41,7 +41,7 @@ GLOBAL = ("LOCAL_DEF",)                                                    # onc
 RECORDS = PER_NAME + GLOBAL
 SIGNALS = ("MISSING", "BADNAME", "ERROR")
 _RECORD_START = re.compile(r"KOGAION_(?:%s) " % "|".join(RECORDS + SIGNALS))
-_RECORD_LINE = re.compile(r"KOGAION_(%s) (\S+) ::(?: (.+))?" % "|".join(RECORDS))
+_RECORD_LINE = re.compile(r"KOGAION_(%s) (.+?) ::(?: (.+))?" % "|".join(RECORDS))   # name: everything up to the first " ::"
 _SIGNAL_LINE = re.compile(r"KOGAION_(%s) (.*)" % "|".join(SIGNALS))
 KIND_RE = re.compile(r"(theorem|definition|axiom|opaque|quot|inductive|constructor|recursor)(?: (unsafe|partial))?")
 HASH_RE = re.compile(r"[0-9a-f]{1,16}")
@@ -150,8 +150,14 @@ def parse_records(section: str, names: list[str]) -> Records:
             if name in local_defs:
                 raise RecordError("checker", f"duplicate KOGAION_LOCAL_DEF record for {name[:200]!r}")
             lm = _LOCAL_DEF_PAYLOAD.fullmatch(payload)
-            if not lm or not KIND_RE.fullmatch(lm.group(1)) or lm.group(2).startswith(":= ") or " := " not in lm.group(2):
+            if not lm or lm.group(2).startswith(":= ") or " := " not in lm.group(2):
+                # never reached " := ": either genuinely malformed or cut (by the 20,000-char clip) before it got there
+                raise RecordError("checker", f"KOGAION_LOCAL_DEF for {name[:200]!r} was cut before ' := ' (incomplete record): {payload[:200]!r}")
+            if not KIND_RE.fullmatch(lm.group(1)):
                 raise RecordError("checker", f"bad KOGAION_LOCAL_DEF payload for {name[:200]!r}: {payload[:200]!r}")
+            type_part, value_part = lm.group(2).rsplit(" := ", 1)
+            if type_part.startswith(PP_FAILURES) or value_part.startswith(PP_FAILURES):
+                raise RecordError("checker", f"KOGAION_LOCAL_DEF for {name[:200]!r} is a failed to pretty print placeholder: {payload[:200]!r}")
             local_defs[name] = payload
             continue
         if name not in wanted:

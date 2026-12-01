@@ -31,7 +31,7 @@ plain dotted name. After all names, once per constant:
 
 | record | payload |
 | --- | --- |
-| `KOGAION_LOCAL_DEF <c> :: <kind> : <type> := <value>` | a constant declared in a module under `OpenProblems.Sub.` (the submission's own), with type and value in `pp.all`; the value is `-` for anything but a definition |
+| `KOGAION_LOCAL_DEF <c> :: <kind> : <type> := <value>` | a constant declared in a module under `OpenProblems.Sub.` (the submission's own), with type and value in `pp.all`; the value is `-` for any non-definition constant (theorem, axiom, opaque, inductive, constructor, recursor, quot) |
 
 `LOCAL_DEF` covers every submission-local constant in any statement, plus one level deeper: the local constants
 used by those declarations' types and values and an inductive's constructors. More than 50 is an error
@@ -56,6 +56,10 @@ axioms and `CONSTS` are never cut.
 - the checked statement shows, per name, the readable form, `raw:`, `raw_sha256:` (computed by the worker from the
   raw line), `expr_hash32: <hex> (hint only)` and `consts:`, then one `local <kind> <c> : <type> := <value>` line per
   `LOCAL_DEF`.
+- the worker (`worker/pipeline.py`) caps the `checked_statement` it sends to the API at 65,536 characters; a longer
+  statement is cut there and ends in a visible `[... truncated by the worker at 65536 characters; see log ...]`
+  marker. This truncation is cosmetic only: `raw_sha256` is always computed from the complete, uncut `TYPE_RAW` line
+  before the cap is applied, so it still covers the full raw statement even when the displayed copy is cut.
 
 Because extensions are not loaded, the readable form uses Lean's builtin delaborators only: notation declared in
 Lean's own `Init` or in Mathlib (for example `+` or `∑`) may print as the underlying function application. The

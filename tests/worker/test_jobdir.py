@@ -251,18 +251,21 @@ def test_checker_argv_is_exactly_the_module_and_the_names(tmp_path):
     assert r.returncode == 0, r.stderr
     assert r.stdout.splitlines() == ["OpenProblems.Sub.S1"] + NAMES
 
-def test_fresh_check_dir_failures_print_a_reason():
+def test_fresh_check_dir_failures_after_build_are_fail_checker_not_infrastructure():
     sh = run_script("S1", {"A.B"}, ["Foo.t"])
     assert "fresh_check_dir 2>/dev/null" not in sh
     assert "2>/dev/null &&" not in sh
     step = sh.index('echo "KOGAION_STEP checker"')
     after = sh[step + len("echo \"KOGAION_STEP checker\""):sh.index('echo "KOGAION_EXIT checker')]
-    # setup failure: a reason line, then the infrastructure exit; a missing/symlinked module olean is the submission's doing
+    # a hostile build can make any /work write fail (ENOSPC, a killed-too-late process holding a file open); once the
+    # build itself exited 0, every failure here is the submission's doing: fail:checker (c=1), never infrastructure.
+    assert "exit 70" not in after
     reasons = re.findall(r'echo "([^"]*)"', after)
     assert reasons and all("KOGAION_" not in r for r in reasons)
-    assert "exit 70" in after and "c=1" in after
+    assert "c=1" in after
     fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
-    assert fn.count("|| return 2") == 2   # one per carried olean (umbrella + A.B)
+    assert "return 1" not in fn   # uniform: every fresh_check_dir failure is `return 2`, not infrastructure's `1`
+    assert fn.count("return 2") == 8   # mkdir+cp pins+ln (3) + 2 lines per carried olean x 2 modules (4) + cd (1)
 
 def test_bom_constant_is_an_escape_not_a_literal():
     assert BOM == "\ufeff"

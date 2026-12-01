@@ -122,6 +122,8 @@ def refsOf (ci : ConstantInfo) : Array Name :=
     | _ => #[]
   ci.type.getUsedConstants ++ fromValue ++ ctors
 
+/-- `contains` is a linear scan, so folding this over `xs` is O(n²) in the number of names accumulated; bounded by
+`maxLocalDefs` (50), that is cheap. -/
 def pushNew (acc xs : Array Name) : Array Name :=
   xs.foldl (fun a x => if a.contains x then a else a.push x) acc
 
