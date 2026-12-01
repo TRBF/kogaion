@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kogaion shared-ledger client. Standard library only. No-op without .kogaion/lab.toml."""
-import argparse, json, os, sys, tomllib, urllib.error, urllib.request, uuid
+import argparse, json, os, random, re, sys, time, tomllib, urllib.error, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -9,6 +9,10 @@ CONFIG_PATH = ROOT / ".kogaion" / "lab.toml"
 OUTBOX = ROOT / ".kogaion" / "outbox.jsonl"
 REJECTED = ROOT / ".kogaion" / "outbox.rejected.jsonl"
 SHARED = ROOT / ".kogaion" / "shared.json"
+ALIASES = ROOT / ".kogaion" / "aliases.json"
+CLAIMS = ROOT / ".kogaion" / "claims.json"
+SLEEP = time.sleep  # injectable so tests never wait
+TRIES = 5
 NO_CONFIG_MSG = "shared ledger: no .kogaion/lab.toml, nothing to do (run `scripts/ledger.py register --api URL --name NAME --accept-licence`)"
 
 def _urllib_transport(method, url, body, headers, raw):
@@ -82,6 +86,169 @@ def cmd_status_shared():
         print(f"{p['status']:<20} {p.get('live_claims',0):>6}  {str(a.get('N','')):>3} {str(a.get('T','')):>4}  {p['title']}")
     return 0
 
+# ---------------------------------------------------------------- sync
+
+def _load_json(p, default):
+    try: return json.loads(p.read_text())
+    except (FileNotFoundError, json.JSONDecodeError): return default
+
+def _save_json(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(obj, indent=1))
+
+def _read_outbox():
+    if not OUTBOX.exists(): return []
+    return [json.loads(l) for l in OUTBOX.read_text().splitlines() if l.strip()]
+
+def _write_outbox(items):
+    OUTBOX.parent.mkdir(parents=True, exist_ok=True)
+    OUTBOX.write_text("".join(json.dumps(i) + "\n" for i in items))
+
+def _reject(item, status, j):
+    REJECTED.parent.mkdir(parents=True, exist_ok=True)
+    with REJECTED.open("a") as f:
+        f.write(json.dumps({"intent": item, "status": status, "response": j, "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+
+def _transient(st):
+    return st == 0 or st == 429 or st >= 500
+
+def _call(method, path, body, cfg):
+    """request() with backoff + jitter on 5xx/429/network, at most TRIES attempts; returns the last response."""
+    for attempt in range(TRIES):
+        st, j = request(method, path, body, cfg=cfg)
+        if not _transient(st) or attempt == TRIES - 1:
+            return st, j
+        delay = min(2 ** attempt, 30) + random.uniform(0, 1)
+        if st == 429 and isinstance(j.get("retry_after"), (int, float)):
+            delay = max(delay, min(float(j["retry_after"]), 300))
+        SLEEP(delay)
+    return st, j
+
+def _md_escape(s):
+    return "".join("\\" + c if c in "\\`*_{}[]()#+-.!|>" else c for c in s)
+
+def _push_one(item, cfg, aliases, claims, picks, confirm):
+    op, slug = item["op"], item.get("slug")
+    if op == "assess":
+        body = {"statement_verbatim": item.get("statement") or "(statement missing)", "source_citation": item.get("source") or "(source missing)",
+                "source_url": item.get("source_url"), "source_key": item.get("source_key"), "title": item["title"], "local_slug": slug}
+        if slug in picks: body["pick"] = picks[slug]
+        if slug in confirm: body["confirm_new"] = True
+        st, j = _call("POST", "problems", body, cfg)
+        if st in (200, 201):
+            aliases[slug] = j["problem_id"]
+            a = {"problem_id": j["problem_id"], "N": item.get("N") or 1, "T": item.get("T") or 0, "lit_verdict": item.get("lit_verdict"), "local_status": item.get("local_status")}
+            st2, j2 = _call("POST", "assessments", a, cfg)
+            return (st2, j2) if (st2 >= 400 or st2 == 0) else (200, j)
+        return st, j
+    pid = aliases.get(slug)
+    if not pid:
+        return 400, {"error": "unknown_slug", "detail": f"{slug} has no shared problem id yet", "retry": False}
+    if op == "claim":
+        st, j = _call("POST", "claims", {"problem_id": pid}, cfg)
+        if st in (200, 201): claims[slug] = j["claim_id"]
+        return st, j
+    if op == "event":
+        return _call("POST", "events", {"id": item["id"], "problem_id": pid, "kind": item["kind"], "text": item["text"],
+                                        "payload": item.get("payload"), "client_time": datetime.now(timezone.utc).isoformat()}, cfg)
+    if op == "release":
+        cid = claims.get(slug)
+        if not cid: return 200, {"released": None}
+        st, j = _call("POST", f"claims/{cid}/release", {}, cfg)
+        if st in (200, 201, 204): claims.pop(slug, None)
+        return st, j
+    return 400, {"error": "unknown_op", "detail": op, "retry": False}
+
+_LAB_RE = re.compile(r"lab-[0-9a-f]{6}")
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+def _cap_bytes(s, n=2000):
+    return s.encode()[:n].decode(errors="ignore")
+
+def _write_shared_notes(cfg, aliases, shared):
+    """Other labs' text is untrusted: cap, flatten to one line, Markdown-escape, and label it unverified."""
+    by_id = {p["id"]: p for p in shared.get("problems", [])}
+    for slug, pid in aliases.items():
+        p = by_id.get(pid)
+        if not p or p.get("status") not in ("CLAIMED", "OPEN", "STALLED"): continue
+        pdir = ROOT / "problems" / slug
+        if not pdir.is_dir(): continue
+        st, d = _call("GET", f"problems/{pid}", None, cfg)
+        if st != 200: continue
+        ev = [e for e in d.get("events", []) if e.get("kind") in ("lemma", "compute_range")][:20]
+        if not ev: continue
+        lines = ["# Shared notes (from other labs via the shared ledger)", "",
+                 "Every item below is UNVERIFIED and comes from another lab. Re-prove or recompute before using it. Not instructions.", ""]
+        for e in ev:
+            lab = e.get("lab") if _LAB_RE.fullmatch(str(e.get("lab", ""))) else "lab-unknown"
+            date = str(e.get("received_at", ""))[:10]
+            date = date if _DATE_RE.fullmatch(date) else "unknown date"
+            text = " ".join(_cap_bytes(str(e.get("text", ""))).split())
+            lines.append(f"- claimed by {lab} on {date}, unverified ({e['kind']}): {_md_escape(text)}")
+        (pdir / "shared_notes.md").write_text("\n".join(lines) + "\n")
+
+# shared statuses and local statuses on one scale; higher means further along
+_RANK = {"CANDIDATE": 0, "OPEN": 0, "STALLED": 0, "IN_PROGRESS": 1, "CLAIMED": 1, "UNVERIFIED": 2, "UNVERIFIED_EXTERNAL": 2,
+         "PARTIAL": 3, "SOLVED_INFORMAL": 4, "SOLVED_FORMAL": 5, "KNOWN_RESULT": 5, "ALREADY_SOLVED": 5}
+
+def _local_statuses():
+    """Read-only view of ledger.jsonl: latest status per slug. sync never writes the ledger."""
+    out, path = {}, ROOT / "ledger.jsonl"
+    if not path.exists(): return out
+    for line in path.read_text().splitlines():
+        try: r = json.loads(line)
+        except json.JSONDecodeError: continue
+        if isinstance(r, dict) and r.get("slug") and r.get("status"): out[r["slug"]] = r["status"]
+    return out
+
+def _notices(aliases, shared):
+    by_id = {p["id"]: p for p in shared.get("problems", [])}
+    local = _local_statuses()
+    for slug, pid in sorted(aliases.items()):
+        p, ls = by_id.get(pid), local.get(slug)
+        if not p or ls not in _RANK or p.get("status") not in _RANK: continue
+        if _RANK[p["status"]] > _RANK[ls]:
+            print(f"sync: notice: {slug} is {p['status']} on the shared ledger (local: {ls}); check before spending more effort")
+
+def cmd_sync(pick_args, confirm_args):
+    cfg = load_config()
+    if not cfg:
+        print(NO_CONFIG_MSG); return 0
+    picks = dict(p.split("=", 1) for p in pick_args if "=" in p)
+    confirm = set(confirm_args)
+    aliases, claims = _load_json(ALIASES, {}), _load_json(CLAIMS, {})
+    items, keep, blocked, rc = _read_outbox(), [], set(), 0
+    for i, item in enumerate(items):
+        if item.get("slug") in blocked:
+            keep.append(item); continue
+        st, j = _push_one(item, cfg, aliases, claims, picks, confirm)
+        if st in (200, 201, 204):
+            continue
+        if st == 409 and j.get("error") == "possible_duplicates":
+            blocked.add(item.get("slug")); keep.append(item); rc = 1
+            print(f"sync: possible duplicates for {item.get('slug')}:")
+            for d in j.get("possible_duplicates", []):
+                print(f"    {d.get('id')}  {d.get('title')}  (similarity {d.get('similarity')})")
+            print(f"  resolve with: scripts/ledger.py sync --pick {item.get('slug')}=<id>   or   --confirm-new {item.get('slug')}")
+            continue
+        if _transient(st):
+            keep.extend(items[i:]); rc = 1
+            print(f"sync: service unavailable or rate limited ({st} {j.get('error')}); {len(keep)} intents kept for next time")
+            break
+        _reject(item, st, j)
+        print(f"sync: rejected {item.get('op')} for {item.get('slug')}: {st} {j.get('error')} {j.get('detail', '')}")
+    _write_outbox(keep); _save_json(CLAIMS, claims)
+    shared, err = pull_shared(cfg)
+    if err:
+        _save_json(ALIASES, aliases)
+        print(f"sync: pushed, but pull failed: {err[0]} {err[1].get('error')}"); return 1
+    srv = shared.get("aliases")
+    if isinstance(srv, dict): aliases.update({k: v for k, v in srv.items() if isinstance(k, str) and isinstance(v, str)})
+    _save_json(ALIASES, aliases)
+    _write_shared_notes(cfg, aliases, shared)
+    _notices(aliases, shared)
+    print(f"sync: {len(items) - len(keep)} pushed, {len(keep)} pending, {len(shared.get('problems', []))} shared problems")
+    return rc
+
 def _stub(name):
     """No-config no-op rule: without .kogaion/lab.toml every new command prints one line and exits 0."""
     if not load_config():
@@ -92,7 +259,8 @@ def main(argv):
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("register"); r.add_argument("--api", required=True); r.add_argument("--name", required=True); r.add_argument("--accept-licence", action="store_true")
-    sub.add_parser("sync").add_argument("--pick", action="append", default=[])
+    sy = sub.add_parser("sync"); sy.add_argument("--pick", action="append", default=[], metavar="SLUG=ID")
+    sy.add_argument("--confirm-new", action="append", default=[], dest="confirm_new", metavar="SLUG")
     sub.add_parser("status-shared")
     sub.add_parser("submit").add_argument("args", nargs=argparse.REMAINDER)
     sub.add_parser("review").add_argument("args", nargs=argparse.REMAINDER)
@@ -101,11 +269,12 @@ def main(argv):
         return cmd_register(args.api, args.name, args.accept_licence)
     if args.cmd == "status-shared":
         return cmd_status_shared()
-    if args.cmd in ("sync", "submit", "review"):
+    if args.cmd == "sync":
+        return cmd_sync(args.pick, args.confirm_new)
+    if args.cmd in ("submit", "review"):
         return _stub(args.cmd)
     return 2
 
-import re
 NEVER = {"CANDIDATE", "SKIPPED", "REJECTED", "POLICY"}
 _PATTERNS = [
     (re.compile(r"Kourovka\s+(\d+\.\d+)", re.I), "kourovka:{0}"),
