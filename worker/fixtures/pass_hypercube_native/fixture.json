@@ -1,0 +1,33 @@
+{
+ "stage": "sandbox",
+ "manifest": {
+  "theorems": [
+   "HypercubeFactorization.r_eq_three_native"
+  ],
+  "bounded_computation": true,
+  "slug": "behague-hypercube-connected-1-factorization-r-d",
+  "lean_dir": "lean/"
+ },
+ "sources": [
+  {
+   "glob": "lean/OpenProblems/OpenProblems/HypercubeFactorization/*.lean",
+   "strip": "lean/OpenProblems/OpenProblems/",
+   "prefix": "lean/"
+  },
+  {
+   "glob": "lean/OpenProblems/OpenProblems/HypercubeFactorizationNative.lean",
+   "strip": "lean/OpenProblems/OpenProblems/",
+   "prefix": "lean/"
+  }
+ ],
+ "expect": {
+  "build_verdict": "pass",
+  "axioms": [
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Quot.sound",
+   "propext"
+  ],
+  "checked_statement_contains": "HypercubeFactorization.r_eq_three_native"
+ }
+}

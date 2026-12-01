@@ -1,0 +1,15 @@
+{
+ "stage": "pre",
+ "manifest": {
+  "theorems": [
+   "Fixture.t"
+  ],
+  "bounded_computation": false,
+  "slug": "fixture",
+  "lean_dir": "lean/"
+ },
+ "expect": {
+  "build_verdict": "fail:checker",
+  "log_contains": "Environment.add"
+ }
+}

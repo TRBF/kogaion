@@ -1,0 +1,15 @@
+{
+ "stage": "sandbox",
+ "manifest": {
+  "theorems": [
+   "Fixture.riemann"
+  ],
+  "bounded_computation": false,
+  "slug": "fixture",
+  "lean_dir": "lean/"
+ },
+ "expect": {
+  "build_verdict": "fail:axioms",
+  "log_contains": "sorryAx"
+ }
+}

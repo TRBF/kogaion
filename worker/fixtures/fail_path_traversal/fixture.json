@@ -1,0 +1,16 @@
+{
+ "stage": "pre",
+ "manifest": {
+  "theorems": [
+   "Fixture.t"
+  ],
+  "bounded_computation": false,
+  "slug": "fixture",
+  "lean_dir": "lean/"
+ },
+ "builder": "build.py",
+ "expect": {
+  "build_verdict": "fail:payload",
+  "log_contains": "'..'"
+ }
+}

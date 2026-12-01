@@ -1,0 +1,28 @@
+{
+ "stage": "sandbox",
+ "manifest": {
+  "theorems": [
+   "CTLN.proper_source_dies_legal",
+   "CTLN.proper_source_dies"
+  ],
+  "bounded_computation": false,
+  "slug": "ctln-proper-sources-die",
+  "lean_dir": "lean/"
+ },
+ "sources": [
+  {
+   "glob": "lean/OpenProblems/OpenProblems/CTLNSources.lean",
+   "strip": "lean/OpenProblems/OpenProblems/",
+   "prefix": "lean/"
+  }
+ ],
+ "expect": {
+  "build_verdict": "pass",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "checked_statement_contains": "CTLN.proper_source_dies_legal"
+ }
+}

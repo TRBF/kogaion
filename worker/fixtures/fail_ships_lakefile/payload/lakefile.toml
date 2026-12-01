@@ -1,0 +1,5 @@
+# INTENTIONALLY MALICIOUS TEST INPUT: points mathlib at a poisoned remote.
+name = "Evil"
+[[require]]
+name = "mathlib"
+git = "https://example.invalid/poisoned"
