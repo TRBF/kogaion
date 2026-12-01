@@ -80,6 +80,7 @@ Lab-role bots — `review-bot` (headless `claude -p` fidelity/novelty reports) a
 | submission `dead` | three leases expired (worker crash mid-build) | on the VM `sudo -u kogaion-worker XDG_RUNTIME_DIR=/run/user/$(id -u kogaion-worker) journalctl --user -u kogaion-worker -n 200`; fix; ask the lab to re-submit |
 | snapshot issue | API failing for 30+ minutes | as the first row; the site keeps the last good board and shows "shared board stale" after 24 h |
 | bot PR fails CI | payload outside the allowlist or ledger lint | read `scripts/check_archive_pr.py` output on the PR; add the label `veto`; the lab re-submits |
+| bot PR `merge failed: merge conflict outside ledger.jsonl` in the archive-merge log | two submissions touched the same problem files | resolve by hand or add `veto`; conflicts in `ledger.jsonl` alone are merged automatically (union merge) |
 | a lab misbehaves | spam, sybil keys | `POST /labs/{id}/disable` (maintainer key); registration is capped at 3 per IP per day |
 
 ## Cost (spec figures)

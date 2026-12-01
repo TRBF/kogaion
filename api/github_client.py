@@ -94,8 +94,3 @@ class GitHubClient:
     def check_runs(self, sha):
         return self.call("GET", self._r(f"/commits/{sha}/check-runs?per_page=100"))
 
-    def merge_pull(self, number, method="squash", sha=None):
-        body = {"merge_method": method}
-        if sha:
-            body["sha"] = sha
-        return self.call("PUT", self._r(f"/pulls/{number}/merge"), body)

@@ -1,0 +1,2 @@
+# append-only log: concurrent archive PRs each add a line, so merges keep both sides
+ledger.jsonl merge=union

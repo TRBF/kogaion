@@ -1,4 +1,4 @@
-import sys
+import json, subprocess, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,10 +19,9 @@ class FakeGH:
     def __call__(self, method, url, body, headers):
         path = url.split("api.github.com", 1)[1]
         if path.endswith("/pulls?state=open&per_page=100"): return 200, self.pulls
-        if "/pulls/" in path and path.endswith("/merge"): self.merged.append((int(path.split("/")[-2]), body)); return 200, {"merged": True}
         if "/pulls/" in path:
             n = int(path.rsplit("/", 1)[1]); pr = next(p for p in self.pulls if p["number"] == n)
-            return 200, {**pr, "mergeable_state": self.states.get(n, "clean")}
+            return 200, {**pr, "title": f"archive: p{n}", "mergeable_state": self.states.get(n, "clean")}
         if "/check-runs" in path:
             sha = path.split("/commits/")[1].split("/")[0]
             return 200, {"check_runs": self.runs.get(sha, [{"name": "check", "status": "completed", "conclusion": "success"},
@@ -44,18 +43,90 @@ def test_eligibility_rules():
     assert am.eligible(_pr(9, ["bot"], 48, user_type="User"), NOW) == (False, "author is not a Bot")
     assert am.eligible(_pr(10, ["bot"], 48, user_login="someone-else[bot]"), NOW) == (False, f"author is not {BOT_LOGIN}")
 
-def test_run_merges_only_old_green_clean_bot_prs():
+class FakeMerger:
+    def __init__(self, fail=()):
+        self.calls, self.fail = [], set(fail)
+    def __call__(self, number, head_ref, head_sha, title):
+        self.calls.append((number, head_ref, head_sha, title))
+        return (False, "merge conflict outside ledger.jsonl: ['x']") if number in self.fail else (True, f"deadbeef{number}")
+
+def test_run_merges_only_old_green_unblocked_bot_prs():
     W = am.ARCHIVE_VETO_HOURS
-    fake = FakeGH([_pr(1, ["bot"], W + 1), _pr(2, ["bot"], W / 2), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30)],
-                  states={4: "blocked"}, runs={"sha5": [{"name": "check", "status": "completed", "conclusion": "failure"}]})
-    out = am.run(_client(fake), now=NOW)
-    assert fake.merged == [(1, {"merge_method": "squash", "sha": "sha1"})]
+    fake = FakeGH([_pr(1, ["bot"], W + 1), _pr(2, ["bot"], W / 2), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30),
+                   _pr(6, ["bot"], 30), _pr(7, ["bot"], 30)],
+                  states={4: "blocked", 6: "dirty", 7: "unknown"}, runs={"sha5": [{"name": "check", "status": "completed", "conclusion": "failure"}]})
+    merger = FakeMerger(fail={7})
+    out = am.run(_client(fake), now=NOW, merger=merger)
+    assert [c[:3] for c in merger.calls] == [(1, "bot/p1-abc123", "sha1"), (6, "bot/p1-abc123", "sha6"), (7, "bot/p1-abc123", "sha7")]
+    assert merger.calls[0][3] == "archive: p1"
+    assert "#1 merged deadbee" in out and "#6 merged deadbee" in out   # dirty on GitHub (ledger conflict) still merges via git
+    assert any(l.startswith("#7 merge failed: merge conflict outside") for l in out)
     assert any("#2 skip: veto window open" in l for l in out) and any("#3 skip: informal" in l for l in out)
     assert any("#4 skip: mergeable_state blocked" in l for l in out) and any("#5 skip: not green" in l for l in out)
 
 def test_dry_run_merges_nothing():
-    fake = FakeGH([_pr(1, ["bot"], am.ARCHIVE_VETO_HOURS + 1)])
-    assert am.run(_client(fake), now=NOW, dry=True) == ["#1 would merge"] and fake.merged == []
+    fake = FakeGH([_pr(1, ["bot"], am.ARCHIVE_VETO_HOURS + 1)]); merger = FakeMerger()
+    assert am.run(_client(fake), now=NOW, dry=True, merger=merger) == ["#1 would merge"] and merger.calls == []
+
+def test_newest_run_per_check_name_wins():
+    old_fail = {"name": "check", "status": "completed", "conclusion": "failure", "started_at": "2026-12-01T21:06:30Z"}
+    new_ok = {"name": "check", "status": "completed", "conclusion": "success", "started_at": "2026-12-01T21:06:52Z"}
+    shape = {"name": "archive-pr", "status": "completed", "conclusion": "success", "started_at": "2026-12-01T21:06:52Z"}
+    assert am.checks_green(_client(FakeGH([], runs={"s": [old_fail, new_ok, shape]})), "s") == (True, "green")
+    assert am.checks_green(_client(FakeGH([], runs={"s": [new_ok, {**old_fail, "started_at": "2026-12-01T22:00:00Z"}, shape]})), "s")[0] is False
+    assert am.checks_green(_client(FakeGH([], runs={"s": [new_ok]})), "s")[0] is False   # shape check missing
+
+# --- git_merge against a real repository ---------------------------------------------------------------------------
+def _sh(cwd, *a, env=None):
+    return subprocess.run(["git", "-C", str(cwd), *am.GIT_IDENTITY, *a], check=True, capture_output=True, text=True).stdout.strip()
+
+def _repo(tmp_path):
+    """bare origin with main (ledger: 2 lines) and bot/p1-abc123 (ledger +1 line, one new file); main then gains a 3rd line."""
+    origin = tmp_path / "origin.git"; subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    src = tmp_path / "src"; subprocess.run(["git", "clone", "-q", str(origin), str(src)], check=True, capture_output=True)
+    (src / "ledger.jsonl").write_text('{"id": 1}\n{"id": 2}\n'); (src / "README.md").write_text("hi\n")
+    _sh(src, "add", "-A"); _sh(src, "commit", "-qm", "base"); _sh(src, "push", "-q", "origin", "HEAD:main")
+    _sh(src, "checkout", "-qb", "bot/p1-abc123")
+    (src / "ledger.jsonl").write_text('{"id": 1}\n{"id": 2}\n{"id": "bot"}\n'); (src / "p1.md").write_text("x\n")
+    _sh(src, "add", "-A"); _sh(src, "commit", "-qm", "archive p1"); head = _sh(src, "rev-parse", "HEAD")
+    _sh(src, "push", "-q", "origin", "bot/p1-abc123")
+    _sh(src, "checkout", "-q", "main")
+    (src / "ledger.jsonl").write_text('{"id": 1}\n{"id": 2}\n{"id": "other"}\n'); _sh(src, "commit", "-qam", "other archive"); _sh(src, "push", "-q", "origin", "main")
+    work = tmp_path / "work"; subprocess.run(["git", "clone", "-q", str(origin), str(work)], check=True, capture_output=True)
+    return origin, src, work, head
+
+def test_git_merge_unions_ledger_and_pushes_main(tmp_path):
+    origin, src, work, head = _repo(tmp_path)
+    ok, sha = am.git_merge(str(work), 7, "bot/p1-abc123", head, "archive: p1")
+    assert ok, sha
+    assert _sh(origin, "rev-parse", "main") == sha
+    lines = _sh(origin, "show", "main:ledger.jsonl").splitlines()
+    assert sorted(str(json.loads(l)["id"]) for l in lines) == ["1", "2", "bot", "other"]
+    assert _sh(origin, "show", "main:p1.md") == "x"
+    assert _sh(origin, "merge-base", "--is-ancestor", head, "main") == ""   # GitHub marks the PR merged
+    assert "(#7)" in _sh(origin, "log", "-1", "--format=%s", "main")
+    assert _sh(work, "status", "--porcelain") == ""
+
+def test_git_merge_refuses_other_conflicts_and_moved_heads(tmp_path):
+    origin, src, work, head = _repo(tmp_path)
+    (src / "README.md").write_text("main changed\n"); _sh(src, "commit", "-qam", "readme"); _sh(src, "push", "-q", "origin", "main")
+    _sh(src, "checkout", "-q", "bot/p1-abc123"); (src / "README.md").write_text("bot changed\n"); _sh(src, "commit", "-qam", "readme bot")
+    head2 = _sh(src, "rev-parse", "HEAD"); _sh(src, "push", "-q", "origin", "bot/p1-abc123")
+    before = _sh(origin, "rev-parse", "main")
+    ok, msg = am.git_merge(str(work), 7, "bot/p1-abc123", head, "archive: p1")
+    assert not ok and "no longer" in msg
+    ok, msg = am.git_merge(str(work), 7, "bot/p1-abc123", head2, "archive: p1")
+    assert not ok and "conflict outside ledger.jsonl" in msg and "README.md" in msg
+    assert _sh(origin, "rev-parse", "main") == before and _sh(work, "status", "--porcelain") == ""
+
+def test_git_merge_rejects_bad_ledger_lines(tmp_path):
+    origin, src, work, head = _repo(tmp_path)
+    _sh(src, "checkout", "-q", "bot/p1-abc123"); (src / "ledger.jsonl").write_text('{"id": 1}\n{"id": 2}\nnot json\n')
+    _sh(src, "commit", "-qam", "broken"); head2 = _sh(src, "rev-parse", "HEAD"); _sh(src, "push", "-q", "origin", "bot/p1-abc123")
+    before = _sh(origin, "rev-parse", "main")
+    ok, msg = am.git_merge(str(work), 7, "bot/p1-abc123", head2, "archive: p1")
+    assert not ok and "rejected" in msg and "unparsable lines [" in msg
+    assert _sh(origin, "rev-parse", "main") == before and _sh(work, "status", "--porcelain") == ""
 
 def test_main_needs_token(monkeypatch):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)

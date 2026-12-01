@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # archive_merge.py merges with git (union merge on ledger.jsonl) and pushes main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,7 +45,7 @@ jobs:
           ARCHIVE_BOT_LOGIN: ${{ vars.ARCHIVE_BOT_LOGIN || 'kogaion-archive-bot[bot]' }}
         run: |
           python scripts/archive_merge.py ${{ inputs.dry_run && '--dry-run' || '' }} | tee merge.log
-          if grep -q ' merged$' merge.log; then echo "merged=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -q ' merged ' merge.log; then echo "merged=true" >> "$GITHUB_OUTPUT"; fi
       - name: Rebuild the site after a merge
         if: steps.merge.outputs.merged == 'true'
         env:
