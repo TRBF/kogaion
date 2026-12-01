@@ -14,7 +14,7 @@ name: Shared ledger snapshot
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "3,18,33,48 * * * *"   # off the :00/:15 peaks, where GitHub drops or delays schedules
   workflow_dispatch:
 
 permissions:
