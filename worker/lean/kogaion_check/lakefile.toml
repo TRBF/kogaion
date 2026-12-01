@@ -8,3 +8,6 @@ defaultTargets = ["kogaion_check"]
 [[lean_exe]]
 name = "kogaion_check"
 root = "KogaionCheck"
+# pp.all printing calls core functions (String.hash, ...) through the interpreter; without this the exe throws
+# "Could not find native implementation of external declaration" on v4.37.
+supportInterpreter = true

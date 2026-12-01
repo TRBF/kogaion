@@ -25,6 +25,8 @@ Lean API notes for the VM build (written against Lean core as of v4.37; adjust h
 - `Lean.Expr.getUsedConstants : Expr → Array Name` (Lean/Util/FoldConsts); fallback: `e.foldConsts #[] (·.push ·)`.
 - `Lean.Environment.getModuleIdxFor? : Name → Option ModuleIdx` and `env.header.moduleNames : Array Name`;
   `ModuleIdx` is a structure with `toNat` here; if it is still `abbrev ModuleIdx := Nat`, drop the `.toNat`.
+Changes after the first VM build (v4.37.0-rc1): `String.take` returns a `String.Slice` (so `.toString` before `++`),
+`String.mk` is deprecated in favour of `String.ofList`, and the lakefile sets `supportInterpreter = true`.
 -/
 import Lean
 
@@ -51,7 +53,7 @@ def oneLine (s : String) : String :=
   (String.foldl oneLineStep ("", false) s).1
 
 def clip (line : String) : String :=
-  if line.length ≤ maxLine then line else line.take maxLine ++ " …"
+  if line.length ≤ maxLine then line else (line.take maxLine).toString ++ " …"
 
 /-- Print one line; it can never span two lines of output. -/
 def emit (line : String) (cut : Bool := true) : IO Unit := do
@@ -91,7 +93,7 @@ def axiomsOf (env : Environment) (n : Name) : IO (Array String) := do
   return (axs.map toString).qsort (fun a b => decide (a < b))
 
 def hex (h : UInt64) : String :=
-  String.mk (Nat.toDigits 16 h.toNat)
+  String.ofList (Nat.toDigits 16 h.toNat)
 
 /-- The module that declares `c`. A constant without a module index would be declared by the module given on argv
 itself; an index outside the header prints `[anonymous]`, which the verdict rejects. -/
