@@ -7,9 +7,11 @@ import archive_merge as am
 from api.github_client import GitHubClient
 
 NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
-def _pr(n, labels, hours_old, draft=False):
+BOT_LOGIN = "kogaion-archive-bot[bot]"
+def _pr(n, labels, hours_old, draft=False, head_ref="bot/p1-abc123", base_ref="main", user_type="Bot", user_login=BOT_LOGIN):
     return {"number": n, "labels": [{"name": l} for l in labels], "created_at": (NOW - timedelta(hours=hours_old)).isoformat().replace("+00:00", "Z"),
-            "draft": draft, "head": {"sha": f"sha{n}"}}
+            "draft": draft, "head": {"sha": f"sha{n}", "ref": head_ref}, "base": {"ref": base_ref},
+            "user": {"type": user_type, "login": user_login}}
 
 class FakeGH:
     def __init__(self, pulls, states=None, runs=None):
@@ -35,6 +37,10 @@ def test_eligibility_rules():
     assert am.eligible(_pr(4, ["bot", "informal"], 48), NOW) == (False, "informal: never auto-merged")
     assert am.eligible(_pr(5, ["enhancement"], 48), NOW) == (False, "not a bot PR")
     assert am.eligible(_pr(6, ["bot"], 48, draft=True), NOW) == (False, "draft")
+    assert am.eligible(_pr(7, ["bot"], 48, head_ref="feature/x"), NOW) == (False, "head ref is not a bot/ branch")
+    assert am.eligible(_pr(8, ["bot"], 48, base_ref="develop"), NOW) == (False, "base ref is not main")
+    assert am.eligible(_pr(9, ["bot"], 48, user_type="User"), NOW) == (False, "author is not a Bot")
+    assert am.eligible(_pr(10, ["bot"], 48, user_login="someone-else[bot]"), NOW) == (False, f"author is not {BOT_LOGIN}")
 
 def test_run_merges_only_old_green_clean_bot_prs():
     fake = FakeGH([_pr(1, ["bot"], 25), _pr(2, ["bot"], 1), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30)],

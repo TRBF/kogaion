@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Scheduled auto-merge of archive-bot pull requests (.github/workflows/archive-merge.yml).
-A PR merges when: label `bot`, no `veto`, no `informal`, not a draft, older than ARCHIVE_VETO_HOURS, GitHub reports
-mergeable_state "clean", and every check run on its head commit completed successfully. Standard library only."""
+A PR merges when: label `bot`, no `veto`, no `informal`, not a draft, older than ARCHIVE_VETO_HOURS, head branch
+starts with `bot/`, base branch is `main`, authored by a Bot user whose login matches ARCHIVE_BOT_LOGIN
+(env var, default "kogaion-archive-bot[bot]"), GitHub reports mergeable_state "clean", and every check run on
+its head commit completed successfully. Standard library only."""
 import argparse, os, sys
 from datetime import datetime, timedelta, timezone
 
@@ -10,6 +12,7 @@ sys.path.insert(0, ROOT)
 from api.github_client import GitHubClient, GitHubError  # noqa: E402
 
 ARCHIVE_VETO_HOURS = 24   # spec: may be lowered to 1 after 10 consecutive un-vetoed merges; change it here only
+ARCHIVE_BOT_LOGIN = os.environ.get("ARCHIVE_BOT_LOGIN", "kogaion-archive-bot[bot]")
 LABEL_BOT, LABEL_VETO, LABEL_INFORMAL = "bot", "veto", "informal"
 GREEN = ("success", "skipped", "neutral")
 
@@ -30,6 +33,15 @@ def eligible(pr, now):
     age = now - created
     if age < timedelta(hours=ARCHIVE_VETO_HOURS):
         return False, f"veto window open ({age.total_seconds() / 3600:.1f}h < {ARCHIVE_VETO_HOURS}h)"
+    if not pr["head"]["ref"].startswith("bot/"):
+        return False, "head ref is not a bot/ branch"
+    if pr["base"]["ref"] != "main":
+        return False, "base ref is not main"
+    user = pr.get("user", {})
+    if user.get("type") != "Bot":
+        return False, "author is not a Bot"
+    if user.get("login") != ARCHIVE_BOT_LOGIN:
+        return False, f"author is not {ARCHIVE_BOT_LOGIN}"
     return True, "eligible"
 
 def checks_green(gh, sha):

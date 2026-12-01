@@ -52,3 +52,23 @@ def test_ledger_slug_must_match_and_size_cap(tmp_path, monkeypatch):
     assert any("does not match" in e for e in check(str(r), "main", "HEAD"))
     monkeypatch.setattr(cap, "ARCHIVE_MAX_BYTES", 10)
     assert any("exceeds" in e for e in check(str(r), "main", "HEAD"))
+
+def test_no_problems_path_is_an_error_not_a_skip(tmp_path):
+    r, g = _repo(tmp_path)
+    with open(r / "ledger.jsonl", "a") as f:
+        f.write(LINE)
+    g("add", "."); g("commit", "-qm", "ledger only, no problems/ path")
+    errs = check(str(r), "main", "HEAD")
+    assert "archive PR must add files under problems/<slug>/" in errs
+
+def test_missing_ledger_at_base_is_a_clean_error(tmp_path):
+    r = tmp_path / "repo"; r.mkdir()
+    def g(*a): return subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True, text=True).stdout
+    g("init", "-q", "-b", "main"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    (r / "README.md").write_text("x\n")   # no ledger.jsonl at base at all
+    g("add", "."); g("commit", "-qm", "base"); g("checkout", "-qb", "bot/p1-abc123")
+    _good(r)   # adds problems/p1/... and appends to (newly created) ledger.jsonl
+    g("add", "."); g("commit", "-qm", "archive")
+    errs = check(str(r), "main", "HEAD")
+    assert any("ledger.jsonl" in e and "base" in e for e in errs)
+    assert main(["--base", "main", "--repo", str(r)]) == 1

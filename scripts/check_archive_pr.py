@@ -52,14 +52,20 @@ def check(repo, base, head):
         if mode == "100755":
             errors.append(f"executable bit: {path}"); continue
         total += int(_git(repo, "cat-file", "-s", f"{head}:{path}").strip())
-    if len(slugs) > 1:
+    if not slugs:
+        errors.append("archive PR must add files under problems/<slug>/")
+    elif len(slugs) > 1:
         errors.append(f"more than one problem slug touched: {sorted(slugs)}")
     if total > ARCHIVE_MAX_BYTES:
         errors.append(f"added content {total} bytes exceeds {ARCHIVE_MAX_BYTES}")
     if not any(p == "ledger.jsonl" for _, p in pairs):
         errors.append("ledger.jsonl not appended")
         return errors
-    old = _git(repo, "show", f"{base}:ledger.jsonl", binary=True)
+    try:
+        old = _git(repo, "show", f"{base}:ledger.jsonl", binary=True)
+    except subprocess.CalledProcessError:
+        errors.append("ledger.jsonl: does not exist at base (nothing to append to)")
+        return errors
     new = _git(repo, "show", f"{head}:ledger.jsonl", binary=True)
     if old and not old.endswith(b"\n"):
         old += b"\n"
