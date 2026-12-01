@@ -9,6 +9,11 @@ Usage:
   ledger.py scoreboard                # markdown table of SOLVED_*/PARTIAL results
   ledger.py readme                    # rewrite the scoreboard block in README.md
   (status also writes site/data/ledger.json for the website)
+  ledger.py register --api URL --name NAME --accept-licence   # join the shared ledger
+  ledger.py sync                      # push/pull with the shared ledger
+  ledger.py submit                    # submit a claim to the shared ledger
+  ledger.py review                    # review maintainer-gated submissions
+  ledger.py status-shared             # show shared-ledger problem status
 """
 import json, sys, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -149,3 +154,7 @@ if __name__=='__main__':
     elif cmd=='list':
         for r in load().values():
             if len(sys.argv)<3 or r.get('status')==sys.argv[2]: print(r['slug'],r.get('status'),r.get('N'),r.get('T'),r.get('title',''))
+    elif cmd in ('register','sync','submit','review','status-shared'):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import kogaion_sync
+        sys.exit(kogaion_sync.main(sys.argv[1:]))
