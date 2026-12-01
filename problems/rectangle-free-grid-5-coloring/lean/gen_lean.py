@@ -29,7 +29,7 @@ theorem exists_rectangleFree_{name} : ∃ c : Fin {n} → Fin {m} → Fin 5, Rec
 """
 
 if __name__ == "__main__":
-    header = open(os.path.join(HERE, "header.lean")).read()
+    header = open(os.path.join(HERE, "header.lean.in")).read()
     out = [header]
     for g in GRIDS:
         out.append(grid_def(g, load(g)))
