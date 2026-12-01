@@ -51,7 +51,7 @@ under "Verified" finished. Everything under "In progress / not done" did not.
 | CEGAR (KTARGET=6) n=8,9,10,11,12,13, all class-0 types | **all UNSAT**, so no minimal counterexample on <= 13 vertices (relies on KY 2014 + criticality facts) |
 | CEGAR positive control KTARGET=5 | finds K5 at n=5, none at n=6,7, finds graphs at n=8,9 (out/controls/) |
 | triangle factors: lin n=9,12,15; gen n=9,12 | all UNSAT (every such union is 5-colourable) |
-| min defect (MaxSAT) for chi>=6 graphs n=6,7,8,9 | 2, 4, 3, (n=9 file written) |
+| min defect (MaxSAT: fewest edges to delete before G splits into 3 P3-free classes) over chi>=6 graphs, n=6,7,8,9,11 | 2, 4, 3, 3, 3 (n=11 histogram {3:53, 4:2544, 5:2333, 6:19}); n=10 not run (killed) |
 
 CEGAR iteration counts for n=13: types t=0..4 triangles needed 4, 29, 270, 1288, 776 iterations. The largest took
 698 s on a heavily loaded machine. Logs: out/cegar_n12.log, out/cegar_n13.log.
@@ -65,7 +65,7 @@ No candidate counterexample was found, so there are no certificates.
   be rerun.
 - cegar_tri n=15 gen was interrupted. n=18 and 21 were not started.
 - CEGAR n=14, 15, 16 were not started (5, 6, 6 types).
-- defect.py for n >= 10 was not finished. RC2 is slow on these instances.
+- defect.py was not run for n=10 (killed) or n=12. The n=11 run finished after the stop order: the shell loop moved on to n=11 when I killed the n=10 workers. Nothing is running now.
 
 ## Resume (from repo root, 16-core/64 GB VM)
 ```
@@ -83,7 +83,7 @@ To regenerate n <= 12, run `./run_geng.sh n ceil(5n/2) 3n 1 P` for n <= 11, and 
 ## Surprises / conjectures (not verified facts)
 - CEGAR effort grows sharply with the number of class-0 triangles, from 0-30 iterations to about 1300. This suggests
   triangle-rich decompositions are the hard case, consistent with the literature's focus on triangle factors.
-- No near-miss was examined: the defect data are too incomplete to say anything.
+- Near-miss data (n=6..9 and 11; n=10 not run): every chi>=6 graph needs at least 3 edges deleted before it splits, except K6 (2). The minimum is 3 at n=8, 9 and 11.
 
 ## Limitations
 - The n <= 13 CEGAR result depends on the Kostochka-Yancey bound and on standard 6-critical properties. The CEGAR code
