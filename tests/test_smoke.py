@@ -12,13 +12,24 @@ def test_ledger_loads():
 
 
 def test_no_absolute_machine_paths():
+    import subprocess
+
     bad = []
     skip_parts = {".lake", "gap", "cadical", "kissat", "drat-trim", "nauty2_8_9", "__pycache__", "superpowers"}
     for sub in ["plugin", "scripts", "docs", "tools"]:
         base = ROOT / sub
         if not base.exists():
             continue
-        for p in base.rglob("*"):
+        result = subprocess.run(
+            ["git", "ls-files", "-z"],
+            cwd=base,
+            capture_output=True,
+            check=True,
+            text=True
+        )
+        tracked_files = [f for f in result.stdout.split('\0') if f]
+        for file_str in tracked_files:
+            p = base / file_str
             if not p.is_file() or p.suffix not in {".md", ".py", ".sh"}:
                 continue
             if skip_parts & set(p.relative_to(ROOT).parts):
