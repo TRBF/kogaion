@@ -123,3 +123,8 @@ def test_acr_admin_user_disabled_explicitly():
 def test_build_deploy_revision_suffix_is_unique_per_deploy():
     build = (DEPLOY / "40_build_deploy.sh").read_text()
     assert "--revision-suffix" in build and "%H%M%S" in build
+
+def test_sandbox_base_image_is_pinned_by_digest():
+    import re
+    froms = [l for l in (ROOT / "worker" / "sandbox.Containerfile").read_text().splitlines() if l.startswith("FROM ")]
+    assert froms and all(re.search(r"@sha256:[0-9a-f]{64}$", l) for l in froms), froms
