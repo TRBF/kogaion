@@ -26,12 +26,16 @@ about the submission. The lease then runs out and the API hands the job out agai
 
 - `/usr/bin/python3` on the host must be Python 3.12 or newer (the runner is plain stdlib Python 3.12+, no venv).
 - A dedicated unprivileged user (say `kogaion-worker`) for which `podman run --rm docker.io/library/debian:bookworm-slim true` works.
+- The sandbox image needs `git` (`lake build` runs it on every package in `/deps/packages`) as well as `bash` and
+  `sleep`: build `worker/sandbox.Containerfile` as the worker user (`podman build -t localhost/kogaion-sandbox:bookworm
+  -f worker/sandbox.Containerfile <empty dir>`) and set `KOGAION_PODMAN_IMAGE=localhost/kogaion-sandbox:bookworm`.
 - `KOGAION_LEAN_ROOT`: a checkout of this repository's `lean/OpenProblems` on `main`. Only `lakefile.toml`,
   `lake-manifest.json` and `lean-toolchain` are read.
 - `KOGAION_DEPS_DIR`, mounted read-only at `/deps` in every container. Everything in it must be world-readable:
   - `toolchain/`: the elan toolchain directory for the pinned Lean (`bin/lean`, `bin/lake`, `lib/`);
   - `packages/`: a copy of `lean/OpenProblems/.lake/packages` taken after a successful `lake build` with the pinned manifest;
-  - `lean4checker`: the `lean4checker` executable built with the same toolchain;
+  - `lean4checker`: the `lean4checker` executable built with the same toolchain (from v4.29 on, Lean ships it as
+    `toolchain/bin/leanchecker`; a relative symlink `lean4checker -> toolchain/bin/leanchecker` does);
   - `kogaion_check`: built from `worker/lean/kogaion_check/` with the same toolchain (see its README).
 - `/etc/kogaion/worker.env`, copied from `worker/worker.env.example`: root-owned, `chmod 0640`, group = the worker
   user's group. The worker key belongs to a lab with role `worker`.

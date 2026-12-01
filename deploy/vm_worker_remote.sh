@@ -34,6 +34,11 @@ set -a; . /etc/kogaion/worker.env; set +a
 for f in "$KOGAION_DEPS_DIR/toolchain/bin/lean" "$KOGAION_DEPS_DIR/packages/mathlib" "$KOGAION_DEPS_DIR/lean4checker" "$KOGAION_DEPS_DIR/kogaion_check" "$KOGAION_LEAN_ROOT/lakefile.toml"; do
   sudo -u kogaion-worker test -r "$f" || { echo "$f missing or unreadable by kogaion-worker (run deploy/vm_deps_remote.sh)" >&2; exit 3; }
 done
+# the sandbox image: debian slim plus git (lake runs git on /deps/packages); built by the worker user for its own storage
+img=localhost/kogaion-sandbox:bookworm; ctx="$(mktemp -d)"; chmod 755 "$ctx"
+(cd / && sudo -u kogaion-worker XDG_RUNTIME_DIR="/run/user/$(id -u kogaion-worker)" podman build -q -t "$img" -f "$REPO_DIR/worker/sandbox.Containerfile" "$ctx" >/dev/null)
+rmdir "$ctx"
+[ "${KOGAION_PODMAN_IMAGE:-}" = "$img" ] || echo "note: worker.env sets KOGAION_PODMAN_IMAGE=${KOGAION_PODMAN_IMAGE:-<default>}, not $img"
 # Claude Code CLI for the review user (headless claude -p); the OAuth token comes from /etc/kogaion/review.env
 sudo -u kogaion-review -H test -x /var/lib/kogaion-review/.local/bin/claude || sudo -u kogaion-review -H bash -c 'curl -fsSL https://claude.ai/install.sh | bash' >/dev/null
 ln -sf /var/lib/kogaion-review/.local/bin/claude /usr/local/bin/claude
