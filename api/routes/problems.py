@@ -45,13 +45,27 @@ def _assessment(db, pid):
             "T": round(float(agg["t"]), 3) if agg["t"] is not None else None,
             "labs": int(agg["labs"]), "lit_verdict": None, "maintainer": False}
 
-def problem_summary(db, pid):
+def _claim(c):
+    return {"lab": f"lab-{str(c['lab_id']).replace('-','')[:6]}", "since": c["started_at"].isoformat()}
+
+def live_claims_by_problem(db, pids=None):
+    """Live claims grouped by problem id, in one query (pids=None: every problem)."""
+    rows = db.all("""SELECT problem_id, lab_id, started_at FROM live_claims
+                     WHERE (%s::uuid[] IS NULL OR problem_id = ANY(%s::uuid[])) ORDER BY started_at""", (pids, pids))
+    out = {}
+    for c in rows:
+        out.setdefault(str(c["problem_id"]), []).append(_claim(c))
+    return out
+
+def problem_summary(db, pid, claims=None):
+    """claims: a live_claims_by_problem() result, so list callers fetch every claim in one query."""
     p = db.one("""SELECT p.id, p.canonical_slug, p.source_key, p.title, p.source_citation, p.source_url, p.created_at, ps.status
                   FROM problems p JOIN problem_status ps ON ps.problem_id=p.id WHERE p.id=%s""", (pid,))
     if not p:
         return None
     p["id"] = str(p["id"]); p["created_at"] = p["created_at"].isoformat()
-    p["live_claims"] = int(db.one("SELECT count(*) AS n FROM live_claims WHERE problem_id=%s", (pid,))["n"])
+    p["claims"] = (claims if claims is not None else live_claims_by_problem(db, [p["id"]])).get(p["id"], [])
+    p["live_claims"] = len(p["claims"])
     p["assessment"] = _assessment(db, pid)
     acc = db.one("""SELECT s.id, s.summary, s.claimed_status, s.novelty_verdict, s.fidelity_verdict, s.axioms, s.lab_id, l.name
                     FROM submissions s JOIN labs l ON l.id=s.lab_id
@@ -99,7 +113,8 @@ def list_problems(request: Request, status: Optional[str] = None, since: Optiona
     rows = db.all("""SELECT p.id FROM problems p JOIN problem_status ps ON ps.problem_id=p.id
                      WHERE (%s::text IS NULL OR ps.status=%s) AND (%s::timestamptz IS NULL OR p.created_at >= %s)
                      ORDER BY p.created_at DESC LIMIT 2000""", (status, status, since, since))
-    out = [problem_summary(db, r["id"]) for r in rows]
+    claims = live_claims_by_problem(db)
+    out = [problem_summary(db, r["id"], claims) for r in rows]
     aliases = {a["local_slug"]: str(a["problem_id"]) for a in db.all("SELECT local_slug, problem_id FROM aliases WHERE lab_id=%s", (me["id"],))}
     return {"problems": out, "aliases": aliases}
 
@@ -113,7 +128,6 @@ def get_problem(pid: str, request: Request, me=require_role("lab", "maintainer",
     p["events"] = [{"id": str(e["id"]), "kind": e["kind"], "text": e["text"], "payload": e["payload"], "lab": f"lab-{str(e['lab_id']).replace('-','')[:6]}",
                     "received_at": e["received_at"].isoformat()}
                    for e in db.all("SELECT id, kind, text, payload, lab_id, received_at FROM events WHERE problem_id=%s ORDER BY received_at DESC LIMIT 50", (pid,))]
-    p["claims"] = [{"lab": f"lab-{str(c['lab_id']).replace('-','')[:6]}", "since": c["started_at"].isoformat()} for c in db.all("SELECT lab_id, started_at FROM live_claims WHERE problem_id=%s", (pid,))]
     a = db.one("SELECT local_slug FROM aliases WHERE lab_id=%s AND problem_id=%s", (me["id"], pid))
     p["your_slug"] = a["local_slug"] if a else None
     return p

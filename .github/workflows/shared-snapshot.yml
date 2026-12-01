@@ -1,0 +1,66 @@
+name: Shared ledger snapshot
+
+# Every 15 minutes: fetch the shared board with an ordinary lab key (`snapshot-bot`, repo secret KOGAION_SNAPSHOT_KEY;
+# never the maintainer key) into site/data/shared.json. scripts/shared_snapshot.py prints "changed" only when the
+# content other than fetched_at moved, or fetched_at is older than 12 hours; only then is a commit made. Pushes made
+# with the Actions token trigger no workflows, so this workflow dispatches pages.yml itself (needs actions: write).
+# check.yml ignores pushes that touch only site/data/shared.json.
+# Two consecutive failures open one issue (labels shared-ledger, bot): a failing run looks at the conclusion of the
+# previous completed run of this workflow (`gh run list`); no state file is kept.
+# Repo secret: KOGAION_SNAPSHOT_KEY. Optional repo variable: KOGAION_API_URL.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: shared-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the board
+        id: fetch
+        env:
+          KOGAION_API_URL: ${{ vars.KOGAION_API_URL || 'https://api.kogaion-lab.com' }}
+          KOGAION_SNAPSHOT_KEY: ${{ secrets.KOGAION_SNAPSHOT_KEY }}
+        run: |
+          set -euo pipefail
+          result="$(python3 scripts/shared_snapshot.py)"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "$result"
+      - name: Commit and rebuild the site
+        if: steps.fetch.outputs.result == 'changed' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/shared.json
+          git commit -m "shared: board snapshot $(date -u +%FT%TZ)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main   # pushes made with the Actions token do not trigger pages.yml on their own
+      - name: Open an issue after two consecutive failures
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prev="$(gh run list --workflow shared-snapshot.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion')"
+          [ "$prev" = "failure" ] || { echo "first failure (previous run: ${prev:-none}); no issue yet"; exit 0; }
+          open="$(gh issue list --label shared-ledger --state open --search 'in:title snapshot failing' --json number --jq '.[0].number')"
+          [ -z "$open" ] || { echo "issue #$open already open"; exit 0; }
+          gh issue create --title "Shared ledger snapshot failing" --label shared-ledger --label bot \
+            --body "Two consecutive snapshot runs failed; the site keeps the last good shared.json and falls back to ledger.json after 24 hours. Runbook: docs/OPS.md. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

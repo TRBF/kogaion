@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - "site/data/shared.json"   # snapshot commits; shared-snapshot.yml dispatches pages.yml itself
 
 permissions:
   contents: read
