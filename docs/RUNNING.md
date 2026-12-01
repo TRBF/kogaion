@@ -108,6 +108,17 @@ commands (the lab's Python, `tools/`, `scripts/`, `git add` and `git commit`)
 and the maths sites the lit-checker reads; that is your call and is not
 shipped in this repo.
 
+## Shared ledger (optional)
+
+Labs can coordinate through a hosted shared ledger (claims, progress, accepted results). Nothing changes until you opt in:
+
+    scripts/ledger.py register --api https://api.kogaion-lab.com --name "<your lab>" --accept-licence
+    scripts/ledger.py sync            # push your outbox, pull others' claims into .kogaion/shared.json
+    scripts/ledger.py status-shared   # who is working on what
+    scripts/ledger.py submit <slug> --status SOLVED_FORMAL --summary "..." --theorem Full.Name
+
+Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See `docs/superpowers/specs/2026-12-01-shared-ledger-design.md`.
+
 ## Website
 
 Live at https://kogaion-lab.com/. [`site/`](../site/) is a static

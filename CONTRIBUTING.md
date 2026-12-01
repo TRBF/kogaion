@@ -19,6 +19,8 @@ The public ledger only contains results that CI and a maintainer have looked at.
 
 CI runs the tests and the ledger lint on every PR. Lean proofs are rebuilt by a maintainer before merge (Mathlib is too large for CI).
 
+If you use the shared ledger, `scripts/ledger.py submit <slug>` sends a Lean result for automated verification; the maintainer still reads the reports. Manual PRs remain welcome.
+
 ## Other contributions
 
 Fixes to the orchestrator prompt, agents, installer, scripts, or site are welcome as ordinary PRs. Keep `ORCHESTRATOR.md` §0 intact: those five rules are not up for negotiation.
