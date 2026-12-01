@@ -1049,3 +1049,30 @@ def test_submit_lean_with_extras_but_no_lean_file_is_refused(home, capsys):
     assert ks.main(["submit", "p23", "--status", "SOLVED_FORMAL", "--summary", "s", "--theorem", "Foo.bar"]) == 2
     assert "nothing to pack (no lean/*.lean files)" in capsys.readouterr().out
     assert not any("submissions" in str(c) for c in fake.calls)
+
+# ---- plan 3 final review: `review <id>` alone shows the submission, with the end of the build log when the build failed ----
+def test_review_id_alone_shows_failed_build_log_tail(home, capsys, monkeypatch):
+    tmp, fake = home; _registered(home); capsys.readouterr(); n_calls = len(fake.calls)
+    tail = "\n".join(f"line {i}" for i in range(200)) + "\nerror: \x1b[31mthe real failure\x1b[0m at the end"
+    def transport(method, url, body, headers, raw):
+        if method == "GET" and url.endswith("/submissions/sub-9"):
+            return 200, {"id": "sub-9", "build_verdict": "fail:build", "worker_state": "done", "fidelity_verdict": None,
+                         "novelty_verdict": None, "claimed_status": "SOLVED_FORMAL", "build_log": "HEAD", "build_log_tail": tail}
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", transport)
+    assert ks.main(["review", "sub-9"]) == 0
+    out = capsys.readouterr().out
+    assert "fail:build" in out and "the real failure at the end" in out and "line 199" in out
+    assert "  line 0\n" not in out and _no_controls(out)
+    assert not any(c[0] == "POST" for c in fake.calls[n_calls:])
+
+def test_review_id_alone_passing_build_prints_no_log(home, capsys, monkeypatch):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    def transport(method, url, body, headers, raw):
+        if method == "GET" and url.endswith("/submissions/sub-1"):
+            return 200, {"id": "sub-1", "build_verdict": "pass", "worker_state": "done", "build_log_tail": "SECRET_LOG"}
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", transport)
+    assert ks.main(["review", "sub-1"]) == 0
+    out = capsys.readouterr().out
+    assert "pass" in out and "SECRET_LOG" not in out

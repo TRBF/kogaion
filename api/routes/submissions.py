@@ -74,7 +74,8 @@ def _full_row(r):
     return r
 
 def _row(db, sid, me=None):
-    r = db.one(f"""SELECT {_FULL_FIELDS}
+    # the detail view also carries the log's last 64 KiB: a failing build usually reports at the end
+    r = db.one(f"""SELECT {_FULL_FIELDS}, right(s.build_log, 65536) AS build_log_tail
                   FROM submissions s JOIN labs l ON l.id=s.lab_id WHERE s.id=%s""", (sid,))
     if not r:
         raise ApiError(404, "not_found", "submission")

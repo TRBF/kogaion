@@ -466,6 +466,23 @@ def cmd_submit(slug, kind, claimed_status, summary, theorems, bounded):
     print(f"submitted {slug} as {j['submission_id']} ({len(names)} files, {len(data)} bytes gzip). Track: scripts/ledger.py review --list")
     return 0
 
+LOG_TAIL_LINES = 60
+ANSI_CSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")  # colour codes in compiler output; other controls go via _flatten
+
+def _show_submission(sid, cfg):
+    """`review <id>` with no gate: the submission's state and, when the build failed, the end of its build log."""
+    st, j = request("GET", f"submissions/{urllib.parse.quote(str(sid), safe='')}", cfg=cfg)
+    if st != 200: print(f"review: {st} {j}"); return 1
+    f = lambda k: _flatten(str(j.get(k) or "")) or None
+    print(f"{f('id')}  {f('claimed_status')}  worker={f('worker_state')} build={f('build_verdict')} "
+          f"fidelity={f('fidelity_verdict')} novelty={f('novelty_verdict')}")
+    if str(j.get("build_verdict") or "").startswith("fail"):
+        lines = str(j.get("build_log_tail") or j.get("build_log") or "").splitlines()[-LOG_TAIL_LINES:]
+        print(f"build log (last {len(lines)} lines):")
+        for line in lines:
+            print("  " + _flatten(ANSI_CSI.sub("", line)))
+    return 0
+
 def cmd_review(args):
     cfg = load_config()
     if not cfg:
@@ -478,6 +495,8 @@ def cmd_review(args):
                 f = lambda k: _flatten(str(s.get(k) or ""))
                 print(f"{f('id')}  {f('lab')}  {f('claimed_status')}  fidelity={f('fidelity_verdict') or None} novelty={f('novelty_verdict') or None}  {f('summary')[:80]}")
         return 0
+    if not (args.fidelity or args.novelty):
+        return _show_submission(args.id, cfg)
     gate = "fidelity" if args.fidelity else "novelty"
     verdict = args.fidelity or args.novelty
     report = ""
@@ -523,7 +542,6 @@ def main(argv):
         return cmd_submit(args.slug, args.kind, args.status, args.summary, args.theorem, args.bounded_computation)
     if args.cmd == "review":
         if not args.list and not args.id: ap.error("review needs an id or --list")
-        if not args.list and not (args.fidelity or args.novelty): ap.error("review needs --fidelity or --novelty")
         return cmd_review(args)
     return 2
 

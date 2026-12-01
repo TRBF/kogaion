@@ -195,3 +195,17 @@ def test_informal_reviewed_twice_is_archive_pending_but_not_accepted(client, lab
         client.post(f"/submissions/{sid}/review", json={"gate": gate, "verdict": v, "report": "r"}, headers=maintainer["headers"])
     d = client.get(f"/submissions/{sid}", headers=lab["headers"]).json()
     assert d["accepted_at"] is None and d["archive_state"] == "pending"
+
+def test_full_detail_carries_build_log_tail_but_lists_and_public_rows_do_not(client, lab, lab2, maintainer, db):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    log = "HEAD" + "x" * 70000 + "error: the real failure at the end"
+    db.exec("UPDATE submissions SET build_log=%s, build_verdict='fail:build', worker_state='done' WHERE id=%s", (log, sid))
+    for who in (lab, maintainer):
+        d = client.get(f"/submissions/{sid}", headers=who["headers"]).json()
+        assert d["build_log"].startswith("HEAD") and len(d["build_log"]) == 65536
+        assert d["build_log_tail"].endswith("error: the real failure at the end") and len(d["build_log_tail"]) == 65536
+    assert "build_log_tail" not in client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()
+    db.exec("UPDATE submissions SET build_verdict='pass' WHERE id=%s", (sid,))  # listed again
+    listed = client.get("/submissions", headers=maintainer["headers"]).json()["submissions"]
+    assert listed and all("build_log_tail" not in r for r in listed)
