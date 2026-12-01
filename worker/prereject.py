@@ -10,8 +10,9 @@ import re
 from dataclasses import dataclass
 
 # `extern`/`implemented_by` are only the forbidden FFI/override escape hatches when they appear as the
-# `@[extern ...]` / `@[implemented_by ...]` attribute, so the pattern requires the attribute brackets
-# rather than firing on any bare identifier with that name.
+# `@[extern ...]` / `@[implemented_by ...]` attribute or the `attribute [...] identifier` command form.
+# The pattern matches either introducer form: `@[...]` or `attribute [...`, e.g.
+# `(?:@|\battribute\s*)\[[^\]]*\bextern\b` for extern.
 # `initialize`/`builtin_initialize` are top-level commands and only mean anything as the leading token
 # of a line; `x.initialize` (a field/dot access) is not the command.
 # `Environment.add` needs a leading word boundary too, so a fused identifier like `FooEnvironment.add`
@@ -22,8 +23,8 @@ PATTERNS = [
     (re.compile(r"skipKernelTC"), "checker", "`debug.skipKernelTC` is not allowed"),
     (re.compile(r"\bEnvironment\.add\b"), "checker", "`Environment.add` is not allowed"),
     (re.compile(r"\bunsafe\b"), "payload", "`unsafe` is not allowed"),
-    (re.compile(r"@\[[^\]]*\bimplemented_by\b"), "payload", "`implemented_by` is not allowed"),
-    (re.compile(r"@\[[^\]]*\bextern\b"), "payload", "`extern` is not allowed"),
+    (re.compile(r"(?:@|\battribute\s*)\[[^\]]*\bimplemented_by\b"), "payload", "`implemented_by` is not allowed"),
+    (re.compile(r"(?:@|\battribute\s*)\[[^\]]*\bextern\b"), "payload", "`extern` is not allowed"),
     (re.compile(r"^\s*(builtin_)?initialize\b"), "payload", "`initialize` is not allowed"),
     (re.compile(r"\bIO\.Process\b"), "payload", "`IO.Process` is not allowed"),
 ]

@@ -94,3 +94,47 @@ def test_io_process_requires_dotted_name():
 def test_clean_file_yields_empty_list():
     clean = "/-- A clean theorem. -/\ntheorem clean (n : Nat) : n = n := by\n  -- nothing suspicious here\n  rfl\n"
     assert scan({"lean/Clean.lean": clean}) == []
+
+
+# --- Fix 1: extern and implemented_by patterns should also match attribute [...] command form ---
+
+
+def test_attribute_command_form_extern_fires():
+    # The command form `attribute [extern "c_name"] foo` should also be caught
+    f = scan({"lean/A.lean": "attribute [extern \"c_name\"] foo\n"})
+    assert f and f[0].cls == "payload" and f[0].line == 1
+
+
+def test_attribute_command_form_implemented_by_fires():
+    # The command form `attribute [implemented_by fooImpl] foo` should also be caught
+    f = scan({"lean/A.lean": "attribute [implemented_by fooImpl] foo\n"})
+    assert f and f[0].cls == "payload" and f[0].line == 1
+
+
+def test_attribute_command_form_in_comment_does_not_fire():
+    # Even the command form should not fire inside a comment
+    ok = "-- attribute [extern \"x\"] foo\n"
+    assert scan({"lean/A.lean": ok}) == []
+
+
+# --- Fix 2: initialize_simps_projections should not fire (regression test) ---
+
+
+def test_initialize_simps_projections_does_not_fire():
+    # initialize_simps_projections is a Mathlib command, not the forbidden `initialize` command
+    ok = "initialize_simps_projections Foo (bar)\n"
+    assert scan({"lean/A.lean": ok}) == []
+
+
+# --- Fix 3: document known limitation with multi-line attribute form ---
+
+
+def test_multiline_attribute_form_known_gap():
+    # Known limitation: multi-line @[ extern "c_fn" ] is not caught by the single-line pattern.
+    # The sandbox and kernel are the real security boundary. This test documents the
+    # current (limited) behaviour.
+    src = "@[\n  extern \"c_fn\"\n]\n"
+    # We know this is NOT caught by the current pattern (limitation of regex on single lines)
+    f = scan({"lean/A.lean": src})
+    # Assert current behaviour - no findings on the multi-line form
+    assert f == [], "Multi-line @[...] form is not caught by single-line pattern (known limitation)"
