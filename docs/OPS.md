@@ -30,3 +30,57 @@ Seeded once from `ledger.jsonl` on `2026-12-01` with `python -m api.seed_from_le
 ## Worker VM
 
 Two system users on the research VM, both without shell or ssh keys, both blocked from the cloud metadata endpoint by an `iptables` owner rule: `kogaion-worker` runs the user unit `kogaion-worker.service` (rootless podman, env in root-owned `/etc/kogaion/worker.env` mode 0640, code in a root-owned world-readable checkout, deps in a world-readable directory mounted read-only into every sandbox); `kogaion-review` runs `kogaion-review.timer` (hourly `python3 -m worker.review_job --pending`, headless `claude -p` with the token in `/etc/kogaion/review.env`). `deploy/60_vm_worker.sh --check` shows power state and unit status; with the three secrets in the environment it starts the VM if needed and (re)installs everything idempotently (`--deps` rebuilds the deps directory; `GIT_REF=<branch>` runs a branch; `API_URL=<url>` overrides `https://$API_DOMAIN`; without `CLAUDE_TOKEN` the review timer stays disabled). The sandbox image is `localhost/kogaion-sandbox:bookworm` (`worker/sandbox.Containerfile`: Debian slim plus `git`, which `lake` needs), built by the script as the worker user. The deps directory is root-owned; `lean4checker` in it is a symlink to the toolchain's own `leanchecker`, and `kogaion_check` is rebuilt whenever `worker/lean/kogaion_check/KogaionCheck.lean` changes. The VM is deallocated when idle: a submission then waits (`/health` shows `queue_depth` and `oldest_queued_age_s`) until the VM is started; the daily health check complains only when work is waiting and no heartbeat was seen for 15 minutes. Routine: `ssh <vm> 'sudo -u kogaion-worker XDG_RUNTIME_DIR=/run/user/$(id -u kogaion-worker) journalctl --user -u kogaion-worker -n 100'`. A `dead` submission (three expired leases) is a worker crash: read the journal, fix, ask the submitting lab to re-submit. Changing the Lean or Mathlib pin is a PR to `lean/OpenProblems/`; after it merges, rebuild Mathlib on the VM as the research user, then `deploy/60_vm_worker.sh --deps` (delete the old `packages/` and `toolchain/` first).
+
+Scope (v1, spec Amendment 2026-12-01): the build gate accepts kernel-checked proofs only. A manifest with `bounded_computation: true` is rejected before the sandbox even starts; `native_decide` is never accepted either, because on current Lean it mints per-theorem axioms (`<thm>._native.native_decide.ax_*`) that a submission could declare itself. Both land on `fail:axioms`.
+
+## Keys
+
+Maintainer and worker keys are minted straight into the database, never through the API: `scripts/mint_key.py --role maintainer|worker --name NAME` against `DATABASE_URL` read from Key Vault (`pg-dsn`); the key is shown once. Store it with `deploy/70_secrets.sh <maintainer-key|worker-key>` (Key Vault secret names `maintainer-key` / `worker-key`); the worker picks up a new key the next time `deploy/60_vm_worker.sh` runs. Rotate either key with `scripts/mint_key.py --rotate <lab uuid>`, then store and re-run as above.
+
+Lab-role bots — `review-bot` (headless `claude -p` fidelity/novelty reports) and `snapshot-bot` (the 15-minute board snapshot) — are not minted. They are ordinary labs, registered through `POST /labs` like any other lab and rotated through `POST /labs/rotate`. The snapshot key additionally lives in the repository secret `KOGAION_SNAPSHOT_KEY`, read by `.github/workflows/shared-snapshot.yml`.
+
+## Deploying the API
+
+`deploy/40_build_deploy.sh` builds `api/Dockerfile` in the cloud (`az acr build`, tag is the short git sha) and rolls the Container App to that image; nothing is built on the operator's machine. `deploy/30_containerapp.sh` is idempotent and safe to re-run at any time, in particular right after a new secret lands in Key Vault (for example the GitHub App id and private key): it wires any such secret in as a Key Vault-referenced environment variable. Re-running it does not pick up a changed *value* under an existing secret name on its own; that needs `az containerapp revision restart -g <rg> -n <app> --revision "$(az containerapp show -g <rg> -n <app> --query properties.latestRevisionName -o tsv)"`. The app runs consumption, min 0 / max 2 replicas; `DATABASE_URL` is always a Key Vault reference, never a plain value.
+
+## Domain
+
+`deploy/50_domain.sh` prints the CNAME (host `api`) and TXT (host `asuid.api`) records to create at the DNS host, waits for both to resolve, then adds the hostname to the Container App and binds the managed certificate. If it exits 4, the certificate is still issuing (can take up to 20 minutes); re-run the script, it changes nothing that is already done.
+
+## GitHub App
+
+`deploy/80_github_app_check.sh` verifies the archive bot's GitHub App end to end: that the id and private key stored in Key Vault (`github-app-id`, `github-app-private-key`) sign a token GitHub accepts, and that the installation on the repo carries the permissions the archive bot needs — Contents, Pull requests, and Issues, each read and write. If the App's login does not match the default `kogaion-archive-bot`, set the repository variable `ARCHIVE_BOT_LOGIN` to the real one, or the merge workflow rejects every PR the bot opens as not-the-bot.
+
+## Daily surface
+
+- `curl -s https://api.kogaion-lab.com/health` → `{db, queue_depth, oldest_queued_age_s, worker_last_seen_s}`; `/toolchain` → the pin the worker builds with.
+- `scripts/ledger.py review --list` (maintainer) → submissions that passed the build and wait for a verdict. Each needs `worker/review_job.py <id>` on the VM, a read of the worker's checked statement (readable and raw forms, sha256, constant provenance) beside the source quote, then `scripts/ledger.py review <id> --fidelity ... --report ...` and `--novelty ... --citation ... --report ...`.
+- Issues labelled `shared-ledger` are opened by the snapshot workflow (two consecutive failures) and the daily health workflow; close them when the cause is fixed, the workflows do not reopen a still-open one.
+- `deploy/*.sh --check` for every piece; nothing in `--check` mode changes state.
+
+## Rotation
+
+| secret | how |
+|---|---|
+| lab key | the lab calls `POST /labs/rotate` (`scripts/ledger.py` has no command for it yet; `curl -X POST -H "Authorization: Bearer <old>" .../labs/rotate`) |
+| maintainer / worker key | `scripts/mint_key.py --rotate <lab id>`, then `deploy/70_secrets.sh <maintainer-key|worker-key>`, `.kogaion/lab.toml` or `WORKER_KEY=... deploy/60_vm_worker.sh` |
+| snapshot key | rotate as a lab key, then `gh secret set KOGAION_SNAPSHOT_KEY` and `deploy/70_secrets.sh snapshot-key` |
+| review key / Claude token | rotate the `review-bot` lab key; `claude setup-token` for a new OAuth token; `REVIEW_KEY=... CLAUDE_TOKEN=... WORKER_KEY=... deploy/60_vm_worker.sh` rewrites both env files and restarts the units |
+| Postgres admin password | `deploy/10_postgres.sh --rotate-password` (new password into Key Vault `pg-admin-password` first, then onto the server, then a new `pg-dsn`), then `az containerapp revision restart -g <rg> -n <app> --revision "$(az containerapp show -g <rg> -n <app> --query properties.latestRevisionName -o tsv)"` so the pool reconnects with the new secret; if the server update fails half-way, run `--rotate-password` again |
+| GitHub App key | App settings > Private keys > Generate, `deploy/80_github_app_check.sh`, `deploy/70_secrets.sh github-app-private-key < new.pem`, `deploy/30_containerapp.sh`, delete the local file |
+
+## Incidents
+
+| symptom | what it means | action |
+|---|---|---|
+| health issue: unreachable or `db` not ok | Container App or the Flexible Server down | `az containerapp logs show ... --tail 200`; `az postgres flexible-server show -g <rg> -n <server> --query state` (must be `Ready`; `az postgres flexible-server start` if `Stopped`); `deploy/10_postgres.sh --check`; `deploy/40_build_deploy.sh --check` |
+| `psql` or `mint_key.py` from the laptop times out | the laptop's public IP changed | `deploy/10_postgres.sh` (moves the `operator` firewall rule) |
+| health issue: queue waiting, no heartbeat | VM deallocated or unit dead | `deploy/60_vm_worker.sh --check`; `az vm start`; `systemctl restart kogaion-worker` |
+| submission `dead` | three leases expired (worker crash mid-build) | `journalctl -u kogaion-worker`; fix; ask the lab to re-submit |
+| snapshot issue | API failing for 30+ minutes | as the first row; the site keeps the last good board and shows "shared board stale" after 24 h |
+| bot PR fails CI | payload outside the allowlist or ledger lint | read `scripts/check_archive_pr.py` output on the PR; add the label `veto`; the lab re-submits |
+| a lab misbehaves | spam, sybil keys | `POST /labs/{id}/disable` (maintainer key); registration is capped at 3 per IP per day |
+
+## Cost (spec figures)
+
+One Azure bill, covered by Sponsorship credits. Azure Database for PostgreSQL Flexible Server, Burstable `Standard_B1ms` with 32 GB storage and 7-day backups, about $15/month. Azure Container Registry Basic, about $5/month. Container Apps consumption inside the monthly free grant (180,000 vCPU-s, 360,000 GiB-s, 2 M requests), so about $0. Key Vault, cents. Log Analytics within the 5 GB/month free ingestion. Managed certificate free. The VM (already paid for the research workload) gains no inbound port and no extra cost from running the worker. GitHub Actions free on a public repo. Headless `claude -p` reviews cost Opus tokens on the owner's account at about 1 submission/day.

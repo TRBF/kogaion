@@ -175,7 +175,7 @@ These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override eve
 
 ## Website
 
-Live at **https://kogaion-lab.com/**: the scoreboard, the pipeline, and the install and run instructions, always in sync with the ledger. Building it locally or on a fork: [docs/RUNNING.md](docs/RUNNING.md#website).
+Live at **https://kogaion-lab.com/**: the scoreboard, the pipeline, and the install and run instructions, always in sync with the ledger. It also shows the shared board: what other labs are working on, what they submitted, and what passed the three gates; refreshed every 15 minutes. Building it locally or on a fork: [docs/RUNNING.md](docs/RUNNING.md#website).
 
 ## Contributing and support
 
