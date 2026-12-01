@@ -1,6 +1,7 @@
 import re
 from typing import Optional
 from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from ..auth import require_role, charge, display_name
 from ..errors import ApiError
@@ -63,17 +64,18 @@ def problem_summary(db, pid):
 @router.post("/problems")
 def create_problem(body: NewProblem, request: Request, me=require_role("lab", "maintainer")):
     db = request.app.state.db
-    charge(db, me["id"], "writes")
     if body.source_key and not SOURCE_KEY.match(body.source_key):
         raise ApiError(400, "invalid_source_key", "format <erdos|kourovka|arxiv|mo|oeis|wiki|other>:<id>")
     if body.pick:
         if not db.one("SELECT 1 AS x FROM problems WHERE id=%s", (body.pick,)):
             raise ApiError(404, "not_found", "pick: unknown problem")
+        charge(db, me["id"], "writes")
         _alias(db, me["id"], body.local_slug, body.pick)
         return {"problem_id": body.pick, "created": False}
     if body.source_key:
         ex = db.one("SELECT id FROM problems WHERE source_key=%s", (body.source_key,))
         if ex:
+            charge(db, me["id"], "writes")
             _alias(db, me["id"], body.local_slug, ex["id"])
             return {"problem_id": str(ex["id"]), "created": False}
     if not body.confirm_new:
@@ -84,11 +86,11 @@ def create_problem(body: NewProblem, request: Request, me=require_role("lab", "m
         if dups:
             raise ApiError(409, "possible_duplicates", "pass pick=<id> or confirm_new=true",
                            possible_duplicates=[{"id": str(d["id"]), "title": d["title"], "similarity": round(float(d["sim"]), 3)} for d in dups])
+    charge(db, me["id"], "writes")
     row = db.one("""INSERT INTO problems(canonical_slug, source_key, title, statement_verbatim, source_citation, source_url, created_by)
                     VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
                  (body.local_slug, body.source_key, body.title, body.statement_verbatim, body.source_citation, body.source_url, me["id"]))
     _alias(db, me["id"], body.local_slug, row["id"])
-    from fastapi.responses import JSONResponse
     return JSONResponse(status_code=201, content={"problem_id": str(row["id"]), "created": True})
 
 @router.get("/problems")
@@ -119,9 +121,9 @@ def get_problem(pid: str, request: Request, me=require_role("lab", "maintainer",
 @router.post("/assessments")
 def upsert_assessment(body: Assessment, request: Request, me=require_role("lab", "maintainer")):
     db = request.app.state.db
-    charge(db, me["id"], "writes")
     if not db.one("SELECT 1 AS x FROM problems WHERE id=%s", (body.problem_id,)):
         raise ApiError(404, "not_found", "problem")
+    charge(db, me["id"], "writes")
     db.exec("""INSERT INTO assessments(problem_id, lab_id, n, t, lit_verdict, local_status, lit_check_sha, at)
                VALUES (%s,%s,%s,%s,%s,%s,%s,now())
                ON CONFLICT (problem_id, lab_id) DO UPDATE SET n=EXCLUDED.n, t=EXCLUDED.t, lit_verdict=EXCLUDED.lit_verdict,

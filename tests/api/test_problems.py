@@ -36,3 +36,25 @@ def test_assessment_upsert_and_listing_shows_maintainer_row_else_median(client, 
 def test_writes_count_against_budget(client, lab, db):
     client.post("/problems", json=P, headers=lab["headers"])
     assert db.one("SELECT writes FROM budgets WHERE lab_id=%s", (lab["id"],))["writes"] == 1
+
+def test_pick_unknown_problem_is_404(client, lab):
+    import uuid
+    r = client.post("/problems", json={**P, "pick": str(uuid.uuid4())}, headers=lab["headers"])
+    assert r.status_code == 404 and r.json()["error"] == "not_found"
+
+def test_rejected_requests_do_not_consume_budget(client, lab, db):
+    r_bad_key = client.post("/problems", json={**P, "source_key": "bogus:1"}, headers=lab["headers"])
+    assert r_bad_key.status_code == 400
+
+    import uuid
+    r_unknown_pick = client.post("/problems", json={**P, "pick": str(uuid.uuid4())}, headers=lab["headers"])
+    assert r_unknown_pick.status_code == 404
+
+    r_create = client.post("/problems", json=P, headers=lab["headers"])
+    assert r_create.status_code == 201
+
+    q = {**P, "source_key": None, "title": "The Goldbach conjecture", "local_slug": "gb2"}
+    r_dup = client.post("/problems", json=q, headers=lab["headers"])
+    assert r_dup.status_code == 409
+
+    assert db.one("SELECT writes FROM budgets WHERE lab_id=%s", (lab["id"],))["writes"] == 1
