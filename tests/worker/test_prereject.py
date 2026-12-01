@@ -138,3 +138,25 @@ def test_multiline_attribute_form_known_gap():
     f = scan({"lean/A.lean": src})
     # Assert current behaviour - no findings on the multi-line form
     assert f == [], "Multi-line @[...] form is not caught by single-line pattern (known limitation)"
+
+
+# --- Task 6b: pretty-printer extensions could make the readable statement misleading ---
+
+
+def test_pretty_printer_extensions_are_checker_class():
+    cases = ["@[app_unexpander Foo.bar] def unexpandBar : Lean.PrettyPrinter.Unexpander := fun _ => `(1)",
+             "attribute [app_unexpander Foo.bar] unexpandBar",
+             "@[delab app.Foo.bar] def delabBar : Lean.PrettyPrinter.Delaborator.Delab := default",
+             "@[app_delab Foo.bar] def delabBar2 : Lean.PrettyPrinter.Delaborator.Delab := default",
+             "attribute [delab app.Foo] delabBar",
+             "@[simp, delab app.Foo] def d := 0",
+             "@[pp_using foo] def x := 0"]
+    for src in cases:
+        f = scan({"lean/A.lean": src})
+        assert f and f[0].cls == "checker" and "pretty-printer extensions are not allowed in submissions" in f[0].msg, src
+
+
+def test_pretty_printer_words_in_identifiers_and_comments_do_not_fire():
+    ok = ("-- @[delab app.Foo]\ndef delab_helper : Nat := 0\ndef my_app_unexpander_note : Nat := 0\n"
+          "theorem delaborated : True := trivial\n@[pp_using_anonymous_constructor] structure P where x : Nat\n")
+    assert scan({"lean/A.lean": ok}) == []

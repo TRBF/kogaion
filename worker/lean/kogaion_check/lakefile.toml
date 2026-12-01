@@ -1,0 +1,10 @@
+# The worker-owned checker. Lean core only (no Mathlib, no other requires). Build on the VM with the pinned
+# toolchain in this directory: `lake build kogaion_check`, then copy .lake/build/bin/kogaion_check to
+# $KOGAION_DEPS_DIR/kogaion_check (see README.md).
+name = "kogaion_check"
+version = "0.1.0"
+defaultTargets = ["kogaion_check"]
+
+[[lean_exe]]
+name = "kogaion_check"
+root = "KogaionCheck"

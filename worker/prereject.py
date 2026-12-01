@@ -27,6 +27,11 @@ PATTERNS = [
     (re.compile(r"(?:@|\battribute\s*)\[[^\]]*\bextern\b"), "payload", "`extern` is not allowed"),
     (re.compile(r"^\s*(builtin_)?initialize\b"), "payload", "`initialize` is not allowed"),
     (re.compile(r"\bIO\.Process\b"), "payload", "`IO.Process` is not allowed"),
+    # Pretty-printer extensions could make the readable statement shown to reviewers misleading. kogaion_check imports
+    # without loading environment extensions, so they never run there; this only gives an early, clear message.
+    (re.compile(r"(?:@|\battribute\s*)\[[^\]]*\b(?:app_unexpander|app_delab|delab)\b"), "checker",
+     "pretty-printer extensions are not allowed in submissions (`app_unexpander`/`delab`)"),
+    (re.compile(r"\bpp_using\b"), "checker", "pretty-printer extensions are not allowed in submissions (`pp_using`)"),
 ]
 
 

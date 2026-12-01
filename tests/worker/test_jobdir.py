@@ -1,6 +1,6 @@
 import os, re
 import pytest
-from worker.jobdir import (job_tag, module_of, resolve_import, rewrite_imports, check_file, umbrella, run_script, write_job_dir, RewriteError)
+from worker.jobdir import (job_tag, module_of, resolve_import, rewrite_imports, umbrella, run_script, write_job_dir, RewriteError, DOTTED_NAME)
 from worker.extractor import PayloadError
 from tests.worker.conftest import ROOT
 
@@ -29,12 +29,13 @@ def test_rewrite_imports_only_touches_import_lines():
     assert out.splitlines()[1] == "import OpenProblems.Sub.S1.HypercubeFactorization.LowerBound"
     assert out.splitlines()[0] == "import Mathlib" and "theorem t : True := trivial" in out
 
-def test_check_file_umbrella_and_run_script():
-    assert check_file("S1", ["A.b", "C.d"]) == "import OpenProblems.Sub.S1\n\n#check @A.b\n#print axioms A.b\n\n#check @C.d\n#print axioms C.d\n"
+def test_umbrella_and_run_script():
     assert umbrella("S1", {"Z", "A.B"}) == "import OpenProblems.Sub.S1.A.B\nimport OpenProblems.Sub.S1.Z\n"
-    sh = run_script("S1", {"A.B"})
+    sh = run_script("S1", {"A.B"}, ["A.b", "C.d"])
     assert "lake build OpenProblems.Sub.S1" in sh and "/deps/lean4checker OpenProblems.Sub.S1 OpenProblems.Sub.S1.A.B" in sh
-    assert "lake env lean CheckS1.lean" in sh and sh.count("KOGAION_EXIT") == 3 and "ln -s /deps/packages .lake/packages" in sh
+    assert "lake env /deps/kogaion_check OpenProblems.Sub.S1 A.b C.d 2>&1" in sh
+    assert "Check" not in sh.replace("KOGAION_STEP check", "").replace("KOGAION_EXIT check", "")
+    assert sh.count("KOGAION_EXIT") == 3 and "ln -s /deps/packages .lake/packages" in sh
 
 def test_write_job_dir_copies_pins_and_lays_out_modules(tmp_path):
     files = {"lean/Foo.lean": "import Mathlib\nimport Bar.Baz\ntheorem Foo.t : True := trivial\n", "lean/Bar/Baz.lean": "import Mathlib\n"}
@@ -43,7 +44,8 @@ def test_write_job_dir_copies_pins_and_lays_out_modules(tmp_path):
     assert (d / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.37.0-rc1"
     assert (d / "OpenProblems/Sub/S1/Foo.lean").read_text().splitlines()[1] == "import OpenProblems.Sub.S1.Bar.Baz"
     assert (d / "OpenProblems/Sub/S1/Bar/Baz.lean").exists() and (d / "OpenProblems/Sub/S1.lean").exists()
-    assert (d / "CheckS1.lean").exists() and (d / "run.sh").exists()
+    assert not (d / "CheckS1.lean").exists() and (d / "run.sh").exists()
+    assert "/deps/kogaion_check OpenProblems.Sub.S1 Foo.t 2>&1" in (d / "run.sh").read_text()
     assert oct(os.stat(d / "run.sh").st_mode & 0o777) == "0o644" and oct(os.stat(d / "OpenProblems").st_mode & 0o777) == "0o755"
     with pytest.raises(RewriteError):
         write_job_dir(tmp_path, "S2", {"lean/Foo.lean": "import Nope.X\n"}, ["Foo.t"], ROOT / "lean" / "OpenProblems")
@@ -97,20 +99,78 @@ def test_module_of_rejects_non_identifier_segments(rel):
     with pytest.raises(PayloadError):
         module_of(rel)
 
-@pytest.mark.parametrize("bad", ["Foo.t\n#eval 1", "Fоo.t", "Foo..t", ".Foo", "Foo t", "Foo.t ", "", "Foo.«t»", "Foo.t\n"])
-def test_check_file_refuses_non_ascii_dotted_identifiers(bad):
+@pytest.mark.parametrize("bad", ["Foo.t\n#eval 1", "Fоo.t", "Foo..t", ".Foo", "Foo t", "Foo.t ", "", "Foo.«t»", "Foo.t\n",
+                                 "Foo.!t", "?x", "Foo.t;rm", "Foo.t$(x)", "Foo.t`x`", "Foo.t*"])
+def test_run_script_refuses_non_ascii_dotted_identifiers(bad):
+    assert not DOTTED_NAME.fullmatch(bad)
     with pytest.raises(PayloadError):
-        check_file("S1", ["Ok.name", bad])
+        run_script("S1", {"A"}, ["Ok.name", bad])
 
-def test_check_file_accepts_primes_and_underscores():
-    assert "#check @Foo.t'_2\n#print axioms Foo.t'_2\n" in check_file("S1", ["Foo.t'_2"])
+@pytest.mark.parametrize("good", ["Foo.t'_2", "Foo.t!", "Nat.lt_irrefl?", "x", "_a.b_'!?"])
+def test_names_accept_primes_bang_question_underscore(good):
+    assert DOTTED_NAME.fullmatch(good)
+    assert f" {good} 2>&1" in run_script("S1", {"A"}, ["Ok.name", good])
+
+def test_duplicate_manifest_names_are_rejected(tmp_path):
+    with pytest.raises(PayloadError, match="duplicate"):
+        run_script("S1", {"A"}, ["Foo.t", "Bar.u", "Foo.t"])
+    with pytest.raises(PayloadError, match="duplicate"):
+        write_job_dir(tmp_path, "S1", {"lean/Foo.lean": "import Mathlib\n"}, ["Foo.t", "Foo.t"], LEAN_ROOT)
+    assert not any(tmp_path.iterdir())
+
+def test_import_names_stay_strict_identifiers():
+    # `!`/`?` are allowed in theorem names, not in module names
+    with pytest.raises(RewriteError):
+        rewrite_imports("import Mathlib.Foo!\n", "S1", {"Foo"})
+
+def test_bom_is_stripped_before_the_header_scan():
+    out = rewrite_imports("\ufeffimport Foo\nimport Mathlib\n", "S1", {"Foo"})
+    assert out == "import OpenProblems.Sub.S1.Foo\nimport Mathlib\n"
+    with pytest.raises(RewriteError):
+        rewrite_imports("\ufeffimport Lake\n", "S1", {"Foo"})
+    with pytest.raises(RewriteError):
+        rewrite_imports("\ufeff\n  -- c\nimport Lake\n", "S1", {"Foo"})
+
+@pytest.mark.parametrize("src", ["\ufeff\ufeffimport Lake\n", "\u200bimport Lake\n", "\n\n\u200bimport Lake\n", "αimport Lake\n",
+                                 "\u2060import Lake\n", " \ufeffimport Lake\n"])
+def test_first_non_whitespace_character_must_be_ascii(src):
+    with pytest.raises(RewriteError, match="ASCII"):
+        rewrite_imports(src, "S1", {"Foo"})
+
+def test_run_script_markers_start_on_a_fresh_line():
+    lines = run_script("S1", {"A"}, ["Foo.t"]).splitlines()
+    marks = [i for i, l in enumerate(lines) if "KOGAION_" in l and l.lstrip().startswith("echo")]
+    assert len(marks) == 6
+    for i in marks:
+        assert lines[i - 1].strip() == "printf '\\n'", lines[i - 1]
+
+def test_run_script_env_and_infrastructure_exit_code():
+    sh = run_script("S1", {"A"}, ["Foo.t"])
+    assert "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'" in sh
+    assert "exit 70" in sh and "70" in sh.split("exit 70")[0]   # documented before first use
+    assert "LEAN_ABORT_ON_PANIC=1 lake env /deps/kogaion_check" in sh
+
+def test_run_script_checks_in_a_fresh_dir_after_killing_leftovers():
+    sh = run_script("S1", {"A.B"}, ["Foo.t"])
+    step = sh.index('echo "KOGAION_STEP checker"')
+    kill, fresh = sh.index("kill -9 -1"), sh.index("fresh_check_dir 2>/dev/null && cd /work/check")
+    assert sh.index("rm -rf /work/check") < step   # defined before use, called only after the kill
+    l4c, kc = sh.index("/deps/lean4checker"), sh.index("/deps/kogaion_check")
+    assert step < kill < fresh < l4c < kc
+    # only the submission's module oleans are carried over, regular files only, plus worker-owned pins
+    for mod in ("OpenProblems/Sub/S1.olean", "OpenProblems/Sub/S1/A/B.olean"):
+        assert f"/work/proj/.lake/build/lib/lean/{mod}" in sh and f"/work/check/.lake/build/lib/lean/{mod}" in sh
+    assert "cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/" in sh
+    assert "ln -s /deps/packages /work/check/.lake/packages" in sh and "cd /work/check" in sh
+    fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
+    assert "cp -r" not in fn and "cp -R" not in fn and fn.count("[ ! -L /work/proj/") == 2
 
 def test_run_script_shape():
-    sh = run_script("S1", {"A"})
+    sh = run_script("S1", {"A"}, ["Foo.t"])
     assert "set -u" in sh and "set -e" not in sh
     order = [sh.index(s) for s in ("KOGAION_STEP build", "lake build OpenProblems.Sub.S1", "KOGAION_EXIT build",
                                      "KOGAION_STEP checker", "/deps/lean4checker", "KOGAION_EXIT checker",
-                                     'KOGAION_STEP check"', "lake env lean CheckS1.lean", "KOGAION_EXIT check ")]
+                                     'KOGAION_STEP check"', "/deps/kogaion_check OpenProblems.Sub.S1 Foo.t", "KOGAION_EXIT check ")]
     assert order == sorted(order)
     # a non-zero step stops the script right after its exit marker
     assert sh.count('|| exit 0') == 2
@@ -123,7 +183,7 @@ def test_write_job_dir_only_takes_rewritten_lean_sources(tmp_path):
     assert d == tmp_path / "jobs" / "S1"
     got = sorted(str(p.relative_to(d)) for p in d.rglob("*") if p.is_file())
     assert got == sorted(["lakefile.toml", "lake-manifest.json", "lean-toolchain", "OpenProblems/Sub/S1/Foo.lean",
-                          "OpenProblems/Sub/S1.lean", "CheckS1.lean", "run.sh"])
+                          "OpenProblems/Sub/S1.lean", "run.sh"])
     for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
         assert (d / pin).read_bytes() == (LEAN_ROOT / pin).read_bytes()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["jobs"]

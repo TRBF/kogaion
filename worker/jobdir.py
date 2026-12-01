@@ -1,5 +1,6 @@
 """Builds the per-job Lean project: worker-owned pins, the submission's modules under OpenProblems.Sub.<tag>.*,
-a worker-written Check file, and the sandbox run script. Standard library only.
+and the sandbox run script. The last step runs the precompiled worker-owned checker `/deps/kogaion_check`
+(worker/lean/kogaion_check), never a Lean file elaborated in the submission's environment. Standard library only.
 
 Security notes.
 - Only `lean/**/*.lean` entries of the payload are used; everything else (including any lakefile, manifest or
@@ -10,19 +11,29 @@ Security notes.
   comments), mirroring how Lean itself parses a header. Each imported name must be a payload module (rewritten to
   `OpenProblems.Sub.<tag>.<M>`) or start with an external root (kept); anything else is a RewriteError. Header forms
   this parser does not model (`module`, `prelude`, `public/meta/private import`, `import all`, «» names, block
-  comments on an import line) fail closed.
-- Every name written into the Check file or run script is validated against a strict ASCII regex first, so no
-  escaping is needed and Unicode homoglyphs cannot reach the Check file."""
+  comments on an import line) fail closed. A leading U+FEFF (BOM) is dropped before the scan, and the first
+  non-whitespace character must be ASCII, so no invisible prefix can hide an `import` line from the scan.
+- Every name written into run.sh is validated against a strict ASCII regex first (DOTTED_NAME, which
+  worker/pipeline.py imports), so no shell quoting is needed and Unicode homoglyphs cannot reach the checker's argv.
+- run.sh treats everything the build step leaves under /work as hostile (the build elaborates submission code, which
+  can write files and leave processes behind). Before lean4checker it kills every other process in the container
+  and builds a fresh /work/check project from the worker-owned pins, the read-only packages, and only the
+  submission's own module .olean files (regular files, copied), so lean4checker and kogaion_check read exactly the
+  same files and nothing the build planted (a lakefile.lean, a shadowing Mathlib olean, an extra Sub module) is seen."""
 import os, re, uuid
 from pathlib import Path
 from .extractor import PayloadError
 
 EXTERNAL_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Aesop", "Qq", "ProofWidgets", "Plausible", "LeanSearchClient", "ImportGraph", "Cli"}
 MODULE_SEGMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")                       # file/dir names -> module segments
-IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
-DOTTED_NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")                          # theorem and import names, ASCII only
+IDENT = r"[A-Za-z_][A-Za-z0-9_'!?]*"
+DOTTED_NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")                          # manifest theorem names, ASCII only (fullmatch)
+_MOD_IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
+IMPORT_NAME = re.compile(rf"{_MOD_IDENT}(?:\.{_MOD_IDENT})*")                 # imported module names, ASCII only
 TAG = re.compile(r"S[0-9a-f]+")
 PIN_FILES = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
+OLEAN_DIR = ".lake/build/lib/lean"   # Lake's olean output dir for the root package (checked by the VM fixture run)
+BOM = "﻿"
 _IMPORT_KW = re.compile(r"import(?![A-Za-z0-9_'.!?])")
 _UNSUPPORTED_HEADER = re.compile(r"(?:module|prelude)(?![A-Za-z0-9_'.!?])|(?:(?:public|private|meta)\s+)+import(?![A-Za-z0-9_'.!?])")
 
@@ -48,7 +59,7 @@ def module_of(rel_path: str) -> str:
 
 def resolve_import(name: str, tag: str, local_modules: set[str]):
     """Local module (imported as `M` or `OpenProblems.M`) -> `OpenProblems.Sub.<tag>.M`; external root -> None (keep)."""
-    if not DOTTED_NAME.fullmatch(name):
+    if not IMPORT_NAME.fullmatch(name):
         raise RewriteError(f"unsupported import name {name!r}")
     hits = [m for m in local_modules if name == m or name == "OpenProblems." + m]
     if len(hits) == 1:
@@ -84,6 +95,11 @@ def _skip_ws_and_comments(src: str, i: int) -> int:
 
 def rewrite_imports(src: str, tag: str, local_modules: set[str]) -> str:
     _check_tag(tag)
+    if src.startswith(BOM):
+        src = src[len(BOM):]
+    first = next((c for c in src if not c.isspace()), "")
+    if first and not first.isascii():
+        raise RewriteError(f"the first non-whitespace character must be ASCII, got U+{ord(first):04X}")
     out, i = [], 0
     while True:
         j = _skip_ws_and_comments(src, i)
@@ -108,19 +124,15 @@ def rewrite_imports(src: str, tag: str, local_modules: set[str]) -> str:
         i = end
 
 def _check_names(theorems: list[str]) -> list[str]:
-    if not theorems:
+    if not isinstance(theorems, list) or not theorems:
         raise PayloadError("manifest lists no theorem names")
     for t in theorems:
         if not isinstance(t, str) or not DOTTED_NAME.fullmatch(t):
             raise PayloadError(f"theorem name is not a dotted ASCII identifier: {t!r}")
+    dups = sorted({t for t in theorems if theorems.count(t) > 1})
+    if dups:
+        raise PayloadError(f"duplicate theorem names in the manifest: {dups}")
     return theorems
-
-def check_file(tag: str, theorems: list[str]) -> str:
-    _check_tag(tag)
-    parts = [f"import OpenProblems.Sub.{tag}", ""]
-    for t in _check_names(theorems):
-        parts += [f"#check @{t}", f"#print axioms {t}", ""]
-    return "\n".join(parts)
 
 def _check_modules(local_modules: set[str]) -> list[str]:
     for m in local_modules:
@@ -132,33 +144,59 @@ def umbrella(tag: str, local_modules: set[str]) -> str:
     _check_tag(tag)
     return "".join(f"import OpenProblems.Sub.{tag}.{m}\n" for m in _check_modules(local_modules))
 
-def run_script(tag: str, local_modules: set[str]) -> str:
+def _carry_olean(rel: str) -> str:
+    src, dst = f"/work/proj/{OLEAN_DIR}/{rel}", f"/work/check/{OLEAN_DIR}/{rel}"
+    return (f"  [ -f {src} ] && [ ! -L {src} ] || return 1\n"
+            f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src} {dst} || return 1\n")
+
+def run_script(tag: str, local_modules: set[str], theorems: list[str]) -> str:
     _check_tag(tag)
-    mods = " ".join([f"OpenProblems.Sub.{tag}"] + [f"OpenProblems.Sub.{tag}.{m}" for m in _check_modules(local_modules)])
+    names = " ".join(_check_names(theorems))
+    mod_names = [f"OpenProblems.Sub.{tag}"] + [f"OpenProblems.Sub.{tag}.{m}" for m in _check_modules(local_modules)]
+    mods = " ".join(mod_names)
+    carry = "".join(_carry_olean(m.replace(".", "/") + ".olean") for m in mod_names)
     return f"""#!/bin/sh
-# Written by the kogaion worker. Runs inside the podman sandbox as uid 65534 with no network.
+# Written by the kogaion worker. Runs inside the podman sandbox as uid 65534 with no network, as PID 1.
 # No errexit: every step prints its exit marker even when the step fails; a non-zero step ends the script.
+# Exit code 70 means the sandbox setup itself failed (infrastructure), never a verdict about the submission.
+# Every marker is preceded by printf '\\n' so a step's unterminated output cannot glue onto it.
 set -u
 export PATH=/deps/toolchain/bin:$PATH
 export LD_LIBRARY_PATH=/deps/toolchain/lib/lean
 export HOME=/work/home
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
 mkdir -p /work/home /work/proj || exit 70
 cp -r /job/. /work/proj/ || exit 70
 cd /work/proj || exit 70
 mkdir -p .lake && ln -s /deps/packages .lake/packages || exit 70
+# The build elaborates submission code, which can write anywhere under /work and leave processes behind. Nothing it
+# left is trusted: fresh_check_dir runs only after every other process is killed, and gives lean4checker and
+# kogaion_check a new project holding the worker's pins, the read-only packages, and the submission's module oleans.
+fresh_check_dir() {{
+  rm -rf /work/check && mkdir /work/check /work/check/.home /work/check/.lake || return 1
+  cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/ || return 1
+  ln -s /deps/packages /work/check/.lake/packages || return 1
+{carry}}}
+printf '\\n'
 echo "KOGAION_STEP build"
 lake build OpenProblems.Sub.{tag} 2>&1
 b=$?
+printf '\\n'
 echo "KOGAION_EXIT build $b"
 [ "$b" -eq 0 ] || exit 0
+printf '\\n'
 echo "KOGAION_STEP checker"
-lake env /deps/lean4checker {mods} 2>&1
+kill -9 -1 2>/dev/null; sleep 1; kill -9 -1 2>/dev/null
+fresh_check_dir 2>/dev/null && cd /work/check && export HOME=/work/check/.home && lake env /deps/lean4checker {mods} 2>&1
 c=$?
+printf '\\n'
 echo "KOGAION_EXIT checker $c"
 [ "$c" -eq 0 ] || exit 0
+printf '\\n'
 echo "KOGAION_STEP check"
-lake env lean Check{tag}.lean 2>&1
+LEAN_ABORT_ON_PANIC=1 lake env /deps/kogaion_check OpenProblems.Sub.{tag} {names} 2>&1
 k=$?
+printf '\\n'
 echo "KOGAION_EXIT check $k"
 exit 0
 """
@@ -170,7 +208,8 @@ def _write(path: Path, text: str):
     os.chmod(path, 0o644)
 
 def write_job_dir(job_root: Path, tag: str, lean_files: dict[str, str], theorems: list[str], lean_root: Path) -> Path:
-    """Create job_root/<tag>/ (refusing an existing one). Everything is validated and rendered before any write."""
+    """Create job_root/<tag>/ (refusing an existing one). Everything is validated and rendered before any write.
+    `theorems` (validated, unique) only go into run.sh as the checker's argv."""
     _check_tag(tag)
     sources = {}
     for rel, content in lean_files.items():
@@ -190,8 +229,7 @@ def write_job_dir(job_root: Path, tag: str, lean_files: dict[str, str], theorems
     for rel, mod in modules.items():
         rendered["OpenProblems/Sub/" + tag + "/" + mod.replace(".", "/") + ".lean"] = rewrite_imports(sources[rel], tag, local)
     rendered[f"OpenProblems/Sub/{tag}.lean"] = umbrella(tag, local)
-    rendered[f"Check{tag}.lean"] = check_file(tag, theorems)
-    rendered["run.sh"] = run_script(tag, local)
+    rendered["run.sh"] = run_script(tag, local, theorems)
 
     job_root = Path(job_root)
     job_root.mkdir(parents=True, exist_ok=True)
