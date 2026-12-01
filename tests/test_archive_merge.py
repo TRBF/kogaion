@@ -32,8 +32,9 @@ class FakeGH:
 def _client(fake): return GitHubClient("o/r", "tok", transport=fake)
 
 def test_eligibility_rules():
-    assert am.eligible(_pr(1, ["bot"], 25), NOW) == (True, "eligible")
-    assert am.eligible(_pr(2, ["bot"], 23), NOW)[0] is False
+    W = am.ARCHIVE_VETO_HOURS
+    assert am.eligible(_pr(1, ["bot"], W + 0.5), NOW) == (True, "eligible")
+    assert am.eligible(_pr(2, ["bot"], W - 0.5), NOW)[0] is False
     assert am.eligible(_pr(3, ["bot", "veto"], 48), NOW) == (False, "vetoed")
     assert am.eligible(_pr(4, ["bot", "informal"], 48), NOW) == (False, "informal: never auto-merged")
     assert am.eligible(_pr(5, ["enhancement"], 48), NOW) == (False, "not a bot PR")
@@ -44,7 +45,8 @@ def test_eligibility_rules():
     assert am.eligible(_pr(10, ["bot"], 48, user_login="someone-else[bot]"), NOW) == (False, f"author is not {BOT_LOGIN}")
 
 def test_run_merges_only_old_green_clean_bot_prs():
-    fake = FakeGH([_pr(1, ["bot"], 25), _pr(2, ["bot"], 1), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30)],
+    W = am.ARCHIVE_VETO_HOURS
+    fake = FakeGH([_pr(1, ["bot"], W + 1), _pr(2, ["bot"], W / 2), _pr(3, ["bot", "informal"], 99), _pr(4, ["bot"], 30), _pr(5, ["bot"], 30)],
                   states={4: "blocked"}, runs={"sha5": [{"name": "check", "status": "completed", "conclusion": "failure"}]})
     out = am.run(_client(fake), now=NOW)
     assert fake.merged == [(1, {"merge_method": "squash", "sha": "sha1"})]
@@ -52,7 +54,7 @@ def test_run_merges_only_old_green_clean_bot_prs():
     assert any("#4 skip: mergeable_state blocked" in l for l in out) and any("#5 skip: not green" in l for l in out)
 
 def test_dry_run_merges_nothing():
-    fake = FakeGH([_pr(1, ["bot"], 25)])
+    fake = FakeGH([_pr(1, ["bot"], am.ARCHIVE_VETO_HOURS + 1)])
     assert am.run(_client(fake), now=NOW, dry=True) == ["#1 would merge"] and fake.merged == []
 
 def test_main_needs_token(monkeypatch):
