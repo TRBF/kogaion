@@ -6,3 +6,10 @@ api/.env.*
 worker/fixtures/
 worker/__pycache__/
 worker/*.pyc
+
+# Build context is the repo root; only the API enters the image.
+*
+!api/
+api/__pycache__/
+api/**/__pycache__/
+api/.env

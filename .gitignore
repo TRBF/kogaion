@@ -51,3 +51,5 @@ docs/private/
 .venv-api/
 .kogaion/
 api/.env
+deploy/azure.env
+deploy/.env
