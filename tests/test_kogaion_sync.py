@@ -1,4 +1,4 @@
-import io, json, sys, urllib.error, urllib.request
+import io, json, os, sys, tarfile, time, urllib.error, urllib.request
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +121,15 @@ def test_submit_and_review_are_noop_without_config(home, capsys):
     out = capsys.readouterr().out
     assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
     assert ks.main(["review", "--list"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
+
+def test_bare_submit_and_review_without_config_are_one_line_noop(home, capsys):
+    """Bare `submit`/`review` (no required args) must hit the no-config check before argparse validation."""
+    assert ks.main(["submit"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
+    assert ks.main(["review"]) == 0
     out = capsys.readouterr().out
     assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
 
@@ -589,3 +598,135 @@ def test_urllib_transport_sends_content_length_for_bytes_body():
         server.shutdown(); thread.join(timeout=5)
     assert status == 201 and j == {"submission_id": "sub-1"}
     assert captured["content_length"] == str(len(raw)) and captured["body_len"] == len(raw)
+
+# ---- fix round after task-11 review ----
+
+def test_pack_is_byte_reproducible_across_runs(home):
+    tmp, fake = home; _registered(home)
+    pdir = tmp / "problems" / "p11" / "lean"; pdir.mkdir(parents=True)
+    (pdir / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    data1, names1 = ks._pack("p11", "lean")
+    time.sleep(1.1)  # gzip/tar mtimes must not leak wall-clock time
+    data2, names2 = ks._pack("p11", "lean")
+    assert data1 == data2 and names1 == names2
+
+def test_pack_stores_hardlink_as_regular_file_with_no_uname(home):
+    tmp, fake = home; _registered(home)
+    pdir = tmp / "problems" / "p12" / "lean"; pdir.mkdir(parents=True)
+    (pdir / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    try:
+        os.link(pdir / "Foo.lean", pdir / "Bar.lean")
+    except OSError:
+        pytest.skip("hardlinks unsupported here")
+    data, names = ks._pack("p12", "lean")
+    buf = io.BytesIO(data)
+    with tarfile.open(fileobj=buf, mode="r:gz") as t:
+        members = t.getmembers()
+        assert len(members) == 2
+        for m in members:
+            assert m.type == tarfile.REGTYPE
+            assert m.uname == "" and m.gname == ""
+            assert m.uid == 0 and m.gid == 0
+            assert m.mode == 0o644
+            assert m.mtime == 0
+
+def test_pack_skips_non_regular_file_with_one_warning_line(home, capsys):
+    tmp, fake = home; _registered(home)
+    pdir = tmp / "problems" / "p13" / "lean"; pdir.mkdir(parents=True)
+    (pdir / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    fifo = pdir / "Pipe.lean"
+    try:
+        os.mkfifo(fifo)
+    except (OSError, AttributeError):
+        pytest.skip("mkfifo unsupported here")
+    capsys.readouterr()
+    data, names = ks._pack("p13", "lean")
+    out = capsys.readouterr().out
+    assert names == ["lean/Foo.lean"]
+    assert out.count("\n") == 1 and "Pipe.lean" in out
+
+def test_submit_refuses_when_problem_dir_is_symlink(home, capsys):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    real = tmp / "real-p14"; (real / "lean").mkdir(parents=True)
+    (real / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    (tmp / "problems").mkdir(parents=True, exist_ok=True)
+    link = tmp / "problems" / "p14"
+    try:
+        link.symlink_to(real)
+    except OSError:
+        pytest.skip("symlinks unsupported here")
+    ks._save_json(ks.ALIASES, {"p14": "pid14"})
+    assert ks.main(["submit", "p14", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+
+def test_submit_refuses_when_lean_dir_is_symlink(home, capsys):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    real_lean = tmp / "real-lean-p15"; real_lean.mkdir(parents=True)
+    (real_lean / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    pdir = tmp / "problems" / "p15"; pdir.mkdir(parents=True)
+    link = pdir / "lean"
+    try:
+        link.symlink_to(real_lean)
+    except OSError:
+        pytest.skip("symlinks unsupported here")
+    ks._save_json(ks.ALIASES, {"p15": "pid15"})
+    assert ks.main(["submit", "p15", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+
+def test_submit_refuses_manifest_theorems_not_a_list(home, capsys):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    pdir = tmp / "problems" / "p16" / "lean"; pdir.mkdir(parents=True)
+    (pdir / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    (pdir / "MANIFEST.json").write_text(json.dumps({"theorems": "Foo.bar"}))
+    ks._save_json(ks.ALIASES, {"p16": "pid16"})
+    assert ks.main(["submit", "p16", "--status", "X", "--summary", "s"]) == 2
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+
+def test_submit_refuses_manifest_theorems_with_empty_string(home, capsys):
+    tmp, fake = home; _registered(home)
+    pdir = tmp / "problems" / "p17" / "lean"; pdir.mkdir(parents=True)
+    (pdir / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    (pdir / "MANIFEST.json").write_text(json.dumps({"theorems": ["Foo.bar", ""]}))
+    ks._save_json(ks.ALIASES, {"p17": "pid17"})
+    assert ks.main(["submit", "p17", "--status", "X", "--summary", "s"]) == 2
+
+def test_review_fidelity_and_novelty_together_is_argparse_error(home, capsys):
+    _registered(home)
+    with pytest.raises(SystemExit) as e:
+        ks.main(["review", "sub-1", "--fidelity", "pass", "--novelty", "new"])
+    assert e.value.code == 2
+    assert "not allowed with" in capsys.readouterr().err or "mutually exclusive" in capsys.readouterr().err
+
+def test_review_missing_report_file_is_one_line_no_traceback(home, capsys):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    assert ks.main(["review", "sub-1", "--fidelity", "pass", "--report", str(tmp / "nope.md")]) == 2
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1
+
+def test_submit_refused_for_missing_theorems_makes_no_network_calls(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p18" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p18" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    ks._save_json(ks.ALIASES, {"p18": "pid18"})
+    fake.calls.clear()
+    assert ks.main(["submit", "p18", "--status", "X", "--summary", "s"]) == 2
+    assert fake.calls == []
+
+def test_submit_nothing_to_pack_message_names_lean_glob(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p19").mkdir(parents=True)
+    ks._save_json(ks.ALIASES, {"p19": "pid19"})
+    assert ks.main(["submit", "p19", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    out = capsys.readouterr().out
+    assert "lean/**/*.lean" in out
+
+def test_submit_nothing_to_pack_message_names_informal_files(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p20").mkdir(parents=True)
+    ks._save_json(ks.ALIASES, {"p20": "pid20"})
+    assert ks.main(["submit", "p20", "--kind", "informal", "--status", "X", "--summary", "s"]) == 2
+    out = capsys.readouterr().out
+    assert "writeup.tex" in out

@@ -307,22 +307,39 @@ def cmd_sync(pick_args, confirm_args):
 
 # ---------------------------------------------------------------- submit / review
 
+_PACK_GLOBS = {"lean": "lean/**/*.lean",
+               "informal": "lean/**/*.lean, writeup.tex, compute/report.md, verification*.md"}
+
 def _pack(slug, kind):
+    """Build a reproducible gzip tar: fixed uid/gid/uname/gname/mode/mtime so two packs of the
+    same tree are byte-identical and the payload carries no local username. Only regular files
+    are stored (no symlinks, no hardlink-as-LNKTYPE entries, since each member is built fresh)."""
     pdir = ROOT / "problems" / slug
     files = sorted((pdir / "lean").rglob("*.lean")) if (pdir / "lean").is_dir() else []
     if kind == "informal":
         files += [p for p in [pdir / "writeup.tex", pdir / "compute" / "report.md"] if p.exists()] + sorted(pdir.glob("verification*.md"))
     buf = io.BytesIO()
     names = []
-    with tarfile.open(fileobj=buf, mode="w:gz") as t:
-        for p in files:
-            if p.is_symlink():
-                print(f"submit: skipping symlink {p.relative_to(pdir)}")
-                continue
-            if p.stat().st_size > MAX_FILE:
-                raise ValueError(f"{p.relative_to(pdir)} exceeds 1 MiB")
-            t.add(p, arcname=str(p.relative_to(pdir)))
-            names.append(str(p.relative_to(pdir)))
+    gz = gzip.GzipFile(fileobj=buf, mode="wb", mtime=0)
+    try:
+        with tarfile.open(fileobj=gz, mode="w|") as t:
+            for p in files:
+                if p.is_symlink():
+                    print(f"submit: skipping symlink {p.relative_to(pdir)}")
+                    continue
+                if not p.is_file():
+                    print(f"submit: skipping non-regular file {p.relative_to(pdir)}")
+                    continue
+                if p.stat().st_size > MAX_FILE:
+                    raise ValueError(f"{p.relative_to(pdir)} exceeds 1 MiB")
+                data = p.read_bytes()
+                arcname = str(p.relative_to(pdir))
+                ti = tarfile.TarInfo(name=arcname)
+                ti.size, ti.mode, ti.uid, ti.gid, ti.uname, ti.gname, ti.mtime = len(data), 0o644, 0, 0, "", "", 0
+                t.addfile(ti, io.BytesIO(data))
+                names.append(arcname)
+    finally:
+        gz.close()
     data = buf.getvalue()
     if len(data) > MAX_GZ:
         raise ValueError("payload exceeds 3 MiB after gzip")
@@ -365,18 +382,26 @@ def cmd_submit(slug, kind, claimed_status, summary, theorems, bounded):
     pid = _load_json(ALIASES, {}).get(slug)
     if not pid:
         print(f"submit: {slug} has no shared problem id yet; run `scripts/ledger.py sync` first"); return 2
-    _warn_pin_mismatch(cfg)
     pdir = ROOT / "problems" / slug
+    if pdir.is_symlink():
+        print(f"submit: refusing to pack: problems/{slug} is a symlink"); return 2
+    if (pdir / "lean").is_symlink():
+        print(f"submit: refusing to pack: problems/{slug}/lean is a symlink"); return 2
     if not theorems and (pdir / "lean" / "MANIFEST.json").exists():
         theorems = _load_json(pdir / "lean" / "MANIFEST.json", {}).get("theorems", [])
-    if kind == "lean" and not theorems:
-        print("submit: list the fully-qualified theorem names with --theorem NAME (or lean/MANIFEST.json {\"theorems\": [...]})"); return 2
+    if kind == "lean":
+        if not theorems:
+            print("submit: list the fully-qualified theorem names with --theorem NAME (or lean/MANIFEST.json {\"theorems\": [...]})"); return 2
+        if not (isinstance(theorems, list) and all(isinstance(t, str) and t for t in theorems)):
+            print("submit: lean/MANIFEST.json theorems must be a non-empty list of non-empty strings"); return 2
     try:
         data, names = _pack(slug, kind)
     except ValueError as e:
         print(f"submit: {e}"); return 2
     if not names:
-        print("submit: nothing to pack (no lean/*.lean files)"); return 2
+        print(f"submit: nothing to pack (looked for {_PACK_GLOBS[kind]})"); return 2
+    # local checks (theorems, pack) passed: only now is it worth a network round trip
+    _warn_pin_mismatch(cfg)
     manifest = {"theorems": theorems, "bounded_computation": bounded, "slug": slug, "lean_dir": "lean/", "files": names}
     q = urllib.parse.urlencode({"problem_id": pid, "kind": kind, "claimed_status": claimed_status, "summary": summary})
     st, j = request("POST", f"submissions?{q}", raw=data,
@@ -400,12 +425,19 @@ def cmd_review(args):
         return 0
     gate = "fidelity" if args.fidelity else "novelty"
     verdict = args.fidelity or args.novelty
-    report = Path(args.report).read_text() if args.report else ""
+    report = ""
+    if args.report:
+        try:
+            report = Path(args.report).read_text()
+        except OSError as e:
+            print(f"review: cannot read --report file: {e}"); return 2
     st, j = request("POST", f"submissions/{args.id}/review", {"gate": gate, "verdict": verdict, "report": report, "citation": args.citation}, cfg=cfg)
     print(f"review: {st} {j}")
     return 0 if st == 200 else 1
 
 def main(argv):
+    if argv and argv[0] in ("sync", "submit", "review") and not load_config():
+        print(NO_CONFIG_MSG); return 0
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("register"); r.add_argument("--api", required=True); r.add_argument("--name", required=True); r.add_argument("--accept-licence", action="store_true")
@@ -416,7 +448,8 @@ def main(argv):
     s.add_argument("--status", required=True); s.add_argument("--summary", required=True); s.add_argument("--theorem", action="append", default=[])
     s.add_argument("--bounded-computation", action="store_true")
     r = sub.add_parser("review"); r.add_argument("id", nargs="?"); r.add_argument("--list", action="store_true")
-    r.add_argument("--fidelity", choices=["pass", "partial", "fail"]); r.add_argument("--novelty", choices=["new", "independent_reproof", "known"])
+    g = r.add_mutually_exclusive_group()
+    g.add_argument("--fidelity", choices=["pass", "partial", "fail"]); g.add_argument("--novelty", choices=["new", "independent_reproof", "known"])
     r.add_argument("--report"); r.add_argument("--citation")
     args = ap.parse_args(argv)
     if args.cmd == "register":
