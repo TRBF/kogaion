@@ -1,0 +1,48 @@
+# kogaion worker
+
+The worker takes Lean submissions from the shared ledger, rebuilds each one inside a locked-down podman container,
+and posts a verdict: `pass`, or one `fail:*` reason. It is plain Python 3.12 (standard library only, no venv) run by
+systemd. Nothing in it is tied to a cloud provider: any Linux machine with rootless podman and about 16 GB of RAM to
+spare for a build will do.
+
+## What happens to one job
+
+1. Lease a job from the API, check the payload's sha256, unpack it with strict limits (`extractor.py`).
+2. Reject obvious problems early (`sorry`, `unsafe`, `extern`, ...) with a plain message (`prereject.py`).
+3. Write a job directory: the lab's own pin files plus only the submission's `lean/**/*.lean` files, renamed to
+   `OpenProblems.Sub.<tag>.*` (`jobdir.py`).
+4. Run one container (no network, read-only root, uid 65534, 16 GB, 8 CPUs, 512 processes, 30 minutes) with three steps:
+   - `lake build` of the submission,
+   - `lean4checker` on the built modules,
+   - `kogaion_check`, the worker's own precompiled program, which prints each manifest theorem's statement and axioms.
+5. Decide the verdict from the worker's own markers and `kogaion_check` records only (`verdict.py`), post it with
+   the lease token, delete the job directory.
+
+If the worker itself is at fault (pins unreadable, job directory not writable, podman missing or exiting 125, or
+the container's setup step exiting 70), it posts nothing. Exit 70 always means infrastructure, never a verdict
+about the submission. The lease then runs out and the API hands the job out again (and gives up after 3 tries).
+
+## Setup
+
+- A dedicated unprivileged user (say `kogaion-worker`) for which `podman run --rm docker.io/library/debian:bookworm-slim true` works.
+- `KOGAION_LEAN_ROOT`: a checkout of this repository's `lean/OpenProblems` on `main`. Only `lakefile.toml`,
+  `lake-manifest.json` and `lean-toolchain` are read.
+- `KOGAION_DEPS_DIR`, mounted read-only at `/deps` in every container. Everything in it must be world-readable:
+  - `toolchain/`: the elan toolchain directory for the pinned Lean (`bin/lean`, `bin/lake`, `lib/`);
+  - `packages/`: a copy of `lean/OpenProblems/.lake/packages` taken after a successful `lake build` with the pinned manifest;
+  - `lean4checker`: the `lean4checker` executable built with the same toolchain;
+  - `kogaion_check`: built from `worker/lean/kogaion_check/` with the same toolchain (see its README).
+- `/etc/kogaion/worker.env`, copied from `worker/worker.env.example`: root-owned, `chmod 0640`, group = the worker
+  user's group. The worker key belongs to a lab with role `worker`.
+- The user unit `worker/systemd/kogaion-worker.service`; the install commands are at the top of the file.
+
+## Checking an installation
+
+    python3 -m worker.run_fixtures            # adversarial and positive fixtures; every row must say ok
+    journalctl --user -u kogaion-worker -f    # as the worker user
+
+## Headless reviews
+
+`worker/review_job.py` runs separately, as its own user, with `worker/review.env.example` and the
+`kogaion-review.service`/`.timer` units. It only writes report files; a maintainer applies them by hand with
+`scripts/ledger.py review`.

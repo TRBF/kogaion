@@ -1,0 +1,31 @@
+# User unit for the worker user (not root): rootless podman needs the user's own runtime directory and subuid range.
+#   sudo install -D -m 0644 worker/systemd/kogaion-worker.service ~kogaion-worker/.config/systemd/user/kogaion-worker.service
+#   sudo loginctl enable-linger kogaion-worker
+#   sudo -u kogaion-worker XDG_RUNTIME_DIR=/run/user/$(id -u kogaion-worker) systemctl --user enable --now kogaion-worker
+# /etc/kogaion/worker.env must be readable by the worker user's group (chown root:kogaion-worker, chmod 0640).
+#
+# Hardening is deliberately thin. The security boundary is the podman sandbox (worker/sandbox.py), not this unit.
+# Settings that would break rootless podman are left out on purpose:
+# - NoNewPrivileges=yes: newuidmap/newgidmap are setuid (or file-capability) helpers; with no_new_privs set they
+#   cannot write the subuid map, so `podman run --user 65534` fails.
+# - PrivateTmp=, ProtectSystem=, ProtectHome=, PrivateDevices= and other mount-namespace options: in a user unit they
+#   imply PrivateUsers=yes, which hides the subuid range from podman.
+# - MemoryDenyWriteExecute=, SystemCallFilter= and other seccomp options: in a user unit they imply NoNewPrivileges.
+[Unit]
+Description=kogaion shared-ledger worker: rebuilds Lean submissions in a podman sandbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/kogaion/worker.env
+WorkingDirectory=/opt/kogaion/kogaion
+ExecStart=/usr/bin/python3 -m worker.runner
+Restart=always
+RestartSec=10
+UMask=0022
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target
