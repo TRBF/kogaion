@@ -1,15 +1,14 @@
+# Build context is the repo root; only the API package and the worker package (the archive bot
+# imports worker.extractor) enter the image. Last match wins.
+*
+!api/
+!worker/
 api/__pycache__/
-api/*.pyc
+api/**/__pycache__/
 api/.env
 api/.env.*
 !api/.env.example
 worker/fixtures/
+worker/lean/
 worker/__pycache__/
-worker/*.pyc
-
-# Build context is the repo root; only the API enters the image.
-*
-!api/
-api/__pycache__/
-api/**/__pycache__/
-api/.env
+worker/**/__pycache__/
