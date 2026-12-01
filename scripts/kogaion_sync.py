@@ -31,7 +31,7 @@ def _urllib_transport(method, url, body, headers, raw):
     except urllib.error.HTTPError as e:
         txt = e.read().decode() or "{}"
         try: return e.code, json.loads(txt)
-        except json.JSONDecodeError: return e.code, {"error": "http", "detail": txt[:200], "retry": e.code >= 500}
+        except json.JSONDecodeError: return e.code, {"error": "http", "detail": txt[:200], "retry": e.code >= 500 or e.code in (408, 429)}
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         return 0, {"error": "network", "detail": str(e), "retry": True}
 
@@ -123,6 +123,24 @@ def _outbox_lock():
         finally:
             if fcntl: fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
+@contextlib.contextmanager
+def _sync_lock():
+    """Non-blocking whole-run lock (.kogaion/sync.lock) so overlapping `sync` invocations don't race on the
+    outbox rewrite; the short-lived outbox.lock (above) still guards individual appends. Without fcntl
+    (non-POSIX) no locking is attempted, same as the outbox lock's fallback: yields True unconditionally."""
+    OUTBOX.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUTBOX.with_name("sync.lock"), "a") as lf:
+        if fcntl:
+            try:
+                fcntl.flock(lf.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                yield False
+                return
+        try:
+            yield True
+        finally:
+            if fcntl: fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
 def _outbox_lines():
     if not OUTBOX.exists(): return []
     return [l for l in OUTBOX.read_text().splitlines() if l.strip()]
@@ -185,7 +203,7 @@ def _push_one(item, cfg, aliases, claims, picks, confirm):
     if op == "release":
         cid = claims.get(slug)
         if not cid: return 200, {"released": None}
-        st, j = _call("POST", f"claims/{cid}/release", {}, cfg)
+        st, j = _call("POST", f"claims/{urllib.parse.quote(str(cid), safe='')}/release", {}, cfg)
         if st in (200, 201, 204): claims.pop(slug, None)
         return st, j
     return 400, {"error": "unknown_op", "detail": op, "retry": False}
@@ -220,7 +238,7 @@ def _write_shared_notes(cfg, aliases, shared):
         p = by_id.get(pid)
         if not p or p.get("status") not in ("CLAIMED", "OPEN", "STALLED"):
             out.unlink(missing_ok=True); continue
-        st, d = _call("GET", f"problems/{pid}", None, cfg)
+        st, d = _call("GET", f"problems/{urllib.parse.quote(str(pid), safe='')}", None, cfg)
         if st != 200: continue  # transient: keep the last notes
         ev = [e for e in d.get("events", []) if e.get("kind") in ("lemma", "compute_range")][:20]
         if not ev:
@@ -259,16 +277,32 @@ def _notices(aliases, shared):
         if _RANK[p["status"]] > _RANK[ls]:
             print(f"sync: notice: {slug} is {p['status']} on the shared ledger (local: {ls}); check before spending more effort")
 
+def _reject_invalid_line(line):
+    REJECTED.parent.mkdir(parents=True, exist_ok=True)
+    with REJECTED.open("a") as f:
+        f.write(json.dumps({"raw_line": line, "reason": "invalid_json", "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+
 def cmd_sync(pick_args, confirm_args):
     cfg = load_config()
     if not cfg:
         print(NO_CONFIG_MSG); return 0
+    with _sync_lock() as acquired:
+        if not acquired:
+            print("sync: another sync is running")
+            return 1
+        return _cmd_sync_locked(pick_args, confirm_args, cfg)
+
+def _cmd_sync_locked(pick_args, confirm_args, cfg):
     picks = _valid_slugs(dict(p.split("=", 1) for p in pick_args), "--pick")
     confirm = set(confirm_args)
     aliases, claims = _load_json(ALIASES, {}), _load_json(CLAIMS, {})
     with _outbox_lock():
         snapshot = _outbox_lines()
-    items, keep, blocked, rc = [json.loads(l) for l in snapshot], [], set(), 0
+    items = []
+    for l in snapshot:
+        try: items.append(json.loads(l))
+        except json.JSONDecodeError: _reject_invalid_line(l)
+    keep, blocked, rc = [], set(), 0
     for i, item in enumerate(items):
         if item.get("slug") in blocked:
             keep.append(item); continue
@@ -282,6 +316,11 @@ def cmd_sync(pick_args, confirm_args):
                 print(f"    {d.get('id')}  {d.get('title')}  (similarity {d.get('similarity')})")
             print(f"  resolve with: scripts/ledger.py sync --pick {item.get('slug')}=<id>   or   --confirm-new {item.get('slug')}")
             continue
+        if st in (401, 403):
+            # auth failures are not per-intent failures: stop the run, keep the outbox, don't reject
+            keep.extend(items[i:]); rc = 1
+            print(f"sync: auth failed ({st} {j.get('error')}); stopping, outbox kept")
+            break
         if _transient(st, j):
             keep.extend(items[i:]); rc = 1
             print(f"sync: service unavailable or rate limited ({st} {j.get('error')}); {len(keep)} intents kept for next time")
@@ -431,12 +470,13 @@ def cmd_review(args):
             report = Path(args.report).read_text()
         except OSError as e:
             print(f"review: cannot read --report file: {e}"); return 2
-    st, j = request("POST", f"submissions/{args.id}/review", {"gate": gate, "verdict": verdict, "report": report, "citation": args.citation}, cfg=cfg)
+    st, j = request("POST", f"submissions/{urllib.parse.quote(str(args.id), safe='')}/review", {"gate": gate, "verdict": verdict, "report": report, "citation": args.citation}, cfg=cfg)
     print(f"review: {st} {j}")
     return 0 if st == 200 else 1
 
 def main(argv):
-    if argv and argv[0] in ("sync", "submit", "review") and not load_config():
+    if (argv and argv[0] in ("sync", "submit", "review") and not ({"-h", "--help"} & set(argv))
+            and not load_config()):
         print(NO_CONFIG_MSG); return 0
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)

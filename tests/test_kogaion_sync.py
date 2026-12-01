@@ -730,3 +730,158 @@ def test_submit_nothing_to_pack_message_names_informal_files(home, capsys):
     assert ks.main(["submit", "p20", "--kind", "informal", "--status", "X", "--summary", "s"]) == 2
     out = capsys.readouterr().out
     assert "writeup.tex" in out
+
+# ---- fix round 2 (after second review) ----
+
+def test_urllib_transport_retries_nonjson_429_and_keeps_outbox(home, monkeypatch):
+    """Important finding 1: a 429 with a non-JSON (e.g. HTML) body from a proxy must still be retryable,
+    not silently classified as permanent and moved to rejected."""
+    tmp, fake = home; _registered(home)
+    ks.record_transition(None, _rec("OPEN"))
+    monkeypatch.setattr(ks, "TRANSPORT", ks._urllib_transport)
+    html = b"<html><body>Too Many Requests</body></html>"
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, io.BytesIO(html))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    assert ks.main(["sync"]) == 1
+    assert ks.OUTBOX.read_text().strip()
+    assert not ks.REJECTED.exists()
+
+def test_urllib_transport_nonjson_408_is_also_retryable(monkeypatch):
+    body = b"<html>Request Timeout</html>"
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 408, "Request Timeout", {}, io.BytesIO(body))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    assert status == 408 and j["retry"] is True
+
+def test_urllib_transport_nonjson_404_stays_permanent(monkeypatch):
+    body = b"<html>Not Found</html>"
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(body))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    assert status == 404 and j["retry"] is False
+
+def test_sync_whole_run_lock_blocks_overlap(home, capsys):
+    """Minor finding 2: a non-blocking whole-run lock on .kogaion/sync.lock prevents overlapping syncs
+    from racing on the outbox rewrite."""
+    import fcntl as _fcntl
+    tmp, fake = home; _registered(home)
+    capsys.readouterr()
+    ks.record_transition(None, _rec("OPEN"))
+    before = ks.OUTBOX.read_text()
+    lock_path = ks.OUTBOX.with_name("sync.lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lf = open(lock_path, "a")
+    _fcntl.flock(lf.fileno(), _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+    try:
+        assert ks.main(["sync"]) == 1
+        out = capsys.readouterr().out
+        assert out == "sync: another sync is running\n"
+    finally:
+        _fcntl.flock(lf.fileno(), _fcntl.LOCK_UN)
+        lf.close()
+    assert ks.OUTBOX.read_text() == before
+
+def test_sync_lock_released_after_run_allows_next_sync(home):
+    tmp, fake = home; _registered(home)
+    ks.record_transition(None, _rec("OPEN"))
+    assert ks.main(["sync"]) == 0
+    ks.record_transition(None, _rec("OPEN", slug="second", title="Second"))
+    assert ks.main(["sync"]) == 0
+
+def test_sync_401_stops_run_and_keeps_outbox(home, monkeypatch, capsys):
+    """Minor finding 3: auth failures are not per-intent failures; stop the run, keep the outbox,
+    do not move intents to rejected."""
+    tmp, fake = home; _registered(home)
+    ks.record_transition(None, _rec("OPEN"))
+    before = ks.OUTBOX.read_text()
+    monkeypatch.setattr(ks, "TRANSPORT", lambda *a: (401, {"error": "invalid_key"}))
+    assert ks.main(["sync"]) == 1
+    out = capsys.readouterr().out
+    assert "401" in out and "invalid_key" in out
+    assert ks.OUTBOX.read_text() == before
+    assert not ks.REJECTED.exists()
+
+def test_sync_403_stops_run_and_keeps_outbox(home, monkeypatch, capsys):
+    tmp, fake = home; _registered(home)
+    ks.record_transition(None, _rec("OPEN"))
+    before = ks.OUTBOX.read_text()
+    monkeypatch.setattr(ks, "TRANSPORT", lambda *a: (403, {"error": "forbidden"}))
+    assert ks.main(["sync"]) == 1
+    out = capsys.readouterr().out
+    assert "403" in out and "forbidden" in out
+    assert ks.OUTBOX.read_text() == before
+    assert not ks.REJECTED.exists()
+
+def test_sync_release_quotes_claim_id_with_slash(home):
+    """Minor finding 4: server-supplied ids used in URL paths must be quoted."""
+    tmp, fake = home; _registered(home)
+    ks._save_json(ks.ALIASES, {"a": "pidA"})
+    ks._save_json(ks.CLAIMS, {"a": "cid/evil"})
+    ks._append([{"op": "release", "id": "r1", "slug": "a"}])
+    assert ks.main(["sync"]) == 0
+    assert any("/claims/cid%2Fevil/release" in c[1] for c in fake.calls)
+
+def test_shared_notes_quotes_problem_id_with_slash(home):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "kourovka-21-27").mkdir(parents=True)
+    fake.problems["weird"] = {"id": "pid/evil", "title": "t", "status": "CLAIMED", "live_claims": 0, "accepted": None, "assessment": {}}
+    ks._save_json(ks.ALIASES, {"kourovka-21-27": "pid/evil"})
+    ks.main(["sync"])
+    assert any("/problems/pid%2Fevil" in c[1] for c in fake.calls)
+
+def test_review_quotes_id_with_slash(home):
+    tmp, fake = home; _registered(home)
+    assert ks.main(["review", "sub/evil", "--fidelity", "pass"]) == 0
+    assert fake.calls[-1][1].endswith("/submissions/sub%2Fevil/review")
+
+def test_sync_skips_torn_json_line_and_rejects_it(home):
+    """Minor finding 5: a torn/invalid JSON line in the outbox must not crash sync; it is skipped,
+    rejected with reason invalid_json, and the run continues."""
+    tmp, fake = home; _registered(home)
+    ks.OUTBOX.parent.mkdir(parents=True, exist_ok=True)
+    with ks.OUTBOX.open("a") as f:
+        f.write("{not valid json\n")
+    ks.record_transition(None, _rec("OPEN"))
+    assert ks.main(["sync"]) == 0
+    rej = json.loads(ks.REJECTED.read_text().splitlines()[0])
+    assert rej["reason"] == "invalid_json" and rej["raw_line"] == "{not valid json"
+    assert not ks.OUTBOX.read_text().strip()
+    assert json.loads(ks.ALIASES.read_text())["kourovka-21-27"] == "pid1"
+
+def test_submit_help_without_config_shows_usage(home, capsys):
+    """Task 11 re-review: the pre-argparse no-config short-circuit must not swallow --help."""
+    with pytest.raises(SystemExit) as e:
+        ks.main(["submit", "--help"])
+    assert e.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+def test_review_help_without_config_shows_usage(home, capsys):
+    with pytest.raises(SystemExit) as e:
+        ks.main(["review", "--help"])
+    assert e.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+def test_sync_help_without_config_shows_usage(home, capsys):
+    with pytest.raises(SystemExit) as e:
+        ks.main(["sync", "-h"])
+    assert e.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+def test_sync_multiple_torn_lines_all_rejected_valid_ones_kept_in_order(home):
+    tmp, fake = home; _registered(home)
+    ks.OUTBOX.parent.mkdir(parents=True, exist_ok=True)
+    with ks.OUTBOX.open("a") as f:
+        f.write("not json at all\n")
+    ks.record_transition(None, _rec("OPEN"))
+    with ks.OUTBOX.open("a") as f:
+        f.write('{"missing": "close"\n')
+    ks.record_transition(None, _rec("OPEN", slug="second", title="Second",
+                                    scout_record={"statement": "s", "source": "nowhere", "source_type": "Kourovka 21.28"}))
+    assert ks.main(["sync"]) == 0
+    reasons = [json.loads(l)["reason"] for l in ks.REJECTED.read_text().splitlines()]
+    assert reasons == ["invalid_json", "invalid_json"]
+    al = json.loads(ks.ALIASES.read_text())
+    assert al["kourovka-21-27"] == "pid1" and al["second"] == "pid2"
