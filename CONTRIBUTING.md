@@ -16,6 +16,7 @@ The public ledger only contains results that CI and a maintainer have looked at.
    - `lean/` with the Lean sources, if the status is SOLVED_FORMAL by Lean; or the certificate files (DRAT etc.) and the checker command
 4. **The ledger lines** go at the end of `ledger.jsonl` (append-only; never edit old lines). The final record must carry `result_summary` and `verification_level`.
 5. **Status can never exceed evidence.** `scripts/lint_ledger.py` enforces the file requirements; a maintainer reads the verification reports. If in doubt, submit as `UNVERIFIED` and say so in the PR; that is a normal, welcome contribution.
+6. **Bot pull requests.** A PR labelled `bot` on a `bot/<slug>-<id>` branch was opened by the archive bot after a shared-ledger submission passed the build, fidelity and novelty gates; it auto-merges after a 24-hour veto window once CI is green. A maintainer stops it by adding the label `veto` or closing the PR.
 
 CI runs the tests and the ledger lint on every PR. Lean proofs are rebuilt by a maintainer before merge (Mathlib is too large for CI).
 

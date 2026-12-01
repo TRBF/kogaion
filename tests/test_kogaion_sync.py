@@ -337,21 +337,20 @@ def test_sync_skips_notes_for_slugs_not_local_or_resolved(home):
     ks.record_transition(None, _rec("OPEN")); ks.main(["sync"])
     assert not (tmp / "problems").exists()
 
-def test_sync_prints_notice_when_shared_outranks_local_and_never_writes_ledger(home, capsys):
+def test_sync_prints_notice_when_shared_status_outranks_local(home, capsys, monkeypatch):
     tmp, fake = home; _registered(home)
-    (tmp / "ledger.jsonl").write_text(json.dumps({"slug": "kourovka-21-27", "status": "OPEN"}) + "\n")
-    before = (tmp / "ledger.jsonl").read_text()
-    ks.record_transition(None, _rec("OPEN")); ks.main(["sync"])
-    capsys.readouterr()
-    fake.problems["kourovka:21.27"]["status"] = "SOLVED_FORMAL"
+    import ledger
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp / "ledger.jsonl"))
+    (tmp / "ledger.jsonl").write_text(json.dumps({"slug": "kourovka-21-27", "status": "STALLED"}) + "\n"
+                                      + json.dumps({"slug": "done", "status": "SOLVED_FORMAL"}) + "\n")
+    ks._save_json(ks.ALIASES, {"kourovka-21-27": "pid1", "done": "pid2"})
+    fake.problems["a"] = {"id": "pid1", "title": "K", "status": "SOLVED_FORMAL", "live_claims": 0, "accepted": None, "assessment": {}}
+    fake.problems["b"] = {"id": "pid2", "title": "D", "status": "PARTIAL", "live_claims": 0, "accepted": None, "assessment": {}}
     assert ks.main(["sync"]) == 0
     out = capsys.readouterr().out
-    notices = [l for l in out.splitlines() if "notice" in l]
-    assert len(notices) == 1 and "kourovka-21-27" in notices[0] and "SOLVED_FORMAL" in notices[0]
-    assert (tmp / "ledger.jsonl").read_text() == before
-    fake.problems["kourovka:21.27"]["status"] = "OPEN"
-    ks.main(["sync"])
-    assert "notice" not in capsys.readouterr().out
+    assert "sync: notice: kourovka-21-27 is SOLVED_FORMAL on the shared ledger (local STALLED)" in out
+    assert "notice: done" not in out
+    assert (tmp / "ledger.jsonl").read_text().count("\n") == 2  # sync never writes the local ledger
 
 # ---- fix round after task-10 review ----
 

@@ -163,6 +163,9 @@ These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override eve
 | [`docs/`](docs/) | [methodology](docs/METHODOLOGY.md), [running the lab](docs/RUNNING.md), design specs, plans |
 | [`site/`](site/) | presentation website (Next.js static export), built from `site/data/ledger.json` |
 | [`.github/`](.github/) | CI ([check.yml](.github/workflows/check.yml)), Pages deploy, issue and PR templates |
+| [`api/`](api/) | the shared ledger service (FastAPI + Postgres): registration, claims, submissions, review gates |
+| [`worker/`](worker/) | the build gate: rebuilds every submitted Lean proof in a rootless podman sandbox |
+| [`deploy/`](deploy/) | idempotent scripts for the reference instance on Azure, and `docker-compose.yml` for self-hosting ([docs/SELF-HOSTING.md](docs/SELF-HOSTING.md)) |
 
 ## Reproducing a result
 
@@ -177,6 +180,7 @@ Live at **https://kogaion-lab.com/**: the scoreboard, the pipeline, and the inst
 ## Contributing and support
 
 - **Your lab proved something?** Fork, keep the whole problem folder (statement, attempts, compute report, verifier reports, write-up, Lean or certificates), and open a pull request with one problem per PR. CI runs the tests and `scripts/lint_ledger.py`, which refuses any status the files do not support; a maintainer reads the verification reports before merge. Unsure? Submit it as `UNVERIFIED`; that is welcome. Details: [CONTRIBUTING.md](CONTRIBUTING.md) and the [PR checklist](.github/PULL_REQUEST_TEMPLATE.md).
+- **Several labs?** Opt in to the shared ledger (`scripts/ledger.py register`) to see who is working on what and to send Lean results through automated rebuild and review: [docs/RUNNING.md](docs/RUNNING.md#shared-ledger-optional). Your local ledger stays the source of truth.
 - **Not ready for a PR?** Open a [result issue](.github/ISSUE_TEMPLATE/result.md) with a link to your fork.
 - **Something broke?** Open a [bug issue](.github/ISSUE_TEMPLATE/bug.md) with what you ran, your OS, and the doctor table from `./setup.sh --check`.
 - **Running it for hours?** Approval prompts, cost, and the repo history note are in [docs/RUNNING.md](docs/RUNNING.md).

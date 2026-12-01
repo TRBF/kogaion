@@ -264,28 +264,27 @@ def _write_shared_notes(cfg, aliases, shared):
             lines.append(_cap_bytes(prefix + text))  # cap after escaping: the written line never exceeds NOTE_CAP bytes
         _atomic_write(out, "\n".join(lines) + "\n")
 
-# shared statuses and local statuses on one scale; higher means further along
-_RANK = {"CANDIDATE": 0, "OPEN": 0, "STALLED": 0, "IN_PROGRESS": 1, "CLAIMED": 1, "UNVERIFIED": 2, "UNVERIFIED_EXTERNAL": 2,
-         "PARTIAL": 3, "SOLVED_INFORMAL": 4, "SOLVED_FORMAL": 5, "KNOWN_RESULT": 5, "ALREADY_SOLVED": 5}
+# How much verification evidence a shared status carries; anything absent counts 0. Used only to print a notice.
+EVIDENCE = {"SOLVED_FORMAL": 3, "KNOWN_RESULT": 3, "ALREADY_SOLVED": 3, "PARTIAL": 2, "SOLVED_INFORMAL": 1}
 
-def _local_statuses():
-    """Read-only view of ledger.jsonl: latest status per slug. sync never writes the ledger."""
-    out, path = {}, ROOT / "ledger.jsonl"
-    if not path.exists(): return out
-    for line in path.read_text().splitlines():
-        try: r = json.loads(line)
-        except json.JSONDecodeError: continue
-        if isinstance(r, dict) and r.get("slug") and r.get("status"): out[r["slug"]] = r["status"]
-    return out
-
-def _notices(aliases, shared):
+def _notice_outranked(aliases, shared):
+    """One line per local slug whose shared status carries more evidence than the local one.
+    Never touches ledger.jsonl: a local status changes only on local evidence (ORCHESTRATOR section 0)."""
+    try:
+        import ledger
+        local = ledger.load()
+    except Exception:
+        return []
     by_id = {p["id"]: p for p in shared.get("problems", [])}
-    local = _local_statuses()
-    for slug, pid in sorted(aliases.items()):
-        p, ls = by_id.get(pid), local.get(slug)
-        if not p or ls not in _RANK or p.get("status") not in _RANK: continue
-        if _RANK[p["status"]] > _RANK[ls]:
-            print(f"sync: notice: {slug} is {p['status']} on the shared ledger (local: {ls}); check before spending more effort")
+    lines = []
+    for slug, pid in aliases.items():
+        sp, lp = by_id.get(pid), local.get(slug)
+        if sp and lp and EVIDENCE.get(sp.get("status"), 0) > EVIDENCE.get(lp.get("status"), 0):
+            lines.append(f"sync: notice: {slug} is {sp['status']} on the shared ledger (local {lp.get('status')}); "
+                         f"local status unchanged, re-check before spending budget")
+    for line in lines:
+        print(line)
+    return lines
 
 def _reject_invalid_line(line):
     REJECTED.parent.mkdir(parents=True, exist_ok=True)
@@ -350,7 +349,7 @@ def _cmd_sync_locked(pick_args, confirm_args, cfg):
     if isinstance(srv, dict): aliases.update(_valid_slugs({k: v for k, v in srv.items() if isinstance(v, str)}, "server alias"))
     _save_json(ALIASES, aliases)
     _write_shared_notes(cfg, aliases, shared)
-    _notices(aliases, shared)
+    _notice_outranked(aliases, shared)
     print(f"sync: {len(items) - len(keep)} pushed, {len(keep)} pending, {len(shared.get('problems', []))} shared problems")
     return rc
 
