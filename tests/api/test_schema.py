@@ -40,3 +40,14 @@ def test_charge_rejects_unknown_kind(db, lab):
     from api.auth import charge
     with pytest.raises(AssertionError):
         charge(db, lab["id"], "writes = 0, submissions")
+
+def test_migrate_upgrades_legacy_bare_fail_build_verdicts(client, db, lab):
+    """A database from before the fail:<reason> vocabulary may hold build_verdict='fail'; re-adding the CHECK would
+    then abort the whole migration. migrate() first rewrites those rows to 'fail:build'."""
+    from tests.api.test_claims_events import _problem
+    from tests.api.test_submissions import _submit
+    sid = _submit(client, lab, _problem(client, lab)).json()["submission_id"]
+    db.exec("ALTER TABLE submissions DROP CONSTRAINT submissions_build_verdict_check")
+    db.exec("UPDATE submissions SET build_verdict='fail' WHERE id=%s", (sid,))
+    db.migrate()
+    assert db.one("SELECT build_verdict FROM submissions WHERE id=%s", (sid,))["build_verdict"] == "fail:build"

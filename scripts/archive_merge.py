@@ -2,8 +2,9 @@
 """Scheduled auto-merge of archive-bot pull requests (.github/workflows/archive-merge.yml).
 A PR merges when: label `bot`, no `veto`, no `informal`, not a draft, older than ARCHIVE_VETO_HOURS, head branch
 starts with `bot/`, base branch is `main`, authored by a Bot user whose login matches ARCHIVE_BOT_LOGIN
-(env var, default "kogaion-archive-bot[bot]"), GitHub reports mergeable_state "clean", and every check run on
-its head commit completed successfully. Standard library only."""
+(env var, default "kogaion-archive-bot[bot]"), GitHub reports mergeable_state "clean", every check run on
+its head commit completed without failing, and each of REQUIRED_CHECKS (the archive shape job in check.yml) ran and
+concluded "success" (a skipped or missing shape check is not green). Standard library only."""
 import argparse, os, sys
 from datetime import datetime, timedelta, timezone
 
@@ -15,6 +16,9 @@ ARCHIVE_VETO_HOURS = 24   # spec: may be lowered to 1 after 10 consecutive un-ve
 ARCHIVE_BOT_LOGIN = os.environ.get("ARCHIVE_BOT_LOGIN", "kogaion-archive-bot[bot]")
 LABEL_BOT, LABEL_VETO, LABEL_INFORMAL = "bot", "veto", "informal"
 GREEN = ("success", "skipped", "neutral")
+# check runs that must exist on the head commit and conclude "success" (not skipped): the job id of
+# scripts/check_archive_pr.py in .github/workflows/check.yml, which is also its check-run name
+REQUIRED_CHECKS = ("archive-pr",)
 
 def _labels(pr):
     return {l["name"] for l in pr.get("labels", [])}
@@ -49,7 +53,13 @@ def checks_green(gh, sha):
     if not runs:
         return False, "not green: no check runs"
     bad = [r["name"] for r in runs if r.get("status") != "completed" or r.get("conclusion") not in GREEN]
-    return (not bad), ("green" if not bad else f"not green: {bad}")
+    if bad:
+        return False, f"not green: {bad}"
+    missing = [n for n in REQUIRED_CHECKS
+               if not any(r["name"] == n and r.get("status") == "completed" and r.get("conclusion") == "success" for r in runs)]
+    if missing:
+        return False, f"not green: required check(s) did not succeed: {missing}"
+    return True, "green"
 
 def run(gh, now=None, dry=False):
     now = now or datetime.now(timezone.utc)

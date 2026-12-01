@@ -25,7 +25,8 @@ class FakeGH:
             return 200, {**pr, "mergeable_state": self.states.get(n, "clean")}
         if "/check-runs" in path:
             sha = path.split("/commits/")[1].split("/")[0]
-            return 200, {"check_runs": self.runs.get(sha, [{"name": "check", "status": "completed", "conclusion": "success"}])}
+            return 200, {"check_runs": self.runs.get(sha, [{"name": "check", "status": "completed", "conclusion": "success"},
+                                                           {"name": "archive-pr", "status": "completed", "conclusion": "success"}])}
         return 500, {"message": path}
 
 def _client(fake): return GitHubClient("o/r", "tok", transport=fake)
@@ -57,3 +58,18 @@ def test_dry_run_merges_nothing():
 def test_main_needs_token(monkeypatch):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     assert am.main(["--repo", "o/r"]) == 2
+
+def _runs(*pairs):
+    return [{"name": n, "status": "completed", "conclusion": c} for n, c in pairs]
+
+def test_checks_green_requires_the_archive_pr_shape_job():
+    def green(runs):
+        return am.checks_green(_client(FakeGH([], runs={"s": runs})), "s")
+    assert am.REQUIRED_CHECKS == ("archive-pr",)
+    ok, why = green(_runs(("check", "success"), ("api", "success")))
+    assert ok is False and "archive-pr" in why                         # all green, but the shape check never ran
+    ok, why = green(_runs(("check", "success"), ("archive-pr", "skipped")))
+    assert ok is False and "archive-pr" in why                         # skipped is not a pass for the shape check
+    assert green(_runs(("check", "success"), ("archive-pr", "success")))[0] is True
+    assert green(_runs(("check", "failure"), ("archive-pr", "success")))[0] is False
+    assert green(_runs(("check", "skipped"), ("archive-pr", "success")))[0] is True   # other jobs may still be skipped

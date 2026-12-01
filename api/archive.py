@@ -2,13 +2,21 @@
 Runs inside the API as a background task started by the review that completes the third gate; failed rows are
 retried from the next review call or /health probe. Imports nothing from FastAPI so scripts/ can reuse the constants.
 
-Design note: every archive PR appends one line to ledger.jsonl on top of whatever is on `main` at the moment the
-PR's branch was built (`open_archive_pr` reads main's ledger.jsonl once, via `base_sha`). Two archive PRs open at
-the same time will each append their own line on top of the *same* base content, so once one of them merges, the
-other's branch tree is no longer a superset of main (it is missing the first PR's line) and the PR goes into
-merge conflict. This module does not resolve that: `scripts/archive_merge.py` (CI, after a merge) or a plain
-re-run of `open_archive_pr` for the conflicting submission -- which force-updates the branch via `_push_branch`
-and so rebuilds the tree from the now-current `main` -- are what is expected to rebuild a conflicting PR."""
+Layout: everything a submission contributes -- its filtered payload (`lean/`, `writeup.tex`, ...), the two review
+records (`review/fidelity.md`, `review/novelty.md`) and the gate record (`verification-shared.md`) -- goes under
+`problems/<slug>/submissions/<id6>/`, always as additions, so a second accepted submission for the same slug never
+touches the first one's files. At the top level the bot writes `problems/<slug>/statement.md`, `writeup.tex` (a copy
+of the submission's) and `verification-shared.md` (a pointer into `submissions/`) ONLY when they are absent on
+`main`, so `scripts/lint_ledger.py` passes for a new slug; `scripts/check_archive_pr.py` enforces exactly this shape.
+
+Design note on conflicts: every archive PR appends one line to ledger.jsonl on top of whatever is on `main` at the
+moment the PR's branch was built (`open_archive_pr` reads main once, via `base_sha`). Two archive PRs open at the same
+time each append their own line on top of the *same* base content (and, for a slug new on main, both add the same
+top-level files), so once one of them merges the other goes into merge conflict. Per-submission directories never
+collide with each other (a directory already on main for this `<id6>` is refused outright). This module does not
+resolve ledger conflicts: a re-run of `open_archive_pr` for the conflicting submission -- which force-updates the
+branch via `_push_branch` and so rebuilds the tree from the now-current `main`, skipping top-level files main now
+has -- is what is expected to rebuild a conflicting PR."""
 import json, logging, re
 from datetime import datetime, timezone
 from worker.extractor import PayloadError, extract_strict
@@ -33,7 +41,10 @@ ARCHIVE_DUE_SQL = ("(archive_state='pending' OR "
                    "(archive_state='failed' AND archive_at < now() - (interval '5 minutes' * power(2, greatest(archive_attempts - 1, 0)))))")
 # paths the bot writes itself; a payload file at one of these is dropped so a lab cannot forge a review or the statement
 RESERVED_FILES = {"statement.md", "verification-shared.md"}
-RESERVED_DIRS = ("review/",)
+RESERVED_DIRS = ("review/", "submissions/")
+SUBMISSIONS_DIR = "submissions"
+# top-level problems/<slug>/ files an archive PR may add, and only when main lacks them (lint_ledger's minimum for a result)
+TOP_LEVEL_FILES = ("statement.md", "writeup.tex", "verification-shared.md")
 UNTRUSTED_MAX = 2000
 
 class ArchiveError(Exception):
@@ -42,8 +53,14 @@ class ArchiveError(Exception):
 def lab_tag(lab_id) -> str:
     return f"lab-{str(lab_id).replace('-', '')[:6]}"
 
+def id6(sid) -> str:
+    return str(sid).replace("-", "")[:6]
+
 def branch_name(slug: str, sid) -> str:
-    return f"bot/{slug}-{str(sid).replace('-', '')[:6]}"
+    return f"bot/{slug}-{id6(sid)}"
+
+def submission_dir(slug: str, sid) -> str:
+    return f"problems/{slug}/{SUBMISSIONS_DIR}/{id6(sid)}"
 
 def filter_payload(payload: bytes, lab_slug: str) -> dict[str, bytes]:
     try:
@@ -71,7 +88,7 @@ def ledger_line(sub, problem, now=None) -> dict:
     theorems = ", ".join(sub["manifest"].get("theorems", []))
     if sub["kind"] == "lean":
         lean = "partial" if sub["fidelity_verdict"] == "partial" else "yes"
-        level = (f"shared ledger: build {sub['build_verdict']} ({sub['toolchain']}; axioms {sub['axioms']}); "
+        level = (f"shared ledger: Lean kernel build {sub['build_verdict']} ({sub['toolchain']}; axioms {sub['axioms']}); "
                  f"fidelity {sub['fidelity_verdict']}; novelty {sub['novelty_verdict']}; theorems: {theorems}")
     else:
         lean = "none"
@@ -114,6 +131,13 @@ def review_files(sub, problem) -> dict[str, str]:
     else:
         verification += ["Informal submission: no kernel check. Status stays UNVERIFIED until a maintainer verifies by hand.", ""]
     return {"review/fidelity.md": fidelity, "review/novelty.md": novelty, "verification-shared.md": "\n".join(verification)}
+
+def verification_pointer(slug, sid) -> str:
+    return "\n".join(["# Verification via the shared ledger", "",
+                      f"Each accepted shared-ledger submission for `{slug}` keeps its own gate record, reviews and files under",
+                      f"`problems/{slug}/{SUBMISSIONS_DIR}/<id6>/`. The first one archived is",
+                      f"[`{SUBMISSIONS_DIR}/{id6(sid)}/verification-shared.md`]({SUBMISSIONS_DIR}/{id6(sid)}/verification-shared.md);",
+                      "the `submission_id` field of each ledger line names the rest.", ""])
 
 def statement_md(problem) -> str:
     src = problem["source_citation"] + (f" ({problem['source_url']})" if problem.get("source_url") else "")
@@ -173,14 +197,20 @@ def open_archive_pr(db, gh: GitHubClient, sid) -> str:
     if not SLUG_RE.match(slug):
         raise ArchiveError(f"canonical slug {slug!r} is not archivable")
     payload_files = filter_payload(bytes(sub["payload"]), str(sub["manifest"].get("slug") or slug))
-    files = {f"problems/{slug}/{p}": b for p, b in payload_files.items()}
+    sdir = submission_dir(slug, sub["id"])
+    files = {f"{sdir}/{p}": b for p, b in payload_files.items()}
     for p, text in review_files(sub, problem).items():
-        files[f"problems/{slug}/{p}"] = text.encode()
+        files[f"{sdir}/{p}"] = text.encode()
     base_sha = gh.branch_sha(BASE_BRANCH)
     base_tree = gh.commit_tree(base_sha)
-    stmt = f"problems/{slug}/statement.md"
-    if stmt not in files and gh.get_file(stmt, base_sha) is None:
-        files[stmt] = statement_md(problem).encode()
+    if gh.get_file(f"{sdir}/verification-shared.md", base_sha) is not None:
+        raise ArchiveError("submission directory collision")   # another submission sharing these 6 hex characters
+    top = {"statement.md": statement_md(problem).encode(), "writeup.tex": payload_files.get("writeup.tex"),
+           "verification-shared.md": verification_pointer(slug, sub["id"]).encode()}
+    for name in TOP_LEVEL_FILES:
+        path = f"problems/{slug}/{name}"
+        if top[name] is not None and gh.get_file(path, base_sha) is None:
+            files[path] = top[name]
     ledger = gh.get_file("ledger.jsonl", base_sha) or b""
     if ledger and not ledger.endswith(b"\n"):
         ledger += b"\n"

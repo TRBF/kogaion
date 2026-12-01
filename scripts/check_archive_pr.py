@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """CI check for archive-bot pull requests (branches bot/*): the diff against the base must be exactly what the bot may write.
+That is: additions only, all under one `problems/<slug>/`; every file under `problems/<slug>/submissions/<id6>/` for a
+single `<id6>` equal to the first 6 hex characters of the appended ledger line's `submission_id`, except the top-level
+`statement.md`, `writeup.tex` and `verification-shared.md` (added only when absent on main); allowlisted extensions, no
+symlinks or executables, the size cap; and `ledger.jsonl` modified by appending exactly one line.
 Usage: scripts/check_archive_pr.py --base <ref> [--head HEAD] [--repo DIR]. Exit 1 with one ERROR line per violation.
 Standard library only; imports the allowlist constants from api/archive.py (no FastAPI needed)."""
 import argparse, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from api.archive import ARCHIVE_ALLOWLIST, ARCHIVE_MAX_BYTES, SLUG_RE  # noqa: E402
+from api.archive import ARCHIVE_ALLOWLIST, ARCHIVE_MAX_BYTES, SLUG_RE, SUBMISSIONS_DIR, TOP_LEVEL_FILES, id6  # noqa: E402
+
+ID6_RE = re.compile(r"^[0-9a-f]{6}$")
 
 def _git(repo, *args, binary=False):
     p = subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True)
@@ -26,7 +32,7 @@ def _mode(repo, head, path):
     return out.split(" ")[0] if out else ""
 
 def check(repo, base, head):
-    errors, slugs, total = [], set(), 0
+    errors, slugs, dirs, total = [], set(), set(), 0
     pairs = changed(repo, base, head)
     if not pairs:
         return ["empty diff"]
@@ -44,6 +50,14 @@ def check(repo, base, head):
         slugs.add(slug)
         if status != "A":
             errors.append(f"only additions are allowed under problems/, got {status} {path}"); continue
+        rest = m.group(2)
+        sm = re.match(rf"^{SUBMISSIONS_DIR}/([^/]+)/.+$", rest)
+        if sm:
+            if not ID6_RE.match(sm.group(1)):
+                errors.append(f"bad submission directory: {path}"); continue
+            dirs.add(sm.group(1))
+        elif rest not in TOP_LEVEL_FILES:
+            errors.append(f"not under problems/{slug}/{SUBMISSIONS_DIR}/<id6>/: {path}"); continue
         if not any(path.endswith(ext) for ext in ARCHIVE_ALLOWLIST):
             errors.append(f"extension not in allowlist: {path}"); continue
         mode = _mode(repo, head, path)
@@ -52,10 +66,12 @@ def check(repo, base, head):
         if mode == "100755":
             errors.append(f"executable bit: {path}"); continue
         total += int(_git(repo, "cat-file", "-s", f"{head}:{path}").strip())
-    if not slugs:
-        errors.append("archive PR must add files under problems/<slug>/")
-    elif len(slugs) > 1:
+    if not dirs:
+        errors.append(f"archive PR must add files under problems/<slug>/{SUBMISSIONS_DIR}/<id6>/")
+    if len(slugs) > 1:
         errors.append(f"more than one problem slug touched: {sorted(slugs)}")
+    if len(dirs) > 1:
+        errors.append(f"more than one submission directory: {sorted(dirs)}")
     if total > ARCHIVE_MAX_BYTES:
         errors.append(f"added content {total} bytes exceeds {ARCHIVE_MAX_BYTES}")
     if not any(p == "ledger.jsonl" for _, p in pairs):
@@ -85,6 +101,10 @@ def check(repo, base, head):
             errors.append(f"ledger.jsonl: appended line lacks {k}")
     if slugs and rec.get("slug") not in slugs:
         errors.append(f"ledger.jsonl: slug {rec.get('slug')!r} does not match {sorted(slugs)}")
+    if len(dirs) == 1 and rec.get("submission_id"):
+        (d,) = dirs
+        if d != id6(rec["submission_id"]):
+            errors.append(f"{SUBMISSIONS_DIR}/{d}/ does not match submission_id {rec['submission_id']!r} in the ledger line")
     return errors
 
 def main(argv=None):

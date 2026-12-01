@@ -30,10 +30,12 @@ jobs:
       # Merges made with the default GITHUB_TOKEN do not trigger other workflows (GitHub's
       # anti-recursion rule), so the Pages deploy workflow must also run on `schedule` or be
       # dispatched explicitly after a merge lands here (plan 3 wires up that dispatch).
-      # ARCHIVE_BOT_LOGIN (optional env var, defaults to "kogaion-archive-bot[bot]" in archive_merge.py):
-      # must match the login of the GitHub App that opens archive PRs (api/github_app.py). Only set
-      # it here (e.g. to `vars.ARCHIVE_BOT_LOGIN`) if that App's slug ever changes.
+      # ARCHIVE_BOT_LOGIN must match the login of the GitHub App that opens archive PRs
+      # (api/github_app.py). It comes from the repository variable `ARCHIVE_BOT_LOGIN` when set
+      # (Settings > Secrets and variables > Actions > Variables), else "kogaion-archive-bot[bot]";
+      # set the variable only if that App's slug ever changes.
       - name: Merge archive PRs past the veto window
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARCHIVE_BOT_LOGIN: ${{ vars.ARCHIVE_BOT_LOGIN || 'kogaion-archive-bot[bot]' }}
         run: python scripts/archive_merge.py ${{ inputs.dry_run && '--dry-run' || '' }}

@@ -68,6 +68,8 @@ ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_attempts int NOT NULL D
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_error text;
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_at timestamptz;
 ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_build_verdict_check;
+-- rows from before the fail:<reason> vocabulary would make the re-added CHECK abort the whole migration
+UPDATE submissions SET build_verdict='fail:build' WHERE build_verdict='fail';
 ALTER TABLE submissions ADD CONSTRAINT submissions_build_verdict_check
   CHECK (build_verdict IS NULL OR build_verdict = 'pass'
          OR build_verdict ~ '^fail:(build|checker|missing_theorem|axioms|timeout|oom|payload)$');

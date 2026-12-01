@@ -1,4 +1,4 @@
-import base64, gzip, io, json, tarfile
+import base64, gzip, io, json, subprocess, tarfile
 import pytest
 from tests.api.test_claims_events import _problem
 from tests.api.test_submissions import _manifest
@@ -58,8 +58,8 @@ def client_gh(db, pg_dsn, gh):
     with TestClient(create_app(pg_dsn, db=db, github=FakeApp(gh)), client=("127.0.0.1", 50000)) as c:
         yield c
 
-def _accepted_submission(client, lab, worker, maintainer, kind="lean", payload=PAYLOAD):
-    pid = _problem(client, lab)
+def _accepted_submission(client, lab, worker, maintainer, kind="lean", payload=PAYLOAD, pid=None):
+    pid = pid or _problem(client, lab)
     sid = client.post("/submissions", params={"problem_id": pid, "kind": kind, "claimed_status": "SOLVED_FORMAL", "summary": "proof of Foo.t"},
                       headers={**lab["headers"], "X-Manifest": _manifest(theorems=["Foo.t"] if kind == "lean" else []), "Content-Type": "application/gzip"},
                       content=payload).json()["submission_id"]
@@ -94,21 +94,94 @@ def test_review_completing_third_gate_opens_the_pr(client_gh, lab, worker, maint
     assert d["archive_state"] == "opened" and d["archive_pr"] == "https://github.com/o/r/pull/7"
     id6 = sid.replace("-", "")[:6]
     assert f"refs/heads/bot/p1-{id6}" in gh.refs and gh.labels[7] == ["bot"]
-    assert gh.tree_paths() == {"problems/p1/lean/Foo.lean", "problems/p1/writeup.tex", "problems/p1/verification.md", "problems/p1/review/fidelity.md",
-                               "problems/p1/review/novelty.md", "problems/p1/verification-shared.md", "problems/p1/statement.md", "ledger.jsonl"}
+    d6 = f"problems/p1/submissions/{id6}"
+    # the submission's own files all go under submissions/<id6>/; a new slug also gets the three top-level files lint needs
+    assert gh.tree_paths() == {f"{d6}/lean/Foo.lean", f"{d6}/writeup.tex", f"{d6}/verification.md", f"{d6}/review/fidelity.md",
+                               f"{d6}/review/novelty.md", f"{d6}/verification-shared.md",
+                               "problems/p1/statement.md", "problems/p1/writeup.tex", "problems/p1/verification-shared.md", "ledger.jsonl"}
     ledger = gh.blob_for("ledger.jsonl").decode().splitlines()
     assert ledger[0] == '{"slug": "old", "status": "OPEN"}' and len(ledger) == 2
     rec = json.loads(ledger[1])
     assert rec["status"] == "SOLVED_FORMAL" and rec["submission_id"] == sid and rec["submitted_by"] == f"lab-{lab['id'].replace('-', '')[:6]}" and rec["slug"] == "p1"
     assert "Foo.t : True" in gh.pulls[0]["body"] and gh.pulls[0]["base"] == "main" and gh.pulls[0]["head"] == f"bot/p1-{id6}"
-    assert "matches the source" in gh.blob_for("problems/p1/review/fidelity.md").decode()
-    assert "Foo.t : True" in gh.blob_for("problems/p1/verification-shared.md").decode()
+    assert "matches the source" in gh.blob_for(f"{d6}/review/fidelity.md").decode()
+    assert "Foo.t : True" in gh.blob_for(f"{d6}/verification-shared.md").decode()
+    assert gh.blob_for("problems/p1/writeup.tex") == gh.blob_for(f"{d6}/writeup.tex")
+    assert f"submissions/{id6}/verification-shared.md" in gh.blob_for("problems/p1/verification-shared.md").decode()
+    assert f"`{d6}/lean/Foo.lean`" in gh.pulls[0]["body"]
 
 def test_statement_md_not_rewritten_when_present_on_main(client_gh, lab, worker, maintainer, gh):
     gh.files["problems/p1/statement.md"] = b"# existing\n"
     pid, sid = _accepted_submission(client_gh, lab, worker, maintainer)
     client_gh.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
     assert "problems/p1/statement.md" not in gh.tree_paths()
+
+def test_second_submission_for_a_slug_adds_only_its_own_directory(client_gh, lab, worker, maintainer, gh):
+    for f in ("statement.md", "writeup.tex", "verification-shared.md"):
+        gh.files[f"problems/p1/{f}"] = b"already on main\n"
+    pid, sid = _accepted_submission(client_gh, lab, worker, maintainer)
+    client_gh.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    id6 = sid.replace("-", "")[:6]
+    assert gh.tree_paths() - {"ledger.jsonl"} and all(p.startswith(f"problems/p1/submissions/{id6}/") for p in gh.tree_paths() - {"ledger.jsonl"})
+
+def test_submission_directory_already_on_main_is_refused(client, lab, worker, maintainer, db):
+    from api.archive import run_pending
+    from api.github_client import GitHubClient
+    pid, sid = _accepted_submission(client, lab, worker, maintainer)
+    client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    id6 = sid.replace("-", "")[:6]
+    g = FakeGitHub(files={f"problems/p1/submissions/{id6}/verification-shared.md": b"another submission's record\n"})
+    assert run_pending(db, GitHubClient("o/r", "tok", transport=g)) == [(sid, "failed: submission directory collision")]
+    assert "trees" not in str(g.calls)
+
+def _git(r, *a):
+    return subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True, text=True).stdout
+
+def _gh_from_main(repo):
+    names = [n for n in _git(repo, "ls-tree", "-r", "--name-only", "main").splitlines()]
+    return FakeGitHub(files={n: subprocess.run(["git", "-C", str(repo), "show", f"main:{n}"], check=True, capture_output=True).stdout for n in names})
+
+def _pr_branch(repo, gh, branch):
+    """Lay the bot's tree (base = main) onto a branch of a real git repo, as GitHub would."""
+    _git(repo, "checkout", "-q", "-B", branch, "main")
+    for e in gh.trees["tree1"]["tree"]:
+        p = repo / e["path"]; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(gh.blobs[e["sha"]])
+    _git(repo, "add", "-A"); _git(repo, "commit", "-qm", branch)
+
+def test_two_submissions_for_one_slug_both_pass_the_shape_check_and_the_ledger_lint(client, lab, lab2, worker, maintainer, db, tmp_path, monkeypatch):
+    """End to end against the real checkers: the first PR for a new slug passes check_archive_pr.py and leaves a tree that
+    passes lint_ledger.py; after it merges, a second accepted submission for the same slug yields a PR that adds only
+    problems/<slug>/submissions/<id6>/ plus one ledger line, and passes both checkers again."""
+    import sys
+    from pathlib import Path
+    from api.archive import run_pending
+    from api.github_client import GitHubClient
+    scripts = str(Path(__file__).resolve().parents[2] / "scripts")
+    monkeypatch.syspath_prepend(scripts)
+    import check_archive_pr, ledger as ledger_mod, lint_ledger
+    monkeypatch.setattr(ledger_mod, "ROOT", ledger_mod.ROOT); monkeypatch.setattr(ledger_mod, "LEDGER", ledger_mod.LEDGER)
+    repo = tmp_path / "repo"; repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main"); _git(repo, "config", "user.email", "t@t"); _git(repo, "config", "user.name", "t")
+    (repo / "ledger.jsonl").write_text('{"slug": "old", "status": "OPEN"}\n')
+    (repo / "problems/old").mkdir(parents=True); (repo / "problems/old/statement.md").write_text("# old\n")
+    _git(repo, "add", "-A"); _git(repo, "commit", "-qm", "base")
+    pid, sid1 = _accepted_submission(client, lab, worker, maintainer)
+    client.post(f"/submissions/{sid1}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    _, sid2 = _accepted_submission(client, lab2, worker, maintainer, pid=pid)
+    client.post(f"/submissions/{sid2}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    for n, sid in enumerate((sid1, sid2)):
+        gh = _gh_from_main(repo)
+        assert run_pending(db, GitHubClient("o/r", "tok", transport=gh), limit=1)[0][0] == sid
+        id6 = sid.replace("-", "")[:6]
+        _pr_branch(repo, gh, f"bot/p1-{id6}")
+        added = _git(repo, "diff", "--name-status", "main...HEAD").split("\n")
+        added = [l.split("\t") for l in added if l]
+        assert check_archive_pr.check(str(repo), "main", "HEAD") == [], added
+        outside = {p for s, p in added if p != "ledger.jsonl" and not p.startswith(f"problems/p1/submissions/{id6}/")}
+        assert outside == (set() if n else {"problems/p1/statement.md", "problems/p1/writeup.tex", "problems/p1/verification-shared.md"})
+        assert all(s == "A" for s, p in added if p != "ledger.jsonl")
+        assert lint_ledger.main(root=str(repo)) == 0
+        _git(repo, "checkout", "-q", "main"); _git(repo, "merge", "-q", "--ff-only", f"bot/p1-{id6}")
 
 def test_informal_gets_a_pr_labelled_informal(client_gh, lab, worker, maintainer, gh):
     pid, sid = _accepted_submission(client_gh, lab, worker, maintainer, kind="informal", payload=_tgz({"writeup.tex": b"x", "verification.md": b"v"}))
