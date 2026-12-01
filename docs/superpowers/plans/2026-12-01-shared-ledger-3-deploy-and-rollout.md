@@ -2,19 +2,19 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Put the reference instance of the shared ledger live in the owner's Azure subscription (Neon Postgres, Container Apps API at `api.kogaion-lab.com`, worker on the `kogaion-hunt` VM), seed it from `ledger.jsonl`, pass the acceptance test (the four existing Lean results re-submitted through all three gates), wire the snapshot/health Actions and the site's `shared.json`, amend the orchestrator prompt, and document self-hosting and operations.
+**Goal:** Put the reference instance of the shared ledger live in the owner's Azure subscription (Azure Database for PostgreSQL Flexible Server, Container Apps API at `api.kogaion-lab.com`, worker on the `kogaion-hunt` VM), seed it from `ledger.jsonl`, pass the acceptance test (the four existing Lean results re-submitted through all three gates), wire the snapshot/health Actions and the site's `shared.json`, amend the orchestrator prompt, and document self-hosting and operations.
 
 **Architecture:** Everything is idempotent bash under `deploy/` that sources a gitignored `deploy/azure.env` (names only) and has a `--check` mode; secrets travel only through stdin, Key Vault, the VM's root-owned env file and the operator's shell. The API image is built in the cloud (`az acr build`), runs on Container Apps consumption (`minReplicas 0`, `maxReplicas 2`) with Key Vault references through its system-assigned identity, and is the only thing that talks to Postgres. GitHub Actions write `site/data/shared.json` every 15 minutes; the static site merges it with `ledger.json` at build time and falls back to the ledger when the board is absent or older than 24 hours. A `docker-compose.yml` runs the same image with Postgres 16 on any Linux box, tested in CI.
 
-**Tech Stack:** Azure CLI 2.90+ (`containerapp` extension), Azure Container Apps, Azure Container Registry (Basic), Azure Key Vault (RBAC), Neon Postgres (Azure Native integration or console fallback), systemd + rootless podman on Ubuntu (VM), GitHub Actions + `gh`, Python 3.12 stdlib scripts, Next.js 16 static export (TypeScript), Docker Compose v2 (CI and self-hosting only).
+**Tech Stack:** Azure CLI 2.90+ (`containerapp` extension), Azure Container Apps, Azure Container Registry (Basic), Azure Key Vault (RBAC), Azure Database for PostgreSQL Flexible Server (PostgreSQL 16, `az postgres flexible-server`), systemd + rootless podman on Ubuntu (VM), GitHub Actions + `gh`, Python 3.12 stdlib scripts, Next.js 16 static export (TypeScript), Docker Compose v2 (CI and self-hosting only).
 
 Spec: `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` (sections Open source and self-hosting, Architecture, Site, Error handling, Testing, Migration and rollout order, Cost and ops). Plan 1 (`2026-12-01-shared-ledger-1-api-and-client.md`) delivered `api/`, `scripts/kogaion_sync.py`, `api/seed_from_ledger.py`, `api/Dockerfile`; plan 2 (`2026-12-01-shared-ledger-2-worker-and-review.md`) delivers `worker/runner.py`, `worker/run_fixtures.py`, `worker/review_job.py`, `worker/systemd/kogaion-worker.service`, `worker/worker.env.example`, `api/archive.py`, `.github/workflows/archive-merge.yml`, `scripts/check_archive_pr.py`. Tasks 10 and 11 below need plan 2 merged; everything else does not.
 
 ## Global Constraints
 
-- The reference instance lives entirely in the owner's Azure subscription plus GitHub; no other cloud vendor, no Vercel. Azure is where the reference instance runs, not a dependency: the API needs one Postgres DSN, the worker needs podman and a Mathlib checkout, Neon is used as "a Postgres" with no Neon-only features.
-- Neon availability check, verbatim from the spec, in this order: `az provider register --namespace Neon.Postgres`, `az extension add --name neon`, `az neon postgres organization create --name <neon-org> --resource-group <resource-group> --location <vm region> --plan free`; if the CLI or the portal create blade reports the offer unavailable there, use the nearest region that has it; only if none works, fall back to a direct project at console.neon.tech and record that in `docs/OPS.md`. One project `kogaion`, branches `main` and `ci`. The API uses the **pooled DSN** only.
-- API on Azure Container Apps, consumption plan, `minReplicas 0`, `maxReplicas 2`, same resource group as the VM, image in Azure Container Registry (Basic), managed TLS on `api.kogaion-lab.com` (CNAME at the DNS host, Container Apps managed certificate). Secrets `NEON_DSN`, `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` are Key Vault secrets referenced from Container Apps secrets through the app's system-assigned managed identity and surfaced as env vars. psycopg3 pool max 4 connections per replica, `prepare_threshold=None` (already in `api/db.py`). All counters and rate limits live in Postgres.
+- The reference instance lives entirely in the owner's Azure subscription plus GitHub; no other cloud vendor, no Vercel. Azure is where the reference instance runs, not a dependency: the API needs one Postgres DSN, the worker needs podman and a Mathlib checkout, the database is used as "a Postgres" (any PostgreSQL 16 with `pg_trgm` and `pgcrypto`) with no vendor-only features; Flexible Server is the reference instance only.
+- Database (spec, Amendment 2026-12-01): Azure Database for PostgreSQL Flexible Server `$AZ_PG_SERVER` in `kogaion-rg` / `swedencentral`: PostgreSQL 16, tier Burstable, SKU `Standard_B1ms`, 32 GB storage, backups 7 days, no HA, no zone redundancy, public network access with the "allow Azure services" firewall rule (start/end `0.0.0.0`) plus the operator laptop's current IP, TLS required (`sslmode=require`), password auth with a generated admin password stored only in Key Vault (`pg-admin-password`); `azure.extensions` allows `pg_trgm` and `pgcrypto`; databases `kogaion` (service) and `kogaion_ci` (opt-in `KOGAION_TEST_DSN`). No PgBouncer on Burstable: the API connects directly on 5432. No browser step.
+- API on Azure Container Apps, consumption plan, `minReplicas 0`, `maxReplicas 2`, same resource group as the VM, image in Azure Container Registry (Basic), managed TLS on `api.kogaion-lab.com` (CNAME at the DNS host, Container Apps managed certificate). Secrets `DATABASE_URL` (Key Vault `pg-dsn`), `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` are Key Vault secrets referenced from Container Apps secrets through the app's system-assigned managed identity and surfaced as env vars. psycopg3 pool max 4 connections per replica, `prepare_threshold=None` (already in `api/db.py`; harmless on a direct connection). All counters and rate limits live in Postgres.
 - Snapshot Action cron `*/15 * * * *`; it commits only when content excluding `fetched_at` changed; on API failure it keeps the previous `shared.json`; two consecutive failures open an issue. Health Action daily, opens an issue on failure.
 - Site: `site/data/ledger.json` remains the fallback when `shared.json` is absent or older than 24 hours (badge "shared board stale"). The "Submitted, not yet reviewed" section shows structured fields only, no submitter prose, excluded from all counts. Labs appear as `lab-<first 6 hex of id>` until they have an accepted result.
 - Acceptance test (spec, rollout step 4): the maintainer lab re-submits the existing Lean results with `scripts/ledger.py submit`; all three gates (build, fidelity, novelty) must pass before the shared view shows them as formal.
@@ -28,7 +28,7 @@ Spec: `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` (sections Open
 
 ## Owner environment (defaults; verified 2026-12-01)
 
-- Resource group `kogaion-rg` in `swedencentral` holds VM `kogaion-hunt` (Standard_D16s_v5, Ubuntu; was `VM running` at plan time, often deallocated when idle at about $0.77/h). The worker runs on it. `az` 2.90.0 is logged in on the laptop (subscription "Azure subscription 1"); no `az` extensions installed; `az provider show --namespace Neon.Postgres` returned `InvalidResourceNamespace` and `az extension list-available` lists no `neon` extension, so Task 3's fallback branches are expected to be taken.
+- Resource group `kogaion-rg` in `swedencentral` holds VM `kogaion-hunt` (Standard_D16s_v5, Ubuntu; was `VM running` at plan time, often deallocated when idle at about $0.77/h). The worker runs on it. `az` 2.90.0 is logged in on the laptop (subscription "Azure subscription 1"); no `az` extensions installed; `az postgres flexible-server list-skus -l swedencentral` lists `Standard_B1ms` under Burstable and PostgreSQL versions 11–18; provider `Microsoft.DBforPostgreSQL` is `NotRegistered` (Task 4's script registers it). The Azure Native Neon integration is not available in this subscription, which is why the owner chose Flexible Server (spec, Amendment 2026-12-01).
 - DNS for `kogaion-lab.com` is at Namecheap (manual records). The static site is GitHub Pages on `kogaion-lab.com`; `kogaion-lab.eu` redirects. GitHub repo `TRBF/kogaion`; `gh` is logged in as `TRBF`. Local tools present: `gh`, `jq`, `openssl`, `psql`, `initdb`, `node`/`npm`; `dig` is required by Task 6 (install `bind` / `dnsutils` if missing).
 - Four existing Lean results (`ledger.jsonl`): `ctln-proper-sources-die` (SOLVED_FORMAL, `CTLN.proper_source_dies_legal`, 1 file), `lattice-sensitivity-zd-colorings` (SOLVED_FORMAL, `LatticeSensitivity.lattice_sensitivity_lower_bound`, 7 files incl. `LatticeSensitivity/*.lean` and `PrintAxioms.lean`), `rectangle-free-grid-5-coloring` (PARTIAL, four `RectangleFreeGrid5.exists_rectangleFree_*` theorems; `lean/header.lean` is a generator template, not a module), `behague-hypercube-connected-1-factorization-r-d` (PARTIAL; `problems/<slug>/lean/` has no `.lean` files; the proof `HypercubeFactorization.r_eq_three_native` lives in `lean/OpenProblems/OpenProblems/HypercubeFactorization{,Native}` with a 60-module import closure (1.6 MB, largest file 50 kB), uses `native_decide`; it fits plan 2's `MAX_LEAN_FILES = 120` and the client's 1 MiB per-file limit, so it is copied, not restructured).
 - Names fixed by plan 2 and used verbatim here: systemd *user* units `worker/systemd/kogaion-worker.service` (`WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), `worker/systemd/kogaion-review.service` + `kogaion-review.timer` (hourly); env files `/etc/kogaion/worker.env` (`KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`) and `/etc/kogaion/review.env` (`KOGAION_API_URL`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`); deps layout `toolchain/ packages/ lean4checker` under `KOGAION_DEPS_DIR`, world-readable; `python3 -m worker.run_fixtures [--only NAME] [--write-results]` (writes `worker/fixtures/RESULTS.md`); `python3 -m worker.review_job <submission_id> --gate fidelity|novelty` or `--pending`, reports at `$KOGAION_REVIEW_DIR/<submission_id>/{fidelity,novelty}.md`; API env `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_REPO` (the installation is discovered through `/repos/<owner>/<name>/installation`; there is no installation-id variable); `build_verdict` values `pass` and `fail:<build|checker|missing_theorem|axioms|timeout|oom|payload>`; PR labels `bot`, `informal`, `veto`; `ARCHIVE_VETO_HOURS = 24` in `scripts/archive_merge.py`; `.github/workflows/archive-merge.yml` hourly. The two known duplicate pairs are `kobon-triangles-k18` (OPEN) / `kobon-triangles-18-lines` (CANDIDATE) and `pierce-expansion-length` / `pierce-expansion-length-shallit` (both CANDIDATE): the seed skips CANDIDATE, so neither pair produces two rows.
@@ -44,7 +44,7 @@ deploy/
   compose.env.example                 # self-hosting env (copied to gitignored deploy/.env)
   lib.sh                              # deploy_init (loads azure.env, --check flag), say/note/run/exists helpers
   00_check_prereqs.sh                 # read-only: account, providers, extensions, VM power, local tools
-  10_neon.sh                          # Neon provider/extension/organization; prints the fallback tree
+  10_postgres.sh                      # Flexible Server: server, TLS, azure.extensions, firewall, databases kogaion + kogaion_ci, pg-dsn
   20_keyvault_acr.sh                  # Key Vault (RBAC) + operator role; ACR Basic
   30_containerapp.sh                  # Log Analytics, environment, app (system identity, KV refs, min 0 / max 2)
   40_build_deploy.sh                  # az acr build api/Dockerfile; update image; wait for /health
@@ -61,10 +61,11 @@ scripts/
   shared_health.py                    # GET /health -> exit code for the daily issue
   kogaion_sync.py                     # modified: notice line when the shared status outranks the local one
 api/routes/problems.py                # modified: problem_summary() adds live `claims` [{lab, since}]
+api/app.py  api/.env.example  api/README.md   # modified: DATABASE_URL (NEON_DSN deprecated fallback for one release)
 tests/
-  test_deploy_scripts.py              # bash -n, conventions, names-only env example
+  test_deploy_scripts.py              # bash -n, conventions, names-only env example, 10_postgres.sh never prints secrets
   test_shared_snapshot.py  test_shared_health.py  test_kogaion_sync.py (extended)
-  api/test_mint_key.py  api/test_problems_claims_field.py  api/conftest.py (KOGAION_TEST_DSN override)
+  api/test_app_env.py  api/test_mint_key.py  api/test_problems_claims_field.py  api/conftest.py (KOGAION_TEST_DSN override)
 .github/workflows/
   shared-snapshot.yml  shared-health.yml  check.yml (compose job, paths-ignore)
 site/
@@ -90,7 +91,7 @@ Each deploy script owns one Azure resource family and can be re-run at any time;
 
 **Interfaces:**
 - Produces: `deploy/lib.sh` with `deploy_init "$@"` (loads `deploy/azure.env` or `$KOGAION_AZURE_ENV`, sets `CHECK=1` when `--check` is among the arguments, verifies `az` is logged in, exports every variable), `REPO_ROOT`, and helpers `say MSG`, `note KEY VALUE`, `run CMD...` (prints instead of running when `CHECK=1`), `exists CMD...` (true when the `az ... --query` prints a non-empty value).
-- Produces: variable names every later script uses: `AZ_SUBSCRIPTION AZ_RESOURCE_GROUP AZ_LOCATION AZ_NEON_ORG AZ_NEON_LOCATION AZ_NEON_PROJECT AZ_ACR_NAME AZ_KEYVAULT_NAME AZ_CONTAINERAPP_ENV AZ_CONTAINERAPP_NAME AZ_LOG_WORKSPACE API_DOMAIN GITHUB_REPO VM_NAME VM_SSH VM_REPO_DIR VM_HUNT_REPO_DIR VM_DEPS_DIR`.
+- Produces: variable names every later script uses: `AZ_SUBSCRIPTION AZ_RESOURCE_GROUP AZ_LOCATION AZ_PG_SERVER AZ_PG_ADMIN AZ_ACR_NAME AZ_KEYVAULT_NAME AZ_CONTAINERAPP_ENV AZ_CONTAINERAPP_NAME AZ_LOG_WORKSPACE API_DOMAIN GITHUB_REPO VM_NAME VM_SSH VM_REPO_DIR VM_HUNT_REPO_DIR VM_DEPS_DIR`.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -99,7 +100,7 @@ Each deploy script owns one Azure resource family and can be re-run at any time;
 import pathlib, subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEPLOY = ROOT / "deploy"
-REQUIRED = {"AZ_RESOURCE_GROUP", "AZ_LOCATION", "AZ_NEON_ORG", "AZ_NEON_LOCATION", "AZ_NEON_PROJECT", "AZ_ACR_NAME", "AZ_KEYVAULT_NAME",
+REQUIRED = {"AZ_RESOURCE_GROUP", "AZ_LOCATION", "AZ_PG_SERVER", "AZ_PG_ADMIN", "AZ_ACR_NAME", "AZ_KEYVAULT_NAME",
             "AZ_CONTAINERAPP_ENV", "AZ_CONTAINERAPP_NAME", "AZ_LOG_WORKSPACE", "API_DOMAIN", "GITHUB_REPO", "VM_NAME", "VM_SSH",
             "VM_REPO_DIR", "VM_HUNT_REPO_DIR", "VM_DEPS_DIR"}
 
@@ -114,7 +115,8 @@ def test_deploy_scripts_exist_and_parse():
 def test_deploy_scripts_follow_conventions():
     for s in scripts():
         txt = s.read_text()
-        assert "set -euo pipefail" in txt, s.name
+        # strict mode comes from lib.sh for every script that sources it; the remote halves set it themselves
+        assert "set -euo pipefail" in txt or 'source "$(dirname "$0")/lib.sh"' in txt, s.name
         if s.name in ("lib.sh", "vm_worker_remote.sh", "vm_deps_remote.sh"):
             continue
         assert 'source "$(dirname "$0")/lib.sh"; deploy_init "$@"' in txt, s.name
@@ -149,10 +151,9 @@ Expected: FAIL (`assert any(...)` on a missing `deploy/` directory)
 # and your shell for the single command that needs them.
 AZ_SUBSCRIPTION=                         # optional; when set, scripts run `az account set` first
 AZ_RESOURCE_GROUP=kogaion-rg
-AZ_LOCATION=swedencentral                # the VM's region; Container Apps, ACR, Key Vault and logs go here
-AZ_NEON_ORG=kogaion-neon                 # Neon organization resource (Azure Native integration)
-AZ_NEON_LOCATION=swedencentral           # region where the Neon offer exists; may differ from AZ_LOCATION
-AZ_NEON_PROJECT=kogaion                  # Neon project; branches main and ci
+AZ_LOCATION=swedencentral                # the VM's region; Postgres, Container Apps, ACR, Key Vault and logs go here
+AZ_PG_SERVER=                            # Flexible Server name, 3-63 lowercase letters/digits/hyphens, globally unique (<name>.postgres.database.azure.com), e.g. kogaion-pg
+AZ_PG_ADMIN=kogaionadmin                 # server admin login (not admin/administrator/root/guest/public/azure_*); its password lives only in Key Vault (pg-admin-password)
 AZ_ACR_NAME=                             # 5-50 lowercase alphanumerics, globally unique, e.g. kogaionacr
 AZ_KEYVAULT_NAME=                        # 3-24 chars, letters/digits/hyphens, globally unique, e.g. kogaion-kv
 AZ_CONTAINERAPP_ENV=kogaion-env
@@ -217,15 +218,22 @@ if exists az group show -n "$AZ_RESOURCE_GROUP" --query name; then
   note "exists in" "$(az group show -n "$AZ_RESOURCE_GROUP" --query location -o tsv)"
 else note "state" "MISSING (az group create -n $AZ_RESOURCE_GROUP -l $AZ_LOCATION)"; fi
 say "== extensions"
-for e in containerapp neon; do
+for e in containerapp; do
   if az extension show -n "$e" >/dev/null 2>&1; then note "$e" "installed $(az extension show -n "$e" --query version -o tsv)"
   elif [ -n "$(az extension list-available --query "[?name=='$e'].name" -o tsv)" ]; then note "$e" "available (az extension add --name $e)"
   else note "$e" "NOT IN THE EXTENSION INDEX"; fi
 done
 say "== providers"
-for p in Microsoft.App Microsoft.ContainerRegistry Microsoft.KeyVault Microsoft.OperationalInsights Neon.Postgres; do
+for p in Microsoft.App Microsoft.ContainerRegistry Microsoft.KeyVault Microsoft.OperationalInsights Microsoft.DBforPostgreSQL; do
   note "$p" "$(az provider show --namespace "$p" --query registrationState -o tsv 2>&1 | head -1)"
 done
+say "== postgres flexible server in $AZ_LOCATION"
+if az postgres flexible-server list-skus -l "$AZ_LOCATION" --query "[].supportedServerEditions[?name=='Burstable'][].supportedServerSkus[].name" -o tsv 2>/dev/null | grep -qx Standard_B1ms; then
+  note "Standard_B1ms (Burstable)" "offered"
+else note "Standard_B1ms (Burstable)" "NOT OFFERED in $AZ_LOCATION"; fi
+if [ -n "${AZ_PG_SERVER:-}" ] && exists az postgres flexible-server show -g "$AZ_RESOURCE_GROUP" -n "$AZ_PG_SERVER" --query name; then
+  note "server $AZ_PG_SERVER" "$(az postgres flexible-server show -g "$AZ_RESOURCE_GROUP" -n "$AZ_PG_SERVER" --query '[state,version,sku.name]' -o tsv | tr '\t\n' '  ')"
+else note "server ${AZ_PG_SERVER:-<unset>}" "not created yet (deploy/10_postgres.sh)"; fi
 say "== vm $VM_NAME"
 if exists az vm show -g "$AZ_RESOURCE_GROUP" -n "$VM_NAME" --query name; then
   note "power" "$(az vm get-instance-view -g "$AZ_RESOURCE_GROUP" -n "$VM_NAME" --query "instanceView.statuses[?starts_with(code,'PowerState')].displayStatus" -o tsv)"
@@ -258,8 +266,8 @@ chmod +x deploy/*.sh
 Run: `.venv/bin/python -m pytest tests/test_deploy_scripts.py -q`
 Expected: `4 passed`
 
-Run: `cp deploy/azure.env.example deploy/azure.env` and fill `AZ_ACR_NAME`, `AZ_KEYVAULT_NAME`, `VM_SSH`; then `deploy/00_check_prereqs.sh`
-Expected (2026-12-01): subscription `Azure subscription 1`; `kogaion-rg` exists in `swedencentral`; `containerapp` available; `neon` NOT IN THE EXTENSION INDEX; `Neon.Postgres` prints `ERROR: (InvalidResourceNamespace) ...`; VM power and ip printed; `dig` may be MISSING (install it before Task 6).
+Run: `cp deploy/azure.env.example deploy/azure.env` and fill `AZ_ACR_NAME`, `AZ_KEYVAULT_NAME`, `AZ_PG_SERVER`, `VM_SSH`; then `deploy/00_check_prereqs.sh`
+Expected (2026-12-01): subscription `Azure subscription 1`; `kogaion-rg` exists in `swedencentral`; `containerapp` available; `Microsoft.DBforPostgreSQL` `NotRegistered` (Task 4 registers it); `Standard_B1ms (Burstable) offered`; `server <name> not created yet`; VM power and ip printed; `dig` may be MISSING (install it before Task 6).
 
 - [ ] **Step 8: Commit**
 
@@ -272,17 +280,155 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ---
 
-### Task 2: Self-hosting: Docker Compose for API + Postgres, `docs/SELF-HOSTING.md`, CI smoke job
+### Task 2: `DATABASE_URL` rename; self-hosting: Docker Compose for API + Postgres, `docs/SELF-HOSTING.md`, CI smoke job
 
 **Files:**
+- Modify: `api/app.py` (`database_url()`; `NEON_DSN` kept as a deprecated fallback for one release), `api/.env.example`, `api/README.md`
+- Create: `tests/api/test_app_env.py`
 - Create: `deploy/docker-compose.yml`, `deploy/compose.env.example`, `docs/SELF-HOSTING.md`
 - Modify: `.github/workflows/check.yml` (new `compose` job)
 
 **Interfaces:**
+- Produces: `api.app.database_url() -> str`: returns `DATABASE_URL`; if unset, returns `NEON_DSN` with a `DeprecationWarning` (one release only); if neither is set, raises `RuntimeError("DATABASE_URL is not set ...")`. `create_app(dsn=None, db=None, github=None)` keeps its signature and calls `Db(dsn or database_url())`. Every later task, the compose file, the Container App (Task 5) and `scripts/mint_key.py` (Task 7) use `DATABASE_URL`.
 - Consumes: `api/Dockerfile` (plan 1 Task 7; `CMD uvicorn api.app:app --factory ... --port 8080`; the factory runs `migrate()` on start, so `pg_trgm`/`pgcrypto` are created by `api/schema.sql` and the official `postgres:16` image ships both).
 - Produces: `docker compose -f deploy/docker-compose.yml up -d --build` on any Linux box with Docker gives an API on `${API_PORT:-8080}` backed by a persistent Postgres volume. The test for this deliverable is the CI job `compose` (the laptop never runs Docker).
 
-- [ ] **Step 1: Write `deploy/docker-compose.yml`**
+The rename comes first because the compose file below already sets `DATABASE_URL`.
+
+- [ ] **Step 1: Write the failing test**
+
+`tests/api/test_app_env.py` (no database needed: `Db` is replaced by a stub that records the DSN):
+```python
+import pytest
+
+class FakeDb:
+    def __init__(self, dsn):
+        self.dsn = dsn
+
+@pytest.fixture
+def app_mod(monkeypatch):
+    import api.app as m   # imported here, after conftest has put the repo root on sys.path (as the other API tests do)
+    monkeypatch.setattr(m, "Db", FakeDb)
+    for v in ("DATABASE_URL", "NEON_DSN"):
+        monkeypatch.delenv(v, raising=False)
+    return m
+
+def test_create_app_reads_database_url(app_mod, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u@db.example:5432/kogaion?sslmode=require")
+    assert app_mod.create_app(github=object()).state.db.dsn == "postgresql://u@db.example:5432/kogaion?sslmode=require"
+
+def test_database_url_wins_over_deprecated_neon_dsn(app_mod, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://new/kogaion")
+    monkeypatch.setenv("NEON_DSN", "postgresql://old/kogaion")
+    assert app_mod.create_app(github=object()).state.db.dsn == "postgresql://new/kogaion"
+
+def test_neon_dsn_still_accepted_with_a_deprecation_warning(app_mod, monkeypatch):
+    monkeypatch.setenv("NEON_DSN", "postgresql://old/kogaion")
+    with pytest.warns(DeprecationWarning, match="DATABASE_URL"):
+        app = app_mod.create_app(github=object())
+    assert app.state.db.dsn == "postgresql://old/kogaion"
+
+def test_missing_database_url_names_the_variable(app_mod):
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        app_mod.create_app(github=object())
+
+def test_explicit_dsn_argument_still_wins(app_mod, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://env/kogaion")
+    assert app_mod.create_app("postgresql://arg/kogaion", github=object()).state.db.dsn == "postgresql://arg/kogaion"
+```
+
+- [ ] **Step 2: Run it to verify it fails**
+
+Run: `.venv-api/bin/python -m pytest tests/api/test_app_env.py -q`
+Expected: `4 failed, 1 passed` (`KeyError: 'NEON_DSN'`, `DID NOT WARN`, and `'postgresql://old/kogaion' == 'postgresql://new/kogaion'`; only the explicit-argument test passes).
+
+- [ ] **Step 3: Implement `database_url()` in `api/app.py`**
+
+Add `import warnings` after `import os`, and replace the first two lines of `create_app` with the function below plus the new `Db(...)` line:
+```python
+def database_url() -> str:
+    """The Postgres connection string from DATABASE_URL (any PostgreSQL 16; add sslmode=require for a remote server)."""
+    dsn = os.environ.get("DATABASE_URL")
+    if dsn:
+        return dsn
+    # Deprecated 2026-12-01: NEON_DSN is the pre-amendment name. Accepted for one release, then removed.
+    dsn = os.environ.get("NEON_DSN")
+    if dsn:
+        warnings.warn("NEON_DSN is deprecated; set DATABASE_URL instead", DeprecationWarning, stacklevel=2)
+        return dsn
+    raise RuntimeError("DATABASE_URL is not set (a postgresql:// connection string)")
+
+def create_app(dsn: str | None = None, db: Db | None = None, github=None) -> FastAPI:
+    app = FastAPI(title="kogaion shared ledger", version="1")
+    app.state.db = db or Db(dsn or database_url())
+```
+The rest of `create_app` and `app()` stay as they are.
+
+- [ ] **Step 4: Rename the variable in `api/.env.example` and `api/README.md`**
+
+`api/.env.example`, replace the `NEON_DSN=` line with:
+```bash
+DATABASE_URL=        # postgresql://user:password@host:5432/kogaion?sslmode=require (any PostgreSQL 16; NEON_DSN is still read as a deprecated fallback for one release)
+```
+
+`api/README.md`, replace the whole file with:
+````markdown
+# kogaion shared ledger API
+
+A small FastAPI service that labs talk to for the shared research ledger:
+registering labs, posting problems/claims/events, and submitting verification
+work to a worker queue.
+
+It runs against any PostgreSQL 16 server with the `pg_trgm` and `pgcrypto`
+extensions available, and reads its connection string from the `DATABASE_URL`
+environment variable (the old name `NEON_DSN` is still accepted for one release
+and logs a deprecation warning). The reference instance uses Azure Database for
+PostgreSQL Flexible Server; nothing in the code depends on it. See
+`.env.example` for the variable names (no values are committed).
+
+## Run the tests
+
+Needs the Postgres server binaries (`initdb`, `pg_ctl`) on the `PATH`; the
+test suite starts a throwaway cluster itself.
+
+```bash
+.venv-api/bin/python -m pytest tests/api -q
+```
+
+## Run it locally
+
+Point it at any reachable Postgres instance:
+
+```bash
+DATABASE_URL=postgresql://kog@127.0.0.1:5432/postgres .venv-api/bin/uvicorn api.app:app --factory --port 8080
+```
+
+On startup the app runs `api/schema.sql` against that database (safe to
+re-run; everything is `CREATE ... IF NOT EXISTS`).
+
+## Build the image
+
+```bash
+docker build -f api/Dockerfile -t kogaion-api .
+```
+
+The container reads `DATABASE_URL` from its environment and serves on port 8080. A local `api/.env` is ignored by git and by the image build; keep real values out of the repo.
+````
+
+- [ ] **Step 5: Run the tests, commit the rename**
+
+Run: `.venv-api/bin/python -m pytest tests/api -q`
+Expected: all pass, including `tests/api/test_app_env.py` (`5 passed` for that file).
+Run: `grep -rn NEON_DSN api/` → Expected: only the deprecation lines in `api/app.py` and the fallback note in `api/.env.example` and `api/README.md`.
+
+```bash
+git add api/app.py api/.env.example api/README.md tests/api/test_app_env.py
+git commit -m "api: read DATABASE_URL; NEON_DSN accepted as a deprecated fallback for one release
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
+```
+
+- [ ] **Step 6: Write `deploy/docker-compose.yml`**
 
 ```yaml
 # kogaion shared ledger, self-hosted: the API container plus Postgres 16 on one Linux box.
@@ -312,7 +458,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      NEON_DSN: postgresql://kogaion:${POSTGRES_PASSWORD}@db:5432/kogaion
+      DATABASE_URL: postgresql://kogaion:${POSTGRES_PASSWORD}@db:5432/kogaion
       GITHUB_REPO: ${GITHUB_REPO:-}
       GITHUB_APP_ID: ${GITHUB_APP_ID:-}
       GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
@@ -333,7 +479,7 @@ GITHUB_APP_ID=
 GITHUB_APP_PRIVATE_KEY=            # PEM with literal \n escapes (api/github_app.py accepts them); empty disables the bot
 ```
 
-- [ ] **Step 2: Add the `compose` job to `.github/workflows/check.yml`**
+- [ ] **Step 7: Add the `compose` job to `.github/workflows/check.yml`**
 
 Append under `jobs:` (keep the existing `check` and `api` jobs):
 ```yaml
@@ -354,7 +500,7 @@ Append under `jobs:` (keep the existing `check` and `api` jobs):
           docker compose down -v
 ```
 
-- [ ] **Step 3: Write `docs/SELF-HOSTING.md`**
+- [ ] **Step 8: Write `docs/SELF-HOSTING.md`**
 
 ```markdown
 # Self-hosting the shared ledger
@@ -374,7 +520,7 @@ The reference instance runs in the maintainer's Azure subscription (see `docs/OP
     docker compose -f deploy/docker-compose.yml up -d --build
     curl -s localhost:8080/health                    # {"db":"ok","queue_depth":0,...}
 
-The schema (`api/schema.sql`) is applied by the API on every start; it is idempotent, so upgrades are `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
+The API reads one variable, `DATABASE_URL`; any PostgreSQL 16 with the `pg_trgm` and `pgcrypto` extensions works (a managed one too: append `?sslmode=require`). The schema (`api/schema.sql`) is applied by the API on every start; it is idempotent, so upgrades are `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
 
 ## TLS
 
@@ -390,7 +536,7 @@ Any reverse proxy works; the API trusts no proxy headers, so the registration ra
 
 Labs register themselves (`scripts/ledger.py register --api https://api.example.org --name "<lab>" --accept-licence`). The two privileged roles are minted straight into the database, never through the API:
 
-    export NEON_DSN='postgresql://kogaion:<password>@localhost:5432/kogaion'   # with the port published, or run inside the db container
+    export DATABASE_URL='postgresql://kogaion:<password>@localhost:5432/kogaion'   # with the port published, or run inside the db container
     scripts/mint_key.py --role maintainer --name "<your name>"
     scripts/mint_key.py --role worker --name "<worker host>"
 
@@ -411,14 +557,14 @@ Each key is printed once. The maintainer key goes into that person's `.kogaion/l
 Budgets are constants in `api/auth.py` (200 writes, 5 submissions, 5 live claims per lab per UTC day; 3 registrations per IP per day). The archive bot needs a GitHub App installed on your archive repository with `contents: write` and `pull_requests: write`; leave the `GITHUB_APP_*` variables empty to run without it (accepted results then stay on the board only).
 ```
 
-- [ ] **Step 4: Local checks (no Docker on the laptop)**
+- [ ] **Step 9: Local checks (no Docker on the laptop)**
 
 Run: `python3 -c "import yaml" 2>/dev/null && python3 -c "import yaml,sys; yaml.safe_load(open('deploy/docker-compose.yml')); yaml.safe_load(open('.github/workflows/check.yml')); print('yaml ok')" || .venv-api/bin/python -c "import yaml; yaml.safe_load(open('deploy/docker-compose.yml')); yaml.safe_load(open('.github/workflows/check.yml')); print('yaml ok')"`
 Expected: `yaml ok` (PyYAML is available in one of the venvs; if neither has it, `pip install pyyaml` into `.venv-api`).
 Run: `.venv/bin/python -m pytest tests/test_deploy_scripts.py tests/test_smoke.py -q`
 Expected: all pass (`docs/SELF-HOSTING.md` contains no machine paths).
 
-- [ ] **Step 5: Commit and let CI run the compose job**
+- [ ] **Step 10: Commit and let CI run the compose job**
 
 ```bash
 git add deploy/docker-compose.yml deploy/compose.env.example docs/SELF-HOSTING.md .github/workflows/check.yml
@@ -432,173 +578,15 @@ Expected: the `compose` job prints `{"db":"ok",...}` and the run succeeds. If `d
 
 ---
 
-### Task 3: Neon Postgres: availability check, provisioning (with the documented fallbacks), schema, DSN handling
-
-**Files:**
-- Create: `deploy/10_neon.sh`, `docs/OPS.md` (first sections; later tasks append)
-- Modify: `tests/api/conftest.py` (optional `KOGAION_TEST_DSN` override so the API suite can run against the Neon `ci` branch)
-
-**Interfaces:**
-- Consumes: `api.db.Db(dsn).migrate()` (plan 1 Task 1).
-- Produces: the pooled DSN in the operator's shell as `NEON_DSN` (never in a file inside the repo) and a migrated `main` branch; the `ci` branch DSN as `KOGAION_TEST_DSN` for an optional live run of `tests/api`.
-
-- [ ] **Step 1: Write `deploy/10_neon.sh`**
-
-```bash
-#!/usr/bin/env bash
-# Neon Serverless Postgres through the Azure Native integration, spec order:
-#   az provider register --namespace Neon.Postgres ; az extension add --name neon ;
-#   az neon postgres organization create --name <neon-org> --resource-group <resource-group> --location <vm region> --plan free
-# Exit 3 means "this route is unavailable here, take the next fallback" (printed). Idempotent; --check changes nothing.
-source "$(dirname "$0")/lib.sh"; deploy_init "$@"
-
-say "== Neon.Postgres resource provider"
-state="$(az provider show --namespace Neon.Postgres --query registrationState -o tsv 2>&1 | head -1)"
-note "registrationState" "$state"
-case "$state" in
-  Registered) ;;
-  NotRegistered|Unregistered|Registering) run az provider register --namespace Neon.Postgres --wait ;;
-  *) say "  the provider namespace is not visible in this subscription."
-     say "  fallback A: Azure portal > Marketplace > 'Neon Serverless Postgres' > Create, in $AZ_NEON_LOCATION or the nearest region that lists the offer"
-     say "  fallback B: https://console.neon.tech project '$AZ_NEON_PROJECT' (record the choice in docs/OPS.md)"
-     [ "$CHECK" = 1 ] || exit 3 ;;
-esac
-
-say "== neon CLI extension"
-if az extension show -n neon >/dev/null 2>&1; then note "neon" "installed $(az extension show -n neon --query version -o tsv)"
-elif [ -n "$(az extension list-available --query "[?name=='neon'].name" -o tsv)" ]; then run az extension add --name neon
-else note "neon" "not in the extension index; use fallback A or B"; [ "$CHECK" = 1 ] || exit 3; fi
-
-say "== organization $AZ_NEON_ORG in $AZ_RESOURCE_GROUP"
-if exists az resource show -g "$AZ_RESOURCE_GROUP" -n "$AZ_NEON_ORG" --resource-type Neon.Postgres/organizations --query name; then
-  note "organization" "exists ($(az resource show -g "$AZ_RESOURCE_GROUP" -n "$AZ_NEON_ORG" --resource-type Neon.Postgres/organizations --query location -o tsv))"
-else
-  run az neon postgres organization create --name "$AZ_NEON_ORG" --resource-group "$AZ_RESOURCE_GROUP" --location "$AZ_NEON_LOCATION" --plan free
-fi
-say "== next (manual, in the Neon console reached by SSO from the organization resource)"
-say "  project '$AZ_NEON_PROJECT', branches main and ci; copy the POOLED connection string of main (host contains -pooler)"
-say "  export NEON_DSN='...' in your shell; it never goes into a file in this repository"
-```
-
-- [ ] **Step 2: Run the availability check exactly as the spec orders it**
-
-```bash
-deploy/10_neon.sh --check
-deploy/10_neon.sh; echo "exit=$?"
-```
-Expected on 2026-12-01: `registrationState ERROR: (InvalidResourceNamespace)...`, `neon not in the extension index`, `exit=3`. If instead the provider registers and the extension installs, the script creates the organization and you continue at Step 4 with route "CLI". If `az neon postgres organization create` fails with an offer/region error, set `AZ_NEON_LOCATION` to the nearest region that has it (try `germanywestcentral`, then `westeurope`, then `northeurope`) and re-run; the DB need not share the VM's region.
-
-- [ ] **Step 3: HUMAN (UI) — fallback A, Azure Marketplace**
-
-Ask the human to do this in the Azure portal, then stop until they confirm:
-1. Portal > Create a resource > search **Neon Serverless Postgres** > Create.
-2. Subscription: the one `az account show` printed. Resource group: `kogaion-rg`. Region: `Sweden Central`; if the dropdown greys it out or the blade says the offer is unavailable, pick the nearest listed region (Germany West Central, then West Europe, then North Europe) and write the chosen region into `deploy/azure.env` as `AZ_NEON_LOCATION`.
-3. Organization name: the `AZ_NEON_ORG` value. Plan: **Free**. Review + create; accept the Marketplace terms when prompted.
-4. After deployment: open the resource > **Go to Neon console** (SSO) > New project: name `kogaion`, Postgres 16 > then Branches > create branch `ci` from `main`.
-5. Project > Connect > branch `main` > enable **Connection pooling** > copy the connection string. It must contain `-pooler` in the host and end with `?sslmode=require`. Do the same for branch `ci`.
-
-Verification the agent runs afterwards:
-```bash
-az resource list -g "$AZ_RESOURCE_GROUP" --resource-type Neon.Postgres/organizations -o table
-```
-Expected: one row named `$AZ_NEON_ORG`. If the Marketplace blade did not list the offer in any region, go to Step 3b instead.
-
-- [ ] **Step 3b: HUMAN (UI) — fallback B, console.neon.tech (only if 3 failed)**
-
-1. https://console.neon.tech > sign in > New project: name `kogaion`, Postgres 16, region: the closest to Sweden offered (Azure Germany West Central if listed under Azure regions, otherwise AWS Europe (Frankfurt)).
-2. Branches > create `ci` from `main`.
-3. Connect > branch `main` > Connection pooling on > copy; same for `ci`.
-Verification: none in Azure; record route "B" and the region in `docs/OPS.md` (Step 6).
-
-- [ ] **Step 4: Check the DSN and migrate `main`**
-
-```bash
-export NEON_DSN='<paste pooled main DSN>'      # shell only; never a file in the repo
-export KOGAION_TEST_DSN='<paste pooled ci DSN>'
-case "$NEON_DSN" in *-pooler*) echo "pooled: ok";; *) echo "NOT the pooled DSN; copy the pooled one"; exit 1;; esac
-psql "$NEON_DSN" -Atc "select version()"
-NEON_DSN="$NEON_DSN" .venv-api/bin/python -c "import os; from api.db import Db; Db(os.environ['NEON_DSN']).migrate(); print('migrated main')"
-psql "$NEON_DSN" -Atc "select count(*) from information_schema.tables where table_schema='public'"
-psql "$NEON_DSN" -Atc "select extname from pg_extension where extname in ('pg_trgm','pgcrypto') order by 1"
-```
-Expected: `pooled: ok`; `PostgreSQL 16...`; `migrated main`; `10` (nine tables plus `worker_heartbeat`); `pg_trgm` and `pgcrypto`.
-
-- [ ] **Step 5: Let the API test suite run against the `ci` branch when asked**
-
-In `tests/api/conftest.py`, replace the body of `pg_dsn` so an explicit DSN wins over the throwaway cluster:
-```python
-@pytest.fixture(scope="session")
-def pg_dsn(tmp_path_factory):
-    live = os.environ.get("KOGAION_TEST_DSN")
-    if live:
-        yield live  # e.g. the Neon `ci` branch; the db fixture truncates after every test
-        return
-    initdb, pg_ctl = shutil.which("initdb"), shutil.which("pg_ctl")
-    if not (initdb and pg_ctl):
-        pytest.skip("postgres binaries not installed")
-    d = tmp_path_factory.mktemp("pg"); data, sock = d / "data", d / "sock"; sock.mkdir()
-    subprocess.run([initdb, "-D", str(data), "-U", "kog", "-A", "trust", "--no-sync"], check=True, capture_output=True)
-    port = _free_port()
-    subprocess.run([pg_ctl, "-D", str(data), "-o", f"-p {port} -k {sock} -F", "-l", str(d / "log"), "-w", "start"], check=True, capture_output=True)
-    dsn = f"postgresql://kog@127.0.0.1:{port}/postgres"
-    try:
-        yield dsn
-    finally:
-        subprocess.run([pg_ctl, "-D", str(data), "-m", "immediate", "stop"], capture_output=True)
-```
-Run: `.venv-api/bin/python -m pytest tests/api -q` → Expected: all pass (throwaway cluster, unchanged behaviour).
-Run: `KOGAION_TEST_DSN="$KOGAION_TEST_DSN" .venv-api/bin/python -m pytest tests/api -q -x` → Expected: all pass against the Neon `ci` branch (slower; registration-rate-limit tests depend on `request.client.host`, which the TestClient fixes to `127.0.0.1`, so they still pass).
-
-- [ ] **Step 6: Start `docs/OPS.md`**
-
-```markdown
-# Operating the reference instance
-
-Public notes for the shared ledger that runs at `https://api.kogaion-lab.com`. Resource names and secrets are not here: names live in the maintainer's gitignored `deploy/azure.env`, secrets in Key Vault, the VM's `/etc/kogaion/worker.env` and nowhere else. Every operation below is a script in `deploy/` with a `--check` mode that only prints state. Third parties: see `docs/SELF-HOSTING.md`.
-
-## Layout
-
-| piece | where | script |
-|---|---|---|
-| Postgres | Neon, project `kogaion`, branches `main` (service) and `ci` (tests) | `deploy/10_neon.sh` |
-| secrets | Azure Key Vault (RBAC) | `deploy/20_keyvault_acr.sh`, `deploy/70_secrets.sh` |
-| image | Azure Container Registry (Basic), `kogaion-api:<git sha>` | `deploy/40_build_deploy.sh` |
-| API | Azure Container Apps, consumption, min 0 / max 2 replicas, system-assigned identity | `deploy/30_containerapp.sh` |
-| domain | `api.kogaion-lab.com`, managed certificate, DNS at Namecheap | `deploy/50_domain.sh` |
-| worker | the research VM, systemd `kogaion-worker.service`, rootless podman | `deploy/60_vm_worker.sh` |
-| archive bot | GitHub App installed on `TRBF/kogaion` only | `deploy/80_github_app_check.sh` |
-| board | `.github/workflows/shared-snapshot.yml` every 15 min, `shared-health.yml` daily | — |
-
-## Database
-
-Provisioning route used (keep exactly one line, fill in the date):
-
-- [ ] A. Azure Native integration via CLI (`az neon postgres organization create`), region `<region>`, on `<date>`
-- [ ] A'. Azure Marketplace blade "Neon Serverless Postgres", region `<region>`, on `<date>`
-- [ ] B. Direct project at console.neon.tech, region `<region>`, on `<date>` (the Azure Native offer was not available to this subscription in any region)
-
-The API uses only the pooled connection string (`-pooler` host) of branch `main`; the connection pool is 4 per replica with `prepare_threshold=None` (transaction-mode pooler). Schema changes are edits to `api/schema.sql` (idempotent `CREATE ... IF NOT EXISTS` / `CREATE OR REPLACE VIEW`), applied by the API on start. Free plan: 0.5 GB; payloads are deleted 30 days after acceptance to stay inside it; Launch (~$19/month) if exceeded. To run the API test suite against the `ci` branch: `KOGAION_TEST_DSN='<pooled ci DSN>' .venv-api/bin/python -m pytest tests/api -q`.
-```
-Tick the route actually used and fill region and date.
-
-- [ ] **Step 7: Commit**
-
-```bash
-git add deploy/10_neon.sh tests/api/conftest.py docs/OPS.md
-git commit -m "deploy: Neon provisioning script with the spec's availability check and fallbacks; API tests can target a live DSN; OPS notes started
-
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
-```
-
----
-
-### Task 4: Key Vault, Container Registry, and the secrets script; store the DSN
+### Task 3: Key Vault, Container Registry, and the secrets script
 
 **Files:**
 - Create: `deploy/20_keyvault_acr.sh`, `deploy/70_secrets.sh`
 
+This task runs before the database (Task 4) because `deploy/10_postgres.sh` writes the generated admin password and the DSN straight into Key Vault; the script numbers name resource families, not run order.
+
 **Interfaces:**
-- Produces: Key Vault `$AZ_KEYVAULT_NAME` (RBAC mode) with the operator holding `Key Vault Secrets Officer`; ACR `$AZ_ACR_NAME` (Basic). Secret names used by every later task: `neon-dsn`, `github-app-id`, `github-app-private-key`, `maintainer-key`, `worker-key`, `review-key`, `snapshot-key`.
+- Produces: Key Vault `$AZ_KEYVAULT_NAME` (RBAC mode) with the operator holding `Key Vault Secrets Officer`; ACR `$AZ_ACR_NAME` (Basic). Secret names used by every later task: `pg-admin-password`, `pg-dsn`, `github-app-id`, `github-app-private-key`, `maintainer-key`, `worker-key`, `review-key`, `snapshot-key`.
 - Produces: `deploy/70_secrets.sh <name> < value` (value on stdin only); `deploy/70_secrets.sh --check` lists names and update times, never values.
 
 - [ ] **Step 1: Write `deploy/20_keyvault_acr.sh`**
@@ -636,8 +624,8 @@ source "$(dirname "$0")/lib.sh"; deploy_init "$@"
 if [ "$CHECK" = 1 ]; then
   az keyvault secret list --vault-name "$AZ_KEYVAULT_NAME" --query "[].{name:name,updated:attributes.updated}" -o table; exit 0
 fi
-name="${1:?usage: deploy/70_secrets.sh <neon-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key> < value}"
-case "$name" in neon-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key) ;;
+name="${1:?usage: deploy/70_secrets.sh <pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key> < value}"
+case "$name" in pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key) ;;
   *) echo "unknown secret name: $name" >&2; exit 2;; esac
 [ -t 0 ] && { echo "pipe the value on stdin" >&2; exit 2; }
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT; chmod 600 "$tmp"; cat > "$tmp"
@@ -645,18 +633,17 @@ tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT; chmod 600 "$tmp"; cat > "$tmp"
 az keyvault secret set --vault-name "$AZ_KEYVAULT_NAME" --name "$name" --file "$tmp" --query "{name:name,updated:attributes.updated}" -o tsv
 ```
 
-- [ ] **Step 3: Run, store the DSN, verify**
+- [ ] **Step 3: Run and verify**
 
 ```bash
 chmod +x deploy/20_keyvault_acr.sh deploy/70_secrets.sh
 deploy/20_keyvault_acr.sh --check && deploy/20_keyvault_acr.sh
-sleep 60   # RBAC propagation before the first secret write
-printf '%s' "$NEON_DSN" | deploy/70_secrets.sh neon-dsn
+sleep 60   # RBAC propagation before the first secret read or write
 deploy/70_secrets.sh --check
 az acr show -n "$AZ_ACR_NAME" --query "{sku:sku.name,server:loginServer}" -o tsv
 .venv/bin/python -m pytest tests/test_deploy_scripts.py -q
 ```
-Expected: the vault and registry exist; the secret list shows `neon-dsn` with a timestamp; ACR `Basic`; `4 passed`. If `secret set` says `Forbidden`, wait another minute (role propagation) and re-run the `printf | 70_secrets.sh` line.
+Expected: the vault and registry exist; the secret list is empty (no error); ACR `Basic`; `4 passed`. If the list says `Forbidden`, wait another minute (role propagation) and re-run `deploy/70_secrets.sh --check`. The first secrets (`pg-admin-password`, `pg-dsn`) are written by Task 4.
 
 - [ ] **Step 4: Commit**
 
@@ -669,14 +656,292 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ---
 
+### Task 4: Azure Database for PostgreSQL Flexible Server: provisioning, extensions, databases, DSN handling
+
+**Files:**
+- Create: `deploy/10_postgres.sh`, `docs/OPS.md` (first sections; later tasks append)
+- Modify: `tests/test_deploy_scripts.py` (static checks for `10_postgres.sh`), `tests/api/conftest.py` (optional `KOGAION_TEST_DSN` override so the API suite can run against the `kogaion_ci` database)
+
+**Interfaces:**
+- Consumes: `deploy/lib.sh` and the variables `AZ_RESOURCE_GROUP`, `AZ_LOCATION`, `AZ_PG_SERVER`, `AZ_PG_ADMIN`, `AZ_KEYVAULT_NAME` (Task 1); Key Vault and `deploy/70_secrets.sh <name>` reading the value from stdin (Task 3); `api.app.database_url()` reading `DATABASE_URL` (Task 2); `api.db.Db(dsn).migrate()` (plan 1 Task 1).
+- Produces: server `$AZ_PG_SERVER` at `$AZ_PG_SERVER.postgres.database.azure.com:5432` (PostgreSQL 16, Burstable `Standard_B1ms`, 32 GB, 7-day backups, no HA, no zone redundancy, TLS required, `azure.extensions` allowing `pg_trgm` and `pgcrypto`, firewall rules `AllowAllAzureServicesAndResourcesWithinAzureIps` and `operator`); databases `kogaion` (service, migrated here) and `kogaion_ci` (tests); Key Vault secrets `pg-admin-password` and `pg-dsn` = `postgresql://$AZ_PG_ADMIN:<password, percent-encoded>@$AZ_PG_SERVER.postgres.database.azure.com:5432/kogaion?sslmode=require`. In the operator's shell only (never a file in the repo): `DATABASE_URL` (read back from `pg-dsn`) and `KOGAION_TEST_DSN` (the same DSN with database `kogaion_ci`). `deploy/10_postgres.sh --rotate-password` is the rotation path (Task 15).
+
+No step in this task needs a browser. Built-in PgBouncer is not available on Burstable, so the API connects directly on 5432 with its psycopg pool (at most 4 per replica, `maxReplicas 2`); `prepare_threshold=None` in `api/db.py` stays (harmless on a direct connection; keeps self-hosters behind a transaction-mode PgBouncer working).
+
+- [ ] **Step 1: Write the failing test**
+
+Append to `tests/test_deploy_scripts.py`:
+```python
+SECRET_VARS = ("$pw", "${pw", "$enc", "${enc", "$dsn", "${dsn", "$stored", "${stored")
+
+def test_postgres_script_matches_the_spec_and_never_prints_secrets():
+    txt = (DEPLOY / "10_postgres.sh").read_text()
+    for line in txt.splitlines():
+        code = line.split(" #", 1)[0]
+        if any(w in code for w in ("say ", "note ", "echo ")):
+            assert not any(v in code for v in SECRET_VARS), f"prints a secret: {line}"
+    for needle in ("openssl rand -base64 32", "70_secrets.sh", "--version 16", "--tier Burstable", "--sku-name Standard_B1ms",
+                   "--storage-size 32", "--backup-retention 7", "--zonal-resiliency Disabled", "-n azure.extensions",
+                   "AllowAllAzureServicesAndResourcesWithinAzureIps", "api.ipify.org", "kogaion_ci", "sslmode=require"):
+        assert needle in txt, needle
+```
+
+- [ ] **Step 2: Run it to verify it fails**
+
+Run: `.venv/bin/python -m pytest tests/test_deploy_scripts.py -q`
+Expected: `1 failed, 4 passed` (`FileNotFoundError: ... deploy/10_postgres.sh`)
+
+- [ ] **Step 3: Write `deploy/10_postgres.sh`**
+
+```bash
+#!/usr/bin/env bash
+# Azure Database for PostgreSQL Flexible Server: the reference instance's database (any PostgreSQL 16 works; docs/SELF-HOSTING.md).
+# PostgreSQL 16, Burstable Standard_B1ms, 32 GB, 7-day backups, no HA, no zone redundancy, no geo backup; public access limited to
+# the "allow Azure services" rule (0.0.0.0) plus this machine's current public IP; TLS required; password auth only.
+# The admin password is generated once (openssl rand -base64 32) and goes straight into Key Vault as pg-admin-password through
+# deploy/70_secrets.sh on stdin; the DSN is assembled in memory and stored as pg-dsn. Nothing secret is printed or written to disk.
+# Needs the Key Vault from deploy/20_keyvault_acr.sh. Idempotent; --check prints state only.
+#   deploy/10_postgres.sh [--check]
+#   deploy/10_postgres.sh --rotate-password     # new admin password: Key Vault first, then the server, then pg-dsn
+source "$(dirname "$0")/lib.sh"; deploy_init "$@"
+ROTATE=0; for a in "$@"; do [ "$a" = "--rotate-password" ] && ROTATE=1; done
+: "${AZ_PG_SERVER:?set AZ_PG_SERVER in deploy/azure.env}" "${AZ_PG_ADMIN:?set AZ_PG_ADMIN in deploy/azure.env}" "${AZ_KEYVAULT_NAME:?set AZ_KEYVAULT_NAME in deploy/azure.env}"
+RG=(-g "$AZ_RESOURCE_GROUP")
+host="$AZ_PG_SERVER.postgres.database.azure.com"
+secret() { az keyvault secret show --vault-name "$AZ_KEYVAULT_NAME" -n "$1" --query value -o tsv 2>/dev/null || true; }
+store()  { "$REPO_ROOT/deploy/70_secrets.sh" "$1"; }   # value on stdin only
+exists az keyvault show -n "$AZ_KEYVAULT_NAME" --query name || { echo "Key Vault $AZ_KEYVAULT_NAME not found; run deploy/20_keyvault_acr.sh first" >&2; exit 2; }
+
+say "== resource provider Microsoft.DBforPostgreSQL"
+st="$(az provider show --namespace Microsoft.DBforPostgreSQL --query registrationState -o tsv)"
+note "registrationState" "$st"
+[ "$st" = Registered ] || run az provider register --namespace Microsoft.DBforPostgreSQL --wait
+
+say "== sku Standard_B1ms (Burstable) in $AZ_LOCATION"
+if az postgres flexible-server list-skus -l "$AZ_LOCATION" --query "[].supportedServerEditions[?name=='Burstable'][].supportedServerSkus[].name" -o tsv 2>/dev/null | grep -qx Standard_B1ms; then
+  note "Standard_B1ms" "offered"
+else
+  echo "Standard_B1ms (Burstable) is not offered in $AZ_LOCATION" >&2; exit 3
+fi
+
+server_exists=0
+exists az postgres flexible-server show "${RG[@]}" -n "$AZ_PG_SERVER" --query name && server_exists=1
+
+say "== admin password (Key Vault secret pg-admin-password)"
+pw="$(secret pg-admin-password)"
+have_pw=0; [ -z "$pw" ] || have_pw=1
+if [ "$have_pw" = 1 ] && [ "$ROTATE" = 0 ]; then
+  note "pg-admin-password" "in Key Vault"
+elif [ "$CHECK" = 1 ]; then
+  note "pg-admin-password" "$([ "$have_pw" = 1 ] && printf 'in Key Vault (would rotate)' || printf 'missing (would generate)')"
+elif [ "$server_exists" = 1 ] && [ "$ROTATE" = 0 ]; then
+  echo "server $AZ_PG_SERVER exists but pg-admin-password is not in Key Vault; run: deploy/10_postgres.sh --rotate-password" >&2; exit 2
+else
+  # 44 base64 characters: always one '=' plus upper, lower and digits, so Azure's 3-of-4 complexity rule holds.
+  pw="$(openssl rand -base64 32)"
+  printf '%s' "$pw" | store pg-admin-password >/dev/null
+  note "pg-admin-password" "generated and stored in Key Vault"
+fi
+
+say "== server $AZ_PG_SERVER"
+if [ "$server_exists" = 1 ]; then
+  note "server" "$(az postgres flexible-server show "${RG[@]}" -n "$AZ_PG_SERVER" --query '[state,version,sku.name,storage.storageSizeGb,backup.backupRetentionDays,highAvailability.mode,network.publicNetworkAccess]' -o tsv | tr '\t\n' '  ')"
+  if [ "$ROTATE" = 1 ] && [ "$CHECK" = 0 ]; then
+    az postgres flexible-server update "${RG[@]}" -n "$AZ_PG_SERVER" --admin-password "$pw" -o none
+    note "admin password" "rotated on the server"
+  fi
+elif [ "$CHECK" = 1 ]; then
+  say "  (would run) az postgres flexible-server create -g $AZ_RESOURCE_GROUP -n $AZ_PG_SERVER -l $AZ_LOCATION --version 16 --tier Burstable --sku-name Standard_B1ms --storage-size 32 --backup-retention 7 --zonal-resiliency Disabled --geo-redundant-backup Disabled --public-access None --admin-user $AZ_PG_ADMIN --admin-password <from Key Vault>"
+  say "  (would then) TLS on, azure.extensions, firewall rules, databases kogaion and kogaion_ci, pg-dsn"
+  exit 0
+else
+  # The password is on az's argv for the length of this call (az has no stdin form); it is never echoed, and -o none
+  # keeps the create result (which can include a connection string) off the terminal.
+  az postgres flexible-server create "${RG[@]}" -n "$AZ_PG_SERVER" -l "$AZ_LOCATION" \
+    --version 16 --tier Burstable --sku-name Standard_B1ms --storage-size 32 --storage-auto-grow Disabled \
+    --backup-retention 7 --geo-redundant-backup Disabled --zonal-resiliency Disabled \
+    --public-access None --password-auth Enabled --microsoft-entra-auth Disabled \
+    --admin-user "$AZ_PG_ADMIN" --admin-password "$pw" --yes -o none
+  note "server" "created"
+fi
+
+say "== TLS"
+tls="$(az postgres flexible-server parameter show "${RG[@]}" -s "$AZ_PG_SERVER" -n require_secure_transport --query value -o tsv)"
+note "require_secure_transport" "$tls"
+[ "${tls,,}" = on ] || run az postgres flexible-server parameter set "${RG[@]}" -s "$AZ_PG_SERVER" -n require_secure_transport --value on -o none
+
+say "== extension allow-list (azure.extensions)"
+cur="$(az postgres flexible-server parameter show "${RG[@]}" -s "$AZ_PG_SERVER" -n azure.extensions --query value -o tsv)"
+allowed="$(az postgres flexible-server parameter show "${RG[@]}" -s "$AZ_PG_SERVER" -n azure.extensions --query allowedValues -o tsv)"
+want="$cur"
+for e in pg_trgm pgcrypto; do
+  # use the spelling Azure lists in allowedValues (matched case-insensitively); keep whatever is already allowed
+  spelled="$(tr ',' '\n' <<<"$allowed" | tr -d ' ' | grep -ix "$e" | head -1 || true)"
+  [ -n "$spelled" ] || { echo "$e is not in azure.extensions allowedValues on $AZ_PG_SERVER" >&2; exit 3; }
+  tr ',' '\n' <<<"$cur" | tr -d ' ' | grep -qix "$e" || want="${want:+$want,}$spelled"
+done
+note "azure.extensions" "${cur:-<empty>}"
+[ "$want" = "$cur" ] || run az postgres flexible-server parameter set "${RG[@]}" -s "$AZ_PG_SERVER" -n azure.extensions --value "$want" -o none
+
+say "== firewall"
+fw() {  # fw RULE IP: one single-address rule, created or moved to IP
+  local at; at="$(az postgres flexible-server firewall-rule show "${RG[@]}" -s "$AZ_PG_SERVER" -n "$1" --query startIpAddress -o tsv 2>/dev/null || true)"
+  if [ "$at" = "$2" ]; then note "$1" "$2"
+  elif [ -z "$at" ]; then run az postgres flexible-server firewall-rule create "${RG[@]}" -s "$AZ_PG_SERVER" -n "$1" --start-ip-address "$2" --end-ip-address "$2" -o none
+  else run az postgres flexible-server firewall-rule update "${RG[@]}" -s "$AZ_PG_SERVER" -n "$1" --start-ip-address "$2" --end-ip-address "$2" -o none; fi
+}
+fw AllowAllAzureServicesAndResourcesWithinAzureIps 0.0.0.0
+ip="$(curl -s --max-time 10 https://api.ipify.org || true)"
+[[ "$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "could not read this machine's public IPv4 from api.ipify.org" >&2; exit 2; }
+fw operator "$ip"
+
+say "== databases"
+for d in kogaion kogaion_ci; do
+  if exists az postgres flexible-server db show "${RG[@]}" -s "$AZ_PG_SERVER" -n "$d" --query name; then note "$d" "exists"
+  else run az postgres flexible-server db create "${RG[@]}" -s "$AZ_PG_SERVER" -n "$d" -o none; fi
+done
+
+say "== DSN (Key Vault secret pg-dsn)"
+if [ "$CHECK" = 1 ]; then
+  note "pg-dsn" "$([ -n "$(secret pg-dsn)" ] && printf 'in Key Vault' || printf 'missing (would store)')"
+  exit 0
+fi
+enc="$(printf '%s' "$pw" | python3 -c 'import sys, urllib.parse; sys.stdout.write(urllib.parse.quote(sys.stdin.read(), safe=""))')"
+dsn="postgresql://$AZ_PG_ADMIN:$enc@$host:5432/kogaion?sslmode=require"
+stored="$(secret pg-dsn)"
+if [ "$stored" = "$dsn" ]; then
+  note "pg-dsn" "in Key Vault, current"
+else
+  printf '%s' "$dsn" | store pg-dsn >/dev/null
+  note "pg-dsn" "stored in Key Vault"
+fi
+note "endpoint" "$host:5432, databases kogaion and kogaion_ci, sslmode=require"
+```
+
+- [ ] **Step 4: Run the tests**
+
+Run: `chmod +x deploy/10_postgres.sh && .venv/bin/python -m pytest tests/test_deploy_scripts.py -q`
+Expected: `5 passed`
+
+- [ ] **Step 5: Dry run**
+
+```bash
+deploy/10_postgres.sh --check
+```
+Expected on a fresh subscription (verified 2026-12-01: `az postgres flexible-server list-skus -l swedencentral` lists `Standard_B1ms` under Burstable and versions 11–18; the provider was `NotRegistered`): `registrationState NotRegistered` followed by `(would run) az provider register --namespace Microsoft.DBforPostgreSQL --wait`; `Standard_B1ms offered`; `pg-admin-password missing (would generate)`; the `(would run) az postgres flexible-server create ...` line with `--admin-password <from Key Vault>`; `(would then) ...`; exit 0. If it exits 2 with `Key Vault ... not found`, finish Task 3 first.
+
+- [ ] **Step 6: Provision, then prove idempotency**
+
+```bash
+deploy/10_postgres.sh            # 5-10 minutes: provider, password into Key Vault, server, TLS, extensions, firewall, databases, pg-dsn
+deploy/10_postgres.sh            # second run: every line says exists / current / in Key Vault; nothing is created or updated
+deploy/70_secrets.sh --check
+set -a; . deploy/azure.env; set +a
+az postgres flexible-server show -g "$AZ_RESOURCE_GROUP" -n "$AZ_PG_SERVER" --query "{version:version,sku:sku.name,tier:sku.tier,storageGb:storage.storageSizeGb,backupDays:backup.backupRetentionDays,geoBackup:backup.geoRedundantBackup,ha:highAvailability.mode,public:network.publicNetworkAccess,passwordAuth:authConfig.passwordAuth,entraAuth:authConfig.activeDirectoryAuth}" -o json
+az postgres flexible-server firewall-rule list -g "$AZ_RESOURCE_GROUP" -s "$AZ_PG_SERVER" --query "[].{name:name,start:startIpAddress,end:endIpAddress}" -o table
+az postgres flexible-server parameter show -g "$AZ_RESOURCE_GROUP" -s "$AZ_PG_SERVER" -n azure.extensions --query value -o tsv
+az postgres flexible-server db list -g "$AZ_RESOURCE_GROUP" -s "$AZ_PG_SERVER" --query "[].name" -o tsv | sort
+```
+Expected: the first run ends with `pg-dsn stored in Key Vault` and the endpoint line, and no password or DSN appears anywhere in the output; the secret list shows `pg-admin-password` and `pg-dsn`; `version 16`, `Standard_B1ms`, `Burstable`, `32`, `7`, `Disabled`, `Disabled`, `Enabled`, `Enabled`, `Disabled`; exactly two firewall rules, `AllowAllAzureServicesAndResourcesWithinAzureIps 0.0.0.0 0.0.0.0` and `operator <your ip> <your ip>`; the extension value contains `pg_trgm` and `pgcrypto` in Azure's spelling; databases include `kogaion` and `kogaion_ci` (next to Azure's own `azure_maintenance`, `azure_sys`, `postgres`). If a Key Vault write says `Forbidden`, wait a minute (role propagation) and re-run the script; it resumes where it stopped. If the create fails with a quota or capacity error for `Standard_B1ms` in `swedencentral`, stop and report it; do not change the SKU or region without the owner.
+
+- [ ] **Step 7: Load the DSN into the shell, check TLS, migrate `kogaion`**
+
+```bash
+export DATABASE_URL="$(az keyvault secret show --vault-name "$AZ_KEYVAULT_NAME" -n pg-dsn --query value -o tsv)"   # shell only; never a file in the repo
+export KOGAION_TEST_DSN="$(printf '%s' "$DATABASE_URL" | sed 's#/kogaion?#/kogaion_ci?#')"
+case "$DATABASE_URL" in *'/kogaion?sslmode=require') echo "dsn shape: ok";; *) echo "pg-dsn is not .../kogaion?sslmode=require: re-run deploy/10_postgres.sh";; esac
+psql "$DATABASE_URL" -Atc "select version()"
+psql "$DATABASE_URL" -Atc "select ssl from pg_stat_ssl where pid = pg_backend_pid()"
+psql "$(printf '%s' "$DATABASE_URL" | sed 's#sslmode=require#sslmode=disable#')" -Atc "select 1" 2>&1 | grep -qi 'ssl\|encrypt' && echo "plaintext refused"
+.venv-api/bin/python -c "import os; from api.db import Db; Db(os.environ['DATABASE_URL']).migrate(); print('migrated kogaion')"
+psql "$DATABASE_URL" -Atc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'"
+psql "$DATABASE_URL" -Atc "select extname from pg_extension where extname in ('pg_trgm','pgcrypto') order by 1"
+psql "$DATABASE_URL" -Atc "show max_connections"
+```
+Expected: `dsn shape: ok`; `PostgreSQL 16.x ...`; `t` (the session is encrypted); `plaintext refused` (the unencrypted attempt fails with `no pg_hba.conf entry ... no encryption` because `require_secure_transport` is on); `migrated kogaion`; `10` (nine tables plus `worker_heartbeat`); `pg_trgm` and `pgcrypto`; `50` or more (B1ms; the API uses at most 2 replicas × 4). If the migration fails with `extension "pg_trgm" is not allow-listed`, the `azure.extensions` change has not finished deploying: wait a minute and re-run `deploy/10_postgres.sh`, then this step. If `psql` times out, this machine's public IP changed since Step 6: re-run `deploy/10_postgres.sh` (it moves the `operator` rule).
+
+- [ ] **Step 8: Let the API test suite run against `kogaion_ci` when asked**
+
+In `tests/api/conftest.py`, replace the body of `pg_dsn` so an explicit DSN wins over the throwaway cluster, and refuse anything that is not a `*_ci` database (every test truncates all tables):
+```python
+@pytest.fixture(scope="session")
+def pg_dsn(tmp_path_factory):
+    live = os.environ.get("KOGAION_TEST_DSN")
+    if live:
+        dbname = live.split("?", 1)[0].rsplit("/", 1)[-1]
+        if not dbname.endswith("_ci"):
+            pytest.exit(f"KOGAION_TEST_DSN must name a *_ci database (the db fixture truncates every table), got {dbname!r}", returncode=2)
+        yield live  # the kogaion_ci database on the reference server, or any other *_ci database
+        return
+    initdb, pg_ctl = shutil.which("initdb"), shutil.which("pg_ctl")
+    if not (initdb and pg_ctl):
+        pytest.skip("postgres binaries not installed")
+    d = tmp_path_factory.mktemp("pg"); data, sock = d / "data", d / "sock"; sock.mkdir()
+    subprocess.run([initdb, "-D", str(data), "-U", "kog", "-A", "trust", "--no-sync"], check=True, capture_output=True)
+    port = _free_port()
+    subprocess.run([pg_ctl, "-D", str(data), "-o", f"-p {port} -k {sock} -F", "-l", str(d / "log"), "-w", "start"], check=True, capture_output=True)
+    dsn = f"postgresql://kog@127.0.0.1:{port}/postgres"
+    try:
+        yield dsn
+    finally:
+        subprocess.run([pg_ctl, "-D", str(data), "-m", "immediate", "stop"], capture_output=True)
+```
+
+- [ ] **Step 9: Run the suite both ways, and the guard**
+
+Run: `.venv-api/bin/python -m pytest tests/api -q` → Expected: all pass (throwaway cluster, unchanged behaviour).
+Run: `KOGAION_TEST_DSN="$KOGAION_TEST_DSN" .venv-api/bin/python -m pytest tests/api -q -x` → Expected: all pass against `kogaion_ci` (slower: every query crosses the internet; registration-rate-limit tests depend on `request.client.host`, which the TestClient fixes to `127.0.0.1`, so they still pass).
+Run: `KOGAION_TEST_DSN="$DATABASE_URL" .venv-api/bin/python -m pytest tests/api -q; echo "exit=$?"` → Expected: `KOGAION_TEST_DSN must name a *_ci database ... got 'kogaion'` and `exit=2`; nothing in `kogaion` was touched.
+
+- [ ] **Step 10: Start `docs/OPS.md`**
+
+```markdown
+# Operating the reference instance
+
+Public notes for the shared ledger that runs at `https://api.kogaion-lab.com`. Resource names and secrets are not here: names live in the maintainer's gitignored `deploy/azure.env`, secrets in Key Vault, the VM's `/etc/kogaion/worker.env` and nowhere else. Every operation below is a script in `deploy/` with a `--check` mode that only prints state. Third parties: see `docs/SELF-HOSTING.md`.
+
+## Layout
+
+| piece | where | script |
+|---|---|---|
+| Postgres | Azure Database for PostgreSQL Flexible Server, PostgreSQL 16, Burstable `Standard_B1ms`, 32 GB, 7-day backups; databases `kogaion` (service) and `kogaion_ci` (tests) | `deploy/10_postgres.sh` |
+| secrets | Azure Key Vault (RBAC) | `deploy/20_keyvault_acr.sh`, `deploy/70_secrets.sh` |
+| image | Azure Container Registry (Basic), `kogaion-api:<git sha>` | `deploy/40_build_deploy.sh` |
+| API | Azure Container Apps, consumption, min 0 / max 2 replicas, system-assigned identity | `deploy/30_containerapp.sh` |
+| domain | `api.kogaion-lab.com`, managed certificate, DNS at Namecheap | `deploy/50_domain.sh` |
+| worker | the research VM, systemd `kogaion-worker.service`, rootless podman | `deploy/60_vm_worker.sh` |
+| archive bot | GitHub App installed on `TRBF/kogaion` only | `deploy/80_github_app_check.sh` |
+| board | `.github/workflows/shared-snapshot.yml` every 15 min, `shared-health.yml` daily | — |
+
+## Database
+
+Azure Database for PostgreSQL Flexible Server in the resource group and region of the VM (owner decision 2026-12-01; it replaced the original Neon design). PostgreSQL 16, Burstable `Standard_B1ms`, 32 GB storage, backups kept 7 days, no high availability, no zone redundancy, no geo-redundant backup. Public network access with exactly two firewall rules: `AllowAllAzureServicesAndResourcesWithinAzureIps` (0.0.0.0, how Container Apps reaches it) and `operator` (the maintainer laptop's current IP, moved by re-running `deploy/10_postgres.sh`). TLS is required (`require_secure_transport=on`, `sslmode=require` in the DSN). Password authentication only: the admin password was generated once by the script and exists only in Key Vault (`pg-admin-password`); the DSN is Key Vault secret `pg-dsn`, surfaced to the API as `DATABASE_URL`. `azure.extensions` allows `pg_trgm` and `pgcrypto`, which `api/schema.sql` creates. Provisioned on `<date>`.
+
+There is no PgBouncer on Burstable: the API connects directly on 5432 with a pool of at most 4 per replica (2 replicas max), far below the server's connection limit. Schema changes are edits to `api/schema.sql` (idempotent `CREATE ... IF NOT EXISTS` / `CREATE OR REPLACE VIEW`), applied by the API on start. Payloads are deleted 30 days after acceptance; 32 GB is far more than needed. Point-in-time restore within the 7 days: `az postgres flexible-server restore -g <rg> -n <new server> --source-server <server> --restore-time <UTC ISO time>`, then point `pg-dsn` at the new server.
+
+To get the DSN into a shell (never into a file): `export DATABASE_URL="$(az keyvault secret show --vault-name <vault> -n pg-dsn --query value -o tsv)"`. To run the API test suite against the `kogaion_ci` database: `KOGAION_TEST_DSN="$(printf '%s' "$DATABASE_URL" | sed 's#/kogaion?#/kogaion_ci?#')" .venv-api/bin/python -m pytest tests/api -q` (the suite refuses any database whose name does not end in `_ci`).
+```
+Fill in the date.
+
+- [ ] **Step 11: Commit**
+
+```bash
+git add deploy/10_postgres.sh tests/test_deploy_scripts.py tests/api/conftest.py docs/OPS.md
+git commit -m "deploy: Azure Database for PostgreSQL Flexible Server (B1ms, PG 16, TLS, pg_trgm/pgcrypto, kogaion + kogaion_ci), password and DSN straight into Key Vault; API tests can target kogaion_ci; OPS notes started
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
+```
+
+---
+
 ### Task 5: Container Apps environment and app with managed identity and Key Vault references; cloud image build; `/health` on the Azure URL
 
 **Files:**
 - Create: `deploy/30_containerapp.sh`, `deploy/40_build_deploy.sh`
 
 **Interfaces:**
-- Consumes: `api/Dockerfile` (plan 1 Task 7), `.dockerignore` (Task 1), secret `neon-dsn` (Task 4).
-- Produces: image `$AZ_ACR_NAME.azurecr.io/kogaion-api:<short sha>`; app `$AZ_CONTAINERAPP_NAME` with `minReplicas 0`, `maxReplicas 2`, system-assigned identity holding `Key Vault Secrets User` and `AcrPull`, Container Apps secrets as Key Vault references, env vars `NEON_DSN=secretref:neon-dsn`, `GITHUB_REPO`, and (once the secrets exist, Task 9) `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`. `deploy/40_build_deploy.sh` is the one command for every later API release.
+- Consumes: `api/Dockerfile` (plan 1 Task 7), `.dockerignore` (Task 1), `api.app.database_url()` (Task 2), secret `pg-dsn` (Task 4).
+- Produces: image `$AZ_ACR_NAME.azurecr.io/kogaion-api:<short sha>`; app `$AZ_CONTAINERAPP_NAME` with `minReplicas 0`, `maxReplicas 2`, system-assigned identity holding `Key Vault Secrets User` and `AcrPull`, Container Apps secrets as Key Vault references, env vars `DATABASE_URL=secretref:pg-dsn`, `GITHUB_REPO`, and (once the secrets exist, Task 9) `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`. `deploy/40_build_deploy.sh` is the one command for every later API release.
 
 - [ ] **Step 1: Write `deploy/40_build_deploy.sh`**
 
@@ -739,7 +1004,7 @@ if exists az role assignment list --assignee "$principal" --scope "$kv_id" --rol
 else run az role assignment create --assignee-object-id "$principal" --assignee-principal-type ServicePrincipal --scope "$kv_id" --role "Key Vault Secrets User" -o none; fi
 say "== secrets as Key Vault references, env vars"
 kv_uri="https://$AZ_KEYVAULT_NAME.vault.azure.net/secrets"
-secrets=("neon-dsn=keyvaultref:$kv_uri/neon-dsn,identityref:system"); envs=("NEON_DSN=secretref:neon-dsn" "GITHUB_REPO=$GITHUB_REPO")
+secrets=("pg-dsn=keyvaultref:$kv_uri/pg-dsn,identityref:system"); envs=("DATABASE_URL=secretref:pg-dsn" "GITHUB_REPO=$GITHUB_REPO")
 for pair in github-app-id:GITHUB_APP_ID github-app-private-key:GITHUB_APP_PRIVATE_KEY; do
   s="${pair%%:*}"; e="${pair##*:}"
   if exists az keyvault secret show --vault-name "$AZ_KEYVAULT_NAME" -n "$s" --query id; then secrets+=("$s=keyvaultref:$kv_uri/$s,identityref:system"); envs+=("$e=secretref:$s")
@@ -767,7 +1032,7 @@ curl -s "https://$fqdn/health"; echo
 curl -s "https://$fqdn/toolchain"; echo
 az containerapp show -g "$AZ_RESOURCE_GROUP" -n "$AZ_CONTAINERAPP_NAME" --query '{min:properties.template.scale.minReplicas,max:properties.template.scale.maxReplicas,env:properties.template.containers[0].env[].name}' -o json
 ```
-Expected: `{"db":"ok","queue_depth":0,"oldest_queued_age_s":0,"worker_last_seen_s":null}`, `{"lean":null,"mathlib_rev":null}`, `min 0`, `max 2`, env names `NEON_DSN`, `GITHUB_REPO`. The first request after idle takes a few seconds (scale from zero). If the revision is unhealthy: `az containerapp logs show -g "$AZ_RESOURCE_GROUP" -n "$AZ_CONTAINERAPP_NAME" --tail 100`; a `KeyError: 'NEON_DSN'` means the Key Vault reference did not resolve (role not propagated yet: re-run `deploy/30_containerapp.sh`).
+Expected: `{"db":"ok","queue_depth":0,"oldest_queued_age_s":0,"worker_last_seen_s":null}`, `{"lean":null,"mathlib_rev":null}`, `min 0`, `max 2`, env names `DATABASE_URL`, `GITHUB_REPO`. The first request after idle takes a few seconds (scale from zero). If the revision is unhealthy: `az containerapp logs show -g "$AZ_RESOURCE_GROUP" -n "$AZ_CONTAINERAPP_NAME" --tail 100`; a `RuntimeError: DATABASE_URL is not set` means the Key Vault reference did not resolve (role not propagated yet: re-run `deploy/30_containerapp.sh`); a connection timeout means the `AllowAllAzureServicesAndResourcesWithinAzureIps` firewall rule is missing (`deploy/10_postgres.sh --check`).
 
 - [ ] **Step 4: Append to `docs/OPS.md`**
 
@@ -884,7 +1149,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Consumes: the `labs` table (`api/schema.sql`), key format from `api/auth.py` (32 random bytes base64url without padding, stored as SHA-256 hex; re-implemented here with the standard library so the lab venv can run it).
-- Produces: `scripts/mint_key.py --role maintainer|worker --name NAME [--dsn DSN]` prints `created <role> lab <uuid> (<name>)` and `key (shown once): <key>`; `scripts/mint_key.py --rotate <lab uuid>` prints the new key. `DSN` defaults to `$NEON_DSN`. Needs `psql`.
+- Produces: `scripts/mint_key.py --role maintainer|worker --name NAME [--dsn DSN]` prints `created <role> lab <uuid> (<name>)` and `key (shown once): <key>`; `scripts/mint_key.py --rotate <lab uuid>` prints the new key. `DSN` defaults to `$DATABASE_URL`. Needs `psql`, and the operator's IP in the server firewall (`deploy/10_postgres.sh`).
 - Produces: the maintainer lab's `.kogaion/lab.toml` on the operator machine (`api_url`, `lab_key`, `lab_id`), Key Vault secrets `maintainer-key` and `worker-key`.
 
 - [ ] **Step 1: Write the failing test**
@@ -941,7 +1206,7 @@ Expected: FAIL (`FileNotFoundError` / non-zero exit: `scripts/mint_key.py` does 
 There is deliberately no API route for this: privileged roles are created by whoever holds the DSN.
 
 Usage:
-  scripts/mint_key.py --role maintainer|worker --name NAME [--dsn DSN]   # DSN defaults to $NEON_DSN
+  scripts/mint_key.py --role maintainer|worker --name NAME [--dsn DSN]   # DSN defaults to $DATABASE_URL
   scripts/mint_key.py --rotate LAB_ID [--dsn DSN]                          # new key for an existing lab row
 
 The key is printed once. Store it in Key Vault (deploy/70_secrets.sh), the maintainer's .kogaion/lab.toml,
@@ -966,13 +1231,13 @@ def psql(dsn, sql, params):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dsn", default=os.environ.get("NEON_DSN"), help="defaults to $NEON_DSN")
+    ap.add_argument("--dsn", default=os.environ.get("DATABASE_URL"), help="defaults to $DATABASE_URL")
     ap.add_argument("--role", choices=["maintainer", "worker"])
     ap.add_argument("--name", help="display name, <= 40 chars")
     ap.add_argument("--rotate", metavar="LAB_ID", help="replace the key of this lab id")
     a = ap.parse_args(argv)
     if not a.dsn:
-        ap.error("--dsn or NEON_DSN is required")
+        ap.error("--dsn or DATABASE_URL is required")
     key, h = new_key()
     if a.rotate:
         try:
@@ -1005,7 +1270,7 @@ Expected: all pass (the smoke test scans `scripts/*.py` for machine paths; there
 - [ ] **Step 5: Mint the real keys and store them**
 
 ```bash
-export NEON_DSN='<pooled main DSN>'          # if not still in the shell from Task 3
+export DATABASE_URL="$(az keyvault secret show --vault-name "$AZ_KEYVAULT_NAME" -n pg-dsn --query value -o tsv)"   # if not still in the shell from Task 4; a psql timeout means your IP changed: re-run deploy/10_postgres.sh
 .venv/bin/python scripts/mint_key.py --role maintainer --name kogaion
 .venv/bin/python scripts/mint_key.py --role worker --name kogaion-hunt
 ```
@@ -1076,7 +1341,7 @@ Expected: `N aliases written to .kogaion/aliases.json`, `created` count equal to
 .venv/bin/python scripts/ledger.py status-shared | awk 'NR>1{print $1}' | sort | uniq -c
 .venv/bin/python scripts/ledger.py status-shared | grep -c kobon
 .venv/bin/python scripts/ledger.py status-shared | grep -c pierce || true
-psql "$NEON_DSN" -Atc "select count(*) from problems; select count(*) from assessments; select count(*) from aliases"
+psql "$DATABASE_URL" -Atc "select count(*) from problems; select count(*) from assessments; select count(*) from aliases"
 .venv/bin/python scripts/ledger.py sync
 ```
 Expected: statuses are `OPEN`, `KNOWN_RESULT`/`ALREADY_SOLVED` for the three already-solved records (maintainer `lit_verdict`), the rest `OPEN` (claims and submissions come later); exactly `1` kobon row (`kobon-triangles-k18`; its twin `kobon-triangles-18-lines` is a CANDIDATE and never leaves the machine) and `0` pierce rows (both CANDIDATE); the three counts equal; `sync: 0 pushed, 0 pending, N shared problems`. The spec's "merge the two known duplicate pairs by hand" therefore needs no SQL: if a CANDIDATE twin is ever promoted, `sync` gets a `409 possible_duplicates` and the orchestrator answers with `scripts/ledger.py sync --pick <slug>=<existing id>`.
@@ -1105,7 +1370,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Create: `deploy/80_github_app_check.sh`
 
 **Interfaces:**
-- Consumes: Key Vault secret names from Task 4; `deploy/30_containerapp.sh` (re-run adds the three references).
+- Consumes: Key Vault secret names from Task 3; `deploy/30_containerapp.sh` (re-run adds the three references).
 - Produces: env vars `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` on the Container App (read by plan 2's `api/github_app.from_env()` together with `GITHUB_REPO`; the installation id is looked up through `/repos/<owner>/<name>/installation`, so it is not stored), permissions `contents: write`, `pull_requests: write`, installed on `TRBF/kogaion` only.
 
 - [ ] **Step 1: Write `deploy/80_github_app_check.sh`** (read-only; proves the key, id and installation belong together before anything is stored)
@@ -1163,7 +1428,7 @@ deploy/30_containerapp.sh          # idempotent: adds the two Key Vault referenc
 az containerapp show -g "$AZ_RESOURCE_GROUP" -n "$AZ_CONTAINERAPP_NAME" --query 'properties.template.containers[0].env[].name' -o tsv | sort
 curl -s https://api.kogaion-lab.com/health
 ```
-Expected: env names `GITHUB_APP_ID GITHUB_APP_PRIVATE_KEY GITHUB_REPO NEON_DSN`; health still `"db":"ok"` (plan 2 adds `archive_pending` to it).
+Expected: env names `DATABASE_URL GITHUB_APP_ID GITHUB_APP_PRIVATE_KEY GITHUB_REPO`; health still `"db":"ok"` (plan 2 adds `archive_pending` to it).
 
 - [ ] **Step 4: Remove the local copy of the key**
 
@@ -2348,14 +2613,15 @@ Expected: one match each in `ORCHESTRATOR.md`; `CONTRIBUTING.md` count ≥ 1; te
 | maintainer / worker key | `scripts/mint_key.py --rotate <lab id>`, then `deploy/70_secrets.sh <maintainer-key|worker-key>`, `.kogaion/lab.toml` or `WORKER_KEY=... deploy/60_vm_worker.sh` |
 | snapshot key | rotate as a lab key, then `gh secret set KOGAION_SNAPSHOT_KEY` and `deploy/70_secrets.sh snapshot-key` |
 | review key / Claude token | rotate the `review-bot` lab key; `claude setup-token` for a new OAuth token; `REVIEW_KEY=... CLAUDE_TOKEN=... WORKER_KEY=... deploy/60_vm_worker.sh` rewrites both env files and restarts the units |
-| Neon password | Neon console > Roles > reset, then `deploy/70_secrets.sh neon-dsn` and `az containerapp revision restart` (or `deploy/40_build_deploy.sh` with a new tag) |
+| Postgres admin password | `deploy/10_postgres.sh --rotate-password` (new password into Key Vault `pg-admin-password` first, then onto the server, then a new `pg-dsn`), then `az containerapp revision restart -g <rg> -n <app> --revision "$(az containerapp show -g <rg> -n <app> --query properties.latestRevisionName -o tsv)"` so the pool reconnects with the new secret; if the server update fails half-way, run `--rotate-password` again |
 | GitHub App key | App settings > Private keys > Generate, `deploy/80_github_app_check.sh`, `deploy/70_secrets.sh github-app-private-key < new.pem`, `deploy/30_containerapp.sh`, delete the local file |
 
 ## Incidents
 
 | symptom | what it means | action |
 |---|---|---|
-| health issue: unreachable or `db` not ok | Container App or Neon down | `az containerapp logs show ... --tail 200`; Neon console status; `deploy/40_build_deploy.sh --check` |
+| health issue: unreachable or `db` not ok | Container App or the Flexible Server down | `az containerapp logs show ... --tail 200`; `az postgres flexible-server show -g <rg> -n <server> --query state` (must be `Ready`; `az postgres flexible-server start` if `Stopped`); `deploy/10_postgres.sh --check`; `deploy/40_build_deploy.sh --check` |
+| `psql` or `mint_key.py` from the laptop times out | the laptop's public IP changed | `deploy/10_postgres.sh` (moves the `operator` firewall rule) |
 | health issue: queue waiting, no heartbeat | VM deallocated or unit dead | `deploy/60_vm_worker.sh --check`; `az vm start`; `systemctl restart kogaion-worker` |
 | submission `dead` | three leases expired (worker crash mid-build) | `journalctl -u kogaion-worker`; fix; ask the lab to re-submit |
 | snapshot issue | API failing for 30+ minutes | as the first row; the site keeps the last good board and shows "shared board stale" after 24 h |
@@ -2364,7 +2630,7 @@ Expected: one match each in `ORCHESTRATOR.md`; `CONTRIBUTING.md` count ≥ 1; te
 
 ## Cost (spec figures)
 
-One Azure bill. Neon via the integration on the Free plan (0.5 GB, enough with 30-day payload deletion; Launch at about $19/month if exceeded). Container Apps consumption inside the monthly free grant (180,000 vCPU-s, 360,000 GiB-s, 2 M requests), so about $0; Container Registry Basic about $5/month; Key Vault cents; Log Analytics within the 5 GB/month free ingestion; managed certificate free; the VM is already paid and gains no inbound port. GitHub Actions free on a public repo. Headless `claude -p` reviews cost Opus tokens on the owner's account at about 1 submission/day.
+One Azure bill. Azure Database for PostgreSQL Flexible Server, Burstable `Standard_B1ms` with 32 GB storage and 7-day backups, about $15/month (spec, Amendment 2026-12-01). Container Apps consumption inside the monthly free grant (180,000 vCPU-s, 360,000 GiB-s, 2 M requests), so about $0; Container Registry Basic about $5/month; Key Vault cents; Log Analytics within the 5 GB/month free ingestion; managed certificate free; the VM is already paid and gains no inbound port. GitHub Actions free on a public repo. Headless `claude -p` reviews cost Opus tokens on the owner's account at about 1 submission/day.
 ```
 
 - [ ] **Step 2: README "Website" sentence (the announcement line)**
@@ -2393,13 +2659,13 @@ Expected: both suites pass, `ledger lint: 0 error(s)`, `deploy scripts parse`, `
 
 ## Self-review against the spec (done while writing)
 
-- **Open source and self-hosting:** `deploy/docker-compose.yml` + `docs/SELF-HOSTING.md` (Task 2), tested by the CI `compose` job because the laptop cannot run Docker; `vm_worker_remote.sh` is generic and reused by self-hosters; no Neon-only feature anywhere.
-- **Architecture:** Neon route with the spec's exact commands and both fallbacks, decision recorded in `docs/OPS.md` (Task 3); Container Apps consumption `minReplicas 0` / `maxReplicas 2`, ACR Basic, Key Vault references through the system-assigned identity, env vars `NEON_DSN`, `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` and `GITHUB_REPO` (what plan 2's `api/github_app.from_env()` reads), managed certificate on `api.kogaion-lab.com` (Tasks 4–6, 9); worker as a hardened systemd service (Task 10); snapshot `*/15 * * * *` and daily health workflows (Task 12).
+- **Open source and self-hosting:** `deploy/docker-compose.yml` + `docs/SELF-HOSTING.md` (Task 2), tested by the CI `compose` job because the laptop cannot run Docker; `vm_worker_remote.sh` is generic and reused by self-hosters; the API reads one generic `DATABASE_URL` (Task 2) and uses no vendor-only Postgres feature; Flexible Server is the reference instance only.
+- **Architecture (with Amendment 2026-12-01):** Azure Database for PostgreSQL Flexible Server with every setting the amendment fixes (PG 16, Burstable B1ms, 32 GB, 7-day backups, no HA/zone redundancy, Azure-services + operator-IP firewall, TLS required, password in Key Vault only, `azure.extensions` for `pg_trgm,pgcrypto`, databases `kogaion` and `kogaion_ci`) in one idempotent script with no browser step (Task 4, after Key Vault in Task 3); Container Apps consumption `minReplicas 0` / `maxReplicas 2`, ACR Basic, Key Vault references through the system-assigned identity, env vars `DATABASE_URL`, `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` and `GITHUB_REPO` (what plan 2's `api/github_app.from_env()` reads), managed certificate on `api.kogaion-lab.com` (Tasks 3, 5, 6, 9); worker as a hardened systemd service (Task 10); snapshot `*/15 * * * *` and daily health workflows (Task 12).
 - **Site:** derived shared status, live-claim count and ages, accepted result summary with `lab-xxxxxx` or verified name, flags, the "Submitted, not yet reviewed" section with structured fields only and excluded from counts, 24-hour fallback with the badge "shared board stale" (Task 13). Claim ages needed `claims` on `GET /problems`; added additively with a test (Task 12).
 - **Error handling (snapshot):** failure keeps the previous file; two consecutive failures open one issue; `fetched_at` is refreshed every 12 hours so the 24-hour staleness rule and the commit-only-on-change rule do not contradict each other.
-- **Testing (end-to-end dry run):** the acceptance test (Task 11) is the real end-to-end run; the Neon `ci` branch is wired to the API suite through `KOGAION_TEST_DSN` (Task 3).
+- **Testing (end-to-end dry run):** the acceptance test (Task 11) is the real end-to-end run; the `kogaion_ci` database is wired to the API suite through `KOGAION_TEST_DSN`, with a guard that refuses any database not named `*_ci` (Task 4).
 - **Reconciled with plan 2 (read at self-review time):** user units and their `WorkingDirectory=/opt/kogaion/kogaion`, the `toolchain/ packages/ lean4checker` deps layout, the review user/env/timer, `run_fixtures --write-results`, `review_job <id> --gate`, `MAX_LEAN_FILES = 120` (so the hypercube closure is copied, not bundled), comment-stripping before the text pre-reject, no `GITHUB_APP_INSTALLATION_ID`, labels `bot`/`informal`/`veto` and the `veto` label as the veto mechanism.
 - **Migration and rollout order:** Tasks 3–6 (provision), 5 + 7 (schema, API, keys), 8 (seed, duplicate pairs verified instead of merged because the twins are CANDIDATE), 10–11 (worker, acceptance), 12 + 14 (Actions, orchestrator, CONTRIBUTING), 13 + 15 (site, announce).
 - **Cost and ops:** `docs/OPS.md` carries the spec figures verbatim and the rotation paths (Task 15).
-- **Placeholder scan:** every script, workflow, component and doc section is written out; the only values left to the operator are resource names in `deploy/azure.env`, the DSN, keys, the App ids, and the dates in `docs/OPS.md`, all of which are secrets or facts that do not exist until the step runs. The `review_job.py` invocation in Task 11 Step 6 is marked as "adjust to plan 2's CLI" because plan 2 is being written in parallel; the deliverable (two report files per submission) is fixed.
-- **Type consistency:** `deploy_init`, `say`, `note`, `run`, `exists` are defined once (Task 1) and used identically in every script; secret names (`neon-dsn`, `github-app-id`, `github-app-private-key`, `github-app-installation-id`, `maintainer-key`, `worker-key`, `snapshot-key`) match between `70_secrets.sh`, `30_containerapp.sh`, Tasks 7, 9 and 12; the `shared.json` shape produced by `build()` (Task 12) is the shape typed in `site/lib/shared.ts` (Task 13), including `claims`, `gates` and `flags`; `_notice_outranked` is called with the same `aliases`/`shared` objects `cmd_sync` already holds (plan 1 Task 10).
+- **Placeholder scan:** every script, workflow, component and doc section is written out; the only values left to the operator are resource names in `deploy/azure.env`, keys, the App ids, and the dates in `docs/OPS.md`, all of which are secrets or facts that do not exist until the step runs. The `review_job.py` invocation in Task 11 Step 6 is marked as "adjust to plan 2's CLI" because plan 2 is being written in parallel; the deliverable (two report files per submission) is fixed.
+- **Type consistency:** `deploy_init`, `say`, `note`, `run`, `exists` are defined once (Task 1) and used identically in every script; secret names (`pg-admin-password`, `pg-dsn`, `github-app-id`, `github-app-private-key`, `maintainer-key`, `worker-key`, `review-key`, `snapshot-key`) match between `70_secrets.sh`, `10_postgres.sh`, `30_containerapp.sh`, Tasks 7, 9, 10 and 12; `DATABASE_URL` is the one DSN variable in `api/app.py`, the compose file, `SELF-HOSTING.md`, the Container App, `mint_key.py` and every operator shell snippet; `AZ_PG_SERVER`/`AZ_PG_ADMIN` are defined in `azure.env.example` and read by `00_check_prereqs.sh` and `10_postgres.sh`; the `shared.json` shape produced by `build()` (Task 12) is the shape typed in `site/lib/shared.ts` (Task 13), including `claims`, `gates` and `flags`; `_notice_outranked` is called with the same `aliases`/`shared` objects `cmd_sync` already holds (plan 1 Task 10).
