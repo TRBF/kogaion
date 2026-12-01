@@ -9,7 +9,7 @@ machines.
 
 Env: GITHUB_TOKEN (needs push/admin read on the repo), GITHUB_REPOSITORY (owner/name).
 """
-import datetime, json, os, sys, urllib.request
+import datetime, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "data", "installs.json")
