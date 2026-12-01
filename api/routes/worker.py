@@ -1,9 +1,9 @@
 import base64, json
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Request, Response
 from pydantic import BaseModel, Field
 from ..auth import require_role
 from ..errors import ApiError
-from .submissions import try_accept
+from .submissions import try_accept, archive_after_gate
 router = APIRouter()
 LEASE_MINUTES, MAX_LEASES = 45, 3
 BUILD_VERDICT = r"^(pass|fail:(build|checker|missing_theorem|axioms|timeout|oom|payload))$"
@@ -48,7 +48,7 @@ def heartbeat(body: Heartbeat, request: Request, me=require_role("worker")):
     return {"ok": True}
 
 @router.post("/worker/verdict")
-def verdict(body: Verdict, request: Request, me=require_role("worker")):
+def verdict(body: Verdict, request: Request, background: BackgroundTasks, me=require_role("worker")):
     db = request.app.state.db
     cur = db.one("""SELECT worker_state, build_verdict, lease_token, (lease_until > now()) AS live
                     FROM submissions WHERE id=%s""", (body.id,))
@@ -62,4 +62,7 @@ def verdict(body: Verdict, request: Request, me=require_role("worker")):
     db.exec("""UPDATE submissions SET worker_state='done', build_verdict=%s, toolchain=%s, checked_statement=%s, axioms=%s::jsonb,
                build_log=%s, lease_until=NULL WHERE id=%s""",
             (body.build_verdict, body.toolchain, body.checked_statement, json.dumps(body.axioms), body.log, body.id))
-    return {"ok": True, "accepted": try_accept(db, body.id)}
+    accepted = try_accept(db, body.id)   # maintainers may have recorded both gates before the build finished
+    if accepted:
+        archive_after_gate(db, body.id, request, background)
+    return {"ok": True, "accepted": accepted}

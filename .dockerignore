@@ -3,3 +3,6 @@ api/*.pyc
 api/.env
 api/.env.*
 !api/.env.example
+worker/fixtures/
+worker/__pycache__/
+worker/*.pyc

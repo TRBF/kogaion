@@ -1,11 +1,12 @@
 import base64, hashlib, json
 from typing import Literal, Optional
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, BackgroundTasks, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from ..auth import require_role, charge, display_name
 from ..errors import ApiError
+from .. import archive
 router = APIRouter()
 MAX_BYTES = 3 * 1024 * 1024
 # the lab ledger's status vocabulary, in scripts/ledger.py ORDER (a test keeps the two in step)
@@ -28,6 +29,14 @@ def mark_archive_pending(db, sid) -> bool:
     n = db.exec("""UPDATE submissions SET archive_state='pending', archive_at=now() WHERE id=%s AND archive_state IS NULL AND
                    (accepted_at IS NOT NULL OR (kind='informal' AND fidelity_verdict IN ('pass','partial') AND novelty_verdict IS NOT NULL))""", (sid,))
     return n == 1
+
+def archive_after_gate(db, sid, request, background) -> bool:
+    """After any gate that may complete acceptance (a review, or the worker's verdict): mark the row pending and
+    queue the archive run; also queue it when earlier rows are still waiting for a retry."""
+    if mark_archive_pending(db, sid) or db.one("""SELECT 1 AS x FROM submissions WHERE archive_state IN ('pending','opening','failed')
+                                                 AND archive_attempts < %s LIMIT 1""", (archive.MAX_ATTEMPTS,)):
+        return archive.schedule(background, request.app)
+    return False
 
 def _public_row(db, r):
     return {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
@@ -126,7 +135,7 @@ def list_public(request: Request, me=require_role("lab", "maintainer", "worker")
     return {"submissions": [_public_row(db, r) for r in rows]}
 
 @router.post("/submissions/{sid}/review")
-def review(sid: str, body: Review, request: Request, me=require_role("maintainer")):
+def review(sid: str, body: Review, request: Request, background: BackgroundTasks, me=require_role("maintainer")):
     db = request.app.state.db
     _row(db, sid)
     if body.gate == "fidelity":
@@ -139,5 +148,5 @@ def review(sid: str, body: Review, request: Request, me=require_role("maintainer
         db.exec("UPDATE submissions SET novelty_verdict=%s, novelty_citation=%s, novelty_report=%s, novelty_at=now() WHERE id=%s",
                 (body.verdict, body.citation, body.report, sid))
     accepted = try_accept(db, sid)
-    mark_archive_pending(db, sid)
+    archive_after_gate(db, sid, request, background)
     return {"ok": True, "accepted": accepted}

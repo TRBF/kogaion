@@ -2,6 +2,7 @@ FROM python:3.12-slim
 WORKDIR /srv
 COPY api/requirements.txt /srv/api/requirements.txt
 RUN pip install --no-cache-dir -r /srv/api/requirements.txt
+COPY worker /srv/worker
 COPY api /srv/api
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin kogaion
 USER 10001

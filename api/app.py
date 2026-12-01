@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from .db import Db
 from .errors import ApiError, api_error_handler, validation_error_handler, data_error_handler
 from .routes import health, labs, problems, claims, events, submissions, worker
+from . import github_app
 
 MAX_JSON_BODY = 256 * 1024  # every route but the gzip upload, which enforces its own 3 MiB cap
 VERDICT_BODY_LIMIT = 1_310_720  # 1.25 MiB: /worker/verdict carries a Lean build log up to 1,000,000 chars
@@ -39,9 +40,10 @@ class BodyCap:
             return await resp(scope, receive, send)
         return await self.app(scope, receive, send)
 
-def create_app(dsn: str | None = None, db: Db | None = None) -> FastAPI:
+def create_app(dsn: str | None = None, db: Db | None = None, github=None) -> FastAPI:
     app = FastAPI(title="kogaion shared ledger", version="1")
     app.state.db = db or Db(dsn or os.environ["NEON_DSN"])
+    app.state.github = github if github is not None else github_app.from_env()   # None: archive disabled
     app.add_exception_handler(ApiError, api_error_handler)
     app.add_exception_handler(RequestValidationError, validation_error_handler)
     app.add_exception_handler(psycopg.errors.InvalidTextRepresentation, data_error_handler)
