@@ -1038,3 +1038,15 @@ def test_pull_shared_writes_atomically(home, monkeypatch):
     monkeypatch.setattr(ks, "_atomic_write", lambda p, text: (written.append(p), real(p, text)))
     j, err = ks.pull_shared(ks.load_config())
     assert err is None and ks.SHARED in written and json.loads(ks.SHARED.read_text())["problems"] == []
+
+# ---- final review: a lean submission with extras but no .lean file is refused with the lean message ----
+
+def test_submit_lean_with_extras_but_no_lean_file_is_refused(home, capsys):
+    tmp, fake = home; _registered(home)
+    p = tmp / "problems" / "p23"; (p / "lean").mkdir(parents=True)
+    (p / "writeup.tex").write_text("\\documentclass{article}"); (p / "verification.md").write_text("# v")
+    ks._save_json(ks.ALIASES, {"p23": "pid23"})
+    fake.calls.clear()
+    assert ks.main(["submit", "p23", "--status", "SOLVED_FORMAL", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    assert "nothing to pack (no lean/*.lean files)" in capsys.readouterr().out
+    assert not any("submissions" in str(c) for c in fake.calls)

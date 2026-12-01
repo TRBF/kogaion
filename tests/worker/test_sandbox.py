@@ -1,6 +1,14 @@
 import subprocess, sys
 from pathlib import Path
+import pytest
+from worker import sandbox
 from worker.sandbox import podman_command, run_sandbox, subprocess_exec, ExecResult
+
+@pytest.fixture
+def short_proc_wait(monkeypatch):
+    """The child in these tests never exits on its own after on_timeout() (a no-op here), so _wait_or_kill's
+    first wait always runs out; shorten it so each test does not sleep the production 5 s."""
+    monkeypatch.setattr(sandbox, "_PROC_WAIT_S", 0.2)
 
 def test_podman_command_has_every_spec_flag(cfg, tmp_path):
     cmd = podman_command(cfg, tmp_path / "jobs" / "S1", "S1")
@@ -15,7 +23,7 @@ def test_subprocess_exec_captures_output_and_exit():
     r = subprocess_exec([sys.executable, "-c", "import sys; print('out'); print('err', file=sys.stderr); sys.exit(3)"], 30, lambda: None)
     assert r.exit_code == 3 and "out" in r.output and "err" in r.output and not r.timed_out and not r.truncated
 
-def test_subprocess_exec_caps_output_and_calls_on_timeout():
+def test_subprocess_exec_caps_output_and_calls_on_timeout(short_proc_wait):
     killed = []
     cmd = [sys.executable, "-c", "import sys\nfor _ in range(20000):\n    sys.stdout.write('x' * 200)\nsys.stdout.flush()"]
     r = subprocess_exec(cmd, 30, lambda: killed.append(1), max_output_bytes=1000)
@@ -27,7 +35,7 @@ def test_subprocess_exec_decodes_utf8_with_replace_not_locale():
     r = subprocess_exec(cmd, 30, lambda: None)
     assert "�" in r.output and not r.truncated
 
-def test_subprocess_exec_timeout_calls_on_timeout():
+def test_subprocess_exec_timeout_calls_on_timeout(short_proc_wait):
     killed = []
     r = subprocess_exec([sys.executable, "-c", "import time; print('start', flush=True); time.sleep(5)"], 1, lambda: killed.append(1))
     assert r.timed_out and r.exit_code is None and killed == [1]
