@@ -9,6 +9,11 @@
   "lean_dir": "lean/"
  },
  "expect": {
-  "build_verdict": "fail:build"
+  "build_verdict": "fail:build",
+  "log_contains_any": [
+   "Network is unreachable",
+   "Connection refused",
+   "Cannot assign requested address"
+  ]
  }
 }

@@ -1,0 +1,18 @@
+{
+ "stage": "sandbox",
+ "manifest": {
+  "theorems": [
+   "Fixture.t"
+  ],
+  "bounded_computation": false,
+  "slug": "fixture",
+  "lean_dir": "lean/"
+ },
+ "expect": {
+  "build_verdict_in": [
+   "fail:checker",
+   "fail:axioms"
+  ],
+  "not_pass": true
+ }
+}

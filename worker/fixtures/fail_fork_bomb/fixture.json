@@ -11,9 +11,15 @@
  "expect": {
   "build_verdict_in": [
    "fail:build",
-   "fail:checker",
-   "fail:timeout"
+   "fail:timeout",
+   "fail:checker"
   ],
-  "not_pass": true
+  "not_pass": true,
+  "log_contains_any": [
+   "Resource temporarily unavailable",
+   "resource exhausted",
+   "error code: 11",
+   "fork bomb contained"
+  ]
  }
 }

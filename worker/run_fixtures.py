@@ -3,14 +3,14 @@
 On a machine with podman and the deps mount (the VM): `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
 Needs KOGAION_LEAN_ROOT and KOGAION_DEPS_DIR (and the optional names) in the environment; KOGAION_API_URL/KEY may be dummies.
 Fixture layout and schema: worker/fixtures/README.md. Standard library only."""
-import argparse, glob, gzip, hashlib, importlib.util, io, json, os, sys, tarfile, time, uuid
+import argparse, fnmatch, glob, gzip, hashlib, importlib.util, io, json, os, subprocess, sys, tarfile, time, uuid
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from worker.config import from_env  # noqa: E402
-from worker.pipeline import Job, process  # noqa: E402
+from worker.pipeline import InfraError, Job, process  # noqa: E402
 
 FIXTURES = ROOT / "worker" / "fixtures"
 
@@ -64,7 +64,10 @@ def build_payload(fx: Fixture, repo_root: Path = ROOT) -> bytes:
         paths = sorted(glob.glob(str(repo_root / src["glob"]), recursive=True))
         if not paths:
             raise FileNotFoundError(f"{fx.name}: source glob {src['glob']!r} matches nothing")
+        excl = src.get("exclude", [])
         for path in paths:
+            if any(fnmatch.fnmatchcase(os.path.basename(path), pat) for pat in excl):
+                continue
             rel = Path(os.path.relpath(path, repo_root)).as_posix()
             if not rel.startswith(src["strip"]):
                 raise ValueError(f"{fx.name}: {rel} does not start with {src['strip']!r}")
@@ -77,7 +80,7 @@ def fixture_job(fx: Fixture, payload: bytes) -> Job:
 
 def expected(fx: Fixture) -> str:
     e = fx.expect
-    return e["build_verdict"] if "build_verdict" in e else " | ".join(e["build_verdict_in"])
+    return e["build_verdict"] if "build_verdict" in e else " or ".join(e["build_verdict_in"])
 
 def check_expect(fx: Fixture, r) -> list[str]:
     """Empty list = the result is what the fixture expects."""
@@ -94,9 +97,35 @@ def check_expect(fx: Fixture, r) -> list[str]:
         bad.append(f"checked_statement lacks {e['checked_statement_contains']!r}")
     if "log_contains" in e and e["log_contains"] not in r.log:
         bad.append(f"log lacks {e['log_contains']!r}")
+    if "log_contains_any" in e and not any(x in r.log for x in e["log_contains_any"]):
+        bad.append(f"log lacks any of {e['log_contains_any']!r}")
     return bad
 
-def main(argv=None) -> int:
+def worker_commit() -> str:
+    """`git rev-parse HEAD` of the worker checkout, best effort."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+def deps_listing_sha256(deps_dir: Path) -> str:
+    """sha256 over the sorted `relative/path size` lines of every file under the deps dir: identifies which
+    toolchain/packages/lean4checker tree the run used. Best effort."""
+    lines = []
+    for dirpath, dirnames, filenames in os.walk(deps_dir):
+        dirnames.sort()
+        for n in filenames:
+            full = os.path.join(dirpath, n)
+            try:
+                size = os.lstat(full).st_size
+            except OSError:
+                size = -1
+            lines.append(f"{os.path.relpath(full, deps_dir)} {size}")
+    return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
+
+def main(argv=None, exec_fn=None) -> int:
+    """`exec_fn` is for tests (a fake podman); None means the real one."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", metavar="NAME", help="run only this fixture")
     ap.add_argument("--write-results", action="store_true", help="write worker/fixtures/RESULTS.md")
@@ -113,12 +142,19 @@ def main(argv=None) -> int:
     rows, failed = [], 0
     for fx in fixtures:
         t0 = time.time()
-        r = process(fixture_job(fx, build_payload(fx)), cfg)
+        try:
+            job = fixture_job(fx, build_payload(fx))
+            r = process(job, cfg) if exec_fn is None else process(job, cfg, exec_fn=exec_fn)
+        except InfraError as e:   # not the fixture's verdict: record it, count it as a mismatch, run the rest
+            failed += 1
+            rows.append((fx.name, fx.stage, expected(fx), "infra", f"{time.time() - t0:.0f}s", f"infra: {e}"[:300].replace("|", "/").replace("\n", " ")))
+            print(f"{fx.name:32} {fx.stage:8} {'infra':22} {rows[-1][4]:>6}  infra: {e}", flush=True)
+            continue
         problems = check_expect(fx, r)
         if fx.name == "fail_eval_write_deps" and (cfg.deps_dir / "pwned").exists():
             problems.append("/deps/pwned exists: the read-only mount did not hold")
         failed += bool(problems)
-        status = "ok" if not problems else "; ".join(problems)
+        status = "ok" if not problems else "; ".join(problems).replace("|", "/")
         rows.append((fx.name, fx.stage, expected(fx), r.build_verdict, f"{time.time() - t0:.0f}s", status))
         print(f"{fx.name:32} {fx.stage:8} {r.build_verdict:22} {rows[-1][4]:>6}  {status}", flush=True)
         if problems:
@@ -127,6 +163,8 @@ def main(argv=None) -> int:
         from worker.config import read_pins, toolchain_string
         md = ["# Worker fixture results", "",
               f"Date: {time.strftime('%Y-%m-%d')}. Toolchain: {toolchain_string(read_pins(cfg.lean_root))}.", "",
+              f"Worker commit: `{worker_commit()}`. Image: `{cfg.podman_image}`. "
+              f"Deps listing sha256: `{deps_listing_sha256(cfg.deps_dir)}` (sorted `path size` lines under {cfg.deps_dir}).", "",
               "| fixture | stage | expected | actual | time | result |", "|---|---|---|---|---|---|"]
         md += [f"| {n} | {s} | `{e}` | `{v}` | {t} | {res} |" for n, s, e, v, t, res in rows]
         out = FIXTURES / "RESULTS.md"

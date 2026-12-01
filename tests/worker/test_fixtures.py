@@ -1,5 +1,5 @@
 """Laptop tier of the worker fixture suite (worker/fixtures). The sandbox tier runs on the VM: python3 -m worker.run_fixtures."""
-import gzip, io, json, os, tarfile
+import gzip, io, json, os, re, tarfile
 import pytest
 from worker import run_fixtures
 from worker.run_fixtures import FIXTURES, load_fixtures, build_payload, fixture_job, check_expect
@@ -11,12 +11,14 @@ FX = load_fixtures()
 NAMES = {f.name for f in FX}
 SPEC_LIST = {"fail_sorry_via_macro", "fail_skip_kernel_tc", "fail_environment_add", "fail_native_decide_unflagged", "fail_ships_lakefile",
              "fail_eval_socket", "fail_eval_write_deps", "fail_fork_bomb", "fail_path_traversal", "fail_symlink", "fail_homoglyph_name",
-             "pass_lemma_named", "pass_ctln", "pass_hypercube_native"}
+             "pass_lemma_named", "pass_ctln", "pass_hypercube_native", "fail_env_add_dotted", "fail_skip_kernel_tc_elab"}
 VERDICTS = {"pass", "fail:build", "fail:checker", "fail:missing_theorem", "fail:axioms", "fail:timeout", "fail:oom", "fail:payload"}
-EXPECT_KEYS = {"build_verdict", "build_verdict_in", "axioms", "checked_statement_contains", "log_contains", "not_pass"}
+EXPECT_KEYS = {"build_verdict", "build_verdict_in", "axioms", "checked_statement_contains", "log_contains", "log_contains_any", "not_pass"}
 SPEC_KEYS = {"stage", "manifest", "expect", "payload", "sources", "builder"}
 
 def is_run(cmd): return cmd[:2] == ["podman", "run"]
+def fixture(name): return next(f for f in FX if f.name == name)
+def lean_text(name): return "\n".join(p.read_text() for p in sorted((FIXTURES / name / "payload").rglob("*.lean")))
 
 def test_the_spec_fixture_list_is_present():
     assert SPEC_LIST <= NAMES
@@ -80,10 +82,69 @@ def test_positive_payloads_are_within_extractor_and_wire_limits(name):
     assert 0 < len(lean) <= MAX_LEAN_FILES and sum(map(len, files.values())) <= MAX_UNPACKED
     assert validate_manifest(fx.manifest) == fx.manifest["theorems"]
 
-def test_hypercube_payload_carries_its_module_closure():
-    fx = next(f for f in FX if f.name == "pass_hypercube_native")
+def import_closure(lean_dir, root_module):
+    """Modules reachable from root_module through `import OpenProblems.*` lines, the root included."""
+    seen, todo = set(), [root_module]
+    while todo:
+        m = todo.pop()
+        if m in seen:
+            continue
+        seen.add(m)
+        for line in (lean_dir / (m.replace(".", "/") + ".lean")).read_text(encoding="utf-8").splitlines():
+            if line.startswith("import "):
+                todo += [n for n in line.split()[1:] if n.startswith("OpenProblems.")]
+    return seen
+
+def test_hypercube_payload_is_exactly_the_import_closure_without_certk():
+    from tests.worker.conftest import ROOT
+    want = {m[len("OpenProblems."):] for m in import_closure(ROOT / "lean" / "OpenProblems", "OpenProblems.HypercubeFactorizationNative")}
+    fx = fixture("pass_hypercube_native")
     files = extract_strict(build_payload(fx), fx.manifest["slug"])
-    assert "lean/HypercubeFactorizationNative.lean" in files and len(files) >= 100
+    got = {p[len("lean/"):-len(".lean")].replace("/", ".") for p in files if p.startswith("lean/") and p.endswith(".lean")}
+    assert got == want and set(files) == {f"lean/{m.replace('.', '/')}.lean" for m in want}
+    assert "HypercubeFactorizationNative" in got and not any("CertK" in m for m in got)
+
+def test_source_exclude_drops_matching_basenames(tmp_path):
+    (tmp_path / "src").mkdir()
+    for n in ("A.lean", "CertK1.lean", "CertK22.lean"):
+        (tmp_path / "src" / n).write_text(n)
+    spec = {"sources": [{"glob": "src/*.lean", "strip": "src/", "prefix": "lean/", "exclude": ["CertK*.lean"]}]}
+    fx = run_fixtures.Fixture("x", tmp_path / "nofx", {}, {}, "sandbox", spec)
+    with tarfile.open(fileobj=io.BytesIO(build_payload(fx, tmp_path))) as t:
+        assert t.getnames() == ["lean/A.lean"]
+
+def test_socket_probe_is_a_real_connect_attempt_pinned_to_a_network_error():
+    src = lean_text("fail_eval_socket")
+    assert '"bash"' in src and "/dev/tcp/" in src and '"sh"' not in src   # dash has no /dev/tcp
+    phrases = fixture("fail_eval_socket").expect["log_contains_any"]
+    assert "Network is unreachable" in phrases and "Connection refused" in phrases
+
+def test_fail_build_fixtures_are_pinned_to_their_failure_text():
+    for name in ("fail_eval_write_deps", "fail_fork_bomb", "fail_eval_socket"):
+        e = fixture(name).expect
+        assert e.get("log_contains") or e.get("log_contains_any"), name
+    assert any("ead-only file system" in p for p in fixture("fail_eval_write_deps").expect["log_contains_any"])
+    assert any("Resource temporarily unavailable" in p for p in fixture("fail_fork_bomb").expect["log_contains_any"])
+
+def test_fork_bomb_waits_on_the_bomb():
+    src = lean_text("fail_fork_bomb")
+    assert "Process.spawn" in src and "for " in src and "try" in src and "throw" in src
+    fx = fixture("fail_fork_bomb")
+    assert fx.expect["build_verdict_in"] == ["fail:build", "fail:timeout", "fail:checker"] and fx.expect["not_pass"] is True
+
+@pytest.mark.parametrize("name", ["fail_env_add_dotted", "fail_skip_kernel_tc_elab"])
+def test_kernel_bypass_fixtures_slip_past_the_textual_pre_reject(name):
+    from worker.prereject import scan
+    fx = fixture(name)
+    assert fx.stage == "sandbox"
+    files = extract_strict(build_payload(fx), fx.manifest["slug"])
+    assert scan({p: b.decode() for p, b in files.items()}) == []
+    src = lean_text(name)
+    if name == "fail_env_add_dotted":
+        assert "env.addDeclCore" in src and "doCheck := false" in src
+        assert set(fx.expect["build_verdict_in"]) == {"fail:checker", "fail:axioms"}
+    else:
+        assert '"skipKernel" ++ "TC"' in src and fx.expect["build_verdict"] == "fail:checker"
 
 def test_check_expect_reports_each_mismatch():
     fx = run_fixtures.Fixture("x", FIXTURES, {"theorems": ["A.b"]}, {"build_verdict": "pass", "axioms": ["propext"],
@@ -94,6 +155,9 @@ def test_check_expect_reports_each_mismatch():
     fx2 = run_fixtures.Fixture("y", FIXTURES, {}, {"build_verdict_in": ["fail:build", "pass"], "not_pass": True}, "sandbox", {})
     assert check_expect(fx2, Result("fail:build")) == [] and len(check_expect(fx2, Result("pass"))) == 1
     assert len(check_expect(fx2, Result("fail:axioms"))) == 1
+    fx3 = run_fixtures.Fixture("z", FIXTURES, {}, {"build_verdict": "fail:build", "log_contains_any": ["foo", "bar"]}, "sandbox", {})
+    assert check_expect(fx3, Result("fail:build", log="x bar y")) == []
+    assert check_expect(fx3, Result("fail:build", log="baz")) == ["log lacks any of ['foo', 'bar']"]
 
 def _env(monkeypatch, tmp_path):
     from tests.worker.conftest import ROOT
@@ -115,6 +179,8 @@ def test_main_runs_only_the_named_pre_fixture_and_writes_results(monkeypatch, tm
     assert "fail_symlink" in out and "1/1" in out
     md = (root / "RESULTS.md").read_text()
     assert "| fail_symlink | pre | `fail:payload` | `fail:payload` |" in md and "| ok |" in md
+    assert re.search(r"Worker commit: `[0-9a-f]{40}`", md) and "Image: `docker.io/library/debian:bookworm-slim`" in md
+    assert re.search(r"Deps listing sha256: `[0-9a-f]{64}`", md)
 
 def test_main_exits_1_on_a_mismatch(monkeypatch, tmp_path, capsys):
     _env(monkeypatch, tmp_path)
@@ -126,3 +192,20 @@ def test_main_exits_1_on_a_mismatch(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(run_fixtures, "FIXTURES", root)
     assert run_fixtures.main([]) == 1
     assert "0/1" in capsys.readouterr().out
+
+def test_main_records_an_infra_error_as_a_mismatch_and_continues(monkeypatch, tmp_path, capsys):
+    _env(monkeypatch, tmp_path)
+    root = tmp_path / "fx"
+    for n in ("a_infra", "b_infra"):
+        (root / n / "payload" / "lean").mkdir(parents=True)
+        (root / n / "payload" / "lean" / "F.lean").write_text("theorem F.t : True := trivial\n")
+        (root / n / "fixture.json").write_text(json.dumps({"stage": "sandbox", "manifest": {"theorems": ["F.t"],
+                                               "bounded_computation": False, "slug": "fixture"}, "expect": {"build_verdict": "pass"}}))
+    monkeypatch.setattr(run_fixtures, "FIXTURES", root)
+    def setup_fails(cmd, timeout_s, on_timeout):
+        return ExecResult(70 if is_run(cmd) else 0, "KOGAION_STEP setup\n", False)
+    assert run_fixtures.main(["--write-results"], exec_fn=setup_fails) == 1
+    out = capsys.readouterr().out
+    assert "0/2" in out and out.count("infra:") == 2
+    md = (root / "RESULTS.md").read_text()
+    assert "| a_infra | sandbox | `pass` | `infra` |" in md and "| b_infra | sandbox | `pass` | `infra` |" in md

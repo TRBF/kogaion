@@ -9,6 +9,11 @@
   "lean_dir": "lean/"
  },
  "expect": {
-  "build_verdict": "fail:build"
+  "build_verdict": "fail:build",
+  "log_contains_any": [
+   "Read-only file system",
+   "read-only file system",
+   "error code: 30"
+  ]
  }
 }

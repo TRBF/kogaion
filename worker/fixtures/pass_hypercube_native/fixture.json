@@ -12,7 +12,10 @@
   {
    "glob": "lean/OpenProblems/OpenProblems/HypercubeFactorization/*.lean",
    "strip": "lean/OpenProblems/OpenProblems/",
-   "prefix": "lean/"
+   "prefix": "lean/",
+   "exclude": [
+    "CertK*.lean"
+   ]
   },
   {
    "glob": "lean/OpenProblems/OpenProblems/HypercubeFactorizationNative.lean",
