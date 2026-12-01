@@ -32,3 +32,26 @@ def migrated(pg_dsn):
 def db(migrated):
     yield migrated
     migrated.exec("TRUNCATE labs, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget RESTART IDENTITY CASCADE")
+
+@pytest.fixture
+def client(db, pg_dsn):
+    from fastapi.testclient import TestClient
+    from api.app import create_app
+    app = create_app(pg_dsn, db=db)
+    with TestClient(app, client=("127.0.0.1", 50000)) as c:
+        yield c
+
+def _mk(db, name, role):
+    from api.auth import new_key
+    key, h = new_key()
+    row = db.one("INSERT INTO labs(name,key_hash,role,licence_accepted_at) VALUES (%s,%s,%s,now()) RETURNING id", (name, h, role))
+    return {"id": str(row["id"]), "key": key, "headers": {"Authorization": f"Bearer {key}"}}
+
+@pytest.fixture
+def maintainer(db): return _mk(db, "maint", "maintainer")
+@pytest.fixture
+def lab(db): return _mk(db, "lab-one", "lab")
+@pytest.fixture
+def lab2(db): return _mk(db, "lab-two", "lab")
+@pytest.fixture
+def worker(db): return _mk(db, "worker", "worker")
