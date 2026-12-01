@@ -13,9 +13,11 @@ Security notes.
   one line. Each imported name must be a payload module (rewritten to `OpenProblems.Sub.<tag>.<M>`) or start with
   an external root (kept); anything else is a RewriteError. Header forms this parser does not model fail closed:
   `prelude` (a submission must import Init, so it cannot redeclare core axioms), `module` after an import or
-  twice, modifiers out of Lean's order or split across lines, «» names, block comments on an import line. Mixing
-  module and non-module files is not policed here; `lake build` decides. A leading U+FEFF (BOM) is dropped before the scan, and the first
-  non-whitespace character must be ASCII, so no invisible prefix can hide an `import` line from the scan.
+  twice, modifiers out of Lean's order, split across lines or separated by comments (Lean reads a comment as
+  whitespace, so the header never ends on a modifier run that reaches `import`), «» names, block comments on an
+  import line. Mixing module and non-module files is not policed here; `lake build` decides. A leading U+FEFF
+  (BOM) is dropped before the scan, and the first non-whitespace character must be ASCII, so no invisible prefix
+  can hide an `import` line from the scan.
 - Every name written into run.sh is validated against a strict ASCII regex first (DOTTED_NAME, which
   worker/pipeline.py imports), so Unicode homoglyphs cannot reach the checker's argv, and is then written inside
   double quotes: DOTTED_NAME's alphabet (letters, digits, `_ ' ! ? .`) has none of the characters that are special
@@ -42,7 +44,8 @@ BOM = "\ufeff"
 _IMPORT_KW = re.compile(r"import(?![A-Za-z0-9_'.!?])")
 _MODULE_KW = re.compile(r"module(?![A-Za-z0-9_'.!?])")
 _IMPORT_CMD = re.compile(r"(?:(?:public|private)[ \t]+)?(?:meta[ \t]+)?import(?![A-Za-z0-9_'.!?])")  # Lean's modifier order
-_UNSUPPORTED_HEADER = re.compile(r"(?:module|prelude)(?![A-Za-z0-9_'.!?])|(?:(?:public|private|meta)\s+)+import(?![A-Za-z0-9_'.!?])")
+_UNSUPPORTED_HEADER = re.compile(r"(?:module|prelude)(?![A-Za-z0-9_'.!?])")
+_MODIFIER_KW = re.compile(r"(?:public|private|meta)(?![A-Za-z0-9_'.!?])")
 
 class RewriteError(Exception):
     pass
@@ -100,6 +103,16 @@ def _skip_ws_and_comments(src: str, i: int) -> int:
             break
     return i
 
+def _modifiers_reach_import(src: str, j: int) -> bool:
+    """True if a run of `public`/`private`/`meta` at j, separated by any whitespace or comments (Lean treats a comment
+    as whitespace between tokens), is followed by `import`: an import command in a form the strict one-line
+    `_IMPORT_CMD` does not model, so the header must not end there. A run followed by anything else (`public theorem`,
+    `private def`, `meta def`) is an ordinary command and ends the header."""
+    k = j
+    while m := _MODIFIER_KW.match(src, k):
+        k = _skip_ws_and_comments(src, m.end())
+    return k != j and _IMPORT_KW.match(src, k) is not None
+
 def rewrite_imports(src: str, tag: str, local_modules: set[str]) -> str:
     _check_tag(tag)
     if src.startswith(BOM):
@@ -117,7 +130,7 @@ def rewrite_imports(src: str, tag: str, local_modules: set[str]) -> str:
             continue
         cmd = _IMPORT_CMD.match(src, j)
         if not cmd:
-            if _UNSUPPORTED_HEADER.match(src, j):
+            if _UNSUPPORTED_HEADER.match(src, j) or _modifiers_reach_import(src, j):
                 raise RewriteError(f"unsupported Lean header form at offset {j}: {src[j:j + 40]!r}")
             out.append(src[j:])
             return "".join(out)

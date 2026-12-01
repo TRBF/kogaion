@@ -92,10 +92,31 @@ def test_rewrite_leaves_open_and_namespace_alone():
                                  "module\nimport Mathlib\nmodule\nimport Foo\n",
                                  "meta public import Mathlib\n", "public\nimport Mathlib\n", "private public import Mathlib\n",
                                  "public import Mathlib Foo\n", "import all\n", "public import Lake\n",
-                                 "module\npublic import /- c -/ Mathlib\n"])
+                                 "module\npublic import /- c -/ Mathlib\n",
+                                 # Lean treats comments as whitespace between the modifiers and `import`
+                                 "module\npublic /- c -/ import Lake\n", "module\npublic -- c\n import Lake\n",
+                                 "public /- x -/ meta import Evil.Mod\n", "public meta /- c -/ import Foo\n",
+                                 "module\nprivate\n\n  meta\timport Lake\n", "meta /- c -/ public import Lake\n",
+                                 "import Foo\npublic -- c\nimport Lake\n", "module\nmeta -- c\nimport all Lake\n"])
 def test_rewrite_fails_closed_on_unsupported_header_forms(src):
     with pytest.raises(RewriteError):
         rewrite_imports(src, "S1", {"Foo"})
+
+def test_modifier_keywords_starting_ordinary_commands_end_the_header():
+    # `public`/`private`/`meta` also start ordinary commands; only a run of them that reaches `import` is an import
+    src = "module\npublic import Foo\n\npublic /- c -/ theorem t : True := trivial\nprivate -- c\n def x := 1\nmeta def y := 2\n"
+    out = rewrite_imports(src, "S1", {"Foo"})
+    assert out == src.replace("import Foo", "import OpenProblems.Sub.S1.Foo")
+
+def test_doc_comments_before_imports_are_skipped_like_comments():
+    # The scan skips `/-! ... -/` (and `/-- ... -/`) like any block comment and keeps rewriting the imports after it.
+    # Lean may instead end the header at a doc comment, making any later `import` a parse error; either way no import
+    # reaches the build unrewritten.
+    assert rewrite_imports("/-! doc -/\nimport Foo\n", "S1", {"Foo"}) == "/-! doc -/\nimport OpenProblems.Sub.S1.Foo\n"
+    assert rewrite_imports("/-- doc -/\nmodule\npublic import Foo\n", "S1", {"Foo"}) == \
+        "/-- doc -/\nmodule\npublic import OpenProblems.Sub.S1.Foo\n"
+    with pytest.raises(RewriteError):
+        rewrite_imports("/-! doc -/\nimport Lake\n", "S1", {"Foo"})
 
 def test_rewrite_allows_trailing_line_comment():
     assert rewrite_imports("import Foo -- ours\n", "S1", {"Foo"}) == "import OpenProblems.Sub.S1.Foo\n"

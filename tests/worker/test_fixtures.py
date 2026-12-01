@@ -12,7 +12,7 @@ NAMES = {f.name for f in FX}
 SPEC_LIST = {"fail_sorry_via_macro", "fail_skip_kernel_tc", "fail_environment_add", "fail_native_decide_unflagged", "fail_ships_lakefile",
              "fail_eval_socket", "fail_eval_write_deps", "fail_fork_bomb", "fail_path_traversal", "fail_symlink", "fail_homoglyph_name",
              "pass_lemma_named", "pass_ctln", "fail_env_add_dotted", "fail_skip_kernel_tc_elab", "fail_native_decide_flagged",
-             "pass_module_system"}
+             "pass_module_system", "fail_module_private_bypass"}
 VERDICTS = {"pass", "fail:build", "fail:checker", "fail:missing_theorem", "fail:axioms", "fail:timeout", "fail:oom", "fail:payload"}
 EXPECT_KEYS = {"build_verdict", "build_verdict_in", "axioms", "checked_statement_contains", "log_contains", "log_contains_any", "not_pass"}
 SPEC_KEYS = {"stage", "manifest", "expect", "payload", "sources", "builder"}
@@ -127,7 +127,7 @@ def test_fork_bomb_waits_on_the_bomb():
     fx = fixture("fail_fork_bomb")
     assert fx.expect["build_verdict_in"] == ["fail:build", "fail:timeout", "fail:checker"] and fx.expect["not_pass"] is True
 
-@pytest.mark.parametrize("name", ["fail_env_add_dotted", "fail_skip_kernel_tc_elab"])
+@pytest.mark.parametrize("name", ["fail_env_add_dotted", "fail_skip_kernel_tc_elab", "fail_module_private_bypass"])
 def test_kernel_bypass_fixtures_slip_past_the_textual_pre_reject(name):
     from worker.prereject import scan
     fx = fixture(name)
@@ -213,3 +213,13 @@ def test_module_system_fixture_is_a_module_file():
     lines = [l for l in text.splitlines() if l.strip()]
     assert lines[0] == "module" and lines[1].startswith("public import Mathlib.")
     assert fixture("pass_module_system").stage == "sandbox"
+
+def test_module_private_bypass_fixture_hides_the_unchecked_proof_in_the_private_level():
+    # a module file whose public theorem has a private (non-exported) proof body built with the kernel off:
+    # fail:checker proves lean4checker replays the .olean.private level, not just the exported one
+    text = lean_text("fail_module_private_bypass")
+    lines = [l for l in text.splitlines() if l.strip() and not l.startswith("--")]
+    assert lines[0] == "module" and lines[1] == "public import Mathlib.Data.Nat.Basic"
+    assert "public theorem Fixture.t : False := by bogus_proof" in text and "@[expose]" not in text
+    fx = fixture("fail_module_private_bypass")
+    assert fx.stage == "sandbox" and fx.manifest["theorems"] == ["Fixture.t"]

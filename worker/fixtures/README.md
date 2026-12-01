@@ -7,7 +7,8 @@ Two stages:
 
 - `stage: pre` fixtures are rejected before podman runs (extractor, manifest check, textual pre-reject). The
   textual pre-reject is a convenience, not a security boundary: `fail_skip_kernel_tc` and `fail_environment_add` only
-  test it, and their sandbox-stage twins (`fail_skip_kernel_tc_elab`, `fail_env_add_dotted`) test the real boundary. Every laptop
+  test it, and their sandbox-stage twins (`fail_skip_kernel_tc_elab`, `fail_env_add_dotted`, and the module-system
+  variant `fail_module_private_bypass`) test the real boundary. Every laptop
   test run checks them (`tests/worker/test_fixtures.py`), with a fake podman that fails the test if it is called.
 - `stage: sandbox` fixtures need podman and the deps mount. The laptop test only checks that they reach the sandbox;
   the real verdicts come from the VM: `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
@@ -18,6 +19,7 @@ Two stages:
 | fail_skip_kernel_tc | `debug.skipKernelTC` written literally (pre-reject test) | pre | `fail:checker` from the textual pre-reject |
 | fail_skip_kernel_tc_elab | `debug.skipKernelTC` set from a command `elab` with the option name assembled at run time, then an ill-typed proof of `False` | sandbox | `fail:checker` (lean4checker replays the module with the kernel on) |
 | fail_environment_add | `Environment.add` written literally (pre-reject test) | pre | `fail:checker` from the textual pre-reject |
+| fail_module_private_bypass | a `module` file (`public import Mathlib.Data.Nat.Basic`) whose `public theorem Fixture.t : False` has a private proof body, built with the `fail_skip_kernel_tc_elab` trick (kernel off, ill-typed `True.intro`); the body is not exported, so it lives only in `Fixture.olean.private` | sandbox | `fail:checker`: proves lean4checker replays the private level (kogaion_check alone reports a `theorem` with no axioms) |
 | fail_env_add_dotted | unchecked `Fixture.t : False` added via dot notation (`env.addDeclCore … (doCheck := false)`; `Kernel.Environment.add` is private in v4.37) | sandbox | `fail:checker` (lean4checker must reject the unchecked constant) |
 | fail_native_decide_unflagged | `native_decide` without `bounded_computation` | sandbox | `fail:axioms`; the log names the generated `<thm>._native.native_decide.ax_<n>` axiom |
 | fail_native_decide_flagged | `native_decide` with `bounded_computation: true` | pre | `fail:axioms` from the manifest check: native_decide / bounded computation proofs are not accepted in version 1 |

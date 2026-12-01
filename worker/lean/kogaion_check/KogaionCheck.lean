@@ -14,8 +14,8 @@ delaborator or unexpander from any imported module runs, so the submission canno
 beyond the constants it declares. Pretty printing therefore uses Lean's builtin delaborators only.
 
 Lean API notes for the VM build (written against Lean core as of v4.37; adjust here if a name moved):
-- `Lean.importModules (imports) (opts) (trustLevel := 0) (loadExts := false)`; `Import` is built as
-  `{ module := ... }` with the other fields defaulted.
+- `Lean.importModules (imports) (opts) (trustLevel := 0) (loadExts := false) (level := OLeanLevel.private)`;
+  `Import` is built as `{ module := ... }` with the other fields defaulted.
 - `Lean.ConstantInfo.isUnsafe` / `isPartial`; if `isPartial` is gone, match `.defnInfo v` on `v.safety`.
 - `Lean.collectAxioms` (the function behind `#print axioms`); the brief's alternative is
   `((Lean.CollectAxioms.collect n).run env).run {}` whose state has an `axioms : Array Name` field.
@@ -185,7 +185,10 @@ def main (args : List String) : IO UInt32 := do
       let modName := modStr.toName
       -- loadExts := false: initializers and extension states of imported modules are not loaded, so no code
       -- from the submission (or any import) is evaluated; only the constant map is read.
+      -- level := OLeanLevel.private (the v4.37 default, passed explicitly): a module-system submission keeps its
+      -- proof bodies in `.olean.private`; load every level, as if no `module` annotations were present.
       let env ← importModules #[{ module := modName }] Options.empty (trustLevel := 0) (loadExts := false)
+        (level := OLeanLevel.private)
       let mut allFound := true
       let mut level0 : Array Name := #[]
       for raw in names do
