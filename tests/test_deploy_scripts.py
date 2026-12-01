@@ -128,3 +128,8 @@ def test_sandbox_base_image_is_pinned_by_digest():
     import re
     froms = [l for l in (ROOT / "worker" / "sandbox.Containerfile").read_text().splitlines() if l.startswith("FROM ")]
     assert froms and all(re.search(r"@sha256:[0-9a-f]{64}$", l) for l in froms), froms
+
+def test_vm_worker_remote_git_trusts_the_root_owned_checkout_under_sudo():
+    remote = (DEPLOY / "vm_worker_remote.sh").read_text()
+    shim = 'git() { command git -c safe.directory="$REPO_DIR" "$@"; }'
+    assert shim in remote and remote.index(shim) < remote.index('git -C "$REPO_DIR" fetch')

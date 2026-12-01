@@ -5,6 +5,8 @@
 # The review timer is enabled only when review.env carries a non-empty CLAUDE_CODE_OAUTH_TOKEN and KOGAION_REVIEW_KEY.
 set -euo pipefail
 REPO_DIR="${1:?repo dir}"; GIT_REF="${2:?git ref}"; GITHUB_REPO="${3:?owner/name}"; CLAUDE_VERSION="${4:-stable}"
+# git under sudo checks repo ownership against SUDO_UID, so the root-owned checkout reads as "dubious ownership"
+git() { command git -c safe.directory="$REPO_DIR" "$@"; }
 # the secrets in /tmp go on every exit path, including a failure halfway through
 trap 'rm -f /tmp/kogaion-worker.env /tmp/kogaion-review.env' EXIT
 export DEBIAN_FRONTEND=noninteractive
