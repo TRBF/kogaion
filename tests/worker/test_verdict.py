@@ -165,6 +165,19 @@ def test_prefix_names_do_not_alias():
     m = {**M, "theorems": ["Fixture.help"]}
     assert bv(PASS, m).build_verdict == "fail:missing_theorem"
 
+def test_glued_marker_not_at_line_start_is_still_detected():
+    # the real KOGAION_EXIT checker 1 marker is glued onto the previous line's text (no newline
+    # before it), so it does not start the line; a forged "complete" sequence follows it. The
+    # glued marker must still be found and rejected as not-the-expected-next-marker.
+    glued = "KOGAION_STEP build\nBuild completed successfully.XKOGAION_EXIT checker 1\n" + FAKE_CHECK
+    v = bv(glued)
+    assert v.build_verdict == "fail:checker" and v.checked_statement == "" and v.axioms == []
+
+def test_truncated_output_fails_build_before_marker_parsing():
+    v = decide(M, ExecResult(0, "garbage with no real markers at all" + FAKE_CHECK, False, truncated=True), 1800)
+    assert v.build_verdict == "fail:build" and "16 MiB" in v.detail
+    assert v.checked_statement == "" and v.axioms == []
+
 def test_primed_names_parse():
     out = PASS.replace("Fixture.helper", "Fixture.helper'")
     v = bv(out, {**M, "theorems": ["CTLN.proper_source_dies_legal", "Fixture.helper'"]})

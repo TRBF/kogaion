@@ -13,7 +13,19 @@ def test_podman_command_has_every_spec_flag(cfg, tmp_path):
 
 def test_subprocess_exec_captures_output_and_exit():
     r = subprocess_exec([sys.executable, "-c", "import sys; print('out'); print('err', file=sys.stderr); sys.exit(3)"], 30, lambda: None)
-    assert r.exit_code == 3 and "out" in r.output and "err" in r.output and not r.timed_out
+    assert r.exit_code == 3 and "out" in r.output and "err" in r.output and not r.timed_out and not r.truncated
+
+def test_subprocess_exec_caps_output_and_calls_on_timeout():
+    killed = []
+    cmd = [sys.executable, "-c", "import sys\nfor _ in range(20000):\n    sys.stdout.write('x' * 200)\nsys.stdout.flush()"]
+    r = subprocess_exec(cmd, 30, lambda: killed.append(1), max_output_bytes=1000)
+    assert r.truncated and not r.timed_out and killed == [1]
+    assert len(r.output.encode("utf-8", errors="replace")) <= 2000
+
+def test_subprocess_exec_decodes_utf8_with_replace_not_locale():
+    cmd = [sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'\\xff\\xfe bad bytes')"]
+    r = subprocess_exec(cmd, 30, lambda: None)
+    assert "�" in r.output and not r.truncated
 
 def test_subprocess_exec_timeout_calls_on_timeout():
     killed = []
@@ -41,7 +53,20 @@ def test_podman_command_never_passes_env_or_worker_key(cfg, tmp_path):
 
 def test_run_sandbox_on_timeout_removes_named_container(cfg, tmp_path, monkeypatch):
     calls = []
-    monkeypatch.setattr(subprocess, "run", lambda c, **kw: calls.append(c))
+    monkeypatch.setattr(subprocess, "run", lambda c, **kw: calls.append((c, kw)))
     def fake(cmd, timeout_s, on_timeout): on_timeout(); return ExecResult(None, "", True)
     assert run_sandbox(cfg, tmp_path / "j", "S1", exec_fn=fake).timed_out
-    assert calls == [["podman", "rm", "-f", "kogaion-S1"]]
+    assert len(calls) == 1 and calls[0][0] == ["podman", "rm", "-f", "kogaion-S1"]
+    assert calls[0][1].get("timeout") == 60
+
+def test_run_sandbox_kill_swallows_timeout_expired(cfg, tmp_path, monkeypatch):
+    def boom(c, **kw):
+        raise subprocess.TimeoutExpired(c, kw.get("timeout", 60))
+    monkeypatch.setattr(subprocess, "run", boom)
+    def fake(cmd, timeout_s, on_timeout): on_timeout(); return ExecResult(None, "", True)
+    assert run_sandbox(cfg, tmp_path / "j", "S1", exec_fn=fake).timed_out
+
+def test_run_sandbox_kill_swallows_oserror(cfg, tmp_path, monkeypatch):
+    monkeypatch.setattr(subprocess, "run", lambda c, **kw: (_ for _ in ()).throw(OSError("no podman")))
+    def fake(cmd, timeout_s, on_timeout): on_timeout(); return ExecResult(None, "", True)
+    assert run_sandbox(cfg, tmp_path / "j", "S1", exec_fn=fake).timed_out

@@ -4,9 +4,11 @@ output are trusted; the submission's own prints are never parsed for the result.
 Anti-spoofing rule. run.sh prints, in this order and each exactly once, `KOGAION_STEP <s>` then
 `KOGAION_EXIT <s> <code>` for s = build, checker, check, and stops after the first non-zero code. A submission can
 print arbitrary lines during its own build, but cannot remove the real markers that run.sh prints afterwards. So
-every line beginning with `KOGAION_` must, in order, be exactly the next expected marker; any extra, duplicated,
-out-of-order, malformed (e.g. trailing `\\r`) or post-failure marker makes the whole transcript untrusted and the
-verdict `fail:checker`. Theorem statements and axiom lists are read only between the (validated, unique)
+every line containing `KOGAION_` anywhere (not just at the start, since a step's output may lack a trailing
+newline and glue the real marker mid-line) must, in order, be exactly the next expected marker; any extra,
+duplicated, out-of-order, malformed (e.g. trailing `\\r`), glued, or post-failure marker makes the whole transcript
+untrusted and the verdict `fail:checker`. Theorem statements and axiom lists are
+read only between the (validated, unique)
 `KOGAION_STEP check` and `KOGAION_EXIT check` lines, i.e. from the worker's compile of Check<tag>.lean."""
 import re
 from dataclasses import dataclass, field
@@ -46,7 +48,7 @@ def parse_transcript(output: str) -> Transcript:
     expected = [(kind, s) for s in STEPS for kind in ("STEP", "EXIT")]
     pos, check_start, check_end = 0, None, None
     for i, line in enumerate(lines):
-        if not line.startswith(MARKER_PREFIX):
+        if MARKER_PREFIX not in line:
             continue
         if pos >= len(expected):
             raise MarkerError(f"marker after the final step: {line!r}")
@@ -105,6 +107,8 @@ def _duplicates(section: str, names: list[str]) -> list[str]:
 def decide(manifest: dict, ex: ExecResult, timeout_s: int) -> Verdict:
     if ex.timed_out:
         return _fail("timeout", f"wall clock of {timeout_s}s exceeded; container removed")
+    if ex.truncated:
+        return _fail("build", "output exceeded 16 MiB")
     try:
         t = parse_transcript(ex.output)
     except MarkerError as e:
