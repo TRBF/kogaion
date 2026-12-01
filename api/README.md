@@ -35,4 +35,4 @@ re-run; everything is `CREATE ... IF NOT EXISTS`).
 docker build -f api/Dockerfile -t kogaion-api .
 ```
 
-The container reads `NEON_DSN` from its environment and serves on port 8080.
+The container reads `NEON_DSN` from its environment and serves on port 8080. A local `api/.env` is ignored by git and by the image build; keep real values out of the repo.
