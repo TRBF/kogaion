@@ -732,6 +732,48 @@ def test_submit_nothing_to_pack_message_names_informal_files(home, capsys):
     out = capsys.readouterr().out
     assert "writeup.tex" in out
 
+# ---- Task 13: lean submissions also carry writeup.tex, statement.md, verification*.md, lit_check.md ----
+
+def test_submit_lean_also_packs_writeup_statement_and_verification(home):
+    import io, tarfile
+    tmp, fake = home; _registered(home)
+    p = tmp / "problems" / "p3"; (p / "lean").mkdir(parents=True); (p / "compute").mkdir()
+    (p / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    for name, text in (("writeup.tex", "\\documentclass{article}"), ("statement.md", "# s"), ("verification.md", "# v"), ("verification-2.md", "# v2"),
+                       ("lit_check.md", "# l"), ("compute/report.md", "# r"), ("notes.txt", "not packed")):
+        (p / name).write_text(text)
+    ks._save_json(ks.ALIASES, {"p3": "pid3"})
+    assert ks.main(["submit", "p3", "--status", "SOLVED_FORMAL", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+    names = set(tarfile.open(fileobj=io.BytesIO(fake.last_raw), mode="r:gz").getnames())
+    assert names == {"lean/Foo.lean", "writeup.tex", "statement.md", "verification.md", "verification-2.md", "lit_check.md", "compute/report.md"}
+
+def test_submit_informal_still_packs_its_own_set(home):
+    import io, tarfile
+    tmp, fake = home; _registered(home)
+    p = tmp / "problems" / "p21"; (p / "compute").mkdir(parents=True)
+    (p / "writeup.tex").write_text("\\documentclass{article}")
+    (p / "compute" / "report.md").write_text("# r")
+    (p / "verification.md").write_text("# v")
+    (p / "statement.md").write_text("# s")
+    (p / "lit_check.md").write_text("# l")
+    (p / "notes.txt").write_text("not packed")
+    ks._save_json(ks.ALIASES, {"p21": "pid21"})
+    assert ks.main(["submit", "p21", "--kind", "informal", "--status", "SOLVED_INFORMAL", "--summary", "s"]) == 0
+    names = set(tarfile.open(fileobj=io.BytesIO(fake.last_raw), mode="r:gz").getnames())
+    assert names == {"writeup.tex", "statement.md", "lit_check.md", "compute/report.md", "verification.md"}
+
+def test_submit_lean_packs_only_extras_that_exist(home):
+    import io, tarfile
+    tmp, fake = home; _registered(home)
+    p = tmp / "problems" / "p22"; (p / "lean").mkdir(parents=True)
+    (p / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    (p / "writeup.tex").write_text("\\documentclass{article}")
+    # statement.md, lit_check.md, compute/report.md, verification*.md are all absent: must be skipped, not errors
+    ks._save_json(ks.ALIASES, {"p22": "pid22"})
+    assert ks.main(["submit", "p22", "--status", "SOLVED_FORMAL", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+    names = set(tarfile.open(fileobj=io.BytesIO(fake.last_raw), mode="r:gz").getnames())
+    assert names == {"lean/Foo.lean", "writeup.tex"}
+
 # ---- fix round 2 (after second review) ----
 
 def test_urllib_transport_retries_nonjson_429_and_keeps_outbox(home, monkeypatch):

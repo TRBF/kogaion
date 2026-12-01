@@ -356,17 +356,21 @@ def _cmd_sync_locked(pick_args, confirm_args, cfg):
 
 # ---------------------------------------------------------------- submit / review
 
-_PACK_GLOBS = {"lean": "lean/**/*.lean",
-               "informal": "lean/**/*.lean, writeup.tex, compute/report.md, verification*.md"}
+EXTRAS = ("writeup.tex", "statement.md", "lit_check.md", "compute/report.md")
+
+_EXTRAS_DESC = ", ".join(EXTRAS) + ", verification*.md"
+_PACK_GLOBS = {"lean": f"lean/**/*.lean, {_EXTRAS_DESC}",
+               "informal": f"lean/**/*.lean, {_EXTRAS_DESC}"}
 
 def _pack(slug, kind):
     """Build a reproducible gzip tar: fixed uid/gid/uname/gname/mode/mtime so two packs of the
     same tree are byte-identical and the payload carries no local username. Only regular files
-    are stored (no symlinks, no hardlink-as-LNKTYPE entries, since each member is built fresh)."""
+    are stored (no symlinks, no hardlink-as-LNKTYPE entries, since each member is built fresh).
+    Every kind also carries the EXTRAS that exist plus verification*.md, so the archive PR built
+    from the submission payload has what scripts/lint_ledger.py requires for SOLVED_*/PARTIAL."""
     pdir = ROOT / "problems" / slug
     files = sorted((pdir / "lean").rglob("*.lean")) if (pdir / "lean").is_dir() else []
-    if kind == "informal":
-        files += [p for p in [pdir / "writeup.tex", pdir / "compute" / "report.md"] if p.exists()] + sorted(pdir.glob("verification*.md"))
+    files += [pdir / e for e in EXTRAS if (pdir / e).exists()] + sorted(pdir.glob("verification*.md"))
     buf = io.BytesIO()
     names = []
     gz = gzip.GzipFile(fileobj=buf, mode="wb", mtime=0)
@@ -449,6 +453,8 @@ def cmd_submit(slug, kind, claimed_status, summary, theorems, bounded):
         print(f"submit: {e}"); return 2
     if not names:
         print(f"submit: nothing to pack (looked for {_PACK_GLOBS[kind]})"); return 2
+    if kind == "lean" and not any(n.startswith("lean/") for n in names):
+        print("submit: nothing to pack (no lean/*.lean files)"); return 2
     # local checks (theorems, pack) passed: only now is it worth a network round trip
     _warn_pin_mismatch(cfg)
     manifest = {"theorems": theorems, "bounded_computation": bounded, "slug": slug, "lean_dir": "lean/", "files": names}
