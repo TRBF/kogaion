@@ -25,10 +25,8 @@ def get(api, key, path):
         return json.load(r)
 
 def flags(acc):
-    out = []
-    if acc.get("novelty") == "independent_reproof": out.append("independent_reproof")
-    if "Lean.ofReduceBool" in (acc.get("axioms") or []): out.append("ofReduceBool")
-    return out
+    # the shared ledger v1 rejects native_decide outright, so there is no axiom flag (no ofReduceBool) to carry
+    return ["independent_reproof"] if acc.get("novelty") == "independent_reproof" else []
 
 def build(problems, submissions, fetched_at):
     probs = []
@@ -89,7 +87,7 @@ def main(argv=None):
     if not key:
         sys.exit("KOGAION_SNAPSHOT_KEY not set")
     try:
-        problems, submissions = get(api, key, "problems"), get(api, key, "submissions?public=1")
+        problems, submissions = get(api, key, "problems"), get(api, key, "submissions")
         new = build(problems, submissions, datetime.now(timezone.utc).isoformat(timespec="seconds"))
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException) as e:
         sys.exit(f"snapshot failed, previous file kept: {e}")

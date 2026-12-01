@@ -88,3 +88,38 @@ def test_domain_script_waits_for_dns_before_touching_the_app():
     # nothing is added or bound before the DNS wait loop has passed
     assert txt.index("exit 3") < txt.index("az containerapp hostname add") < txt.index("az containerapp hostname bind")
     assert "--validation-method CNAME" in txt and "customDomainVerificationId" in txt
+
+def test_vm_worker_env_files_never_sit_world_readable():
+    local = (DEPLOY / "60_vm_worker.sh").read_text()
+    remote = (DEPLOY / "vm_worker_remote.sh").read_text()
+    # local: private umask before the env files are written, and explicit 600 before they are copied
+    assert "umask 077" in local and local.index("umask 077") < local.index('cat > "$tmp/worker.env"')
+    assert 'chmod 600 "$tmp/worker.env" "$tmp/review.env"' in local
+    assert local.index('chmod 600 "$tmp/worker.env"') < local.index("scp ")
+    # remote: the /tmp copies go on every exit path, and move into /etc/kogaion before the slow apt step
+    trap = "trap 'rm -f /tmp/kogaion-worker.env /tmp/kogaion-review.env' EXIT"
+    assert trap in remote and remote.index(trap) < remote.index("apt-get")
+    assert remote.index("/etc/kogaion/worker.env") < remote.index("apt-get")
+    assert remote.index("/etc/kogaion/review.env") < remote.index("apt-get")
+
+def test_vm_worker_remote_review_path_restart_skip_and_loud_pull():
+    remote = (DEPLOY / "vm_worker_remote.sh").read_text()
+    unit = (ROOT / "worker" / "systemd" / "kogaion-review.service").read_text()
+    # no global symlink into the review user's home: the unit carries PATH instead
+    assert "/usr/local/bin/claude" not in remote
+    assert "Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin" in unit
+    # a running sandbox job is never killed by a re-run
+    assert "podman ps" in remote and "kogaion-" in remote
+    # the checkout update fails loudly
+    assert "--ff-only" in remote and "|| true\nelse git clone" not in remote
+    pull_line = next(l for l in remote.splitlines() if "pull -q --ff-only" in l)
+    assert "|| true" not in pull_line
+    # the Claude installer is downloaded to a file and checked before it runs
+    assert "curl -fsSL https://claude.ai/install.sh | bash" not in remote and "install.sh" in remote and "test -s" in remote
+
+def test_acr_admin_user_disabled_explicitly():
+    assert "--admin-enabled false" in (DEPLOY / "20_keyvault_acr.sh").read_text()
+
+def test_build_deploy_revision_suffix_is_unique_per_deploy():
+    build = (DEPLOY / "40_build_deploy.sh").read_text()
+    assert "--revision-suffix" in build and "%H%M%S" in build

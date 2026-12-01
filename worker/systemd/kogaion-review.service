@@ -5,6 +5,8 @@ Description=kogaion headless fidelity/novelty reviews (writes reports; applies n
 [Service]
 Type=oneshot
 EnvironmentFile=/etc/kogaion/review.env
+# the Claude Code CLI lives in the review user's ~/.local/bin (deploy/vm_worker_remote.sh installs it there; no global symlink)
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 WorkingDirectory=/opt/kogaion/kogaion
 ExecStart=/usr/bin/python3 -m worker.review_job --pending
 TimeoutStartSec=4h

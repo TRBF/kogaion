@@ -6,7 +6,7 @@ The reference instance runs in the maintainer's Azure subscription (see `docs/OP
 
 - A Linux host with Docker Engine and the compose plugin (`docker compose version` prints v2). 1 vCPU and 1 GB of RAM are enough for the API; Postgres needs disk for payloads (3 MiB max each, deleted after 30 days).
 - A DNS name and TLS in front of port 8080 (Caddy example below). The API itself speaks plain HTTP.
-- For the build gate: a second machine or the same host with 16 GB of RAM, podman, and a Mathlib checkout. That is the worker; see `worker/README.md` (plan 2) and the "Worker" section below.
+- For the build gate: a second machine or the same host with 16 GB of RAM, podman, and a Mathlib checkout. That is the worker; see `worker/README.md` and the "Worker" section below.
 
 ## Start the API and the database
 
@@ -29,9 +29,7 @@ Any reverse proxy works; the API trusts no proxy headers, so the registration ra
 
 ## Keys
 
-Labs register themselves (`scripts/ledger.py register --api https://api.example.org --name "<lab>" --accept-licence`). The two privileged roles, maintainer and worker, are minted straight into the database, never through the API. Each key is printed once: the maintainer key goes into that person's `.kogaion/lab.toml`, and the worker key goes into the worker's `/etc/kogaion/worker.env` (`KOGAION_WORKER_KEY`). Rotate a key by minting a new one and updating the holder's config.
-
-<!-- plan 3 Task 7 adds scripts/mint_key.py, the tool that mints maintainer and worker keys directly into the database. -->
+Labs register themselves (`scripts/ledger.py register --api https://api.example.org --name "<lab>" --accept-licence`). The two privileged roles, maintainer and worker, are minted straight into the database, never through the API. Use `DATABASE_URL=... scripts/mint_key.py --role maintainer|worker --name NAME`. Each key is printed once: the maintainer key goes into that person's `.kogaion/lab.toml`, and the worker key goes into the worker's `/etc/kogaion/worker.env` (`KOGAION_WORKER_KEY`). Rotate a key with `scripts/mint_key.py --rotate <lab id>` and update the holder's config.
 
 ## Worker
 
@@ -39,10 +37,10 @@ Labs register themselves (`scripts/ledger.py register --api https://api.example.
 
 ## Snapshot for your own site
 
-A lab that wants its own copy of the board can poll `GET /problems`, `/claims`, `/events` with its own key and build a static snapshot; the reference site's generator script and workflow are documented separately once published.
+A lab that wants its own copy of the board can use what the reference site uses: `scripts/shared_snapshot.py` (standard library only) reads `GET /problems` and `GET /submissions` with an ordinary lab key (`KOGAION_API_URL`, `KOGAION_SNAPSHOT_KEY`) and writes `site/data/shared.json`; `.github/workflows/shared-snapshot.yml` runs it every 15 minutes and commits the file only when the board moved.
 
 ## Backups and limits
 
     docker compose -f deploy/docker-compose.yml exec db pg_dump -U kogaion kogaion | gzip > kogaion-$(date +%F).sql.gz
 
-Budgets are constants in `api/auth.py` (200 writes, 5 submissions, 5 live claims per lab per UTC day; 3 registrations per IP per day). The archive bot needs a GitHub App installed on your archive repository with `contents: write` and `pull_requests: write`; leave the `GITHUB_APP_*` variables empty to run without it (accepted results then stay on the board only).
+Budgets are constants in `api/auth.py` (200 writes, 5 submissions, 5 live claims per lab per UTC day; 3 registrations per IP per day). The archive bot needs a GitHub App installed on your archive repository with Contents, Pull requests and Issues set to read and write (`deploy/80_github_app_check.sh` checks all three); leave the `GITHUB_APP_*` variables empty to run without it (accepted results then stay on the board only).

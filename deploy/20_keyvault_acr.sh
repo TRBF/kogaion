@@ -15,5 +15,5 @@ if [ -n "$kv_id" ]; then
 fi
 say "== container registry $AZ_ACR_NAME"
 if exists az acr show -n "$AZ_ACR_NAME" -g "$AZ_RESOURCE_GROUP" --query name; then note "registry" "exists, sku $(az acr show -n "$AZ_ACR_NAME" --query sku.name -o tsv)"
-else run az acr create -n "$AZ_ACR_NAME" -g "$AZ_RESOURCE_GROUP" -l "$AZ_LOCATION" --sku Basic; fi
+else run az acr create -n "$AZ_ACR_NAME" -g "$AZ_RESOURCE_GROUP" -l "$AZ_LOCATION" --sku Basic --admin-enabled false; fi  # no admin user: the app pulls with its managed identity
 note "login server" "$AZ_ACR_NAME.azurecr.io"

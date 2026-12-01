@@ -161,7 +161,7 @@ export default function Home() {
               </tbody>
             </table>
           </div>
-          <p className="after muted">Structured fields only; no text written by the submitter is shown. These rows are not counted anywhere on this page.</p>
+          <p className="after muted">The problem title and source are shown as the lab that first registered the problem entered them; the submitter’s own summary is not shown. These rows are not counted anywhere on this page.</p>
         </section>
       )}
 

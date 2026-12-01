@@ -34,7 +34,7 @@ def test_build_shapes_and_orders():
     doc = ss.build(PROBLEMS, SUBS, "2026-12-02T12:00:00+00:00")
     assert [p["slug"] for p in doc["problems"]] == ["alpha", "zeta"]
     a = doc["problems"][0]
-    assert a["accepted"]["flags"] == ["independent_reproof", "ofReduceBool"] and a["claims"][0]["lab"] == "lab-abc123"
+    assert a["accepted"]["flags"] == ["independent_reproof"] and a["claims"][0]["lab"] == "lab-abc123"
     assert [s["id"] for s in doc["submissions"]] == ["s2", "s1"]
     assert "summary" not in doc["submissions"][0] and "SECRET" not in json.dumps(doc["submissions"])
     assert doc["submissions"][0]["gates"] == {"build": None, "fidelity": None, "novelty": None}
@@ -101,5 +101,5 @@ def test_get_sends_bearer_key(monkeypatch):
         seen["url"], seen["auth"] = req.full_url, req.get_header("Authorization")
         return R(b'{"ok": 1}')
     monkeypatch.setattr(ss.urllib.request, "urlopen", fake)
-    assert ss.get("http://api.test/", "k1", "submissions?public=1") == {"ok": 1}
-    assert seen == {"url": "http://api.test/submissions?public=1", "auth": "Bearer k1"}
+    assert ss.get("http://api.test/", "k1", "submissions") == {"ok": 1}
+    assert seen == {"url": "http://api.test/submissions", "auth": "Bearer k1"}
