@@ -32,9 +32,11 @@ if [ -n "${AZ_ACR_NAME:-}" ]; then
   else note "acr $AZ_ACR_NAME" "TAKEN ($(az acr check-name -n "$AZ_ACR_NAME" --query message -o tsv))"; fi
 else note "acr" "AZ_ACR_NAME unset"; fi
 if [ -n "${AZ_KEYVAULT_NAME:-}" ]; then
-  if [ "$(az keyvault check-name --name "$AZ_KEYVAULT_NAME" --query nameAvailable -o tsv)" = "true" ]; then
-    note "keyvault $AZ_KEYVAULT_NAME" "available"
-  else note "keyvault $AZ_KEYVAULT_NAME" "TAKEN ($(az keyvault check-name --name "$AZ_KEYVAULT_NAME" --query message -o tsv))"; fi
+  if az keyvault show -n "$AZ_KEYVAULT_NAME" -g "$AZ_RESOURCE_GROUP" --query name -o tsv 2>/dev/null | grep -q .; then
+    note "key vault" "exists (ours)"
+  elif python3 -c "import socket,sys; socket.gethostbyname(sys.argv[1])" "$AZ_KEYVAULT_NAME.vault.azure.net" >/dev/null 2>&1; then
+    note "key vault name" "TAKEN or yours ($AZ_KEYVAULT_NAME.vault.azure.net resolves)"
+  else note "key vault name" "available (no DNS record)"; fi
 else note "keyvault" "AZ_KEYVAULT_NAME unset"; fi
 say "== vm $VM_NAME"
 if exists az vm show -g "$AZ_RESOURCE_GROUP" -n "$VM_NAME" --query name; then
