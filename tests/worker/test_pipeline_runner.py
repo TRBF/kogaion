@@ -380,3 +380,34 @@ def test_systemd_unit_is_a_plain_user_unit():
     directives = [l.split("=")[0] for l in unit.splitlines() if l and not l.startswith("#")]
     for bad in ("User", "ProtectSystem", "MemoryDenyWriteExecute", "PrivateUsers", "PrivateTmp", "NoNewPrivileges"):
         assert bad not in directives, bad
+
+def test_process_binds_the_verdict_to_this_jobs_tag(cfg):
+    other = "OpenProblems.Sub.S000000000000.Foo"
+    out = PRE + "KOGAION_STEP check\n" + recs("Foo.t", axioms="", consts=f"X.y@{other}") + "KOGAION_LOCAL_DEF X.y :: definition : Prop := True\nKOGAION_EXIT check 0\n"
+    r = process(job(), cfg, exec_fn=fake_exec(out))
+    assert r.build_verdict == "fail:checker" and TAG in r.log
+    ok = PRE + "KOGAION_STEP check\n" + recs("Foo.t", axioms="", consts=f"X.y@OpenProblems.Sub.{TAG}.Foo") + "KOGAION_LOCAL_DEF X.y :: definition : Prop := True\nKOGAION_EXIT check 0\n"
+    assert process(job(), cfg, exec_fn=fake_exec(ok)).build_verdict == "pass"
+
+# ---- final review: a rejected worker key is a configuration error, not an outage ----
+
+@pytest.mark.parametrize("status", [401, 403])
+def test_rejected_worker_key_is_logged_distinctly_and_exits_with_the_config_code(cfg, capsys, status):
+    t = FakeTransport([(status, {"error": "unauthorized"})] * 10)
+    slept = []
+    with pytest.raises(SystemExit) as e:
+        runner.loop(api_for(cfg, t), cfg, exec_fn=boom, sleep=slept.append, max_polls=10)
+    assert e.value.code == runner.CONFIG_EXIT_CODE == 2
+    assert len(slept) == runner.MAX_KEY_REJECTIONS - 1 == 2 and t.leases == [(status, {"error": "unauthorized"})] * 7
+    out = capsys.readouterr().out
+    assert out.count("worker key rejected") == 3 and f"({status})" in out
+
+def test_key_rejection_streak_resets_on_any_other_lease_result(cfg):
+    t = FakeTransport([(401, {}), (401, {}), (204, None), (401, {}), (401, {}), (503, {}), (401, {}), (401, {})])
+    runner.loop(api_for(cfg, t), cfg, exec_fn=boom, sleep=lambda s: None, max_polls=8)   # never three in a row: no exit
+
+def test_systemd_unit_stops_on_the_config_exit_code_and_has_no_ignored_network_target():
+    unit = (ROOT / "worker" / "systemd" / "kogaion-worker.service").read_text()
+    directives = [l for l in unit.splitlines() if l and not l.startswith("#")]
+    assert "RestartPreventExitStatus=2" in directives
+    assert not any(l.startswith(("After=", "Wants=")) and "network-online" in l for l in directives)

@@ -379,3 +379,13 @@ def test_lean_checker_source_never_cuts_raw_and_records_provenance():
     assert "getUsedConstants" in src and "getModuleIdxFor?" in src
     assert re.search(r"def maxLocalDefs : Nat := 50\b", src) and "too many local definitions" in src
     assert "`OpenProblems.Sub" in src
+
+# ---- final review: provenance bound to this job's tag ----
+
+def test_local_modules_must_carry_this_jobs_tag_when_given():
+    body = A_RECS + B_RECS.replace(B_CONSTS, f"Erdos.Statement@{LOCAL_MOD}") + local_def("Erdos.Statement")
+    ex = ExecResult(0, with_check(body), False)
+    assert decide(M, ex, 1800, tag="S3f9a1b2c4d5e").build_verdict == "pass"
+    assert decide(M, ex, 1800).build_verdict == "pass"                     # no tag: the one-tag rule only
+    v = decide(M, ex, 1800, tag="S000000000000")
+    assert v.build_verdict == "fail:checker" and "S3f9a1b2c4d5e" in v.detail and "S000000000000" in v.detail

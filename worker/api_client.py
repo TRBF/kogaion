@@ -20,6 +20,12 @@ def urllib_transport(method, url, body, headers, timeout=120):
 class ApiUnavailable(Exception):
     pass
 
+class ApiKeyRejected(ApiUnavailable):
+    """The API answered 401/403: the worker key is wrong, revoked or lacks the worker role. Not an outage."""
+    def __init__(self, status: int, msg: str):
+        super().__init__(msg)
+        self.status = status
+
 class ApiClient:
     def __init__(self, api_url: str, key: str, transport=urllib_transport):
         self.api_url, self.key, self.transport = api_url.rstrip("/"), key, transport
@@ -37,6 +43,8 @@ class ApiClient:
             return None
         if st == 200 and isinstance(j, dict):
             return j
+        if st in (401, 403):
+            raise ApiKeyRejected(st, f"lease: {st} {j}")
         raise ApiUnavailable(f"lease: {st} {j}")
 
     def heartbeat(self, lean: str, mathlib_rev: str) -> bool:

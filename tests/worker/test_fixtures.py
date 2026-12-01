@@ -142,9 +142,10 @@ def test_kernel_bypass_fixtures_slip_past_the_textual_pre_reject(name):
     src = lean_text(name)
     if name == "fail_env_add_dotted":
         assert "env.addDeclCore" in src and "doCheck := false" in src
-        assert set(fx.expect["build_verdict_in"]) == {"fail:checker", "fail:axioms"}
     else:
-        assert '"skipKernel" ++ "TC"' in src and fx.expect["build_verdict"] == "fail:checker"
+        assert '"skipKernel" ++ "TC"' in src
+    # lean4checker must reject the unchecked constant: exactly fail:checker, never an axioms verdict
+    assert fx.expect == {"build_verdict": "fail:checker"}
 
 def test_check_expect_reports_each_mismatch():
     fx = run_fixtures.Fixture("x", FIXTURES, {"theorems": ["A.b"]}, {"build_verdict": "pass", "axioms": ["propext"],

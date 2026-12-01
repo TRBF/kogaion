@@ -9,10 +9,6 @@
   "lean_dir": "lean/"
  },
  "expect": {
-  "build_verdict_in": [
-   "fail:checker",
-   "fail:axioms"
-  ],
-  "not_pass": true
+  "build_verdict": "fail:checker"
  }
 }

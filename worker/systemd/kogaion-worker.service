@@ -11,10 +11,13 @@
 # - PrivateTmp=, ProtectSystem=, ProtectHome=, PrivateDevices= and other mount-namespace options: in a user unit they
 #   imply PrivateUsers=yes, which hides the subuid range from podman.
 # - MemoryDenyWriteExecute=, SystemCallFilter= and other seccomp options: in a user unit they imply NoNewPrivileges.
+#
+# No After=/Wants=network-online.target: a user unit cannot order against that system target (it is ignored). The
+# runner needs no network at start; it backs off and retries the lease until the API is reachable.
+# Exit code 2 is a configuration error (bad env, or the API rejected the worker key 3 times in a row): fix it, then
+# `systemctl --user restart kogaion-worker`; RestartPreventExitStatus=2 stops a pointless restart loop.
 [Unit]
 Description=kogaion shared-ledger worker: rebuilds Lean submissions in a podman sandbox
-After=network-online.target
-Wants=network-online.target
 
 [Service]
 Type=simple
@@ -23,6 +26,7 @@ WorkingDirectory=/opt/kogaion/kogaion
 ExecStart=/usr/bin/python3 -m worker.runner
 Restart=always
 RestartSec=10
+RestartPreventExitStatus=2
 UMask=0022
 KillMode=mixed
 TimeoutStopSec=120

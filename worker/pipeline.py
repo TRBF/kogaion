@@ -142,7 +142,7 @@ def process(job: Job, cfg, exec_fn=subprocess_exec) -> Result:
         if not ex.timed_out and ex.exit_code in INFRA_EXITS:
             raise InfraError(f"{INFRA_EXITS[ex.exit_code]}: {ex.output[-2000:]}")
 
-        v = decide(job.manifest, ex, cfg.build_timeout_s)
+        v = decide(job.manifest, ex, cfg.build_timeout_s, tag=tag)
         statement = v.checked_statement
         if len(statement) > MAX_STATEMENT:
             marker = f"\n[... truncated by the worker at {MAX_STATEMENT} characters; see log ...]"

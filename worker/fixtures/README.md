@@ -18,7 +18,7 @@ Two stages:
 | fail_skip_kernel_tc | `debug.skipKernelTC` written literally (pre-reject test) | pre | `fail:checker` from the textual pre-reject |
 | fail_skip_kernel_tc_elab | `debug.skipKernelTC` set from a command `elab` with the option name assembled at run time, then an ill-typed proof of `False` | sandbox | `fail:checker` (lean4checker replays the module with the kernel on) |
 | fail_environment_add | `Environment.add` written literally (pre-reject test) | pre | `fail:checker` from the textual pre-reject |
-| fail_env_add_dotted | unchecked `Fixture.t : False` added via dot notation (`env.addDeclCore … (doCheck := false)`; `Kernel.Environment.add` is private in v4.37) | sandbox | `fail:checker` or `fail:axioms` (lean4checker must reject the unchecked constant) |
+| fail_env_add_dotted | unchecked `Fixture.t : False` added via dot notation (`env.addDeclCore … (doCheck := false)`; `Kernel.Environment.add` is private in v4.37) | sandbox | `fail:checker` (lean4checker must reject the unchecked constant) |
 | fail_native_decide_unflagged | `native_decide` without `bounded_computation` | sandbox | `fail:axioms` |
 | fail_ships_lakefile | payload carries `lakefile.toml` / `lean-toolchain` | pre | `fail:payload` |
 | fail_eval_socket | `#eval` running `bash -c 'exec 3<>/dev/tcp/1.1.1.1/80'` (a real connect; dash has no `/dev/tcp`) | sandbox | `fail:build` with a network error in the log (`Network is unreachable`, or `Connection refused` / `Cannot assign requested address`); the VM run must confirm the phrase |

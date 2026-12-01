@@ -192,9 +192,10 @@ def parse_records(section: str, names: list[str]) -> Records:
 def consts_in(payload: str) -> list[tuple[str, str]]:
     return _CONST_ITEM.findall(payload)
 
-def check_provenance(recs: Records, names: list[str]) -> tuple[str, str] | None:
+def check_provenance(recs: Records, names: list[str], tag: str | None = None) -> tuple[str, str] | None:
     """(fail class, detail) when the constants' provenance is unacceptable, else None. Checker-class problems (the
-    checker printed something it should not) come before the payload-class homoglyph rule."""
+    checker printed something it should not) come before the payload-class homoglyph rule. With `tag` (this job's
+    `job_tag`), every submission-local constant must come from `OpenProblems.Sub.<tag>.*`, not merely one tag."""
     local_defs = recs.local_defs
     tags, local = set(), []
     for n in names:
@@ -207,6 +208,8 @@ def check_provenance(recs: Records, names: list[str]) -> tuple[str, str] | None:
                 return "checker", f"{n} uses {c!r} from module {mod!r}, which a submission cannot import"
     if len(tags) > 1:
         return "checker", f"submission-local constants come from more than one job tag: {sorted(tags)}"
+    if tag is not None and tags and tags != {tag}:
+        return "checker", f"submission-local constants come from job tag {sorted(tags)[0]}, not this job's {tag}"
     unshown = [c for c in dict.fromkeys(local) if c not in local_defs]
     if unshown:
         return "checker", f"no KOGAION_LOCAL_DEF for submission-local constants {unshown[:20]}"
@@ -233,7 +236,8 @@ def statement_of(recs: Records, names: list[str]) -> str:
 def axioms_in(payload: str) -> set[str]:
     return {a.strip() for a in payload.split(",") if a.strip()}
 
-def decide(manifest: dict, ex: ExecResult, timeout_s: int) -> Verdict:
+def decide(manifest: dict, ex: ExecResult, timeout_s: int, tag: str | None = None) -> Verdict:
+    """`tag`: this job's `job_tag`; when given, local constants must come from `OpenProblems.Sub.<tag>.*`."""
     if ex.timed_out:
         return _fail("timeout", f"wall clock of {timeout_s}s exceeded; container removed")
     if ex.truncated:
@@ -274,7 +278,7 @@ def decide(manifest: dict, ex: ExecResult, timeout_s: int) -> Verdict:
         if killed:
             return _fail("oom", f"container exited {OOM_EXIT} after all steps reported 0")
         return _fail("checker", f"untrusted transcript: all steps reported 0 but the container exited {ex.exit_code}")
-    prov = check_provenance(recs, names)
+    prov = check_provenance(recs, names, tag)
     if prov:
         return _fail(*prov)
     not_thm = {n: recs[n]["KIND"] for n in names if recs[n]["KIND"] != "theorem"}
