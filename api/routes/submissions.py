@@ -1,0 +1,96 @@
+import base64, hashlib, json
+from typing import Literal, Optional
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+from ..auth import require_role, charge, display_name
+from ..errors import ApiError
+router = APIRouter()
+MAX_BYTES = 3 * 1024 * 1024
+
+class Review(BaseModel):
+    gate: Literal["fidelity", "novelty"]
+    verdict: str
+    report: str = Field(max_length=65536)
+    citation: Optional[str] = Field(default=None, max_length=2000)
+
+def try_accept(db, sid) -> bool:
+    n = db.exec("""UPDATE submissions SET accepted_at=now() WHERE id=%s AND accepted_at IS NULL AND kind='lean'
+                   AND build_verdict='pass' AND fidelity_verdict IN ('pass','partial') AND novelty_verdict IS NOT NULL""", (sid,))
+    return n == 1
+
+def _row(db, sid, me_id=None):
+    r = db.one("""SELECT id, problem_id, lab_id, kind, claimed_status, summary, manifest, payload_sha256, payload_bytes, payload_deleted_at,
+                         lease_until, lease_count, worker_state, build_verdict, toolchain, checked_statement, axioms,
+                         left(build_log, 65536) AS build_log, fidelity_verdict, fidelity_report, fidelity_at, novelty_verdict,
+                         novelty_citation, novelty_report, novelty_at, accepted_at, archive_pr, created_at
+                  FROM submissions WHERE id=%s""", (sid,))
+    if not r:
+        raise ApiError(404, "not_found", "submission")
+    for k in ("id", "problem_id", "lab_id"): r[k] = str(r[k])
+    for k in ("lease_until", "fidelity_at", "novelty_at", "accepted_at", "created_at", "payload_deleted_at"):
+        r[k] = r[k].isoformat() if r[k] else None
+    return r
+
+@router.post("/submissions")
+async def upload(request: Request, problem_id: str, kind: Literal["lean", "informal"], claimed_status: str, summary: str = "",
+                 me=require_role("lab", "maintainer")):
+    db = request.app.state.db
+    if request.headers.get("content-type", "").split(";")[0].strip() != "application/gzip":
+        raise ApiError(415, "unsupported_media_type", "Content-Type must be application/gzip")
+    try:
+        manifest = json.loads(base64.b64decode(request.headers.get("x-manifest", "")))
+        assert isinstance(manifest, dict) and isinstance(manifest.get("theorems"), list)
+    except Exception:
+        raise ApiError(422, "bad_manifest", "X-Manifest must be base64 JSON with a theorems list")
+    if kind == "lean" and not manifest["theorems"]:
+        raise ApiError(422, "bad_manifest", "theorems must be non-empty for kind=lean")
+    if len(summary) > 2000:
+        raise ApiError(422, "summary_too_long", "summary <= 2000 chars")
+    body = await request.body()
+    if len(body) > MAX_BYTES:
+        raise ApiError(413, "payload_too_large", "gzip payload must be <= 3 MiB")
+    if not db.one("SELECT 1 AS x FROM problems WHERE id=%s", (problem_id,)):
+        raise ApiError(404, "not_found", "problem")
+    charge(db, me["id"], "submissions")
+    row = db.one("""INSERT INTO submissions(problem_id, lab_id, kind, claimed_status, summary, manifest, payload, payload_sha256, payload_bytes)
+                    VALUES (%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s) RETURNING id""",
+                 (problem_id, me["id"], kind, claimed_status, summary, json.dumps(manifest), body, hashlib.sha256(body).hexdigest(), len(body)))
+    return JSONResponse(status_code=201, content={"submission_id": str(row["id"])})
+
+@router.get("/submissions/{sid}")
+def get_submission(sid: str, request: Request, me=require_role("lab", "maintainer", "worker")):
+    return _row(request.app.state.db, sid)
+
+@router.get("/submissions")
+def list_public(request: Request, public: int = 0, me=require_role("lab", "maintainer", "worker")):
+    db = request.app.state.db
+    rows = db.all("""SELECT s.id, s.problem_id, s.lab_id, l.name, s.kind, s.claimed_status, s.summary, s.worker_state, s.build_verdict,
+                            s.fidelity_verdict, s.novelty_verdict, s.axioms, s.accepted_at, s.archive_pr, s.created_at
+                     FROM submissions s JOIN labs l ON l.id=s.lab_id
+                     WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'')<>'fail' AND COALESCE(s.fidelity_verdict,'')<>'fail')
+                     ORDER BY s.created_at DESC LIMIT 500""")
+    out = []
+    for r in rows:
+        out.append({"id": str(r["id"]), "problem_id": str(r["problem_id"]), "lab": display_name(db, str(r["lab_id"]), r["name"]),
+                    "kind": r["kind"], "claimed_status": r["claimed_status"], "summary": r["summary"], "worker_state": r["worker_state"],
+                    "build_verdict": r["build_verdict"], "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
+                    "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
+                    "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()})
+    return {"submissions": out}
+
+@router.post("/submissions/{sid}/review")
+def review(sid: str, body: Review, request: Request, me=require_role("maintainer")):
+    db = request.app.state.db
+    _row(db, sid)
+    if body.gate == "fidelity":
+        if body.verdict not in ("pass", "partial", "fail"):
+            raise ApiError(422, "bad_verdict", "fidelity verdict: pass|partial|fail")
+        db.exec("UPDATE submissions SET fidelity_verdict=%s, fidelity_report=%s, fidelity_at=now() WHERE id=%s", (body.verdict, body.report, sid))
+    else:
+        if body.verdict not in ("new", "independent_reproof", "known"):
+            raise ApiError(422, "bad_verdict", "novelty verdict: new|independent_reproof|known")
+        db.exec("UPDATE submissions SET novelty_verdict=%s, novelty_citation=%s, novelty_report=%s, novelty_at=now() WHERE id=%s",
+                (body.verdict, body.citation, body.report, sid))
+    accepted = try_accept(db, sid)
+    return {"ok": True, "accepted": accepted}

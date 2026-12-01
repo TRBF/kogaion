@@ -1,0 +1,67 @@
+import base64, gzip, io, json, tarfile
+from tests.api.test_claims_events import _problem
+
+def _tgz(files: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as t:
+        for name, data in files.items():
+            ti = tarfile.TarInfo(name); ti.size = len(data); t.addfile(ti, io.BytesIO(data))
+    return buf.getvalue()
+
+def _manifest(**kw):
+    m = {"theorems": ["Foo.bar"], "bounded_computation": False, "slug": "p1", "lean_dir": "lean/", **kw}
+    return base64.b64encode(json.dumps(m).encode()).decode()
+
+def _submit(client, lab, pid, **kw):
+    body = _tgz({"lean/Foo.lean": b"theorem bar : True := trivial\n", "writeup.tex": b"x"})
+    return client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "proof"},
+                       headers={**lab["headers"], "X-Manifest": _manifest(**kw), "Content-Type": "application/gzip"}, content=body)
+
+def test_upload_and_fetch(client, lab):
+    pid = _problem(client, lab)
+    r = _submit(client, lab, pid); assert r.status_code == 201
+    sid = r.json()["submission_id"]
+    d = client.get(f"/submissions/{sid}", headers=lab["headers"]).json()
+    assert d["worker_state"] == "queued" and d["payload_bytes"] > 0 and "payload" not in d and len(d["payload_sha256"]) == 64
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "UNVERIFIED_EXTERNAL"
+
+def test_rejects_wrong_content_type_empty_theorems_and_oversize(client, lab):
+    pid = _problem(client, lab)
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "text/plain"}, content=b"x")
+    assert r.status_code == 415
+    assert _submit(client, lab, pid, theorems=[]).status_code == 422
+    big = gzip.compress(b"\0" * (3 * 1024 * 1024 + 1), compresslevel=0)
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip"}, content=big)
+    assert r.status_code == 413
+
+def test_submission_budget_five_per_day(client, lab):
+    pid = _problem(client, lab)
+    for _ in range(5): assert _submit(client, lab, pid).status_code == 201
+    assert _submit(client, lab, pid).status_code == 429
+
+def test_review_and_acceptance_rule(client, lab, maintainer, db):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    assert client.post(f"/submissions/{sid}/review", json={"gate": "fidelity", "verdict": "pass", "report": "ok"}, headers=lab["headers"]).status_code == 403
+    client.post(f"/submissions/{sid}/review", json={"gate": "fidelity", "verdict": "pass", "report": "matches"}, headers=maintainer["headers"])
+    client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "nothing found", "citation": ""}, headers=maintainer["headers"])
+    assert client.get(f"/submissions/{sid}", headers=lab["headers"]).json()["accepted_at"] is None  # no build pass yet
+    db.exec("UPDATE submissions SET build_verdict='pass', worker_state='done' WHERE id=%s", (sid,))
+    from api.routes.submissions import try_accept
+    assert try_accept(db, sid) is True
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "SOLVED_FORMAL"
+    pub = client.get("/submissions", params={"public": 1}, headers=lab["headers"]).json()["submissions"]
+    assert pub[0]["lab"] == "lab-one" and "build_log" not in pub[0]
+
+def test_informal_never_accepts(client, lab, maintainer, db):
+    pid = _problem(client, lab)
+    body = gzip.compress(b"x")
+    sid = client.post("/submissions", params={"problem_id": pid, "kind": "informal", "claimed_status": "PARTIAL", "summary": "computation"},
+                      headers={**lab["headers"], "X-Manifest": _manifest(theorems=[]), "Content-Type": "application/gzip"}, content=body).json()["submission_id"]
+    for gate, v in (("fidelity", "pass"), ("novelty", "new")):
+        client.post(f"/submissions/{sid}/review", json={"gate": gate, "verdict": v, "report": "r"}, headers=maintainer["headers"])
+    db.exec("UPDATE submissions SET build_verdict='pass' WHERE id=%s", (sid,))
+    from api.routes.submissions import try_accept
+    assert try_accept(db, sid) is False
