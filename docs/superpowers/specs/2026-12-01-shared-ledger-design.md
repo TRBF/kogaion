@@ -166,6 +166,7 @@ Trust roots: the Lean kernel inside the sandbox, the maintainer key, the GitHub 
 |---|---|
 | Code execution at elaboration time steals keys / pivots | no network namespace, read-only deps mount, uid nobody, cap-drop, pids/memory/cpu limits, tmpfs discarded; worker key only in the runner; IMDS blocked |
 | Poisoned Mathlib oleans | deps mounted read-only; lakefile/manifest/toolchain worker-owned |
+| Residual: a crafted `.olean` overwritten by later build-time code (one module's elaboration-time code rewrites an already compiled module's `.olean`); the loader does not validate structure | mitigated by `kill -9 -1` before the `.olean` copies and a fresh check directory holding only copied files; per-module sequential compile + hash is a possible hardening; the 24 h veto window and gate 2 (human fidelity review) remain |
 | Faked verdict from inside the file (`skipKernelTC`, `Environment.add`, `sorryAx` by macro, fake `#print axioms` in log) | lean4checker + worker-written Check file; verdict parsed from the worker's own compile, never from submission output |
 | Manifest names a trivial lemma | fidelity reviewer reads the `#check` of every manifest name; theorem count shown on the board |
 | Statement drift via self-posted weakened problem | `source_key` identity, verbatim quote + citation required, fidelity judged against the source, trigram duplicate check, maintainer novelty/lit verdict |

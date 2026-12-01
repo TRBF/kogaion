@@ -36,6 +36,13 @@ about the submission. The lease then runs out and the API hands the job out agai
 - `/etc/kogaion/worker.env`, copied from `worker/worker.env.example`: root-owned, `chmod 0640`, group = the worker
   user's group. The worker key belongs to a lab with role `worker`.
 - The user unit `worker/systemd/kogaion-worker.service`; the install commands are at the top of the file.
+- cgroup v2 controller delegation for the worker's user slice: rootless `podman run --cpus/--memory/--pids-limit`
+  fails (exit 125) without it. As root, write `/etc/systemd/system/user@.service.d/kogaion-delegate.conf` with
+  `[Service]` and `Delegate=cpu cpuset memory pids io`, run `systemctl daemon-reload`, and restart the worker user's
+  manager (`systemctl restart user@<uid>.service`); `cat /sys/fs/cgroup/user.slice/user-<uid>.slice/cgroup.controllers`
+  must then list those controllers.
+- Exit code 2 from the runner is a configuration error, including the API rejecting the worker key (401/403) three
+  times in a row (logged as `worker key rejected`); the unit does not restart on it. Fix the key, then restart.
 
 ## Checking an installation
 

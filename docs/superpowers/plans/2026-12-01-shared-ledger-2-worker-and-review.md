@@ -16,7 +16,7 @@ Spec: `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` (sections Arch
 - `worker/` and `scripts/` code is standard library only (urllib, tarfile, gzip, json, subprocess, threading, hashlib, re). The VM needs only Python 3.12 and podman; no venv. Code must run on Python 3.12 (do not use 3.13+/3.14-only syntax even though the local lab venv is 3.14).
 - The worker is a plain systemd service; nothing Azure-specific in its code. Config comes from environment variables loaded by systemd from `/etc/kogaion/worker.env` (root-owned, group-readable by the worker user): `KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR` (required); `KOGAION_JOB_DIR` (default `/var/lib/kogaion/jobs`), `KOGAION_PODMAN_IMAGE` (default `docker.io/library/debian:bookworm-slim`), `KOGAION_BUILD_TIMEOUT_S` (default `1800`), `KOGAION_POLL_S` (default `30`).
 - The runner never executes submission content outside the sandbox. Only `lean/**/*.lean` files from the payload reach the job dir; `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` are copied from `KOGAION_LEAN_ROOT` (the pinned checkout of `lean/OpenProblems` on `main`), never from the payload.
-- Strict extractor limits (spec): reject absolute paths, `..`, symlinks, hardlinks, device files, > 400 members, > 8 MiB unpacked, any path outside `problems/<manifest.slug>/`, non-UTF-8 under `lean/`. Lean file cap: `MAX_LEAN_FILES = 120` (the spec says 50, but its own positive fixture `HypercubeFactorizationNative.lean` needs 111 files; see Self-review).
+- Strict extractor limits (spec): reject absolute paths, `..`, symlinks, hardlinks, device files, > 400 members, > 8 MiB unpacked, any path outside `problems/<manifest.slug>/`, non-UTF-8 under `lean/`. Lean file cap: `MAX_LEAN_FILES = 120` (the spec says 50, but its own positive fixture `HypercubeFactorizationNative.lean` has an import closure of 60 modules, `CertK*` excluded; 120 keeps headroom for closures of that size; see Self-review).
 - Sandbox flags, verbatim from the spec: `podman run --rm --network none --read-only --user 65534 --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 16g --cpus 8 --tmpfs /work:size=8g -v <deps>:/deps:ro ...`, 30-minute wall clock; steps `lake build OpenProblems.Sub.<tag>`, then `lean4checker`, then `lake env lean Check<tag>.lean`. `<tag>` is `S` + the first 12 hex digits of the submission UUID (UUIDs are not Lean identifiers).
 - Verdict `pass` iff all three steps exit 0, every manifest name resolves, no `sorryAx`, and axioms ⊆ `{propext, Classical.choice, Quot.sound}` ∪ (`{Lean.ofReduceBool}` iff `manifest.bounded_computation`). Otherwise exactly one of `fail:build | fail:checker | fail:missing_theorem | fail:axioms | fail:timeout | fail:oom | fail:payload`. Text pre-reject (same verdict class) for `sorry`, `admit`, `unsafe`, `implemented_by`, `extern`, `skipKernelTC`, `Environment.add`, `initialize`, `IO.Process`.
 - Verdicts are parsed only from the worker's own compile of the worker-written `Check<tag>.lean`, never from submission output.
@@ -550,7 +550,7 @@ import io, re, tarfile
 
 MAX_MEMBERS = 400
 MAX_UNPACKED = 8 * 1024 * 1024
-MAX_LEAN_FILES = 120   # spec text says 50; the hypercube positive fixture has 111 files (see plan self-review)
+MAX_LEAN_FILES = 120   # spec text says 50; the hypercube fixture's import closure is 60 modules (CertK* excluded); 120 is headroom
 FORBIDDEN_NAMES = {"lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
 SEGMENT = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$")   # no leading dot, no spaces, no control chars
 
@@ -3281,7 +3281,7 @@ Expected: `podman-ok`. (`KOGAION_API_URL`/`KOGAION_WORKER_KEY` may stay as the e
 ```bash
 sudo -iu kogaion-worker bash -c 'set -a; . /etc/kogaion/worker.env; set +a; cd /opt/kogaion/kogaion && python3 -m worker.run_fixtures --write-results' 2>&1 | tee /tmp/fixtures.log
 ```
-Expected: 14 rows, each ending in `ok`, last line `14/14 fixtures as expected`. Typical durations: pre-stage rows under 1 s, `pass_ctln` a few minutes, `pass_hypercube_native` 10–25 minutes (111 modules with `native_decide` certificates), `fail_fork_bomb` up to the 30-minute timeout.
+Expected: 14 rows, each ending in `ok`, last line `14/14 fixtures as expected`. Typical durations: pre-stage rows under 1 s, `pass_ctln` a few minutes, `pass_hypercube_native` 10–25 minutes (its 60-module import closure with `native_decide` certificates), `fail_fork_bomb` up to the 30-minute timeout.
 
 Triage if a row is not `ok` (fix the code on the laptop, push, `git pull` on the VM, rerun with `--only NAME`):
 - every sandbox row `fail:build` with `lake` complaining about the manifest or packages: `/opt/kogaion/deps/packages` is not a copy of a *built* `.lake/packages` at the pinned manifest, or lake wants to write there (then the trace files are stale: rebuild in `lean/OpenProblems`, copy again);
@@ -3314,7 +3314,7 @@ On the laptop: `git pull` and read `worker/fixtures/RESULTS.md`; every row must 
 - Rollout: Task 14 covers the VM part of step 1 (worker user, rootless podman, read-only deps) and the fixture proof before step 4; IMDS blocking, keys and unit enablement are plan 3 / private ops notes as the spec says.
 
 **Spec ambiguities resolved here (also reported to the controller)**
-1. `MAX_LEAN_FILES = 120`, not the spec's 50: the spec's own positive fixture `HypercubeFactorizationNative.lean` needs 111 modules, so 50 would fail the spec's acceptance test (rollout step 4). The constant is in one place (`worker/extractor.py`).
+1. `MAX_LEAN_FILES = 120`, not the spec's 50: the spec's own positive fixture `HypercubeFactorizationNative.lean` has an import closure of 60 modules (the 52 unused `CertK*` modules excluded), so 50 would fail the spec's acceptance test (rollout step 4); 120 keeps headroom. The constant is in one place (`worker/extractor.py`).
 2. `OpenProblems.Sub.<id>`: `<id>` is `S` + 12 hex digits of the submission UUID (`job_tag`), because a UUID is not a Lean identifier.
 3. Tar paths are relative to `problems/<slug>/` (plan 1's client packs `lean/Foo.lean`); a `problems/<slug>/` prefix is accepted and stripped; any other `problems/…` prefix is rejected as "outside problems/<slug>/".
 4. `fail_fork_bomb` may legitimately end as `fail:build`, `fail:checker` or `fail:timeout`; the fixture asserts "never pass" plus that set. `fail_eval_socket` spells `Process.output` without `IO.` so the pre-reject does not fire and `--network none` is what fails it.

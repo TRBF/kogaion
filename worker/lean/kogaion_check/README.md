@@ -48,7 +48,7 @@ axioms and `CONSTS` are never cut.
 `worker/verdict.py` (record names in `RECORDS`/`SIGNALS`; a test checks this file uses exactly those):
 - `fail:checker` when a `TYPE_RAW` line ends in the cut marker, when `TYPE` or `TYPE_RAW` is Lean's pretty-print
   failure placeholder, when a `CONSTS` module is outside `Init`, `Lean`, `Std`, `Mathlib`, `Batteries`, `Aesop`,
-  `Plausible`, `ProofWidgets`, `Qq`, `LeanSearchClient`, `ImportGraph`, `Cli` and `OpenProblems.Sub.<tag>.*` (one tag),
+  `Plausible`, `ProofWidgets`, `Qq`, `LeanSearchClient`, `ImportGraph`, `Cli` and `OpenProblems.Sub.<tag>.*` (this job's tag only),
   or when a submission-local constant in `CONSTS` has no `LOCAL_DEF`;
 - `fail:payload` when a submission-local constant's name is not a plain ASCII dotted identifier (homoglyph
   defence: `Nat.Prіme` with a Cyrillic `і`). Library constants may have any name; their module proves where they
@@ -66,6 +66,15 @@ Lean's own `Init` or in Mathlib (for example `+` or `∑`) may print as the unde
 reviewer compares the raw form (not the hash, not the readable form) with the source, and checks each `local`
 definition: a statement `T : Erdos.Statement` where the submission defines `Erdos.Statement := True` reads
 plausibly by name only.
+
+## Residual risk: crafted `.olean` files
+
+A submission runs code at build time (elaboration), and that code can overwrite another module's `.olean` after the
+module was compiled. Lean's `.olean` loader does not validate the file's structure, so lean4checker and this program
+could be handed a crafted file rather than what the compiler wrote. Mitigations today: `run.sh` kills every
+process (`kill -9 -1`) before copying the `.olean` files, and the check runs in a fresh directory holding only those
+copies. A possible hardening is a per-module sequential compile with a hash taken right after each module builds. The
+24 h veto window on archive PRs and gate 2 (the human fidelity review) remain behind it.
 
 ## What counts as a pass
 

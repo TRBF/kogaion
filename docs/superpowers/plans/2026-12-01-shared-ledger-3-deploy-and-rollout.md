@@ -31,7 +31,7 @@ Spec: `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` (sections Open
 - Resource group `kogaion-rg` in `swedencentral` holds VM `kogaion-hunt` (Standard_D16s_v5, Ubuntu; was `VM running` at plan time, often deallocated when idle at about $0.77/h). The worker runs on it. `az` 2.90.0 is logged in on the laptop (subscription "Azure subscription 1"); no `az` extensions installed; `az postgres flexible-server list-skus -l swedencentral` lists `Standard_B1ms` under Burstable and PostgreSQL versions 11–18; provider `Microsoft.DBforPostgreSQL` is `NotRegistered` (Task 4's script registers it). The Azure Native Neon integration is not available in this subscription, which is why the owner chose Flexible Server (spec, Amendment 2026-12-01).
 - DNS for `kogaion-lab.com` is at Namecheap (manual records). The static site is GitHub Pages on `kogaion-lab.com`; `kogaion-lab.eu` redirects. GitHub repo `TRBF/kogaion`; `gh` is logged in as `TRBF`. Local tools present: `gh`, `jq`, `openssl`, `psql`, `initdb`, `node`/`npm`; `dig` is required by Task 6 (install `bind` / `dnsutils` if missing).
 - Four existing Lean results (`ledger.jsonl`): `ctln-proper-sources-die` (SOLVED_FORMAL, `CTLN.proper_source_dies_legal`, 1 file), `lattice-sensitivity-zd-colorings` (SOLVED_FORMAL, `LatticeSensitivity.lattice_sensitivity_lower_bound`, 7 files incl. `LatticeSensitivity/*.lean` and `PrintAxioms.lean`), `rectangle-free-grid-5-coloring` (PARTIAL, four `RectangleFreeGrid5.exists_rectangleFree_*` theorems; `lean/header.lean` is a generator template, not a module), `behague-hypercube-connected-1-factorization-r-d` (PARTIAL; `problems/<slug>/lean/` has no `.lean` files; the proof `HypercubeFactorization.r_eq_three_native` lives in `lean/OpenProblems/OpenProblems/HypercubeFactorization{,Native}` with a 60-module import closure (1.6 MB, largest file 50 kB), uses `native_decide`; it fits plan 2's `MAX_LEAN_FILES = 120` and the client's 1 MiB per-file limit, so it is copied, not restructured).
-- Names fixed by plan 2 and used verbatim here: systemd *user* units `worker/systemd/kogaion-worker.service` (`WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), `worker/systemd/kogaion-review.service` + `kogaion-review.timer` (hourly); env files `/etc/kogaion/worker.env` (`KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`) and `/etc/kogaion/review.env` (`KOGAION_API_URL`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`); deps layout `toolchain/ packages/ lean4checker` under `KOGAION_DEPS_DIR`, world-readable; `python3 -m worker.run_fixtures [--only NAME] [--write-results]` (writes `worker/fixtures/RESULTS.md`); `python3 -m worker.review_job <submission_id> --gate fidelity|novelty` or `--pending`, reports at `$KOGAION_REVIEW_DIR/<submission_id>/{fidelity,novelty}.md`; API env `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_REPO` (the installation is discovered through `/repos/<owner>/<name>/installation`; there is no installation-id variable); `build_verdict` values `pass` and `fail:<build|checker|missing_theorem|axioms|timeout|oom|payload>`; PR labels `bot`, `informal`, `veto`; `ARCHIVE_VETO_HOURS = 24` in `scripts/archive_merge.py`; `.github/workflows/archive-merge.yml` hourly. The two known duplicate pairs are `kobon-triangles-k18` (OPEN) / `kobon-triangles-18-lines` (CANDIDATE) and `pierce-expansion-length` / `pierce-expansion-length-shallit` (both CANDIDATE): the seed skips CANDIDATE, so neither pair produces two rows.
+- Names fixed by plan 2 and used verbatim here: systemd *user* units `worker/systemd/kogaion-worker.service` (`WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), `worker/systemd/kogaion-review.service` + `kogaion-review.timer` (hourly); env files `/etc/kogaion/worker.env` (`KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`) and `/etc/kogaion/review.env` (`KOGAION_API_URL`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`); deps layout `toolchain/ packages/ lean4checker kogaion_check` under `KOGAION_DEPS_DIR`, world-readable; `python3 -m worker.run_fixtures [--only NAME] [--write-results]` (writes `worker/fixtures/RESULTS.md`); `python3 -m worker.review_job <submission_id> --gate fidelity|novelty` or `--pending`, reports at `$KOGAION_REVIEW_DIR/<submission_id>/{fidelity,novelty}.md`; API env `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_REPO` (the installation is discovered through `/repos/<owner>/<name>/installation`; there is no installation-id variable); `build_verdict` values `pass` and `fail:<build|checker|missing_theorem|axioms|timeout|oom|payload>`; PR labels `bot`, `informal`, `veto`; `ARCHIVE_VETO_HOURS = 24` in `scripts/archive_merge.py`; `.github/workflows/archive-merge.yml` hourly. The two known duplicate pairs are `kobon-triangles-k18` (OPEN) / `kobon-triangles-18-lines` (CANDIDATE) and `pierce-expansion-length` / `pierce-expansion-length-shallit` (both CANDIDATE): the seed skips CANDIDATE, so neither pair produces two rows.
 
 ---
 
@@ -50,7 +50,7 @@ deploy/
   40_build_deploy.sh                  # az acr build api/Dockerfile; update image; wait for /health
   50_domain.sh                        # prints DNS records, verifies them, binds api.kogaion-lab.com + managed cert
   60_vm_worker.sh                     # local half: VM power, scp the two env files, run the remote halves over ssh
-  vm_deps_remote.sh                   # remote (root on the VM): build KOGAION_DEPS_DIR (toolchain/ packages/ lean4checker)
+  vm_deps_remote.sh                   # remote (root on the VM): build KOGAION_DEPS_DIR (toolchain/ packages/ lean4checker kogaion_check)
   vm_worker_remote.sh                 # remote (root on the VM): users, podman, env files, IMDS rule, user units
   70_secrets.sh                       # Key Vault secret from stdin; --check lists names only
   80_github_app_check.sh              # read-only: signs a JWT with the App key, lists installations
@@ -165,7 +165,7 @@ VM_NAME=kogaion-hunt
 VM_SSH=                                  # ssh target user@host, e.g. azureuser@<public ip> (00_check_prereqs.sh prints the ip)
 VM_REPO_DIR=/opt/kogaion/kogaion         # root-owned checkout the worker runs from (= WorkingDirectory of worker/systemd/kogaion-worker.service)
 VM_HUNT_REPO_DIR=                        # the research loop's checkout on the VM with a built lean/OpenProblems/.lake, e.g. /home/<user>/kogaion
-VM_DEPS_DIR=/opt/kogaion/deps            # KOGAION_DEPS_DIR: toolchain/ packages/ lean4checker, built by deploy/vm_deps_remote.sh
+VM_DEPS_DIR=/opt/kogaion/deps            # KOGAION_DEPS_DIR: toolchain/ packages/ lean4checker kogaion_check, built by deploy/vm_deps_remote.sh
 ```
 
 - [ ] **Step 4: Write `deploy/lib.sh`**
@@ -544,7 +544,7 @@ Each key is printed once. The maintainer key goes into that person's `.kogaion/l
 
 ## Worker
 
-`worker/README.md` lists what the worker needs: a dedicated user with rootless podman, a checkout of this repo (only the three pin files under `lean/OpenProblems/` are read), a deps directory (`toolchain/`, `packages/`, `lean4checker`) mounted read-only into every sandbox, `/etc/kogaion/worker.env` from `worker/worker.env.example`, and the systemd *user* unit `worker/systemd/kogaion-worker.service`. The two scripts the reference instance runs as root on its VM are generic and reusable: `deploy/vm_deps_remote.sh <checkout with a built Mathlib> <deps dir>` builds the deps directory from an existing `lake build`; `deploy/vm_worker_remote.sh <repo dir> <git ref> <owner/name>` creates the `kogaion-worker` and `kogaion-review` users, installs the env files you placed at `/tmp/kogaion-worker.env` and `/tmp/kogaion-review.env`, blocks the cloud metadata endpoint for those uids and enables the user units. Then run `python3 -m worker.run_fixtures` as the worker user once: every row must say ok. Headless fidelity/novelty reports (`worker/review_job.py`, `claude -p`) need a Claude Code OAuth token in `/etc/kogaion/review.env` and cost tokens on that account.
+`worker/README.md` lists what the worker needs: a dedicated user with rootless podman, a checkout of this repo (only the three pin files under `lean/OpenProblems/` are read), a deps directory (`toolchain/`, `packages/`, `lean4checker`, `kogaion_check`) mounted read-only into every sandbox, `/etc/kogaion/worker.env` from `worker/worker.env.example`, and the systemd *user* unit `worker/systemd/kogaion-worker.service`. The two scripts the reference instance runs as root on its VM are generic and reusable: `deploy/vm_deps_remote.sh <checkout with a built Mathlib> <deps dir>` builds the deps directory from an existing `lake build`; `deploy/vm_worker_remote.sh <repo dir> <git ref> <owner/name>` delegates the cgroup v2 controllers rootless podman needs (`Delegate=cpu cpuset memory pids io` for `user@.service`), creates the `kogaion-worker` and `kogaion-review` users, installs the env files you placed at `/tmp/kogaion-worker.env` and `/tmp/kogaion-review.env`, blocks the cloud metadata endpoint for those uids and enables the user units. Then run `python3 -m worker.run_fixtures` as the worker user once: every row must say ok. Headless fidelity/novelty reports (`worker/review_job.py`, `claude -p`) need a Claude Code OAuth token in `/etc/kogaion/review.env` and cost tokens on that account.
 
 ## Snapshot for your own site
 
@@ -1460,19 +1460,20 @@ Prerequisite: plan 2 merged on the branch the VM checks out (`worker/runner.py`,
 
 **Files:**
 - Create: `deploy/vm_deps_remote.sh`, `deploy/vm_worker_remote.sh`, `deploy/60_vm_worker.sh`
-- Modify: `worker/review.env.example` (append the name `CLAUDE_CODE_OAUTH_TOKEN=`), `docs/OPS.md`
+- Modify: `docs/OPS.md` (`worker/review.env.example` already names `CLAUDE_CODE_OAUTH_TOKEN=` since plan 2)
 - Commit after the run: `worker/fixtures/RESULTS.md` (written on the VM by `run_fixtures --write-results`)
 
 **Interfaces:**
-- Consumes: Key Vault secrets `worker-key` (Task 7) and `review-key` (minted below); plan 2's unit files (user units with `WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), env names `KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`; deps layout `toolchain/ packages/ lean4checker`.
+- Consumes: Key Vault secrets `worker-key` (Task 7) and `review-key` (minted below); plan 2's unit files (user units with `WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), env names `KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`; deps layout `toolchain/ packages/ lean4checker kogaion_check`.
 - Produces: users `kogaion-worker` (rootless podman, subuid range) and `kogaion-review` (runs `claude -p`), both system accounts with no shell and no ssh keys, linger enabled; `$VM_REPO_DIR` root-owned world-readable checkout; `$VM_DEPS_DIR` world-readable; `/etc/kogaion/worker.env` (`root:kogaion-worker 0640`) and `/etc/kogaion/review.env` (`root:kogaion-review 0640`); an `iptables` rule rejecting `169.254.169.254` for each service uid; `kogaion-worker.service` and `kogaion-review.timer` enabled as user units; heartbeats at `GET /toolchain`.
 
 - [ ] **Step 1: Write `deploy/vm_deps_remote.sh`** (root on the VM; builds the deps directory from the research user's existing Lean build, following `worker/README.md`)
 
 ```bash
 #!/usr/bin/env bash
-# Build KOGAION_DEPS_DIR in the layout worker/README.md requires (toolchain/ packages/ lean4checker) from a checkout
-# whose lean/OpenProblems was already built with the pinned Mathlib. Run as root on the worker host:
+# Build KOGAION_DEPS_DIR in the layout worker/README.md requires (toolchain/ packages/ lean4checker kogaion_check) from a
+# checkout of this repo (with worker/lean/kogaion_check, i.e. plan 2 merged) whose lean/OpenProblems was already built
+# with the pinned Mathlib. Run as root on the worker host:
 #   bash vm_deps_remote.sh <checkout with built lean/OpenProblems/.lake> <deps dir>
 # Re-runnable: parts that already exist are kept. Everything ends world-readable (the sandbox runs as uid 65534).
 set -euo pipefail
@@ -1493,6 +1494,15 @@ if [ ! -x "$DEPS/lean4checker" ]; then
   (cd "$tmp/lean4checker" && PATH="$DEPS/toolchain/bin:$PATH" lake build >/dev/null)
   install -m 755 "$tmp/lean4checker/.lake/build/bin/lean4checker" "$DEPS/lean4checker"; rm -rf "$tmp"
 fi
+# the worker's own trust root (worker/lean/kogaion_check/README.md), Lean core only, built with the same pinned toolchain
+KC="$HUNT/worker/lean/kogaion_check"
+[ -f "$KC/lakefile.toml" ] || { echo "no $KC; pull main (plan 2) in $HUNT first" >&2; exit 3; }
+cmp -s "$KC/lean-toolchain" "$LEAN/lean-toolchain" || { echo "$KC/lean-toolchain differs from the pinned $LEAN/lean-toolchain" >&2; exit 3; }
+if [ ! -x "$DEPS/kogaion_check" ]; then
+  tmp="$(mktemp -d)"; cp -a "$KC" "$tmp/kogaion_check"; rm -rf "$tmp/kogaion_check/.lake"
+  (cd "$tmp/kogaion_check" && PATH="$DEPS/toolchain/bin:$PATH" lake build kogaion_check >/dev/null)
+  install -m 0755 "$tmp/kogaion_check/.lake/build/bin/kogaion_check" "$DEPS/kogaion_check"; rm -rf "$tmp"
+fi
 chmod -R a+rX "$DEPS"
 du -sh "$DEPS"/* | sed 's/^/  /'
 "$DEPS/toolchain/bin/lean" --version
@@ -1510,9 +1520,17 @@ REPO_DIR="${1:?repo dir}"; GIT_REF="${2:?git ref}"; GITHUB_REPO="${3:?owner/name
 export DEBIAN_FRONTEND=noninteractive
 for f in worker review; do [ -s "/tmp/kogaion-$f.env" ] || { echo "/tmp/kogaion-$f.env missing" >&2; exit 2; }; done
 apt-get update -qq >/dev/null; apt-get install -y -qq podman uidmap slirp4netns fuse-overlayfs git python3 iptables curl >/dev/null
+# rootless podman's --cpus/--memory/--pids-limit need these cgroup v2 controllers delegated to the user's slice
+dropin=/etc/systemd/system/user@.service.d/kogaion-delegate.conf; want="$(printf '[Service]\nDelegate=cpu cpuset memory pids io\n')"
+delegate_changed=0
+if [ "$(cat "$dropin" 2>/dev/null)" != "$want" ]; then
+  install -d -m 755 "$(dirname "$dropin")"; printf '%s\n' "$want" > "$dropin"; systemctl daemon-reload; delegate_changed=1
+fi
 mkuser() { id "$1" >/dev/null 2>&1 || useradd --system --create-home --home-dir "/var/lib/$1" --shell /usr/sbin/nologin "$1"
            rm -rf "/var/lib/$1/.ssh"; loginctl enable-linger "$1" >/dev/null 2>&1 || true; }
 mkuser kogaion-worker; mkuser kogaion-review
+# a user manager started before the drop-in keeps the old delegation until it restarts
+[ "$delegate_changed" = 0 ] || systemctl try-restart "user@$(id -u kogaion-worker).service" || true
 grep -q '^kogaion-worker:' /etc/subuid || usermod --add-subuids 200000-265535 --add-subgids 200000-265535 kogaion-worker
 install -d -m 755 /etc/kogaion /var/lib/kogaion
 install -o root -g kogaion-worker -m 640 /tmp/kogaion-worker.env /etc/kogaion/worker.env; rm -f /tmp/kogaion-worker.env
@@ -1525,7 +1543,7 @@ if [ -d "$REPO_DIR/.git" ]; then git -C "$REPO_DIR" fetch -q origin; git -C "$RE
 else git clone -q "https://github.com/$GITHUB_REPO" "$REPO_DIR"; git -C "$REPO_DIR" checkout -q "$GIT_REF"; fi
 chown -R root:root "$REPO_DIR"; chmod -R a+rX "$REPO_DIR"
 set -a; . /etc/kogaion/worker.env; set +a
-for f in "$KOGAION_DEPS_DIR/toolchain/bin/lean" "$KOGAION_DEPS_DIR/packages/mathlib" "$KOGAION_DEPS_DIR/lean4checker" "$KOGAION_LEAN_ROOT/lakefile.toml"; do
+for f in "$KOGAION_DEPS_DIR/toolchain/bin/lean" "$KOGAION_DEPS_DIR/packages/mathlib" "$KOGAION_DEPS_DIR/lean4checker" "$KOGAION_DEPS_DIR/kogaion_check" "$KOGAION_LEAN_ROOT/lakefile.toml"; do
   sudo -u kogaion-worker test -r "$f" || { echo "$f missing or unreadable by kogaion-worker (run deploy/vm_deps_remote.sh)" >&2; exit 3; }
 done
 # Claude Code CLI for the review user (headless claude -p); the OAuth token comes from /etc/kogaion/review.env
@@ -1548,6 +1566,7 @@ userctl kogaion-worker daemon-reload; userctl kogaion-worker enable --now kogaio
 userctl kogaion-review daemon-reload; userctl kogaion-review enable --now kogaion-review.timer
 sleep 5; userctl kogaion-worker --no-pager status kogaion-worker.service | head -8 || true
 echo "worker uid $(id -u kogaion-worker), review uid $(id -u kogaion-review), podman $(sudo -u kogaion-worker podman --version)"
+echo "delegated controllers: $(cat "/sys/fs/cgroup/user.slice/user-$(id -u kogaion-worker).slice/cgroup.controllers" 2>/dev/null || echo unknown)"
 ```
 
 - [ ] **Step 3: Write `deploy/60_vm_worker.sh`** (local half)
@@ -1556,7 +1575,7 @@ echo "worker uid $(id -u kogaion-worker), review uid $(id -u kogaion-review), po
 #!/usr/bin/env bash
 # Set up or update the worker and the review job on the VM over ssh. Secrets come from the environment, never from azure.env:
 #   WORKER_KEY=... REVIEW_KEY=... CLAUDE_TOKEN=... deploy/60_vm_worker.sh [--deps]
-# --deps also builds KOGAION_DEPS_DIR from VM_HUNT_REPO_DIR (slow: copies Mathlib, builds lean4checker). --check prints state only.
+# --deps also builds KOGAION_DEPS_DIR from VM_HUNT_REPO_DIR (slow: copies Mathlib, builds lean4checker and kogaion_check). --check prints state only.
 # GIT_REF (default main) selects the branch the worker runs.
 source "$(dirname "$0")/lib.sh"; deploy_init "$@"
 for v in VM_SSH VM_REPO_DIR VM_DEPS_DIR API_DOMAIN GITHUB_REPO; do [ -n "${!v:-}" ] || { echo "$v is empty in azure.env" >&2; exit 2; }; done
@@ -1597,7 +1616,7 @@ say "toolchain -> $out"
 [[ "$out" == *'"lean":"lean'* ]]
 ```
 
-Append to `worker/review.env.example` (name only, as the other lines):
+`worker/review.env.example` already carries this line from plan 2 (name only, as the other lines); nothing to append:
 ```bash
 CLAUDE_CODE_OAUTH_TOKEN=            # long-lived token from `claude setup-token` on the maintainer's machine; headless reviews bill that account
 ```
@@ -1626,7 +1645,7 @@ curl -s https://api.kogaion-lab.com/health; echo
 ssh "$VM_SSH" 'sudo -u kogaion-review -H env $(sudo cat /etc/kogaion/review.env | xargs) claude -p "Reply with the single word OK" --output-format text'
 deploy/60_vm_worker.sh --check
 ```
-Expected: `4 passed`; the deps script prints sizes for `toolchain`, `packages`, `lean4checker` and the pinned Lean version; the remote log ends with `Active: active (running)` and `worker uid <n>, review uid <m>, podman <version>`; `toolchain -> {"lean":"leanprover/lean4:v4.37.0-rc1","mathlib_rev":"v4.37.0-rc1"}` (whatever `lean/OpenProblems/lean-toolchain` and the lakefile `rev` pin); `/health` shows `worker_last_seen_s` under 120; the review user prints `OK`; `--check` shows both units `active`, podman version, two env files, `2` IMDS rules.
+Expected: `4 passed`; the deps script prints sizes for `toolchain`, `packages`, `lean4checker`, `kogaion_check` and the pinned Lean version; the remote log ends with `Active: active (running)`, `worker uid <n>, review uid <m>, podman <version>` and `delegated controllers: cpuset cpu io memory pids` (in some order; if `podman run` later exits 125, this line is the first thing to check); `toolchain -> {"lean":"leanprover/lean4:v4.37.0-rc1","mathlib_rev":"v4.37.0-rc1"}` (whatever `lean/OpenProblems/lean-toolchain` and the lakefile `rev` pin); `/health` shows `worker_last_seen_s` under 120; the review user prints `OK`; `--check` shows both units `active`, podman version, two env files, `2` IMDS rules.
 
 - [ ] **Step 6: Run the adversarial fixture suite on the VM and commit its results**
 
@@ -1647,7 +1666,7 @@ Two system users on the research VM, both without shell or ssh keys, both blocke
 ```
 
 ```bash
-git add deploy/60_vm_worker.sh deploy/vm_worker_remote.sh deploy/vm_deps_remote.sh worker/review.env.example worker/fixtures/RESULTS.md docs/OPS.md
+git add deploy/60_vm_worker.sh deploy/vm_worker_remote.sh deploy/vm_deps_remote.sh worker/fixtures/RESULTS.md docs/OPS.md
 git commit -m "deploy: worker VM setup over ssh (service users, rootless podman, deps directory, root-owned env files, IMDS block, user units); fixture results; heartbeat verified
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
@@ -2664,7 +2683,7 @@ Expected: both suites pass, `ledger lint: 0 error(s)`, `deploy scripts parse`, `
 - **Site:** derived shared status, live-claim count and ages, accepted result summary with `lab-xxxxxx` or verified name, flags, the "Submitted, not yet reviewed" section with structured fields only and excluded from counts, 24-hour fallback with the badge "shared board stale" (Task 13). Claim ages needed `claims` on `GET /problems`; added additively with a test (Task 12).
 - **Error handling (snapshot):** failure keeps the previous file; two consecutive failures open one issue; `fetched_at` is refreshed every 12 hours so the 24-hour staleness rule and the commit-only-on-change rule do not contradict each other.
 - **Testing (end-to-end dry run):** the acceptance test (Task 11) is the real end-to-end run; the `kogaion_ci` database is wired to the API suite through `KOGAION_TEST_DSN`, with a guard that refuses any database not named `*_ci` (Task 4).
-- **Reconciled with plan 2 (read at self-review time):** user units and their `WorkingDirectory=/opt/kogaion/kogaion`, the `toolchain/ packages/ lean4checker` deps layout, the review user/env/timer, `run_fixtures --write-results`, `review_job <id> --gate`, `MAX_LEAN_FILES = 120` (so the hypercube closure is copied, not bundled), comment-stripping before the text pre-reject, no `GITHUB_APP_INSTALLATION_ID`, labels `bot`/`informal`/`veto` and the `veto` label as the veto mechanism.
+- **Reconciled with plan 2 (read at self-review time):** user units and their `WorkingDirectory=/opt/kogaion/kogaion`, the `toolchain/ packages/ lean4checker kogaion_check` deps layout, the review user/env/timer, `run_fixtures --write-results`, `review_job <id> --gate`, `MAX_LEAN_FILES = 120` (so the hypercube closure is copied, not bundled), comment-stripping before the text pre-reject, no `GITHUB_APP_INSTALLATION_ID`, labels `bot`/`informal`/`veto` and the `veto` label as the veto mechanism.
 - **Migration and rollout order:** Tasks 3–6 (provision), 5 + 7 (schema, API, keys), 8 (seed, duplicate pairs verified instead of merged because the twins are CANDIDATE), 10–11 (worker, acceptance), 12 + 14 (Actions, orchestrator, CONTRIBUTING), 13 + 15 (site, announce).
 - **Cost and ops:** `docs/OPS.md` carries the spec figures verbatim and the rotation paths (Task 15).
 - **Placeholder scan:** every script, workflow, component and doc section is written out; the only values left to the operator are resource names in `deploy/azure.env`, keys, the App ids, and the dates in `docs/OPS.md`, all of which are secrets or facts that do not exist until the step runs. The `review_job.py` invocation in Task 11 Step 6 is marked as "adjust to plan 2's CLI" because plan 2 is being written in parallel; the deliverable (two report files per submission) is fixed.
