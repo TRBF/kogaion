@@ -1,0 +1,37 @@
+# kogaion shared ledger, self-hosted: the API container plus Postgres 16 on one Linux box.
+# Usage (from the repo root):  cp deploy/compose.env.example deploy/.env  &&  edit  &&  docker compose -f deploy/docker-compose.yml up -d --build
+# See docs/SELF-HOSTING.md. The same api/Dockerfile is what the reference instance runs on Azure.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kogaion
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_DB: kogaion
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kogaion -d kogaion"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    image: kogaion-api:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # sslmode=disable: the api/db containers talk over the compose-internal network, not the public internet.
+      DATABASE_URL: postgresql://kogaion:${POSTGRES_PASSWORD}@db:5432/kogaion?sslmode=disable
+      GITHUB_REPO: ${GITHUB_REPO:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    restart: unless-stopped
+volumes:
+  pgdata:

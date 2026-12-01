@@ -33,6 +33,29 @@ jobs:
       - run: python -m pip install -q -r api/requirements.txt
       - run: python -m pytest tests/api -q
 
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-hosting smoke test (docker compose, API + Postgres 16)
+        working-directory: deploy
+        run: |
+          set -euo pipefail
+          printf 'POSTGRES_PASSWORD=ci-only-%s\n' "$RANDOM$RANDOM" > .env
+          docker compose up -d --build --wait --wait-timeout 240
+          for i in $(seq 1 30); do curl -fs localhost:8080/health > health.json && break; sleep 2; done
+          cat health.json; echo
+          python3 -c "import json; d=json.load(open('health.json')); assert d['db']=='ok', d"
+          curl -fs -X POST localhost:8080/labs -H 'content-type: application/json' -d '{"name":"ci","accept_licence":true}' | grep -q '"key"'
+      - name: Logs on failure
+        if: failure()
+        working-directory: deploy
+        run: docker compose logs
+      - name: Tear down
+        if: always()
+        working-directory: deploy
+        run: docker compose down -v
+
   archive-pr:
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'bot/')
     runs-on: ubuntu-latest
