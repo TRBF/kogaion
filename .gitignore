@@ -47,3 +47,6 @@ problems/kamatchi-arumugam-distance-antimagic/compute/trees/*.txt.xz
 
 # private design notes (infrastructure details); never committed
 docs/private/
+.superpowers/
+.venv-api/
+.kogaion/
