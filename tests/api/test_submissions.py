@@ -133,6 +133,22 @@ def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, mainta
     assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] == "proof"
     assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] == "proof"
 
+def test_public_row_exposes_checked_statement_manifest_axioms_only_after_build_pass(client, lab, lab2, worker, db):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid, slug="pub", lean_dir="lean/").json()["submission_id"]
+    before = client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()
+    assert "checked_statement" not in before and "manifest" not in before and "axioms" not in before
+    job = client.post("/worker/lease", headers=worker["headers"]).json()
+    v = {"id": sid, "build_verdict": "pass", "toolchain": "t", "checked_statement": "Foo.bar : True", "axioms": ["propext"],
+         "log": "ok", "lease_token": job["lease_token"]}
+    assert client.post("/worker/verdict", json=v, headers=worker["headers"]).status_code == 200
+    after = client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()
+    assert after["checked_statement"] == "Foo.bar : True" and after["axioms"] == ["propext"]
+    assert after["manifest"] == {"theorems": ["Foo.bar"], "bounded_computation": False}  # only these two keys, not slug/lean_dir
+    assert after["summary"] is None  # free text still hidden before acceptance
+    listed = client.get("/submissions", params={"public": 1}, headers=lab2["headers"]).json()["submissions"]
+    assert listed[0]["checked_statement"] == "Foo.bar : True" and listed[0]["manifest"]["theorems"] == ["Foo.bar"]
+
 def test_maintainer_listing_includes_full_row_for_unaccepted_submission(client, lab, lab2, maintainer, worker):
     pid = _problem(client, lab)
     _submit(client, lab, pid)

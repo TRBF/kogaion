@@ -39,14 +39,22 @@ def archive_after_gate(db, sid, request, background) -> bool:
     return False
 
 def _public_row(db, r):
-    return {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
-            "lab": display_name(db, str(r["lab_id"]), r["lab_name"]),
-            "kind": r["kind"], "claimed_status": r["claimed_status"],
-            "summary": r["summary"] if r["accepted_at"] else None,  # free text is public only after review
-            "worker_state": r["worker_state"], "build_verdict": r["build_verdict"],
-            "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
-            "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
-            "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()}
+    row = {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
+           "lab": display_name(db, str(r["lab_id"]), r["lab_name"]),
+           "kind": r["kind"], "claimed_status": r["claimed_status"],
+           "summary": r["summary"] if r["accepted_at"] else None,  # free text is public only after review
+           "worker_state": r["worker_state"], "build_verdict": r["build_verdict"],
+           "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
+           "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
+           "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()}
+    if r["build_verdict"] == "pass":
+        # worker-produced from kernel-checked code (unlike the lab's free-text `summary`), so these are
+        # safe to expose to any lab role as soon as the build passes, before acceptance.
+        manifest = r["manifest"] or {}
+        row["checked_statement"] = r["checked_statement"]
+        row["manifest"] = {"theorems": manifest.get("theorems"), "bounded_computation": manifest.get("bounded_computation")}
+        row["axioms"] = r["axioms"]
+    return row
 
 _FULL_FIELDS = """s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.manifest,
                    s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
