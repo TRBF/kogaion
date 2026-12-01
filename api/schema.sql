@@ -63,6 +63,11 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS lease_token uuid;
+CREATE INDEX IF NOT EXISTS claims_problem_idx ON claims (problem_id);
+CREATE INDEX IF NOT EXISTS claims_lab_idx ON claims (lab_id);
+CREATE INDEX IF NOT EXISTS events_problem_received_idx ON events (problem_id, received_at DESC);
+CREATE INDEX IF NOT EXISTS submissions_problem_idx ON submissions (problem_id);
+CREATE INDEX IF NOT EXISTS submissions_queue_idx ON submissions (worker_state, created_at);
 CREATE TABLE IF NOT EXISTS budgets (lab_id uuid REFERENCES labs(id), day date NOT NULL, writes int NOT NULL DEFAULT 0, submissions int NOT NULL DEFAULT 0, PRIMARY KEY (lab_id, day));
 CREATE TABLE IF NOT EXISTS reg_budget (ip inet NOT NULL, day date NOT NULL, n int NOT NULL DEFAULT 0, PRIMARY KEY (ip, day));
 CREATE TABLE IF NOT EXISTS worker_heartbeat (id int PRIMARY KEY DEFAULT 1, lean text, mathlib_rev text, seen_at timestamptz NOT NULL DEFAULT now());

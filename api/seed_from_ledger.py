@@ -1,12 +1,12 @@
 """Seed a shared ledger from a local ledger.jsonl using a maintainer key. Standard library only.
 
-    python -m api.seed_from_ledger --ledger ledger.jsonl --api URL --key MAINTAINER_KEY [--aliases PATH] [--dry-run]
+    python -m api.seed_from_ledger --ledger ledger.jsonl --api URL [--key MAINTAINER_KEY | env KOGAION_MAINTAINER_KEY] [--aliases PATH] [--dry-run]
 
 Every record whose status is not CANDIDATE/SKIPPED/REJECTED/POLICY becomes a shared problem (POST /problems with
 confirm_new=true, matched by source_key when one can be derived) plus the maintainer's assessment (POST /assessments).
 The owner lab's slug -> problem id map is merged into .kogaion/aliases.json; slugs already there are re-linked with\npick=<id> rather than created again, so re-seeding is idempotent even without a source_key. --dry-run prints and sends/writes nothing.
 """
-import argparse, importlib.util, json, sys, urllib.request, urllib.error
+import argparse, importlib.util, json, os, sys, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]  # the directory containing ORCHESTRATOR.md
@@ -64,9 +64,11 @@ def assessment_body(pid, r):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m api.seed_from_ledger")
     ap.add_argument("--ledger", default=str(ROOT / "ledger.jsonl")); ap.add_argument("--api", required=True)
-    ap.add_argument("--key", required=True, help="maintainer key"); ap.add_argument("--aliases", default=str(ROOT / ".kogaion" / "aliases.json"))
+    ap.add_argument("--key", default=os.environ.get("KOGAION_MAINTAINER_KEY"),
+                    help="maintainer key (default: $KOGAION_MAINTAINER_KEY; prefer the env var, argv is visible in ps)"); ap.add_argument("--aliases", default=str(ROOT / ".kogaion" / "aliases.json"))
     ap.add_argument("--dry-run", action="store_true", help="print what would be posted; send and write nothing")
     a = ap.parse_args(argv)
+    if not a.key: ap.error("--key is required (or set KOGAION_MAINTAINER_KEY)")
     ap_ = Path(a.aliases)
     try: known = json.loads(ap_.read_text())
     except (FileNotFoundError, json.JSONDecodeError): known = {}

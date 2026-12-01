@@ -55,3 +55,8 @@ def test_heartbeat_feeds_health_and_toolchain(client, worker):
     client.post("/worker/heartbeat", json={"lean": "4.37.0", "mathlib_rev": "v4.37.0-rc1"}, headers=worker["headers"])
     assert client.get("/toolchain").json()["mathlib_rev"] == "v4.37.0-rc1"
     assert client.get("/health").json()["worker_last_seen_s"] is not None
+
+def test_heartbeat_does_not_leak_between_tests(client):
+    # the previous test wrote a heartbeat; the db fixture must truncate worker_heartbeat
+    assert client.get("/toolchain").json() == {"lean": None, "mathlib_rev": None}
+    assert client.get("/health").json()["worker_last_seen_s"] is None

@@ -27,12 +27,12 @@ def test_upload_and_fetch(client, lab):
 
 def test_rejects_wrong_content_type_empty_theorems_and_oversize(client, lab):
     pid = _problem(client, lab)
-    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "s"},
                     headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "text/plain"}, content=b"x")
     assert r.status_code == 415
     assert _submit(client, lab, pid, theorems=[]).status_code == 422
     big = gzip.compress(b"\0" * (3 * 1024 * 1024 + 1), compresslevel=0)
-    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "s"},
                     headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip"}, content=big)
     assert r.status_code == 413
 
@@ -75,7 +75,7 @@ def test_submission_detail_scoped_per_lab(client, lab, lab2, maintainer):
 def test_content_length_precheck_rejects_oversize_before_buffering_and_is_not_charged(client, lab, db):
     pid = _problem(client, lab)
     before = _subs_budget(db, lab)
-    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "s"},
                     headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip",
                              "Content-Length": str(4 * 1024 * 1024)}, content=b"x")
     assert r.status_code == 413
@@ -85,7 +85,7 @@ def test_missing_content_length_rejected_with_411(client, lab):
     pid = _problem(client, lab)
     def gen():
         yield b"x"
-    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "s"},
                     headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip"}, content=gen())
     assert r.status_code == 411
     assert r.json()["error"] == "length_required" and r.json()["retry"] is False
@@ -106,3 +106,29 @@ def test_informal_never_accepts(client, lab, maintainer, db):
     db.exec("UPDATE submissions SET build_verdict='pass' WHERE id=%s", (sid,))
     from api.routes.submissions import try_accept
     assert try_accept(db, sid) is False
+
+def test_claimed_status_must_be_a_ledger_status(client, lab):
+    pid = _problem(client, lab)
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip"}, content=b"x")
+    assert r.status_code == 422 and r.json()["error"] == "validation_error" and "claimed_status" in r.json()["detail"]
+
+def test_claimed_status_vocabulary_matches_scripts_ledger():
+    import importlib.util
+    from pathlib import Path
+    from api.routes.submissions import CLAIMED_STATUSES
+    spec = importlib.util.spec_from_file_location("_ledger_for_test", Path(__file__).resolve().parents[2] / "scripts" / "ledger.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    assert list(CLAIMED_STATUSES) == mod.ORDER
+
+def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, maintainer, db):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    assert client.get(f"/submissions/{sid}", headers=lab["headers"]).json()["summary"] == "proof"  # own lab sees it
+    assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] is None
+    assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] is None
+    db.exec("UPDATE submissions SET build_verdict='pass', worker_state='done', fidelity_verdict='pass', novelty_verdict='new' WHERE id=%s", (sid,))
+    from api.routes.submissions import try_accept
+    assert try_accept(db, sid)
+    assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] == "proof"
+    assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] == "proof"

@@ -89,3 +89,22 @@ def test_lit_verdict_mapping():
     assert lit_verdict({"status": "AMBIGUOUS", "lit_verdict": "AMBIGUOUS: exact"}) == "ambiguous"
     assert lit_verdict({"status": "OPEN", "lit_verdict": "(high) only"}) == "high"
     assert lit_verdict({"status": "OPEN"}) is None and lit_verdict({"status": "OPEN", "lit_verdict": "(): x"}) is None
+
+def test_seed_takes_key_from_env_when_flag_omitted(tmp_path, db):
+    import os
+    ledger = tmp_path / "ledger.jsonl"; ledger.write_text("".join(json.dumps(r) + "\n" for r in RECS))
+    env = {**os.environ, "KOGAION_MAINTAINER_KEY": "from-env"}
+    out = subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
+                          "--aliases", str(tmp_path / "aliases.json"), "--dry-run"], cwd=ROOT, capture_output=True, text=True, env=env)
+    assert out.returncode == 0, out.stderr
+    env.pop("KOGAION_MAINTAINER_KEY")
+    out = subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
+                          "--aliases", str(tmp_path / "aliases.json"), "--dry-run"], cwd=ROOT, capture_output=True, text=True, env=env)
+    assert out.returncode == 2 and "KOGAION_MAINTAINER_KEY" in out.stderr
+
+def test_dockerfile_runs_unprivileged_with_healthcheck():
+    df = (ROOT / "api" / "Dockerfile").read_text()
+    users = [l.split()[1] for l in df.splitlines() if l.startswith("USER ")]
+    assert users and users[-1] not in ("root", "0")
+    hc = [l for l in df.splitlines() if l.startswith("HEALTHCHECK")]
+    assert hc and "/health" in df and "curl" not in df

@@ -33,6 +33,7 @@ def require_role(*roles):
     return Depends(dep)
 
 def charge(db, lab_id: str, kind: str):
+    assert kind in ("writes", "submissions"), kind  # interpolated into SQL below: never a caller-supplied string
     limit = WRITES_PER_DAY if kind == "writes" else SUBMISSIONS_PER_DAY
     row = db.one(f"""INSERT INTO budgets(lab_id, day, {kind}) VALUES (%s, (now() AT TIME ZONE 'UTC')::date, 1)
                      ON CONFLICT (lab_id, day) DO UPDATE SET {kind} = budgets.{kind} + 1 RETURNING {kind} AS n""", (lab_id,))

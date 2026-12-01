@@ -8,6 +8,9 @@ from ..auth import require_role, charge, display_name
 from ..errors import ApiError
 router = APIRouter()
 MAX_BYTES = 3 * 1024 * 1024
+# the lab ledger's status vocabulary, in scripts/ledger.py ORDER (a test keeps the two in step)
+CLAIMED_STATUSES = ("SOLVED_FORMAL", "SOLVED_INFORMAL", "PARTIAL", "UNVERIFIED", "IN_PROGRESS", "OPEN", "CANDIDATE",
+                    "STALLED", "REJECTED", "KNOWN_RESULT", "ALREADY_SOLVED", "AMBIGUOUS", "SKIPPED")
 
 class Review(BaseModel):
     gate: Literal["fidelity", "novelty"]
@@ -23,7 +26,8 @@ def try_accept(db, sid) -> bool:
 def _public_row(db, r):
     return {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
             "lab": display_name(db, str(r["lab_id"]), r["lab_name"]),
-            "kind": r["kind"], "claimed_status": r["claimed_status"], "summary": r["summary"],
+            "kind": r["kind"], "claimed_status": r["claimed_status"],
+            "summary": r["summary"] if r["accepted_at"] else None,  # free text is public only after review
             "worker_state": r["worker_state"], "build_verdict": r["build_verdict"],
             "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
             "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
@@ -47,7 +51,7 @@ def _row(db, sid, me=None):
     return r
 
 @router.post("/submissions")
-async def upload(request: Request, problem_id: str, kind: Literal["lean", "informal"], claimed_status: str, summary: str = "",
+async def upload(request: Request, problem_id: str, kind: Literal["lean", "informal"], claimed_status: Literal[CLAIMED_STATUSES], summary: str = "",
                  me=require_role("lab", "maintainer")):
     # only the body read is async; every check and all database work runs in the threadpool (sync psycopg pool)
     _precheck(request, kind, summary)  # includes the Content-Length cap, so nothing oversize is ever buffered

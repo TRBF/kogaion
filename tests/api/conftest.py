@@ -31,7 +31,7 @@ def migrated(pg_dsn):
 @pytest.fixture
 def db(migrated):
     yield migrated
-    migrated.exec("TRUNCATE labs, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget RESTART IDENTITY CASCADE")
+    migrated.exec("TRUNCATE labs, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget, worker_heartbeat RESTART IDENTITY CASCADE")
 
 @pytest.fixture
 def client(db, pg_dsn):
