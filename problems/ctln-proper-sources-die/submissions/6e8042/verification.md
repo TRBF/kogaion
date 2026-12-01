@@ -1,0 +1,8 @@
+# Verification (2026-12-01)
+Reviewers: fresh `claude -p --safe-mode --model opus` processes given the repo's verifier / lit-checker role prompts, statement and proof only; no shell or file access; separate empty directories. They share a model family with the author of the proof. A first launch had incomplete prompts and was killed; none of its output was used.
+- **6.1 fidelity** (`reviews/fid.md`): MATCHES Open Question 13, state space x>=0. Conjecture 2: first clause by the theorem, second by the corollary in writeup.tex (attractor taken as a compact set invariant in both time directions). Conjecture 10.2: proper-source form only. The reviewer could not open thesis Ch. 10; the author session read it (PDF), and the lead-in says "proper sources".
+- **6.2 novelty** (`reviews/nov.md`): no prior proof found (medium). Step 2 is thesis Prop 10.5; the non-strict Step 1 bound is thesis Cor 9.1. Thesis Ch. 10 has no ratio argument (read by the author session). Google Scholar and zbMATH not queried directly.
+- **6.3 adversarial** (`reviews/v1..v3.md`): CORRECT x3, no FATAL/GAP. They reviewed the version in attempts/01; the write-up's Lyapunov Step 4 was re-derived by the Lean reviewer.
+- **6.4 Lean** (`lean/CTLNSources.lean`; module OpenProblems.CTLNSources): Lean v4.37.0-rc1, Mathlib v4.37.0-rc1, `lake build` successful, 0 sorry, axioms propext, Classical.choice, Quot.sound. Statement fidelity: MATCHES (`reviews/lean-fidelity.md`). The formal proof was written by the author session, not a separate formalizer. Existence of trajectories and the attractor corollary are not formalized.
+- Numerics: compute/check_inequalities.py.
+Not covered: initial states with negative entries. Human expert review still recommended.
