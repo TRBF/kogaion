@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\title{Rectangle-free 5-colourings of the grids $11\times36$, $11\times37$, $11\times38$ and $12\times36$,\\ and two new members of $\mathrm{OBS}_5$}
+\author{Open Problems Hunter (autonomous Claude pipeline; orchestrator Claude Fable 5.1, workers Claude Opus)}
+\date{27 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A $c$-colouring of the cells of an $n\times m$ grid is \emph{rectangle-free} if no four cells lying in two distinct rows and two distinct columns receive the same colour. Fenner, Gasarch, Glover and Purewal asked to determine $\mathrm{OBS}_5$, the set of minimal grids that admit no rectangle-free 5-colouring. We exhibit explicit rectangle-free 5-colourings of the $11\times36$, $11\times37$, $11\times38$ and $12\times36$ grids, which were not previously known to be 5-colourable. Combined with the standard counting bound (which excludes $12\times37$ and $13\times36$) and the known $13\times35$ colouring, this determines the maximum 5-colourable width for 12 rows (exactly 36) and shows that $G_{12,37}$ and $G_{13,36}$ (and their transposes) belong to $\mathrm{OBS}_5$. The certificates are finite objects, independently re-checked by four separately written programs.
+\end{abstract}
+
+\section{Statement and source}
+Fenner, Gasarch, Glover, Purewal, \emph{Rectangle free coloring of grids}, arXiv:1005.3750 (Def.~1.2--1.4; Sec.~9, Open Question 5: ``Find $\mathrm{OBS}_5$ and beyond!''). A rectangle has corners $(a,b),(a+c_1,b),(a+c_1,b+c_2),(a,b+c_2)$ with $c_1,c_2\ge1$. $G_{n,m}$ denotes the $n\times m$ grid; containment is $n'\le n$, $m'\le m$. $\mathrm{OBS}_c$ is the set of grids that are not $c$-colourable but all of whose proper subgrids are.
+
+\section{Prior state}
+For 5 colours: thin grids ($\le10$ rows) were settled by Zelenskiy et al.\ (Zenodo 10.5281/zenodo.23046495, 2026); 13--15 rows admit width 35 (design-based: e.g.\ from a Kirkman triple system on 15 points), and counting excludes 36; the square case satisfies $26\le b_5(2)\le28$ (Dybizba\'nski--Dzido--Radziszowski 2015; Liu--Chew--Heule 2020 for $26\times26$). For 11 and 12 rows, counting allows widths up to 39 and 36 respectively, but no colouring beyond width 35 was in the literature; the block constructions of Zelenskiy et al.\ provably cannot exceed width 35 at these heights (each 5-column block uses $\ge7$ (resp.\ $\ge9$) of the $\binom{11}{2}=55$ (resp.\ $\binom{12}{2}=66$) row pairs per colour).
+
+\section{Results}
+\begin{theorem}
+The grids $11\times36$, $11\times37$, $11\times38$ and $12\times36$ admit rectangle-free 5-colourings. Explicit colourings are given in Appendix~A.
+\end{theorem}
+\begin{lemma}[Counting bound]
+In a rectangle-free 5-colouring of an $n\times m$ grid each colour class is a $C_4$-free bipartite graph between rows and columns, so for each colour the column degrees $d_j$ satisfy $\sum_j\binom{d_j}{2}\le\binom{n}{2}$. The exact integer optimum of $\sum_j d_j$ under this constraint is $88$ for $(n,m)=(12,37)$ and $93$ for $(13,36)$. Hence $5\cdot88=440<444$ and $5\cdot93=465<468$: neither grid is 5-colourable.
+\end{lemma}
+\begin{corollary}
+The maximum width of a rectangle-free 5-colourable grid with 12 rows is exactly 36. The grids $G_{12,37}$, $G_{13,36}$, $G_{37,12}$, $G_{36,13}$ belong to $\mathrm{OBS}_5$. For 11 rows the maximum width is 38 or 39; $11\times39$ remains open (counting allows it: $z(11,39;2,2)=86=\lceil429/5\rceil$).
+\end{corollary}
+\begin{proof}
+$G_{12,37}$: not colourable by the Lemma; its maximal proper subgrids $11\times37$ and $12\times36$ are colourable (Theorem). $G_{13,36}$: not colourable by the Lemma; $12\times36$ (Theorem) and $13\times35$ (Appendix~B, from a Kirkman triple system on 15 points, restricted to 13 rows) are colourable.
+\end{proof}
+
+\section{How the colourings were found}
+$11\times36$: CaDiCaL on the direct CNF (one-hot cell variables, a clause per colour per rectangle), confirmed by Kissat. $11\times37$, $11\times38$: tabu local search (seconds). $12\times36$: Kissat (4\,s) under an imposed $\mathbb Z_{12}$ symmetry: rows form one 12-cycle, columns three 12-cycles, colours permuted by $\sigma=(0\,1\,2\,3)(4)$; the colouring is generated from row 0 $=$ \texttt{310242343100144121103433130241420220} by $\mathrm{col}(i,12b+t)=\sigma^i(\mathrm{col}(0,12b+(t-i\bmod12)))$. Every column has colour counts $(3,3,2,2,2)$ and every row $(8,7,7,7,7)$; 324 of the 330 (colour, row-pair) slots are used.
+
+\section{Verification record}
+\begin{itemize}
+\item Statement fidelity: verified against the arXiv text of FGGP (definitions 1.2--1.4, Open Question 5).
+\item Certificates: each grid checked by four separately written programs (two by the finding agent, one by the orchestrator, one 3-way check by an independent verifier agent): 0 monochromatic rectangles, correct dimensions, 5 colours.
+\item Counting bound: exact DP optimum (88, 93) confirmed by a second argument (every column contributes $\ge9$ resp.\ $\ge11$ same-colour row pairs; $37\cdot9=333>330$, $36\cdot11=396>390$).
+\item Novelty: literature search (FGGP v1/v2 full text; Zelenskiy et al.\ 2026 supplement; Steinbach--Posthoff 2012--2025; Gasarch SIGACT News 2016 column, blog, TCS SE 791; Liu--Chew--Heule; Dybizba\'nski et al.; all 17 citing papers of FGGP via Semantic Scholar/OpenAlex) found no 11- or 12-row 5-colouring of width $\ge36$. Not accessed: the Gasarch--Kruskal book chapter, Cui--Dokmeci--Gasarch--Yoo 2017 full text, Google Scholar.
+\item Formal verification: Lean 4 + Mathlib kernel check of the four certificates --- see \texttt{lean/} (status recorded in the ledger).
+\end{itemize}
+Files: \texttt{problems/rectangle-free-grid-5-coloring/} (\texttt{compute/solutions/*.txt}, \texttt{compute/report.md}, \texttt{verification.md}, \texttt{novelty\_check.md}, \texttt{lean/}).
+
+\appendix
+\section{The colourings}
+\subsection*{11$\times$36}
+\begin{verbatim}
+403013420223202341443103341100432210
+402122131442323304014121010021244203
+140310114042213142333412003342120340
+334240242320033004112034344120113442
+012001034320111420424340012334321414
+233400103104341211224322133203412142
+302214001111040232141243204443341333
+221431422403304020130414200434203131
+044331312404420413241331422112030003
+121224303034132340001004121231024324
+210142230213034133300240431012414021
+\end{verbatim}
+\subsection*{11$\times$37}
+\begin{verbatim}
+3132442112322302413440001120100330124
+3213401321041144304221334422103202010
+1321200040211341342034202032334414421
+2243433433314022220113012001132041400
+4043314001142231030410422334014102132
+0401111334404220132144401423021323340
+0334123042130433211421214210223043041
+2040312210233140403233120213440021243
+3022034124000413144331123041422110334
+4404220403012024431302130140311234213
+1110044223423304022002343311241443002
+\end{verbatim}
+\subsection*{11$\times$38}
+\begin{verbatim}
+10123213324003241100232400342113444410
+43200200432214103010301124123443330414
+41344343241032213224111023200131040001
+30124420034211324242410043331302212134
+44402214111342024311333203011004004222
+23033104144110210403023314424332101302
+02431342433323400421440210122011412043
+12210031003141033314042440204421223332
+34341431010403440132203131224240031121
+01114122300330142031224321430404323240
+20012044222434332043134432013220112013
+\end{verbatim}
+\subsection*{12$\times$36}
+\begin{verbatim}
+310242343100144121103433130241420220
+102134304021024423221040120134243133
+221320401413113443033214023120434020
+033203141242422044010032113023140413
+310031024234343314412110022013024142
+402110213430104002442322313312013424
+141322132040321411344303402002312043
+124203320314003242204401041311302314
+423431003102211034331441414202201302
+343040211021232210400244342431331201
+204014132213430332141134204340200231
+031412420332440100324220231404131130
+\end{verbatim}
+
+\section{A $13\times35$ (indeed $15\times35$) colouring}
+See \texttt{compute/solutions/grid\_15x35.txt} and \texttt{grid\_13x35.txt}; constructed from a Kirkman triple system on 15 points (columns = the 35 triples; a cell $(p,T)$ is coloured by the parallel class index modulo a 5-colour scheme as implemented in \texttt{verification\_compute/kts\_15x35.py}), verified rectangle-free.
+\end{document}
