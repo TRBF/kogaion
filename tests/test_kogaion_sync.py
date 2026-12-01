@@ -10,9 +10,23 @@ class FakeApi:
     def __init__(self):
         self.calls = []; self.problems = {}; self.next = 1; self.aliases = {}
         self.events = [{"kind": "lemma", "text": "x_j -> 0 **always**", "lab": "lab-abc123", "received_at": "2026-12-01T00:00:00+00:00"}]
+        self.submissions = []
+        self.toolchain = {"lean": None, "mathlib_rev": None}
     def __call__(self, method, url, body, headers, raw):
         self.calls.append((method, url, body))
+        self.last_headers = headers; self.last_raw = raw
         path = url.split("/", 3)[3] if url.startswith("http") else url
+        if method == "GET" and path == "toolchain":
+            return 200, dict(self.toolchain)
+        if method == "POST" and path.startswith("submissions") and "/" not in path:
+            sid = f"sub-{self.next}"; self.next += 1
+            self.submissions.append({"id": sid, "raw_len": len(raw) if raw else 0, "headers": dict(headers or {})})
+            return 201, {"submission_id": sid}
+        if method == "POST" and path.startswith("submissions/") and path.endswith("/review"):
+            return 200, {"ok": True, "accepted": False}
+        if method == "GET" and path.startswith("submissions"):
+            return 200, {"submissions": [{"id": "sub-1", "build_verdict": "pass", "fidelity_verdict": None, "novelty_verdict": None,
+                                          "lab": "lab-abc123", "summary": "s", "problem_id": "pid1", "claimed_status": "SOLVED_FORMAL"}]}
         if method == "POST" and path == "labs":
             return 201, {"lab_id": "11111111-2222-3333-4444-555555555555", "key": "k" * 43}
         if method == "POST" and path == "problems":
@@ -36,7 +50,7 @@ class FakeApi:
 def home(tmp_path, monkeypatch):
     monkeypatch.setattr(ks, "ROOT", tmp_path)
     files = {"CONFIG_PATH": "lab.toml", "OUTBOX": "outbox.jsonl", "REJECTED": "outbox.rejected.jsonl", "SHARED": "shared.json",
-             "ALIASES": "aliases.json", "CLAIMS": "claims.json"}
+             "ALIASES": "aliases.json", "CLAIMS": "claims.json", "SUBMISSIONS": "submissions.json"}
     for name, fn in files.items():
         monkeypatch.setattr(ks, name, tmp_path / ".kogaion" / fn, raising=False)
     monkeypatch.setattr(ks, "SLEEP", lambda s: None, raising=False)
@@ -101,22 +115,12 @@ def test_derive_source_key_variants():
     assert f({"scout_record": {"source_type": "West's graph theory open problems"}}) is None
 
 def test_submit_and_review_are_noop_without_config(home, capsys):
-    assert ks.main(["submit"]) == 0
+    assert ks.main(["submit", "some-slug", "--status", "X", "--summary", "s"]) == 0
     out = capsys.readouterr().out
     assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
-    assert ks.main(["review"]) == 0
+    assert ks.main(["review", "--list"]) == 0
     out = capsys.readouterr().out
     assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
-
-def test_submit_and_review_stub_with_config(home, capsys):
-    ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"])
-    capsys.readouterr()
-    assert ks.main(["submit", "some-slug"]) == 0
-    out = capsys.readouterr().out
-    assert out.count("\n") == 1 and "submit: not implemented yet" in out
-    assert ks.main(["review", "some-slug"]) == 0
-    out = capsys.readouterr().out
-    assert out.count("\n") == 1 and "review: not implemented yet" in out
 
 def test_request_returns_429_budget_with_retry_after(home):
     tmp, fake = home
@@ -336,3 +340,144 @@ def test_sync_prints_notice_when_shared_outranks_local_and_never_writes_ledger(h
     fake.problems["kourovka:21.27"]["status"] = "OPEN"
     ks.main(["sync"])
     assert "notice" not in capsys.readouterr().out
+
+# ---- Task 11: submit / review ----
+
+def test_submit_packs_lean_files_and_manifest(home):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p1" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p1" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    (tmp / "problems" / "p1" / "lean" / "MANIFEST.json").write_text(json.dumps({"theorems": ["Foo.bar"]}))
+    ks._save_json(ks.ALIASES, {"p1": "pid1"})
+    assert ks.main(["submit", "p1", "--status", "SOLVED_FORMAL", "--summary", "proof of bar"]) == 0
+    m, url, body = fake.calls[-1]
+    assert url.endswith("/submissions?problem_id=pid1&kind=lean&claimed_status=SOLVED_FORMAL&summary=proof+of+bar")
+    import base64
+    assert json.loads(base64.b64decode(fake.last_headers["X-Manifest"]))["theorems"] == ["Foo.bar"]
+    assert fake.last_raw[:2] == b"\x1f\x8b"
+    assert json.loads((tmp / ".kogaion" / "submissions.json").read_text())["p1"] == "sub-1"
+
+def test_submit_refuses_without_theorems_or_alias(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p2" / "lean").mkdir(parents=True)
+    assert ks.main(["submit", "p2", "--status", "X", "--summary", "s"]) == 2
+    assert "no shared problem id" in capsys.readouterr().out
+
+def test_review_list_and_post(home, capsys):
+    tmp, fake = home; _registered(home)
+    assert ks.main(["review", "--list"]) == 0 and "sub-1" in capsys.readouterr().out
+    rep = tmp / "fid.md"; rep.write_text("matches the source")
+    assert ks.main(["review", "sub-1", "--fidelity", "pass", "--report", str(rep)]) == 0
+    assert fake.calls[-1][2]["gate"] == "fidelity" and fake.calls[-1][2]["report"] == "matches the source"
+
+def test_submit_refuses_lean_without_theorems_and_no_manifest(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p3" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p3" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    ks._save_json(ks.ALIASES, {"p3": "pid3"})
+    assert ks.main(["submit", "p3", "--status", "SOLVED_FORMAL", "--summary", "s"]) == 2
+    assert "--theorem" in capsys.readouterr().out
+
+def test_submit_theorem_flag_overrides_when_no_manifest(home):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p4" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p4" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    ks._save_json(ks.ALIASES, {"p4": "pid4"})
+    assert ks.main(["submit", "p4", "--status", "SOLVED_FORMAL", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+
+def test_submit_refuses_single_file_over_1mib(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p5" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p5" / "lean" / "Big.lean").write_bytes(b"-- " + b"x" * (1024 * 1024 + 1))
+    ks._save_json(ks.ALIASES, {"p5": "pid5"})
+    assert ks.main(["submit", "p5", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    assert "exceeds 1 MiB" in capsys.readouterr().out
+
+def test_submit_refuses_total_over_3mib_after_gzip(home, capsys):
+    import os
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p6" / "lean").mkdir(parents=True)
+    for i in range(4):
+        (tmp / "problems" / "p6" / "lean" / f"F{i}.lean").write_bytes(os.urandom(900 * 1024))
+    ks._save_json(ks.ALIASES, {"p6": "pid6"})
+    assert ks.main(["submit", "p6", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 2
+    assert "3 MiB" in capsys.readouterr().out
+
+def test_submit_skips_symlinks_with_warning(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "p7" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p7" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    link = tmp / "problems" / "p7" / "lean" / "Evil.lean"
+    try:
+        link.symlink_to(tmp / "problems" / "p7" / "lean" / "Foo.lean")
+    except OSError:
+        pytest.skip("symlinks unsupported here")
+    ks._save_json(ks.ALIASES, {"p7": "pid7"})
+    assert ks.main(["submit", "p7", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+    out = capsys.readouterr().out
+    assert "skipping symlink" in out and "Evil.lean" in out
+
+def test_submit_packs_informal_extras(home):
+    tmp, fake = home; _registered(home)
+    pdir = tmp / "problems" / "p8"
+    (pdir / "lean").mkdir(parents=True)
+    (pdir / "compute").mkdir(parents=True)
+    (pdir / "writeup.tex").write_text("\\documentclass{article}")
+    (pdir / "compute" / "report.md").write_text("# report")
+    (pdir / "verification_1.md").write_text("ok")
+    ks._save_json(ks.ALIASES, {"p8": "pid8"})
+    assert ks.main(["submit", "p8", "--kind", "informal", "--status", "SOLVED_INFORMAL", "--summary", "s"]) == 0
+    m, url, body = fake.calls[-1]
+    assert "kind=informal" in url
+
+def test_submit_warns_on_toolchain_pin_mismatch(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "lean" / "OpenProblems").mkdir(parents=True)
+    (tmp / "lean" / "OpenProblems" / "lean-toolchain").write_text("leanprover/lean4:v4.37.0-rc1\n")
+    (tmp / "lean" / "OpenProblems" / "lake-manifest.json").write_text(json.dumps(
+        {"packages": [{"name": "mathlib", "rev": "localrev123"}]}))
+    fake.toolchain = {"lean": "leanprover/lean4:v4.38.0", "mathlib_rev": "serverrev999"}
+    (tmp / "problems" / "p9" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p9" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    ks._save_json(ks.ALIASES, {"p9": "pid9"})
+    assert ks.main(["submit", "p9", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+    out = capsys.readouterr().out
+    assert "pin" in out and "v4.38.0" in out and "serverrev999" in out
+
+def test_submit_no_warning_when_pins_match(home, capsys):
+    tmp, fake = home; _registered(home)
+    (tmp / "lean" / "OpenProblems").mkdir(parents=True)
+    (tmp / "lean" / "OpenProblems" / "lean-toolchain").write_text("leanprover/lean4:v4.37.0-rc1\n")
+    (tmp / "lean" / "OpenProblems" / "lake-manifest.json").write_text(json.dumps(
+        {"packages": [{"name": "mathlib", "rev": "samerev"}]}))
+    fake.toolchain = {"lean": "leanprover/lean4:v4.37.0-rc1", "mathlib_rev": "samerev"}
+    (tmp / "problems" / "p10" / "lean").mkdir(parents=True)
+    (tmp / "problems" / "p10" / "lean" / "Foo.lean").write_text("theorem bar : True := trivial\n")
+    ks._save_json(ks.ALIASES, {"p10": "pid10"})
+    assert ks.main(["submit", "p10", "--status", "X", "--summary", "s", "--theorem", "Foo.bar"]) == 0
+    assert "pin" not in capsys.readouterr().out
+
+def test_urllib_transport_sends_content_length_for_bytes_body():
+    import http.server, threading
+    captured = {}
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            captured["content_length"] = self.headers.get("Content-Length")
+            captured["body_len"] = len(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            self.send_response(201)
+            self.send_header("Content-Type", "application/json")
+            body = b'{"submission_id": "sub-1"}'
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        def log_message(self, *a): pass
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        raw = b"\x1f\x8b" + b"x" * 1000
+        status, j = ks._urllib_transport("POST", f"http://127.0.0.1:{server.server_port}/submissions", None, {}, raw)
+    finally:
+        server.shutdown(); thread.join(timeout=5)
+    assert status == 201 and j == {"submission_id": "sub-1"}
+    assert captured["content_length"] == str(len(raw)) and captured["body_len"] == len(raw)

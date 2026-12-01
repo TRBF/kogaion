@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kogaion shared-ledger client. Standard library only. No-op without .kogaion/lab.toml."""
-import argparse, json, os, random, re, sys, time, tomllib, urllib.error, urllib.request, uuid
+import argparse, base64, gzip, io, json, os, random, re, sys, tarfile, time, tomllib, urllib.error, urllib.parse, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -11,6 +11,8 @@ REJECTED = ROOT / ".kogaion" / "outbox.rejected.jsonl"
 SHARED = ROOT / ".kogaion" / "shared.json"
 ALIASES = ROOT / ".kogaion" / "aliases.json"
 CLAIMS = ROOT / ".kogaion" / "claims.json"
+SUBMISSIONS = ROOT / ".kogaion" / "submissions.json"
+MAX_FILE, MAX_GZ = 1024 * 1024, 3 * 1024 * 1024
 SLEEP = time.sleep  # injectable so tests never wait
 TRIES = 5
 NO_CONFIG_MSG = "shared ledger: no .kogaion/lab.toml, nothing to do (run `scripts/ledger.py register --api URL --name NAME --accept-licence`)"
@@ -249,11 +251,105 @@ def cmd_sync(pick_args, confirm_args):
     print(f"sync: {len(items) - len(keep)} pushed, {len(keep)} pending, {len(shared.get('problems', []))} shared problems")
     return rc
 
-def _stub(name):
-    """No-config no-op rule: without .kogaion/lab.toml every new command prints one line and exits 0."""
-    if not load_config():
+# ---------------------------------------------------------------- submit / review
+
+def _pack(slug, kind):
+    pdir = ROOT / "problems" / slug
+    files = sorted((pdir / "lean").rglob("*.lean")) if (pdir / "lean").is_dir() else []
+    if kind == "informal":
+        files += [p for p in [pdir / "writeup.tex", pdir / "compute" / "report.md"] if p.exists()] + sorted(pdir.glob("verification*.md"))
+    buf = io.BytesIO()
+    names = []
+    with tarfile.open(fileobj=buf, mode="w:gz") as t:
+        for p in files:
+            if p.is_symlink():
+                print(f"submit: skipping symlink {p.relative_to(pdir)}")
+                continue
+            if p.stat().st_size > MAX_FILE:
+                raise ValueError(f"{p.relative_to(pdir)} exceeds 1 MiB")
+            t.add(p, arcname=str(p.relative_to(pdir)))
+            names.append(str(p.relative_to(pdir)))
+    data = buf.getvalue()
+    if len(data) > MAX_GZ:
+        raise ValueError("payload exceeds 3 MiB after gzip")
+    return data, names
+
+def _local_pins():
+    """Read the committed Lean pin: lean/OpenProblems/lean-toolchain and the Mathlib rev in its lake-manifest.json."""
+    lean_dir = ROOT / "lean" / "OpenProblems"
+    tc = lean_dir / "lean-toolchain"
+    lean = tc.read_text().strip() if tc.exists() else None
+    rev = None
+    manifest = lean_dir / "lake-manifest.json"
+    if manifest.exists():
+        try:
+            for pkg in json.loads(manifest.read_text()).get("packages", []):
+                if pkg.get("name") == "mathlib":
+                    rev = pkg.get("rev"); break
+        except json.JSONDecodeError:
+            pass
+    return lean, rev
+
+def _warn_pin_mismatch(cfg):
+    """Non-fatal: warn on submit when the local Lean pin differs from the service's last-built toolchain."""
+    lean, rev = _local_pins()
+    if not lean and not rev:
+        return
+    st, j = request("GET", "toolchain", cfg=cfg)
+    if st != 200:
+        return
+    remote_lean, remote_rev = j.get("lean"), j.get("mathlib_rev")
+    if lean and remote_lean and lean != remote_lean:
+        print(f"submit: warning: local Lean pin ({lean}) differs from the service's last-built toolchain ({remote_lean})")
+    if rev and remote_rev and rev != remote_rev:
+        print(f"submit: warning: local Mathlib pin ({rev}) differs from the service's last-built Mathlib ({remote_rev})")
+
+def cmd_submit(slug, kind, claimed_status, summary, theorems, bounded):
+    cfg = load_config()
+    if not cfg:
         print(NO_CONFIG_MSG); return 0
-    print(f"{name}: not implemented yet"); return 0
+    pid = _load_json(ALIASES, {}).get(slug)
+    if not pid:
+        print(f"submit: {slug} has no shared problem id yet; run `scripts/ledger.py sync` first"); return 2
+    _warn_pin_mismatch(cfg)
+    pdir = ROOT / "problems" / slug
+    if not theorems and (pdir / "lean" / "MANIFEST.json").exists():
+        theorems = _load_json(pdir / "lean" / "MANIFEST.json", {}).get("theorems", [])
+    if kind == "lean" and not theorems:
+        print("submit: list the fully-qualified theorem names with --theorem NAME (or lean/MANIFEST.json {\"theorems\": [...]})"); return 2
+    try:
+        data, names = _pack(slug, kind)
+    except ValueError as e:
+        print(f"submit: {e}"); return 2
+    if not names:
+        print("submit: nothing to pack (no lean/*.lean files)"); return 2
+    manifest = {"theorems": theorems, "bounded_computation": bounded, "slug": slug, "lean_dir": "lean/", "files": names}
+    q = urllib.parse.urlencode({"problem_id": pid, "kind": kind, "claimed_status": claimed_status, "summary": summary})
+    st, j = request("POST", f"submissions?{q}", raw=data,
+                    headers={"Content-Type": "application/gzip", "X-Manifest": base64.b64encode(json.dumps(manifest).encode()).decode()}, cfg=cfg)
+    if st != 201:
+        print(f"submit failed: {st} {j}"); return 1
+    subs = _load_json(SUBMISSIONS, {}); subs[slug] = j["submission_id"]; _save_json(SUBMISSIONS, subs)
+    print(f"submitted {slug} as {j['submission_id']} ({len(names)} files, {len(data)} bytes gzip). Track: scripts/ledger.py review --list")
+    return 0
+
+def cmd_review(args):
+    cfg = load_config()
+    if not cfg:
+        print(NO_CONFIG_MSG); return 0
+    if args.list:
+        st, j = request("GET", "submissions?public=1", cfg=cfg)
+        if st != 200: print(f"review: {st} {j}"); return 1
+        for s in j["submissions"]:
+            if s.get("build_verdict") == "pass" and (not s.get("fidelity_verdict") or not s.get("novelty_verdict")):
+                print(f"{s['id']}  {s['lab']}  {s['claimed_status']}  fidelity={s.get('fidelity_verdict')} novelty={s.get('novelty_verdict')}  {s['summary'][:80]}")
+        return 0
+    gate = "fidelity" if args.fidelity else "novelty"
+    verdict = args.fidelity or args.novelty
+    report = Path(args.report).read_text() if args.report else ""
+    st, j = request("POST", f"submissions/{args.id}/review", {"gate": gate, "verdict": verdict, "report": report, "citation": args.citation}, cfg=cfg)
+    print(f"review: {st} {j}")
+    return 0 if st == 200 else 1
 
 def main(argv):
     ap = argparse.ArgumentParser(prog="ledger.py")
@@ -262,8 +358,12 @@ def main(argv):
     sy = sub.add_parser("sync"); sy.add_argument("--pick", action="append", default=[], metavar="SLUG=ID")
     sy.add_argument("--confirm-new", action="append", default=[], dest="confirm_new", metavar="SLUG")
     sub.add_parser("status-shared")
-    sub.add_parser("submit").add_argument("args", nargs=argparse.REMAINDER)
-    sub.add_parser("review").add_argument("args", nargs=argparse.REMAINDER)
+    s = sub.add_parser("submit"); s.add_argument("slug"); s.add_argument("--kind", choices=["lean", "informal"], default="lean")
+    s.add_argument("--status", required=True); s.add_argument("--summary", required=True); s.add_argument("--theorem", action="append", default=[])
+    s.add_argument("--bounded-computation", action="store_true")
+    r = sub.add_parser("review"); r.add_argument("id", nargs="?"); r.add_argument("--list", action="store_true")
+    r.add_argument("--fidelity", choices=["pass", "partial", "fail"]); r.add_argument("--novelty", choices=["new", "independent_reproof", "known"])
+    r.add_argument("--report"); r.add_argument("--citation")
     args = ap.parse_args(argv)
     if args.cmd == "register":
         return cmd_register(args.api, args.name, args.accept_licence)
@@ -271,8 +371,12 @@ def main(argv):
         return cmd_status_shared()
     if args.cmd == "sync":
         return cmd_sync(args.pick, args.confirm_new)
-    if args.cmd in ("submit", "review"):
-        return _stub(args.cmd)
+    if args.cmd == "submit":
+        return cmd_submit(args.slug, args.kind, args.status, args.summary, args.theorem, args.bounded_computation)
+    if args.cmd == "review":
+        if not args.list and not args.id: ap.error("review needs an id or --list")
+        if not args.list and not (args.fidelity or args.novelty): ap.error("review needs --fidelity or --novelty")
+        return cmd_review(args)
     return 2
 
 NEVER = {"CANDIDATE", "SKIPPED", "REJECTED", "POLICY"}
