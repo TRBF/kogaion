@@ -1,0 +1,4 @@
+opts ['-q', '--congruence=false'] positive control 200 {'SAT': 192, 'BADMODEL': 8}
+opts ['-q'] positive control 200 {'SAT': 196, 'BADMODEL': 4}
+opts ['-q', '--plain'] positive control 300 {'SAT': 300}
+opts ['-q', '--plain'] positive control 300 {'SAT': 300}
