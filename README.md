@@ -77,6 +77,7 @@ Each row below is one verified result, generated from the ledger; the wording is
 <!-- scoreboard:start -->
 | status | problem | result | verification |
 |---|---|---|---|
+| SOLVED_FORMAL | [`ctln-proper-sources-die`](problems/ctln-proper-sources-die/) | NOT FIRST (independent third proof): two public unrefereed, apparently AI-generated proofs of the same statement predate this one and are not cited by it -- molinzhao27/conjectures solutions/ctln_dynamics (commit df5211b | Lean 4, 0 sorry |
 | SOLVED_FORMAL | [`lattice-sensitivity-zd-colorings`](problems/lattice-sensitivity-zd-colorings/) | PROVED (exactly as stated): Boppana arXiv:1207.1824 Conjecture 1 (attributed to Aaronson) -- there exist constants c, k such that every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) satisfies d  | Lean 4, 0 sorry |
 | PARTIAL | [`barat-non-nested-matching-ordered-ramsey`](problems/barat-non-nested-matching-ordered-ramsey/) | Barat-Gyarfas-Toth Conjecture 2.5 (R(n) = 3n-1 for monochromatic non-nested n-matchings in 2-coloured ordered K_m) verified for n = 4, 5, 6, 7: R(4)=11, R(5)=14, R(6)=17, R(7)=20, each with an explicit lower-bound colour | DRAT certificates + independent verifiers |
 | PARTIAL | [`behague-hypercube-connected-1-factorization-r-d`](problems/behague-hypercube-connected-1-factorization-r-d/) | r(d) = 3 for every 3 <= d <= 54 (previously known only for d = 3, 4, 6): there is a 1-factorization of Q_d in which every 3 perfect matchings have connected union | independent verifiers |

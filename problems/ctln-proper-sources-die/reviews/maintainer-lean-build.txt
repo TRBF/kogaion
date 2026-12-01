@@ -1,0 +1,6 @@
+---- AXIOMS
+'CTLN.proper_source_dies_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+---- sorry/axiom grep
+0
+Build completed successfully (18292 jobs).
+real	0m29.551s
