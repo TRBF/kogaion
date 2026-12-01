@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths-ignore:
       - "site/data/shared.json"   # snapshot commits; shared-snapshot.yml dispatches pages.yml itself
+      - "site/data/installs.json"  # traffic stats commits; traffic.yml dispatches pages.yml itself
 
 permissions:
   contents: read
