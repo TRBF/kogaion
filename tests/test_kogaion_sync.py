@@ -203,8 +203,9 @@ def test_sync_stops_on_duplicates_until_pick_or_confirm(home, capsys):
     ks.record_transition(None, _rec("OPEN", title="DUP goldbach", slug="dup"))
     assert ks.main(["sync"]) == 1
     assert "possible duplicates" in capsys.readouterr().out and ks.OUTBOX.read_text().strip()
-    assert ks.main(["sync", "--pick", "dup=existing"]) == 0
-    assert json.loads((tmp / ".kogaion" / "aliases.json").read_text())["dup"] == "existing"
+    existing = "00000000-0000-4000-8000-000000000001"  # --pick ids must be UUIDs
+    assert ks.main(["sync", "--pick", f"dup={existing}"]) == 0
+    assert json.loads((tmp / ".kogaion" / "aliases.json").read_text())["dup"] == existing
 
 def test_sync_moves_permanent_4xx_to_rejected_and_keeps_going(home):
     tmp, fake = home; _registered(home)
@@ -436,7 +437,7 @@ def test_shared_notes_removed_when_no_longer_relevant(home):
 def test_sync_drops_invalid_alias_keys_with_one_warning(home, capsys):
     tmp, fake = home; _registered(home)
     fake.aliases = {"../evil": "pid9", "Bad Slug": "pid8", "good-1.x_y": "pid7"}
-    assert ks.main(["sync", "--pick", "../evil2=pid1"]) == 0
+    assert ks.main(["sync", "--pick", "../evil2=00000000-0000-4000-8000-000000000001"]) == 0
     al = json.loads(ks.ALIASES.read_text())
     assert al == {"good-1.x_y": "pid7"}
     warnings = [l for l in capsys.readouterr().out.splitlines() if "invalid" in l]
@@ -885,3 +886,113 @@ def test_sync_multiple_torn_lines_all_rejected_valid_ones_kept_in_order(home):
     assert reasons == ["invalid_json", "invalid_json"]
     al = json.loads(ks.ALIASES.read_text())
     assert al["kourovka-21-27"] == "pid1" and al["second"] == "pid2"
+
+# ---------------------------------------------------------------- ledger.upsert -> outbox (real call path)
+
+_KS_PATHS = ("ROOT", "CONFIG_PATH", "OUTBOX", "REJECTED", "SHARED", "ALIASES", "CLAIMS", "SUBMISSIONS")
+
+def _ledger_at(monkeypatch, root, ks_root):
+    """Point scripts/ledger.py at `root` and every kogaion_sync path at `ks_root`. Snapshot the kogaion_sync
+    globals first so whatever set_root() does inside upsert is undone at teardown."""
+    import ledger
+    for name in _KS_PATHS:
+        monkeypatch.setattr(ks, name, getattr(ks, name))
+    monkeypatch.setattr(ks, "ROOT", Path(ks_root))
+    for name, fn in (("CONFIG_PATH", "lab.toml"), ("OUTBOX", "outbox.jsonl"), ("REJECTED", "outbox.rejected.jsonl"), ("SHARED", "shared.json"),
+                     ("ALIASES", "aliases.json"), ("CLAIMS", "claims.json"), ("SUBMISSIONS", "submissions.json")):
+        monkeypatch.setattr(ks, name, Path(ks_root) / ".kogaion" / fn)
+    monkeypatch.setattr(ledger, "ROOT", str(root))
+    monkeypatch.setattr(ledger, "LEDGER", str(Path(root) / "ledger.jsonl"))
+    return ledger
+
+def test_ledger_upsert_round_note_and_stalled_note_reach_the_outbox(tmp_path, monkeypatch):
+    ledger = _ledger_at(monkeypatch, tmp_path, tmp_path)
+    ledger.upsert(_rec("OPEN"))
+    ledger.upsert({"slug": "kourovka-21-27", "status": "IN_PROGRESS", "note": "starting round 1"})
+    ledger.upsert({"slug": "kourovka-21-27", "note": "Round 1 done: 3 solvers, gap in lemma 2"})
+    ledger.upsert({"slug": "kourovka-21-27", "status": "STALLED", "note": "both solvers hit the same obstruction"})
+    out = [json.loads(l) for l in (tmp_path / ".kogaion" / "outbox.jsonl").read_text().splitlines()]
+    assert [(o["op"], o.get("kind")) for o in out] == [("assess", None), ("claim", None), ("event", "round_done"),
+                                                       ("event", "stalled"), ("release", None)]
+    assert out[2]["text"] == "Round 1 done: 3 solvers, gap in lemma 2"
+    assert out[3]["text"] == "both solvers hit the same obstruction"
+
+def test_ledger_upsert_with_overridden_root_never_writes_the_default_outbox(tmp_path, monkeypatch):
+    lab, elsewhere = tmp_path / "lab", tmp_path / "elsewhere"; lab.mkdir()
+    ledger = _ledger_at(monkeypatch, lab, elsewhere)  # kogaion_sync still points at its import-time root
+    ledger.upsert(_rec("OPEN"))
+    assert (lab / ".kogaion" / "outbox.jsonl").exists()
+    assert not elsewhere.exists()
+
+def test_set_root_recomputes_every_path(tmp_path, monkeypatch):
+    for name in _KS_PATHS:
+        monkeypatch.setattr(ks, name, getattr(ks, name))
+    ks.set_root(tmp_path)
+    assert ks.ROOT == tmp_path
+    for name in _KS_PATHS[1:]:
+        assert getattr(ks, name).parent == tmp_path / ".kogaion"
+    assert ks.OUTBOX.name == "outbox.jsonl" and ks.REJECTED.name == "outbox.rejected.jsonl"
+
+def test_sync_pick_id_must_be_a_uuid(home, capsys):
+    _registered(home)
+    with pytest.raises(SystemExit) as e:
+        ks.main(["sync", "--pick", "dup=not-a-uuid"])
+    assert e.value.code == 2 and "not-a-uuid" in capsys.readouterr().err
+
+# ---------------------------------------------------------------- untrusted text from other labs, transport, atomic pull
+
+EVIL = "Evil\x1b[31m red‮​ title\x07"
+
+def test_flatten_strips_format_characters():
+    assert ks._flatten("a‮b​c⁦d﻿e") == "abcde"
+    assert ks._flatten("x\x1b[1my\nz") == "x [1my z"
+
+def _no_controls(s):
+    import unicodedata
+    return not any(unicodedata.category(c) in ("Cc", "Cf") and c != "\n" for c in s)
+
+def test_status_shared_flattens_other_labs_titles(home, capsys):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    fake.problems["p"] = {"id": "p", "title": EVIL, "status": "OPEN", "live_claims": 0, "accepted": None, "assessment": {}}
+    assert ks.main(["status-shared"]) == 0
+    out = capsys.readouterr().out
+    assert "Evil" in out and _no_controls(out)
+
+def test_sync_duplicate_listing_flattens_titles(home, capsys, monkeypatch):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    def transport(method, url, body, headers, raw):
+        if method == "POST" and url.endswith("/problems"):
+            return 409, {"error": "possible_duplicates", "possible_duplicates": [{"id": "x‮", "title": EVIL, "similarity": 0.9}], "retry": False}
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", transport)
+    ks.record_transition(None, _rec("OPEN"))
+    assert ks.main(["sync"]) == 1
+    out = capsys.readouterr().out
+    assert "possible duplicates" in out and "Evil" in out and _no_controls(out)
+
+def test_review_list_flattens_summary_and_lab(home, capsys, monkeypatch):
+    tmp, fake = home; _registered(home); capsys.readouterr()
+    def transport(method, url, body, headers, raw):
+        if method == "GET" and "submissions" in url:
+            return 200, {"submissions": [{"id": "sub-1", "build_verdict": "pass", "fidelity_verdict": None, "novelty_verdict": None,
+                                          "lab": "lab\x1b]0;x\x07", "summary": EVIL, "problem_id": "p", "claimed_status": "SOLVED‮FORMAL"}]}
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", transport)
+    assert ks.main(["review", "--list"]) == 0
+    out = capsys.readouterr().out
+    assert "sub-1" in out and "Evil" in out and _no_controls(out)
+
+def test_urllib_transport_non_utf8_error_body_does_not_raise(monkeypatch):
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, io.BytesIO(b"\xff\xfe<html>bad gateway"))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    assert status == 502 and j["error"] == "http" and j["retry"] is True and "bad gateway" in j["detail"]
+
+def test_pull_shared_writes_atomically(home, monkeypatch):
+    tmp, fake = home; _registered(home)
+    written = []
+    real = ks._atomic_write
+    monkeypatch.setattr(ks, "_atomic_write", lambda p, text: (written.append(p), real(p, text)))
+    j, err = ks.pull_shared(ks.load_config())
+    assert err is None and ks.SHARED in written and json.loads(ks.SHARED.read_text())["problems"] == []

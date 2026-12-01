@@ -61,7 +61,9 @@ def upsert(obj):
     merged['history'] = hist
     try:
         import kogaion_sync  # scripts/ on sys.path when run as a script
-        kogaion_sync.record_transition(prev, merged)
+        kogaion_sync.set_root(ROOT)  # follow a caller's ROOT override; never write this checkout's outbox by accident
+        # merged moved the note into history (as load() does); record_transition needs this upsert's raw note
+        kogaion_sync.record_transition(prev, {**merged, "note": obj.get("note")})
     except Exception as e:  # never break the local ledger
         print(f"shared ledger (ignored): {e}", file=sys.stderr)
 

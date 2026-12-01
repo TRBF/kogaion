@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kogaion shared-ledger client. Standard library only. No-op without .kogaion/lab.toml."""
-import argparse, base64, contextlib, gzip, io, json, os, random, re, sys, tarfile, tempfile, time, tomllib, urllib.error, urllib.parse, urllib.request, uuid
+import argparse, base64, contextlib, gzip, io, json, os, random, re, sys, tarfile, tempfile, time, tomllib, unicodedata, urllib.error, urllib.parse, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 try:
@@ -16,6 +16,16 @@ SHARED = ROOT / ".kogaion" / "shared.json"
 ALIASES = ROOT / ".kogaion" / "aliases.json"
 CLAIMS = ROOT / ".kogaion" / "claims.json"
 SUBMISSIONS = ROOT / ".kogaion" / "submissions.json"
+
+def set_root(path):
+    """Re-anchor every lab-state path under `path` (scripts/ledger.py calls this with its own ROOT, so a caller
+    that overrides ledger.ROOT can never write this checkout's outbox). The outbox/sync lock files are derived
+    from OUTBOX at use time, so they follow."""
+    global ROOT, CONFIG_PATH, OUTBOX, REJECTED, SHARED, ALIASES, CLAIMS, SUBMISSIONS
+    ROOT = Path(path)
+    k = ROOT / ".kogaion"
+    CONFIG_PATH, OUTBOX, REJECTED = k / "lab.toml", k / "outbox.jsonl", k / "outbox.rejected.jsonl"
+    SHARED, ALIASES, CLAIMS, SUBMISSIONS = k / "shared.json", k / "aliases.json", k / "claims.json", k / "submissions.json"
 MAX_FILE, MAX_GZ = 1024 * 1024, 3 * 1024 * 1024
 SLEEP = time.sleep  # injectable so tests never wait
 TRIES = 5
@@ -26,10 +36,10 @@ def _urllib_transport(method, url, body, headers, raw):
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            txt = r.read().decode() or "{}"
+            txt = r.read().decode("utf-8", errors="replace") or "{}"
             return r.status, (json.loads(txt) if txt.strip() else {})
     except urllib.error.HTTPError as e:
-        txt = e.read().decode() or "{}"
+        txt = e.read().decode("utf-8", errors="replace") or "{}"
         try: return e.code, json.loads(txt)
         except json.JSONDecodeError: return e.code, {"error": "http", "detail": txt[:200], "retry": e.code >= 500 or e.code in (408, 429)}
     except (urllib.error.URLError, TimeoutError, OSError) as e:
@@ -75,8 +85,7 @@ def pull_shared(cfg):
     if status != 200:
         return None, (status, j)
     j["fetched_at"] = datetime.now(timezone.utc).isoformat()
-    SHARED.parent.mkdir(parents=True, exist_ok=True)
-    SHARED.write_text(json.dumps(j, indent=1))
+    _atomic_write(SHARED, json.dumps(j, indent=1))
     return j, None
 
 def cmd_status_shared():
@@ -89,7 +98,7 @@ def cmd_status_shared():
     print(f"{'status':<20} {'claims':>6}  {'N':>3} {'T':>4}  title")
     for p in j["problems"]:
         a = p.get("assessment") or {}
-        print(f"{p['status']:<20} {p.get('live_claims',0):>6}  {str(a.get('N','')):>3} {str(a.get('T','')):>4}  {p['title']}")
+        print(f"{_flatten(str(p['status'])):<20} {p.get('live_claims',0):>6}  {_flatten(str(a.get('N',''))):>3} {_flatten(str(a.get('T',''))):>4}  {_flatten(str(p['title']))}")
     return 0
 
 # ---------------------------------------------------------------- sync
@@ -171,8 +180,9 @@ def _md_escape(s):
     return "".join("\\" + c if c in "\\`*_{}[]()#+-.!|><&~" else c for c in s)
 
 def _flatten(s):
-    """One line, no C0/C1 control characters (ANSI escapes, bells, NEL ...); whitespace runs become one space."""
-    s = "".join(" " if (ord(c) < 0x20 or 0x7f <= ord(c) <= 0x9f) else c for c in s)
+    """One line, no C0/C1 control characters (ANSI escapes, bells, NEL ...) and no format characters (Unicode
+    category Cf: bidi overrides, zero-width joiners, BOM); whitespace runs become one space."""
+    s = "".join("" if unicodedata.category(c) == "Cf" else " " if (ord(c) < 0x20 or 0x7f <= ord(c) <= 0x9f) else c for c in s)
     return " ".join(s.split())
 
 def _push_one(item, cfg, aliases, claims, picks, confirm):
@@ -313,7 +323,7 @@ def _cmd_sync_locked(pick_args, confirm_args, cfg):
             blocked.add(item.get("slug")); keep.append(item); rc = 1
             print(f"sync: possible duplicates for {item.get('slug')}:")
             for d in j.get("possible_duplicates", []):
-                print(f"    {d.get('id')}  {d.get('title')}  (similarity {d.get('similarity')})")
+                print(f"    {_flatten(str(d.get('id')))}  {_flatten(str(d.get('title')))}  (similarity {_flatten(str(d.get('similarity')))})")
             print(f"  resolve with: scripts/ledger.py sync --pick {item.get('slug')}=<id>   or   --confirm-new {item.get('slug')}")
             continue
         if st in (401, 403):
@@ -460,7 +470,8 @@ def cmd_review(args):
         if st != 200: print(f"review: {st} {j}"); return 1
         for s in j["submissions"]:
             if s.get("build_verdict") == "pass" and (not s.get("fidelity_verdict") or not s.get("novelty_verdict")):
-                print(f"{s['id']}  {s['lab']}  {s['claimed_status']}  fidelity={s.get('fidelity_verdict')} novelty={s.get('novelty_verdict')}  {s['summary'][:80]}")
+                f = lambda k: _flatten(str(s.get(k) or ""))
+                print(f"{f('id')}  {f('lab')}  {f('claimed_status')}  fidelity={f('fidelity_verdict') or None} novelty={f('novelty_verdict') or None}  {f('summary')[:80]}")
         return 0
     gate = "fidelity" if args.fidelity else "novelty"
     verdict = args.fidelity or args.novelty
@@ -499,6 +510,9 @@ def main(argv):
     if args.cmd == "sync":
         bad = [p for p in args.pick if "=" not in p]
         if bad: ap.error(f"--pick needs SLUG=ID, got {bad[0]!r}")
+        for p in args.pick:
+            try: uuid.UUID(p.split("=", 1)[1])
+            except ValueError: ap.error(f"--pick ID must be a shared problem UUID, got {p.split('=', 1)[1]!r}")
         return cmd_sync(args.pick, args.confirm_new)
     if args.cmd == "submit":
         return cmd_submit(args.slug, args.kind, args.status, args.summary, args.theorem, args.bounded_computation)
