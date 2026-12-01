@@ -1,3 +1,4 @@
+import psycopg
 from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -15,3 +16,8 @@ async def validation_error_handler(_: Request, e: RequestValidationError):
         f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}" for err in e.errors()
     )
     return JSONResponse(status_code=422, content={"error": "validation_error", "detail": detail, "retry": False})
+
+async def data_error_handler(_: Request, e: psycopg.DataError):
+    """Postgres rejected a value the client sent (malformed uuid, unparsable timestamp ...): a 400, not a 500."""
+    first = (str(e).strip().splitlines() or [""])[0][:200]
+    return JSONResponse(status_code=400, content={"error": "invalid_id", "detail": first, "retry": False})

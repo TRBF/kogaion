@@ -2,6 +2,7 @@ import base64, hashlib, json
 from typing import Literal, Optional
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from ..auth import require_role, charge, display_name
 from ..errors import ApiError
@@ -48,7 +49,15 @@ def _row(db, sid, me=None):
 @router.post("/submissions")
 async def upload(request: Request, problem_id: str, kind: Literal["lean", "informal"], claimed_status: str, summary: str = "",
                  me=require_role("lab", "maintainer")):
-    db = request.app.state.db
+    # only the body read is async; every check and all database work runs in the threadpool (sync psycopg pool)
+    _precheck(request, kind, summary)  # includes the Content-Length cap, so nothing oversize is ever buffered
+    body = await request.body()
+    sid = await run_in_threadpool(_store_submission, request.app.state.db, me, problem_id, kind, claimed_status, summary,
+                                  request.headers, body)
+    return JSONResponse(status_code=201, content={"submission_id": sid})
+
+def _precheck(request, kind, summary):
+    """Header-only checks, in the order clients have always seen them; no I/O."""
     if request.headers.get("content-type", "").split(";")[0].strip() != "application/gzip":
         raise ApiError(415, "unsupported_media_type", "Content-Type must be application/gzip")
     try:
@@ -69,16 +78,18 @@ async def upload(request: Request, problem_id: str, kind: Literal["lean", "infor
         raise ApiError(411, "length_required", "Content-Length header is required")
     if declared_bytes > MAX_BYTES:
         raise ApiError(413, "payload_too_large", "gzip payload must be <= 3 MiB")
-    body = await request.body()
+
+def _store_submission(db, me, problem_id, kind, claimed_status, summary, headers, body) -> str:
     if len(body) > MAX_BYTES:
         raise ApiError(413, "payload_too_large", "gzip payload must be <= 3 MiB")
+    manifest = json.loads(base64.b64decode(headers.get("x-manifest", "")))
     if not db.one("SELECT 1 AS x FROM problems WHERE id=%s", (problem_id,)):
         raise ApiError(404, "not_found", "problem")
     charge(db, me["id"], "submissions")
     row = db.one("""INSERT INTO submissions(problem_id, lab_id, kind, claimed_status, summary, manifest, payload, payload_sha256, payload_bytes)
                     VALUES (%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s) RETURNING id""",
                  (problem_id, me["id"], kind, claimed_status, summary, json.dumps(manifest), body, hashlib.sha256(body).hexdigest(), len(body)))
-    return JSONResponse(status_code=201, content={"submission_id": str(row["id"])})
+    return str(row["id"])
 
 @router.get("/submissions/{sid}")
 def get_submission(sid: str, request: Request, me=require_role("lab", "maintainer", "worker")):
