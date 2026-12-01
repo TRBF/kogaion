@@ -51,6 +51,21 @@ Lab-role bots — `review-bot` (headless `claude -p` fidelity/novelty reports) a
 
 `deploy/80_github_app_check.sh` verifies the archive bot's GitHub App end to end: that the id and private key stored in Key Vault (`github-app-id`, `github-app-private-key`) sign a token GitHub accepts, and that the installation on the repo carries the permissions the archive bot needs — Contents, Pull requests, and Issues, each read and write. If the App's login does not match the default `kogaion-archive-bot[bot]` (the App slug plus `[bot]`), set the repository variable `ARCHIVE_BOT_LOGIN` to the real one, or the merge workflow rejects every PR the bot opens as not-the-bot.
 
+## Schedules
+
+GitHub never delivered a single `schedule` event to this repository (checked 2026-12-02: crons correct, workflows active, zero
+runs with event `schedule` since the first cron was added on 2026-11-30). The VM therefore dispatches the four scheduled
+workflows itself through the `workflow_dispatch` API, on the same minutes as their crons: `kogaion-dispatch@<workflow>.timer`
+system units (`worker/systemd/`), running `/usr/local/bin/kogaion-dispatch <workflow>.yml` as the unprivileged `kogaion-dispatch`
+user with `/etc/kogaion/dispatch.env` (root-owned 0640). If GitHub's own schedules ever start working, both triggers coexist:
+every scheduled workflow has a `concurrency` group, so a second run queues or is a no-op.
+
+Setup once: create a fine-grained personal access token for the repository with the single permission *Actions: read and write*
+(it dispatches runs, nothing else), store it with `deploy/70_secrets.sh github-dispatch-token < file`, then run
+`deploy/65_vm_dispatch.sh`. Without the token the timers are installed but disabled. `deploy/65_vm_dispatch.sh --check` lists
+the timers and the last dispatch results; on the VM, `journalctl -u 'kogaion-dispatch@*'`. When a cron in
+`.github/workflows/*.yml` changes, change the matching timer too (`tests/test_deploy_scripts.py` keeps them in step).
+
 ## Daily surface
 
 - `curl -s https://api.kogaion-lab.com/health` → `{db, queue_depth, oldest_queued_age_s, worker_last_seen_s}`; `/toolchain` → the pin the worker builds with.

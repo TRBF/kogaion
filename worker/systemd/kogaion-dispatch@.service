@@ -1,0 +1,17 @@
+# System unit (root installs it; runs as the unprivileged kogaion-dispatch user). The instance name is the workflow
+# file without .yml, e.g. kogaion-dispatch@shared-snapshot.service, started by the timer of the same name.
+[Unit]
+Description=Dispatch the %i workflow on GitHub (fallback for GitHub's schedule events)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kogaion-dispatch
+EnvironmentFile=/etc/kogaion/dispatch.env
+ExecStart=/usr/local/bin/kogaion-dispatch %i.yml
+TimeoutStartSec=2min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes

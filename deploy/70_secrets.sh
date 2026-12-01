@@ -6,8 +6,8 @@ source "$(dirname "$0")/lib.sh"; deploy_init "$@"
 if [ "$CHECK" = 1 ]; then
   az keyvault secret list --vault-name "$AZ_KEYVAULT_NAME" --query "[].{name:name,updated:attributes.updated}" -o table; exit 0
 fi
-name="${1:?usage: deploy/70_secrets.sh <pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key> < value}"
-case "$name" in pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key|review-claude-token) ;;
+name="${1:?usage: deploy/70_secrets.sh <pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key|review-claude-token|github-dispatch-token> < value}"
+case "$name" in pg-admin-password|pg-dsn|github-app-id|github-app-private-key|maintainer-key|worker-key|review-key|snapshot-key|review-claude-token|github-dispatch-token) ;;
   *) echo "unknown secret name: $name" >&2; exit 2;; esac
 [ -t 0 ] && { echo "pipe the value on stdin" >&2; exit 2; }
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT; chmod 600 "$tmp"; cat > "$tmp"

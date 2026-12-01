@@ -18,7 +18,7 @@ def test_deploy_scripts_follow_conventions():
         txt = s.read_text()
         # strict mode comes from lib.sh for every script that sources it; the remote halves set it themselves
         assert "set -euo pipefail" in txt or 'source "$(dirname "$0")/lib.sh"' in txt, s.name
-        if s.name in ("lib.sh", "vm_worker_remote.sh", "vm_deps_remote.sh"):
+        if s.name in ("lib.sh", "vm_worker_remote.sh", "vm_deps_remote.sh", "vm_dispatch_remote.sh"):
             continue
         assert 'source "$(dirname "$0")/lib.sh"; deploy_init "$@"' in txt, s.name
 
@@ -133,3 +133,24 @@ def test_vm_worker_remote_git_trusts_the_root_owned_checkout_under_sudo():
     remote = (DEPLOY / "vm_worker_remote.sh").read_text()
     shim = 'git() { command git -c safe.directory="$REPO_DIR" "$@"; }'
     assert shim in remote and remote.index(shim) < remote.index('git -C "$REPO_DIR" fetch')
+
+
+def test_dispatch_timers_mirror_the_workflow_crons():
+    """The VM dispatcher stands in for GitHub's schedule events; each timer must fire at the minutes the workflow's cron names."""
+    import re
+    wf = ROOT / ".github" / "workflows"
+    units = ROOT / "worker" / "systemd"
+    expected = {"shared-snapshot": "*:03,18,33,48:00", "archive-merge": "*:17:00", "traffic": "*:23:00", "shared-health": "06:23:00 UTC"}
+    for name, cal in expected.items():
+        cron = re.search(r'cron: "([^"]+)"', (wf / f"{name}.yml").read_text()).group(1)
+        timer = (units / f"kogaion-dispatch@{name}.timer").read_text()
+        assert f"OnCalendar=*-*-* {cal}" in timer, (name, cal)
+        minutes = cron.split()[0]
+        assert all(m.zfill(2) in cal for m in minutes.split(",")), (name, cron, cal)
+    service = (units / "kogaion-dispatch@.service").read_text()
+    assert "User=kogaion-dispatch" in service and "EnvironmentFile=/etc/kogaion/dispatch.env" in service
+    remote = (DEPLOY / "vm_dispatch_remote.sh").read_text()
+    assert "-o root -g kogaion-dispatch -m 640" in remote and "trap 'rm -f /tmp/kogaion-dispatch.env' EXIT" in remote
+    local = (DEPLOY / "65_vm_dispatch.sh").read_text()
+    assert "umask 077" in local and "github-dispatch-token" in local and "$token" not in [l.split("say ", 1)[1] for l in local.splitlines() if "say " in l]
+    assert "github-dispatch-token" in (DEPLOY / "70_secrets.sh").read_text()
