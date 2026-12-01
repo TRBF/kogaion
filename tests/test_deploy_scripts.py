@@ -79,3 +79,12 @@ def test_containerapp_scripts_match_the_spec():
     build = (DEPLOY / "40_build_deploy.sh").read_text()
     assert "az acr build" in build and "--file api/Dockerfile" in build and "/health" in build
     assert "docker build" not in build and "podman" not in build  # the laptop never builds images
+
+def test_domain_script_waits_for_dns_before_touching_the_app():
+    txt = (DEPLOY / "50_domain.sh").read_text()
+    assert "kogaion-lab" not in txt  # the domain comes from API_DOMAIN
+    assert "--wait-minutes" in txt and "DNS not yet in place" in txt
+    assert "command -v dig" in txt and "python3" in txt  # dig when present, stdlib fallback otherwise
+    # nothing is added or bound before the DNS wait loop has passed
+    assert txt.index("exit 3") < txt.index("az containerapp hostname add") < txt.index("az containerapp hostname bind")
+    assert "--validation-method CNAME" in txt and "customDomainVerificationId" in txt
