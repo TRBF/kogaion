@@ -1,4 +1,4 @@
-import json, sys
+import io, json, sys, urllib.error, urllib.request
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,3 +81,73 @@ def test_derive_source_key_variants():
     assert f({"scout_record": {"source_type": "MO question 93997; WORDS list"}}) == "mo:93997"
     assert f({"scout_record": {"source": "arXiv:2301.12638 Open Question 13", "source_type": "x"}}) == "arxiv:2301.12638#OQ13"
     assert f({"scout_record": {"source_type": "West's graph theory open problems"}}) is None
+
+def test_submit_and_review_are_noop_without_config(home, capsys):
+    assert ks.main(["submit"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
+    assert ks.main(["review"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "no .kogaion/lab.toml" in out
+
+def test_submit_and_review_stub_with_config(home, capsys):
+    ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"])
+    capsys.readouterr()
+    assert ks.main(["submit", "some-slug"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "submit: not implemented yet" in out
+    assert ks.main(["review", "some-slug"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("\n") == 1 and "review: not implemented yet" in out
+
+def test_request_returns_429_budget_with_retry_after(home):
+    tmp, fake = home
+    ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"])
+    cfg = ks.load_config()
+    def budget_transport(method, url, body, headers, raw):
+        return 429, {"error": "budget", "detail": "too many claims this hour", "retry": True, "retry_after": 120}
+    ks.TRANSPORT = budget_transport
+    status, j = ks.request("GET", "problems", cfg=cfg)
+    assert status == 429
+    assert j == {"error": "budget", "detail": "too many claims this hour", "retry": True, "retry_after": 120}
+
+def test_request_returns_404_not_found(home):
+    tmp, fake = home
+    ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"])
+    cfg = ks.load_config()
+    status, j = ks.request("GET", "nonexistent", cfg=cfg)
+    assert status == 404
+    assert j == {"error": "not_found", "detail": "nonexistent", "retry": False}
+
+def test_urllib_transport_http_error_with_json_body(monkeypatch):
+    body = json.dumps({"error": "budget", "detail": "slow down", "retry": True, "retry_after": 120}).encode()
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, io.BytesIO(body))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    assert status == 429
+    assert j == {"error": "budget", "detail": "slow down", "retry": True, "retry_after": 120}
+
+def test_urllib_transport_http_error_404(monkeypatch):
+    body = json.dumps({"error": "not_found", "detail": "nonexistent", "retry": False}).encode()
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(body))
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    assert status == 404
+    assert j == {"error": "not_found", "detail": "nonexistent", "retry": False}
+
+def test_urllib_transport_url_error_maps_to_network_failure(monkeypatch):
+    def fake_urlopen(req, timeout=60):
+        raise urllib.error.URLError("no route to host")
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    status, j = ks._urllib_transport("GET", "https://x.test/problems", None, {}, None)
+    # contract: network failure (no HTTP response at all) maps to status 0, retryable
+    assert status == 0
+    assert j["error"] == "network" and j["retry"] is True
+
+def test_write_config_escapes_quotes_in_values(home):
+    ks._write_config('https://api.example.test', 'k"ey\\with\nbackslash', 'lab"id')
+    cfg = ks.load_config()
+    assert cfg["lab_key"] == 'k"ey\\with\nbackslash'
+    assert cfg["lab_id"] == 'lab"id'

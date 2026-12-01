@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kogaion shared-ledger client. Standard library only. No-op without .kogaion/lab.toml."""
-import argparse, json, os, sys, time, tomllib, urllib.error, urllib.request, uuid
+import argparse, json, os, sys, tomllib, urllib.error, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,7 +45,7 @@ def request(method, path, body=None, headers=None, raw=None, cfg=None):
 
 def _write_config(api_url, lab_key, lab_id):
     CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CONFIG_PATH.write_text(f'api_url = "{api_url}"\nlab_key = "{lab_key}"\nlab_id = "{lab_id}"\n')
+    CONFIG_PATH.write_text(f'api_url = {json.dumps(api_url)}\nlab_key = {json.dumps(lab_key)}\nlab_id = {json.dumps(lab_id)}\n')
     os.chmod(CONFIG_PATH, 0o600)
 
 def cmd_register(api_url, name, accept):
@@ -82,21 +82,27 @@ def cmd_status_shared():
         print(f"{p['status']:<20} {p.get('live_claims',0):>6}  {str(a.get('N','')):>3} {str(a.get('T','')):>4}  {p['title']}")
     return 0
 
+def _stub(name):
+    """No-config no-op rule: without .kogaion/lab.toml every new command prints one line and exits 0."""
+    if not load_config():
+        print(NO_CONFIG_MSG); return 0
+    print(f"{name}: not implemented yet"); return 0
+
 def main(argv):
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("register"); r.add_argument("--api", required=True); r.add_argument("--name", required=True); r.add_argument("--accept-licence", action="store_true")
     sub.add_parser("sync").add_argument("--pick", action="append", default=[])
     sub.add_parser("status-shared")
+    sub.add_parser("submit").add_argument("args", nargs=argparse.REMAINDER)
+    sub.add_parser("review").add_argument("args", nargs=argparse.REMAINDER)
     args = ap.parse_args(argv)
     if args.cmd == "register":
         return cmd_register(args.api, args.name, args.accept_licence)
     if args.cmd == "status-shared":
         return cmd_status_shared()
-    if args.cmd == "sync":
-        if not load_config():
-            print(NO_CONFIG_MSG); return 0
-        print("sync: not implemented yet"); return 0
+    if args.cmd in ("sync", "submit", "review"):
+        return _stub(args.cmd)
     return 2
 
 import re
