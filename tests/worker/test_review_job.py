@@ -13,6 +13,7 @@ PROB = {"id": "p1", "title": "Toy", "statement_verbatim": "Every n is at most n.
 # are never included (summary stays hidden until acceptance; build_log is never public).
 PUBLIC_SUB = {k: v for k, v in SUB.items() if k != "summary"}
 PUBLIC_SUB_PRE_PASS = {"id": "s1", "problem_id": "p1", "build_verdict": "fail:build", "fidelity_verdict": None, "novelty_verdict": None}
+PUBLIC_SUB_PASS_NO_CHECKED = {k: v for k, v in PUBLIC_SUB.items() if k != "checked_statement"}
 
 class T:
     def __init__(self, sub=None): self.sub = PUBLIC_SUB if sub is None else sub
@@ -51,6 +52,17 @@ def test_review_refuses_cleanly_against_the_real_public_row_shape_pre_pass(tmp_p
         rj.review("s1", "fidelity", _api(T(PUBLIC_SUB_PRE_PASS)), tmp_path, run=lambda p: "x")
 
 def test_main_reports_a_one_line_error_and_exits_1_for_a_submission_without_checked_statement(monkeypatch, capsys):
+    monkeypatch.setenv("KOGAION_API_URL", "https://api.example.test")
+    monkeypatch.setenv("KOGAION_REVIEW_KEY", "rk")
+    import tempfile
+    import worker.review_job as rjmod
+    monkeypatch.setattr(rjmod, "ApiClient", lambda api_url, key: ApiClient(api_url, key, transport=T(PUBLIC_SUB_PASS_NO_CHECKED)))
+    monkeypatch.setenv("KOGAION_REVIEW_DIR", tempfile.mkdtemp())
+    assert rj.main(["s1", "--gate", "fidelity"]) == 1
+    out = capsys.readouterr().out.strip()
+    assert out.count("\n") == 0 and "checked_statement" in out
+
+def test_main_reports_a_one_line_error_and_exits_1_for_a_failing_build(monkeypatch, capsys):
     monkeypatch.setenv("KOGAION_API_URL", "https://api.example.test")
     monkeypatch.setenv("KOGAION_REVIEW_KEY", "rk")
     import tempfile
