@@ -86,8 +86,13 @@ def test_rewrite_leaves_open_and_namespace_alone():
     out = rewrite_imports(src, "S1", {"Foo"})
     assert out.splitlines()[1:] == ["open Foo", "namespace Foo", "open OpenProblems.Secret in", "end Foo"]
 
-@pytest.mark.parametrize("src", ["module\nimport Mathlib\n", "prelude\nimport Init.Core\n", "import all Mathlib\n",
-                                 "import Mathlib /- x\n-/\n", "import Mathlib.«X»\n", "public import Mathlib\n"])
+@pytest.mark.parametrize("src", ["prelude\nimport Init.Core\n", "module\nprelude\nimport Init.Core\n",
+                                 "import Mathlib /- x\n-/\n", "import Mathlib.«X»\n",
+                                 "import Mathlib\nmodule\n", "module\nmodule\nimport Mathlib\n",
+                                 "module\nimport Mathlib\nmodule\nimport Foo\n",
+                                 "meta public import Mathlib\n", "public\nimport Mathlib\n", "private public import Mathlib\n",
+                                 "public import Mathlib Foo\n", "import all\n", "public import Lake\n",
+                                 "module\npublic import /- c -/ Mathlib\n"])
 def test_rewrite_fails_closed_on_unsupported_header_forms(src):
     with pytest.raises(RewriteError):
         rewrite_imports(src, "S1", {"Foo"})
@@ -284,3 +289,48 @@ def test_missing_deps_are_infrastructure_before_the_build(tmp_path):
     # the rendered check really fails (70, with a reason) when /deps is absent
     r = subprocess.run(["sh", "-c", check], capture_output=True, text=True, cwd=tmp_path)
     assert r.returncode == 70 and r.stdout.strip() and "KOGAION_" not in r.stdout
+
+def test_module_system_header_kept_and_local_names_rewritten():
+    src = "module\n\npublic import Mathlib.X\npublic import Local\n\n@[expose] public noncomputable section\nend\n"
+    out = rewrite_imports(src, "S1", {"Local"})
+    assert out == ("module\n\npublic import Mathlib.X\npublic import OpenProblems.Sub.S1.Local\n\n"
+                   "@[expose] public noncomputable section\nend\n")
+
+@pytest.mark.parametrize("line,expected", [
+    ("public meta import Local", "public meta import OpenProblems.Sub.S1.Local"),
+    ("meta import Mathlib.Tactic", "meta import Mathlib.Tactic"),
+    ("import all Local", "import all OpenProblems.Sub.S1.Local"),
+    ("public import all Mathlib.X", "public import all Mathlib.X"),
+    ("private import Local", "private import OpenProblems.Sub.S1.Local"),
+    ("private meta import all OpenProblems.Local", "private meta import all OpenProblems.Sub.S1.Local"),
+    ("public import Local -- why", "public import OpenProblems.Sub.S1.Local"),
+])
+def test_module_system_import_modifiers_preserved(line, expected):
+    assert rewrite_imports(f"module\n{line}\n", "S1", {"Local"}) == f"module\n{expected}\n"
+    assert rewrite_imports(f"{line}\n", "S1", {"Local"}) == f"{expected}\n"   # mixed files: lake build decides
+
+def test_module_after_comments_and_bom_rules_unchanged():
+    out = rewrite_imports("\ufeff/- (c) -/\n-- note\nmodule\npublic import Local\n", "S1", {"Local"})
+    assert out == "/- (c) -/\n-- note\nmodule\npublic import OpenProblems.Sub.S1.Local\n"
+    with pytest.raises(RewriteError):
+        rewrite_imports("\u200bmodule\npublic import Local\n", "S1", {"Local"})
+    with pytest.raises(RewriteError):
+        rewrite_imports("module\npublic import Unknown.Thing\n", "S1", {"Local"})
+
+LATTICE_HEADER = """/-
+Copyright (c) 2019 Reid Barton, Johan Commelin, Jesse Michael Han, Chris Hughes, Robert Y. Lewis,
+Patrick Massot. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Reid Barton, Johan Commelin, Jesse Michael Han, Chris Hughes, Robert Y. Lewis,
+  Patrick Massot
+-/
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+"""
+
+def test_lattice_sensitivity_archive_header_rewrites():
+    src = LATTICE_HEADER + "\n@[expose] public noncomputable section\n"
+    assert rewrite_imports(src, "S1", {"LatticeSensitivity.HuangArchive"}) == src

@@ -7,11 +7,14 @@ Security notes.
   toolchain file the payload carries) is ignored. `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` are copied
   from the worker's pinned checkout (`lean_root`). Its `[[lean_lib]] OpenProblems` has the default root
   `OpenProblems`, so every `OpenProblems.Sub.<tag>.*` module belongs to that lib without any lakefile change.
-- Imports are rewritten only in the Lean header (the leading run of `import` commands after whitespace and
-  comments), mirroring how Lean itself parses a header. Each imported name must be a payload module (rewritten to
-  `OpenProblems.Sub.<tag>.<M>`) or start with an external root (kept); anything else is a RewriteError. Header forms
-  this parser does not model (`module`, `prelude`, `public/meta/private import`, `import all`, «» names, block
-  comments on an import line) fail closed. A leading U+FEFF (BOM) is dropped before the scan, and the first
+- Imports are rewritten only in the Lean header, mirroring how Lean itself parses one: after whitespace and
+  comments, an optional leading `module` line (kept verbatim, at most once, only before the first import), then a
+  run of import commands `[public|private] [meta] import [all] <Name>`, modifiers and `all` kept verbatim, each on
+  one line. Each imported name must be a payload module (rewritten to `OpenProblems.Sub.<tag>.<M>`) or start with
+  an external root (kept); anything else is a RewriteError. Header forms this parser does not model fail closed:
+  `prelude` (a submission must import Init, so it cannot redeclare core axioms), `module` after an import or
+  twice, modifiers out of Lean's order or split across lines, «» names, block comments on an import line. Mixing
+  module and non-module files is not policed here; `lake build` decides. A leading U+FEFF (BOM) is dropped before the scan, and the first
   non-whitespace character must be ASCII, so no invisible prefix can hide an `import` line from the scan.
 - Every name written into run.sh is validated against a strict ASCII regex first (DOTTED_NAME, which
   worker/pipeline.py imports), so Unicode homoglyphs cannot reach the checker's argv, and is then written inside
@@ -37,6 +40,8 @@ PIN_FILES = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
 OLEAN_DIR = ".lake/build/lib/lean"   # Lake's olean output dir for the root package (checked by the VM fixture run)
 BOM = "\ufeff"
 _IMPORT_KW = re.compile(r"import(?![A-Za-z0-9_'.!?])")
+_MODULE_KW = re.compile(r"module(?![A-Za-z0-9_'.!?])")
+_IMPORT_CMD = re.compile(r"(?:(?:public|private)[ \t]+)?(?:meta[ \t]+)?import(?![A-Za-z0-9_'.!?])")  # Lean's modifier order
 _UNSUPPORTED_HEADER = re.compile(r"(?:module|prelude)(?![A-Za-z0-9_'.!?])|(?:(?:public|private|meta)\s+)+import(?![A-Za-z0-9_'.!?])")
 
 class RewriteError(Exception):
@@ -102,27 +107,38 @@ def rewrite_imports(src: str, tag: str, local_modules: set[str]) -> str:
     first = next((c for c in src if not c.isspace()), "")
     if first and not first.isascii():
         raise RewriteError(f"the first non-whitespace character must be ASCII, got U+{ord(first):04X}")
-    out, i = [], 0
+    out, i, seen_module, seen_import = [], 0, False, False
     while True:
         j = _skip_ws_and_comments(src, i)
         out.append(src[i:j])
-        if not _IMPORT_KW.match(src, j):
+        if not seen_module and not seen_import and _MODULE_KW.match(src, j):
+            seen_module, i = True, j + len("module")
+            out.append("module")
+            continue
+        cmd = _IMPORT_CMD.match(src, j)
+        if not cmd:
             if _UNSUPPORTED_HEADER.match(src, j):
                 raise RewriteError(f"unsupported Lean header form at offset {j}: {src[j:j + 40]!r}")
             out.append(src[j:])
             return "".join(out)
+        seen_import = True
         end = src.find("\n", j)
         end = len(src) if end < 0 else end
         line = src[j:end]
-        body = line[len("import"):]
+        prefix = " ".join(cmd.group(0).split())          # e.g. "public meta import", whitespace normalized
+        body = src[cmd.end():end]
         if "--" in body:
             body = body[:body.index("--")]
         if "/-" in body or "-/" in body:
             raise RewriteError(f"block comment on an import line: {line!r}")
         names = body.split()
+        if names and names[0] == "all":                  # `import all M`: `all` is a keyword before the name
+            prefix, names = prefix + " all", names[1:]
         if not names:
             raise RewriteError(f"empty import: {line!r}")
-        out.append("\n".join(f"import {resolve_import(n, tag, local_modules) or n}" for n in names))
+        if prefix != "import" and len(names) != 1:       # the module-system forms take exactly one name
+            raise RewriteError(f"one module name per `{prefix}` line: {line!r}")
+        out.append("\n".join(f"{prefix} {resolve_import(n, tag, local_modules) or n}" for n in names))
         i = end
 
 def _check_names(theorems: list[str]) -> list[str]:
