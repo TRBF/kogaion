@@ -1,0 +1,2 @@
+20 2 0 2 2 0 2 2 0 2 0 2 0 -2 0 0 2 0 -2 0 0 0 2 0 -2 0 0 0 0
+# done n=8 T=19 pattern=EOEOOOOO job=0/1 split=0 finals=4 finals_sq=1 cand=1 colnodes=678 secs=0.00 nodes=1,1,3,7,10,13,5,4

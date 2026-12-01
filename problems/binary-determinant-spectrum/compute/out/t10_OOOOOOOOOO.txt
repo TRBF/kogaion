@@ -1,0 +1,1 @@
+# done n=10 T=103 pattern=OOOOOOOOOO job=0/1 split=0 finals=58 finals_sq=0 cand=0 colnodes=9424 secs=0.00 nodes=1,2,6,15,37,52,109,94,48,58

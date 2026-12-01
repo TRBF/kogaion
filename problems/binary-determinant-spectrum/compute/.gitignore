@@ -1,0 +1,19 @@
+# compiled binaries (rebuild: see run_all.sh)
+gram
+gram_chk
+gram_nolex
+gram_keyalt
+decomp
+# large regenerable outputs (> 5 MB); regenerate with: sh run_all.sh 739
+out/t12_739_*.txt
+out/t12_739.conj.txt
+out/t12_800_*.txt
+out/chk/
+out/nolex/
+out/keyalt/
+out/pat2/
+out/keyalt_an/
+out/val10/t10_90.conj.*
+out/val8/
+out/pat2/
+__pycache__/

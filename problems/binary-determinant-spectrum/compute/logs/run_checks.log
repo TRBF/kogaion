@@ -1,0 +1,4 @@
+./run_checks.sh: line 6: 75861 Terminated: 15          ./to.sh 3000 ./gram_nolex 12 1000 $p 0 1 0 out/nolex/t12_1000_$p.txt
+real 93,87
+user 124,24
+sys 0,89

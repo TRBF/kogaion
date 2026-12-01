@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-11-30T22:42+00:00
+# STATUS — regenerated 2026-12-01T02:18+00:00
 
 ## Counts per status
 
@@ -6,8 +6,8 @@
 |---|---|
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 8 |
-| UNVERIFIED | 4 |
-| OPEN | 18 |
+| UNVERIFIED | 5 |
+| OPEN | 17 |
 | CANDIDATE | 124 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 3 |
@@ -34,6 +34,7 @@
 | kamatchi-arumugam-distance-antimagic | UNVERIFIED | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | horak-rosa-extended-petersen-class-1 | UNVERIFIED | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
+| binary-determinant-spectrum | UNVERIFIED | 2 | 0.35 | 0.7 | binary-determinant-spectrum | MO answer (big-list); Orrick–Solomon determinant spectrum |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | kourovka-14-74-pyber-class-number-sylow-product | OPEN | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
@@ -45,7 +46,6 @@
 | great-circle-arrangement-3-colorability | OPEN | 3 | 0.08 | 0.24 | great-circle-arrangement-3-colorability | TOPP Problem 44; Open Problem Garden |
 | guy-c8-distinct-subset-sums-a11 | OPEN | 4 | 0.04 | 0.16 | guy-c8-distinct-subset-sums-a11 | Guy UPINT C8 / OEIS A276661 |
 | kourovka-20-52-machale-order-minus-classes | OPEN | 2 | 0.08 | 0.16 | kourovka-20-52-machale-order-minus-classes | Kourovka 20.52 (D. MacHale) |
-| binary-determinant-spectrum | OPEN | 2 | 0.08 | 0.16 | binary-determinant-spectrum | MO answer (big-list); Orrick–Solomon determinant spectrum |
 | kourovka-20-115-wilde-character-zero-order | OPEN | 3 | 0.05 | 0.15 | kourovka-20-115-wilde-character-zero-order | Kourovka 20.115 (T. Wilde) |
 | covering-system-moduli-p-minus-1 | OPEN | 3 | 0.05 | 0.15 | covering-system-moduli-p-minus-1 | erdosproblems.com #273 |
 | factor-difference-sets-intersection | OPEN | 3 | 0.05 | 0.15 | factor-difference-sets-intersection | erdosproblems.com #885 |
