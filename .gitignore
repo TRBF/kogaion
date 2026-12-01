@@ -44,3 +44,6 @@ tests/__pycache__/
 # kamatchi-arumugam: large compute artifacts (regenerate: see problems/kamatchi-arumugam-distance-antimagic/compute/report.md)
 problems/kamatchi-arumugam-distance-antimagic/compute/n10/*.txt.xz
 problems/kamatchi-arumugam-distance-antimagic/compute/trees/*.txt.xz
+
+# private design notes (infrastructure details); never committed
+docs/private/
