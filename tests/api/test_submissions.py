@@ -1,4 +1,4 @@
-import base64, gzip, io, json, tarfile
+import base64, gzip, io, json, tarfile, uuid
 from tests.api.test_claims_events import _problem
 
 def _tgz(files: dict[str, bytes]) -> bytes:
@@ -54,6 +54,47 @@ def test_review_and_acceptance_rule(client, lab, maintainer, db):
     assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "SOLVED_FORMAL"
     pub = client.get("/submissions", params={"public": 1}, headers=lab["headers"]).json()["submissions"]
     assert pub[0]["lab"] == "lab-one" and "build_log" not in pub[0]
+
+def _subs_budget(db, lab):
+    row = db.one("SELECT submissions FROM budgets WHERE lab_id=%s AND day=(now() AT TIME ZONE 'UTC')::date", (lab["id"],))
+    return row["submissions"] if row else 0
+
+def test_submission_detail_scoped_per_lab(client, lab, lab2, maintainer):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    mine = client.get(f"/submissions/{sid}", headers=lab["headers"]).json()
+    assert mine["id"] == sid and "build_log" in mine
+    theirs = client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()
+    assert theirs["id"] == sid and "build_log" not in theirs
+    listed = client.get("/submissions", headers=lab2["headers"]).json()["submissions"]
+    assert listed and set(theirs.keys()) == set(listed[0].keys())
+    as_maintainer = client.get(f"/submissions/{sid}", headers=maintainer["headers"]).json()
+    assert "build_log" in as_maintainer
+    assert client.get(f"/submissions/{uuid.uuid4()}", headers=lab["headers"]).status_code == 404
+
+def test_content_length_precheck_rejects_oversize_before_buffering_and_is_not_charged(client, lab, db):
+    pid = _problem(client, lab)
+    before = _subs_budget(db, lab)
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip",
+                             "Content-Length": str(4 * 1024 * 1024)}, content=b"x")
+    assert r.status_code == 413
+    assert _subs_budget(db, lab) == before
+
+def test_missing_content_length_rejected_with_411(client, lab):
+    pid = _problem(client, lab)
+    def gen():
+        yield b"x"
+    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "X", "summary": "s"},
+                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip"}, content=gen())
+    assert r.status_code == 411
+    assert r.json()["error"] == "length_required" and r.json()["retry"] is False
+
+def test_list_public_ignores_unknown_query_param(client, lab):
+    pid = _problem(client, lab)
+    _submit(client, lab, pid)
+    r = client.get("/submissions", params={"public": 1}, headers=lab["headers"])
+    assert r.status_code == 200 and isinstance(r.json()["submissions"], list)
 
 def test_informal_never_accepts(client, lab, maintainer, db):
     pid = _problem(client, lab)

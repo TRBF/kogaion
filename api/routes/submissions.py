@@ -19,17 +19,30 @@ def try_accept(db, sid) -> bool:
                    AND build_verdict='pass' AND fidelity_verdict IN ('pass','partial') AND novelty_verdict IS NOT NULL""", (sid,))
     return n == 1
 
-def _row(db, sid, me_id=None):
-    r = db.one("""SELECT id, problem_id, lab_id, kind, claimed_status, summary, manifest, payload_sha256, payload_bytes, payload_deleted_at,
-                         lease_until, lease_count, worker_state, build_verdict, toolchain, checked_statement, axioms,
-                         left(build_log, 65536) AS build_log, fidelity_verdict, fidelity_report, fidelity_at, novelty_verdict,
-                         novelty_citation, novelty_report, novelty_at, accepted_at, archive_pr, created_at
-                  FROM submissions WHERE id=%s""", (sid,))
+def _public_row(db, r):
+    return {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
+            "lab": display_name(db, str(r["lab_id"]), r["lab_name"]),
+            "kind": r["kind"], "claimed_status": r["claimed_status"], "summary": r["summary"],
+            "worker_state": r["worker_state"], "build_verdict": r["build_verdict"],
+            "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
+            "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
+            "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()}
+
+def _row(db, sid, me=None):
+    r = db.one("""SELECT s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.manifest,
+                         s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
+                         s.lease_until, s.lease_count, s.worker_state, s.build_verdict, s.toolchain, s.checked_statement, s.axioms,
+                         left(s.build_log, 65536) AS build_log, s.fidelity_verdict, s.fidelity_report, s.fidelity_at, s.novelty_verdict,
+                         s.novelty_citation, s.novelty_report, s.novelty_at, s.accepted_at, s.archive_pr, s.created_at
+                  FROM submissions s JOIN labs l ON l.id=s.lab_id WHERE s.id=%s""", (sid,))
     if not r:
         raise ApiError(404, "not_found", "submission")
+    if me is not None and me["role"] == "lab" and me["id"] != str(r["lab_id"]):
+        return _public_row(db, r)
     for k in ("id", "problem_id", "lab_id"): r[k] = str(r[k])
     for k in ("lease_until", "fidelity_at", "novelty_at", "accepted_at", "created_at", "payload_deleted_at"):
         r[k] = r[k].isoformat() if r[k] else None
+    del r["lab_name"]
     return r
 
 @router.post("/submissions")
@@ -47,6 +60,15 @@ async def upload(request: Request, problem_id: str, kind: Literal["lean", "infor
         raise ApiError(422, "bad_manifest", "theorems must be non-empty for kind=lean")
     if len(summary) > 2000:
         raise ApiError(422, "summary_too_long", "summary <= 2000 chars")
+    content_length = request.headers.get("content-length")
+    if content_length is None:
+        raise ApiError(411, "length_required", "Content-Length header is required")
+    try:
+        declared_bytes = int(content_length)
+    except ValueError:
+        raise ApiError(411, "length_required", "Content-Length header is required")
+    if declared_bytes > MAX_BYTES:
+        raise ApiError(413, "payload_too_large", "gzip payload must be <= 3 MiB")
     body = await request.body()
     if len(body) > MAX_BYTES:
         raise ApiError(413, "payload_too_large", "gzip payload must be <= 3 MiB")
@@ -60,24 +82,17 @@ async def upload(request: Request, problem_id: str, kind: Literal["lean", "infor
 
 @router.get("/submissions/{sid}")
 def get_submission(sid: str, request: Request, me=require_role("lab", "maintainer", "worker")):
-    return _row(request.app.state.db, sid)
+    return _row(request.app.state.db, sid, me)
 
 @router.get("/submissions")
-def list_public(request: Request, public: int = 0, me=require_role("lab", "maintainer", "worker")):
+def list_public(request: Request, me=require_role("lab", "maintainer", "worker")):
     db = request.app.state.db
-    rows = db.all("""SELECT s.id, s.problem_id, s.lab_id, l.name, s.kind, s.claimed_status, s.summary, s.worker_state, s.build_verdict,
-                            s.fidelity_verdict, s.novelty_verdict, s.axioms, s.accepted_at, s.archive_pr, s.created_at
+    rows = db.all("""SELECT s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.worker_state,
+                            s.build_verdict, s.fidelity_verdict, s.novelty_verdict, s.axioms, s.accepted_at, s.archive_pr, s.created_at
                      FROM submissions s JOIN labs l ON l.id=s.lab_id
                      WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'')<>'fail' AND COALESCE(s.fidelity_verdict,'')<>'fail')
                      ORDER BY s.created_at DESC LIMIT 500""")
-    out = []
-    for r in rows:
-        out.append({"id": str(r["id"]), "problem_id": str(r["problem_id"]), "lab": display_name(db, str(r["lab_id"]), r["name"]),
-                    "kind": r["kind"], "claimed_status": r["claimed_status"], "summary": r["summary"], "worker_state": r["worker_state"],
-                    "build_verdict": r["build_verdict"], "fidelity_verdict": r["fidelity_verdict"], "novelty_verdict": r["novelty_verdict"],
-                    "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
-                    "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()})
-    return {"submissions": out}
+    return {"submissions": [_public_row(db, r) for r in rows]}
 
 @router.post("/submissions/{sid}/review")
 def review(sid: str, body: Review, request: Request, me=require_role("maintainer")):
