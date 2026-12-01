@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Proper sources of combinatorial threshold-linear networks die}
+\author{BARAKATE Rayane\\ {\small (proof, formalization and text produced with the autonomous Claude pipeline Open Problems Hunter)}}
+\date{1 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We show that in every combinatorial threshold-linear network (CTLN) the activity of a proper source tends to zero from every nonnegative initial state. This answers Open Question 13 of Curto and Morrison \cite{CM}, the first clause of Conjecture 2 of Morrison and Curto \cite{MC}, and Conjecture 10.2 of Lienkaemper \cite{L} in its proper-source form. The theorem is formalized in Lean~4; the corollary on attractors is not. Not peer reviewed.
+\end{abstract}
+\section{Statement}
+Let $G$ be a directed graph on $n$ vertices without loops, $\theta,\delta>0$, $0<\varepsilon<1$. The network is
+\[x_i'=-x_i+[y_i]_+,\qquad y_i=\theta+\sum_l W_{il}x_l,\]
+with $W_{ii}=0$ and, for $l\ne i$, $W_{il}=-1+\varepsilon$ if $l\to i$ and $-1-\delta$ otherwise. The CTLN legal range is $0<\varepsilon<\delta/(1+\delta)$; only $\varepsilon<1$ is used. A \emph{proper source} is a vertex with no incoming edge and at least one outgoing edge.
+\begin{theorem}\label{t}If $j$ is a proper source, then $x_j(t)\to0$ for every $x(0)\ge0$.\end{theorem}
+\begin{remark}``Proper'' is necessary: an isolated $j$ supports the stable fixed point $x_j=\theta$, $x_i=0$ for $i\ne j$. The displayed Conjecture 10.2 of \cite{L} omits the word, but the sentence introducing it has it.\end{remark}
+\paragraph{Earlier work.} Lienkaemper \cite{L} proved that some source dies if every vertex is reachable from a source, hence that CTLNs of DAGs have no dynamic attractor. Step 2 is a case of her Proposition 10.5 (compare \cite[Lemma 3.5]{C}), included for completeness. The non-strict form of Step 1's activity bound is her Corollary 9.1. Log-ratio Lyapunov functions are standard in Lotka--Volterra and replicator theory.
+\section{Proof}
+The field is globally Lipschitz, so solutions are global and $C^1$; $x_i'\ge-x_i$ gives $x\ge0$; off-diagonal weights are negative, so $y_i\le\theta$ and $x_i\le M:=\max(\theta,\max_ix_i(0))$. Let $j\to k$, $S=\sum_ix_i$.
+
+\emph{Step 1 (threshold).} As $W_{il}\ge-(1+\delta)$, $S'\ge n\theta-(n(1+\delta)-\delta)S$, so $\liminf S\ge S_*:=\theta/(1+\delta-\delta/n)>\theta/(1+\delta)$. Fix $0<\eta<S_*-\theta/(1+\delta)$ and $T$ with $S\ge\theta/(1+\delta)+\eta$ on $[T,\infty)$. Since $j$ is a source,
+\begin{equation}\label{a}y_j=\theta-(1+\delta)(S-x_j)\le(1+\delta)(x_j-\eta)\qquad(t\ge T).\end{equation}
+If $x_j=\eta$ then $y_j\le0$ and $x_j'=-\eta<0$, so $\{x_j\le\eta\}$ is forward invariant after $T$, and there $x_j'=-x_j$. Hence either $x_j\to0$ or $x_j>\eta$ on $[T,\infty)$. Assume the latter.
+
+\emph{Step 2.} We have
+\begin{equation}\label{b}y_k-y_j=\sum_{i\ne j,k}(W_{ki}+1+\delta)x_i+(1+\delta)x_k-(1-\varepsilon)x_j\ge(1+\delta)x_k-(1-\varepsilon)x_j.\end{equation}
+For $d=x_k-x_j$: if $y_j>0$ then $d'\ge\delta x_k+\varepsilon x_j$; if $y_j\le0$ then $d'\ge-d$. When $d<0$, $x_j\ge|d|$, so $d'\ge\varepsilon|d|$. Hence $\liminf d\ge0$, so eventually $x_k>0$ and $r:=x_j/x_k\le1+\rho$ with $\rho=(\delta+\varepsilon)/2$.
+
+\emph{Step 3.} $(\log r)'=[y_j]_+/x_j-[y_k]_+/x_k$, which is $\le0$ if $y_j\le0$. If $y_j>0$, \eqref{b} gives \[(\log r)'\le\frac{y_j}{x_j}(1-r)-(1+\delta)+(1-\varepsilon)r.\] If $r\le1$, \eqref{a} gives $y_j/x_j\le(1+\delta)(1-\eta/M)$, hence \[(\log r)'\le-(\delta+\varepsilon)r-(1+\delta)\frac{\eta}{M}(1-r).\] If $1<r\le1+\rho$, $(\log r)'\le-(\delta+\varepsilon)+(1-\varepsilon)\rho\le-(\delta+\varepsilon)/2$. So $(\log r)'\le-c$ with $c=\min((\delta+\varepsilon)/2,(1+\delta)\eta/M)$ whenever $y_j>0$.
+
+\emph{Step 4.} Let $\alpha=c/(2(1+\delta)M)$ and $\Phi=\log r+\alpha x_j$. If $y_j\le0$, $\Phi'\le-\alpha x_j\le-\alpha\eta$. If $y_j>0$, $x_j'\le(1+\delta)M$, so $\Phi'\le-c/2$. Thus $\Phi\to-\infty$, but $\Phi\ge\log(\eta/M)$, a contradiction. \qed
+\section{Attractors}
+\begin{corollary}Let $K\subset\mathbb R^n_{\ge0}$ be compact and invariant (through each point passes a complete orbit in $K$). Then $x_j=0$ on $K$.\end{corollary}
+\begin{proof}On a complete bounded orbit $S\ge S_*$ for all times (start the estimate of Step 1 at $-T$, $T\to\infty$). With $\eta=S_*-\theta/(1+\delta)$, once $x_j\le\eta$ on such an orbit, $x_j'=-x_j$ from then on. Let $z$ be a complete orbit in $K$ and $p$ in its $\alpha$-limit set, which is closed, invariant and contained in $K$. By Theorem \ref{t} it contains $q$ with $q_j<\eta/2$. So there are $t_m\to-\infty$ with $z_j(t_m)<\eta$, and $z_j(0)=z_j(t_m)e^{t_m}\to0$.\end{proof}
+\section{Formalization}
+\begin{sloppypar}\texttt{lean/OpenProblems/OpenProblems/CTLNSources.lean}: \texttt{CTLN.proper\_source\_dies} ($0<\varepsilon<1$) and \texttt{CTLN.proper\_source\_dies\_legal}. The development contains no \texttt{sorry}; the axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Trajectories are assumed (a hypothesis), not constructed.\end{sloppypar}
+\begin{thebibliography}{9}
+\bibitem{C} C. Curto, On graphical domination for threshold-linear networks with recurrent excitation and global inhibition, arXiv:2510.05098.
+\bibitem{CM} C. Curto, K. Morrison, Graph rules for recurrent neural network dynamics: extended version, arXiv:2301.12638.
+\bibitem{L} C. Lienkaemper, Combinatorial geometry of neural codes, neural data analysis, and neural networks, PhD thesis, arXiv:2209.07583.
+\bibitem{MC} K. Morrison, C. Curto, Predicting neural network dynamics via graphical analysis, arXiv:1804.01487.
+\end{thebibliography}
+\end{document}
