@@ -99,5 +99,70 @@ def main(argv):
         print("sync: not implemented yet"); return 0
     return 2
 
+import re
+NEVER = {"CANDIDATE", "SKIPPED", "REJECTED", "POLICY"}
+_PATTERNS = [
+    (re.compile(r"Kourovka\s+(\d+\.\d+)", re.I), "kourovka:{0}"),
+    (re.compile(r"erdosproblems\.com\s*#?\s*(\d+)", re.I), "erdos:{0}"),
+    (re.compile(r"OEIS\s+(A\d{6})", re.I), "oeis:{0}"),
+    (re.compile(r"\bMO\s+(?:question\s+)?(\d+)", re.I), "mo:{0}"),
+]
+_ARXIV = re.compile(r"arXiv:?\s*(\d{4}\.\d{4,5})", re.I)
+_LABEL = re.compile(r"(?:Open\s+Question|Problem|Conjecture|Question)\s+([A-Za-z]?\d+(?:\.\d+)*)", re.I)
+
+def derive_source_key(rec):
+    sr = rec.get("scout_record") or {}
+    text = " ".join(str(sr.get(k, "")) for k in ("source_type", "source"))
+    for pat, fmt in _PATTERNS:
+        m = pat.search(text)
+        if m: return fmt.format(m.group(1))
+    m = _ARXIV.search(text)
+    if m:
+        lab = _LABEL.search(text)
+        if lab:
+            kind = lab.group(0).split()[0].lower()
+            tag = {"open": "OQ", "problem": "P", "conjecture": "C", "question": "Q"}.get(kind, "")
+            return f"arxiv:{m.group(1)}#{tag}{lab.group(1)}"
+        return f"arxiv:{m.group(1)}"
+    return None
+
+def _append(intents):
+    if not intents: return intents
+    OUTBOX.parent.mkdir(parents=True, exist_ok=True)
+    with OUTBOX.open("a") as f:
+        for it in intents:
+            f.write(json.dumps(it) + "\n")
+    return intents
+
+def _assess_intent(rec):
+    sr = rec.get("scout_record") or {}
+    return {"op": "assess", "id": str(uuid.uuid4()), "slug": rec["slug"], "title": rec.get("title") or rec["slug"],
+            "statement": sr.get("statement", ""), "source": sr.get("source") or sr.get("source_type", ""),
+            "source_url": None, "source_key": derive_source_key(rec), "N": rec.get("N"), "T": rec.get("T"),
+            "lit_verdict": rec.get("lit_verdict"), "local_status": rec["status"]}
+
+def record_transition(prev, new):
+    ps, ns = (prev or {}).get("status"), new.get("status")
+    if ns in NEVER or ns is None:
+        return []
+    out = []
+    rank = ["OPEN", "IN_PROGRESS", "STALLED", "UNVERIFIED", "PARTIAL", "SOLVED_INFORMAL", "SOLVED_FORMAL", "KNOWN_RESULT", "ALREADY_SOLVED", "AMBIGUOUS"]
+    became = ps != ns
+    if ns == "OPEN" and new.get("lit_verdict") and (became or any((prev or {}).get(k) != new.get(k) for k in ("N", "T", "lit_verdict"))):
+        out.append(_assess_intent(new))
+    if ns == "IN_PROGRESS" and became:
+        if ps != "OPEN" or not (prev or {}).get("lit_verdict"):
+            out.append(_assess_intent(new))
+        out.append({"op": "claim", "id": str(uuid.uuid4()), "slug": new["slug"]})
+    if ns == "IN_PROGRESS" and not became and new.get("note"):
+        out.append({"op": "event", "id": str(uuid.uuid4()), "slug": new["slug"], "kind": "round_done",
+                    "text": str(new["note"])[:4000], "payload": {"note": True}})
+    if ns == "STALLED" and became:
+        out.append({"op": "event", "id": str(uuid.uuid4()), "slug": new["slug"], "kind": "stalled", "text": str(new.get("note") or "stalled")[:4000]})
+        out.append({"op": "release", "id": str(uuid.uuid4()), "slug": new["slug"]})
+    if ns in rank[3:] and became and (ROOT / "problems" / new["slug"] / "lean").is_dir():
+        print(f"shared ledger: {new['slug']} is {ns} with a lean/ directory; run `scripts/ledger.py submit {new['slug']}` to send it for verification")
+    return _append(out)
+
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

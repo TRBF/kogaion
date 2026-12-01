@@ -16,6 +16,7 @@ Usage:
   ledger.py status-shared             # show shared-ledger problem status
 """
 import json, sys, os, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # scripts/ on sys.path, for kogaion_sync
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
@@ -44,8 +45,25 @@ def load():
     return recs
 
 def upsert(obj):
+    cur = load().get(obj.get('slug')) or {}
+    prev = dict(cur) if cur else None
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     with open(LEDGER,'a') as f: f.write(json.dumps(obj,ensure_ascii=False)+'\n')
+    # recompute the merged record the same way load() would, without re-reading the file
+    merged = dict(cur)
+    hist = list(merged.get('history', []))
+    for k, v in obj.items():
+        if k == 'history': continue
+        if k == 'note' and v:
+            hist.append({'t': obj.get('t'), 'note': v})
+        else:
+            merged[k] = v
+    merged['history'] = hist
+    try:
+        import kogaion_sync  # scripts/ on sys.path when run as a script
+        kogaion_sync.record_transition(prev, merged)
+    except Exception as e:  # never break the local ledger
+        print(f"shared ledger (ignored): {e}", file=sys.stderr)
 
 def export_site(recs=None, path=None):
     """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
