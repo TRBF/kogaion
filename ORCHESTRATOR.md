@@ -101,7 +101,9 @@ Fresh `lit-checker` searches for the *method and key lemmas*, not just the probl
 ### 6.3 Independent adversarial review
 ≥3 `verifier` subagents, never saw the solving process, get only statement + final proof. "This proof is probably wrong. Find the error." All three must fail to find a real gap. Any substantive objection → back to Section 5.
 
-### 6.4 Formal verification (strongly preferred)
+### 6.4 Formal verification (REQUIRED — policy of 2026-12-01)
+Nothing is "good" until it compiles in Lean. Every result that passes 6.1–6.3 gets a `formalizer` dispatch as the next step, not as an optional extra, and the loop does not move on from the problem until one of these holds: (i) the Lean proof builds with 0 `sorry` and only the standard axioms and a separate verifier has confirmed the Lean statement is faithful; or (ii) the formalizer has made two honest attempts and written `lean/INFEASIBLE.md` explaining exactly which step cannot currently be formalized (missing Mathlib theory, certificate too large for the kernel, etc.) and what would be needed. A result in state (ii) stays `PARTIAL` / `SOLVED_INFORMAL`, its ledger record carries `lean: none` plus the reason, and the scoreboard shows it as unformalized. `SOLVED_FORMAL` and the `FORMAL (certificates)` level require (i). Partial formalizations (e.g. the certificates kernel-checked but not the theorem) are recorded as `lean: partial` with what is and is not covered. For external PRs the maintainer rebuilds the Lean proof before merge.
+
 `formalizer` writes Lean 4 + Mathlib proof. No `sorry`/`admit`/new axioms/`native_decide` on unbounded claims; record `#print axioms`. Separate verifier confirms the Lean statement faithfully encodes the original. For computational results: `decide`/certified computation in Lean, or independent reimplementation by a different subagent in a different language/approach, plus a checkable certificate (explicit counterexample, DRAT, etc.).
 
 ### Status labels
@@ -121,7 +123,8 @@ while true:
     pick top problems by priority not stalled; dispatch solving (5) in parallel
     for any claimed solution: run verification (6) in full
     update ledger.jsonl and regenerate STATUS.md
-    if a problem reaches SOLVED_*: write writeup.tex, then continue
+    for any result that passes 6.1-6.3: dispatch formalizer (6.4, required) before moving on
+    if a problem reaches SOLVED_* or PARTIAL: write writeup.tex, then continue
 ```
 
 Do not stop after one success. Do not stop because problems are hard. Only pause if blocked on something only the human can provide; write the question at the top of `STATUS.md`.
