@@ -212,3 +212,59 @@ def test_client_pack_shape_roundtrips():
             t.addfile(ti, io.BytesIO(data))
     gz.close()
     assert set(extract_strict(buf.getvalue(), "p1")) == {"lean/A.lean", "lean/Sub/B.lean", "writeup.tex", "compute/report.md", "verification-1.md"}
+
+# ---- fix round (post task-3 review) ----
+
+def test_trailing_newline_in_member_name_rejected():
+    # SEGMENT was applied with re.match(r"^...$"), and $ matches just before a trailing '\n';
+    # a member name ending in '\n' must still be rejected.
+    with pytest.raises(PayloadError):
+        extract_strict(tgz([("lean/Foo.lean\n", LEAN)]), "p1")
+
+def test_trailing_newline_in_slug_rejected():
+    with pytest.raises(PayloadError, match="slug"):
+        extract_strict(tgz([("lean/Foo.lean", LEAN)]), "p1\n")
+
+def test_embedded_newline_segment_with_non_utf8_payload_rejected():
+    # "lean\n/Foo.lean" used to pass the SEGMENT check (the '\n' hid behind '$') and then
+    # rel.startswith("lean/") was False, so the UTF-8 check under lean/ was skipped too.
+    with pytest.raises(PayloadError):
+        extract_strict(tgz([("lean\n/Foo.lean", b"\xff")]), "p1")
+
+def test_forbidden_name_with_trailing_newline_rejected():
+    # "lakefile.toml\n" used to slip past the FORBIDDEN_NAMES check via the same '$'/'\n' gap.
+    with pytest.raises(PayloadError):
+        extract_strict(tgz([("lakefile.toml\n", b"x")]), "p1")
+
+def _gnu_longname_header(payload: bytes) -> bytes:
+    ti = tarfile.TarInfo("ignored")
+    ti.type = tarfile.GNUTYPE_LONGNAME
+    ti.size = len(payload)
+    buf = ti.tobuf(format=tarfile.GNU_FORMAT)
+    rem = len(payload) % tarfile.BLOCKSIZE
+    pad = b"\0" * (tarfile.BLOCKSIZE - rem if rem else 0)
+    return buf + payload + pad
+
+def test_deep_gnu_longname_chain_rejected_not_recursion_error():
+    # ~3000 consecutive GNU long-name headers (~3 MiB raw, well under the 12 MiB cap) make
+    # CPython's tarfile recurse once per header while resolving the real entry; a long enough
+    # chain blows the interpreter's recursion limit. Must surface as PayloadError, not RecursionError.
+    header = _gnu_longname_header(b"a" * 100)
+    chain = header * 3000
+    final = tarfile.TarInfo("x.txt"); final.size = 0
+    raw = chain + final.tobuf(format=tarfile.GNU_FORMAT) + b"\0" * 1024
+    with pytest.raises(PayloadError, match="tar header chain too deep"):
+        extract_strict(_raw_tgz(raw), "p1")
+
+def test_long_name_error_message_is_bounded():
+    # a very long (but otherwise invalid) member name must not be echoed whole into the message.
+    name = "/" + "a" * 5000
+    with pytest.raises(PayloadError) as e:
+        extract_strict(tgz([(name, b"x")]), "p1")
+    assert len(str(e.value)) < 400
+
+def test_long_pax_override_error_message_is_bounded():
+    data = _with_format([("lean/X.lean", LEAN)], tarfile.PAX_FORMAT, pax={"path": "problems/other/" + "b" * 5000})
+    with pytest.raises(PayloadError) as e:
+        extract_strict(data, "p1")
+    assert len(str(e.value)) < 400
