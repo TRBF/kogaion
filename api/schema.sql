@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS submissions (
   accepted_at timestamptz, archive_pr text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS lease_token uuid;
 CREATE TABLE IF NOT EXISTS budgets (lab_id uuid REFERENCES labs(id), day date NOT NULL, writes int NOT NULL DEFAULT 0, submissions int NOT NULL DEFAULT 0, PRIMARY KEY (lab_id, day));
 CREATE TABLE IF NOT EXISTS reg_budget (ip inet NOT NULL, day date NOT NULL, n int NOT NULL DEFAULT 0, PRIMARY KEY (ip, day));
 CREATE TABLE IF NOT EXISTS worker_heartbeat (id int PRIMARY KEY DEFAULT 1, lean text, mathlib_rev text, seen_at timestamptz NOT NULL DEFAULT now());
