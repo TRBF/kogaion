@@ -69,3 +69,13 @@ def test_vm_worker_scripts_match_the_plan_and_never_print_secrets():
         assert needle in remote, needle
     for needle in ("toolchain", "packages", "lean4checker", "kogaion_check", "kogaion_check.src.sha256", "chmod -R a+rX"):
         assert needle in deps, needle
+
+def test_containerapp_scripts_match_the_spec():
+    app = (DEPLOY / "30_containerapp.sh").read_text()
+    for needle in ("--min-replicas 0", "--max-replicas 2", "--system-assigned", "--registry-identity system", "--target-port 8080",
+                   "--ingress external", "Key Vault Secrets User", "AcrPull", "keyvaultref:", "identityref:system",
+                   "DATABASE_URL=secretref:pg-dsn", "github-app-private-key:GITHUB_APP_PRIVATE_KEY", "Microsoft.App", "Microsoft.OperationalInsights"):
+        assert needle in app, needle
+    build = (DEPLOY / "40_build_deploy.sh").read_text()
+    assert "az acr build" in build and "--file api/Dockerfile" in build and "/health" in build
+    assert "docker build" not in build and "podman" not in build  # the laptop never builds images
