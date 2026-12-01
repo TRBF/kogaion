@@ -1,7 +1,7 @@
 {
-"generated": "2026-12-01T10:48:35+00:00",
+"generated": "2026-12-01T22:19:23+00:00",
 "counts": {
-"PARTIAL": 8,
+"PARTIAL": 9,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
 "CANDIDATE": 124,
@@ -9,8 +9,8 @@
 "OPEN": 18,
 "SKIPPED": 10,
 "AMBIGUOUS": 2,
-"SOLVED_FORMAL": 2,
-"POLICY": 1
+"POLICY": 1,
+"SOLVED_FORMAL": 1
 },
 "order": [
 "SOLVED_FORMAL",
@@ -40,11 +40,11 @@
 "partial_results": "Lienkaemper thesis (2209.07583): Theorem 10.1 (every vertex reachable from a source => some source dies), Theorem 10.2 (DAGs). General case is Conjecture 10.2 there.",
 "lit_verdict": "No prior proof found (medium)",
 "claimed_result": "Proper sources of CTLNs satisfy x_j(t)->0 for all initial conditions",
-"result_summary": "NOT FIRST (independent third proof): two public unrefereed, apparently AI-generated proofs of the same statement predate this one and are not cited by it -- molinzhao27/conjectures solutions/ctln_dynamics (commit df5211b2, 2026-11-27; concludes exact e^{-t} decay, stronger) and IsaacZhangg/neuro-conjectures results/ctln-proper-sources (commits 5deebcf7, e9ed4b68, 2026-11-30; O(1/t) rate). No refereed or arXiv proof exists; not a corollary of the published domination theorems (fixed points only). RESULT: PROVED: in every CTLN the activity of a proper source tends to 0 from every nonnegative initial state (Curto-Morrison Open Question 13; Lienkaemper Conjecture 10.2 in proper-source form), for all 0<eps<1. Attractor clause of Morrison-Curto Conjecture 2: informal corollary. Negative initial states not covered.",
-"verification_level": "6.1 fidelity MATCHES; 6.2 novelty: none found (medium); 6.3 three independent adversarial verifiers CORRECT; 6.4 LEAN COMPLETE: CTLN.proper_source_dies_legal, 0 sorry, axioms propext/Classical.choice/Quot.sound, Lean statement fidelity MATCHES (separate verifier). Reviewers are same model family; human expert review of novelty recommended. || MAINTAINER (2026-12-01, kogaion): Lean rebuilt on pinned Mathlib v4.37.0-rc1: builds, 0 sorry, axioms [propext, Classical.choice, Quot.sound]; Lean statement fidelity CORRECT (high; extra hypotheses: x(0) >= 0 as in the sources' state space, global existence assumed); fresh adversarial verifier CORRECT (~90%) with own numerics (1500 random networks, 263,909 adversarial points, edge cases), eps < delta/(delta+1) confirmed unused; novelty AMBIGUOUS / NOT FIRST (see result_summary). Reports in reviews/maintainer-*.md. lean: yes.",
+"result_summary": "Every proper source of a CTLN dies: x_j(t) -> 0 for a source node j with an outgoing edge (CTLN.proper_source_dies_legal); independent third proof, see novelty review",
+"verification_level": "shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1 / mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8; axioms ['Classical.choice', 'Quot.sound', 'propext']); fidelity pass; novelty independent_reproof; theorems: CTLN.proper_source_dies_legal",
 "blocked_on_human": "",
 "writeup_pdf": true,
-"updated": "2026-12-01T10:48:35+00:00",
+"updated": "2026-12-01T21:03:46+00:00",
 "history": [
 {
 "t": "2026-12-01T00:01:36+00:00",
@@ -57,74 +57,6 @@
 {
 "t": "2026-12-01T10:48:35+00:00",
 "note": "Merged from PR #1 (external contributor). Maintainer re-verification: Lean build + axioms OK, Lean fidelity CORRECT, proof CORRECT (~90%), novelty NOT FIRST (two earlier public unrefereed proofs, 2026-11-27 and 2026-11-30). Status kept SOLVED_FORMAL as a formally verified independent proof; needs human expert review before any announcement."
-}
-]
-},
-{
-"slug": "lattice-sensitivity-zd-colorings",
-"status": "SOLVED_FORMAL",
-"title": "lattice-sensitivity-zd-colorings",
-"N": 3.0,
-"T": 0.2,
-"source_short": "MO question 31482 (Aaronson)",
-"source": "Scott Aaronson, 'The \"sensitivity\" of 2-colorings of the d-dimensional integer lattice', MathOverflow Q31482, 2010-07-12, score 55. https://mathoverflow.net/q/31482 ; Aaronson et al., 'Variations on the Sensitivity Conjecture' (ToC Graduate Surveys, arXiv 1011.0354); M. Boppana, 'Lattice variant of the sensitivity conjecture' (arXiv 1207.1824).",
-"statement": "Consider the $d$-dimensional integer lattice, $Z^d$.  Call two points in $Z^d$ \"neighbors\" if their Euclidean distance is 1 (i.e., if they differ by 1 on exactly one coordinate).\n\nLet $C$ be a two-coloring of $Z^d$, which makes each point either red or blue.  We'll assume $C$ has the following \"nontriviality\" property: the origin is colored red, but on each of the $d$ axes through the origin, there's a point on that axis that's colored blue.\n\nLet the \"sensitivity\" of a point $x$ with respect to $C$, or $s_x(C)$, be the number of $x$'s neighbors that are colored differently from $x$.  Then let $s(C) = \\max_{x \\in Z^d} s_x(C)$.\n\nQUESTION: Can you give me any decent lower bound on $s(C)$ in terms of $d$?  For example, that $s(C) \\ge k \\sqrt{d}$ for some constant $k > 0$?",
-"partial_results": "Upper construction s(C)=O(sqrt d) (from Rubinstein's function); Pálvölgyi: with d blue axis-parallel affine subspaces, sensitivity s possible up to d=2s^2-s. Boppana (2012) proved partial results (e.g., for restricted colorings). Huang (2019) proved the Boolean sensitivity conjecture, but the lattice variant (which would imply it) is not implied by Huang's theorem.",
-"lit_verdict": "OPEN (med-high). MO 31482 (Aaronson). Huang 2019 does not settle it (domotorp on thread). Known: upper bound s=O(sqrt d) (d=2s^2-s colourings); lower bounds only with min-width k: Boppana s >= (1/k)(d/c_k)^{1/k}; via Boppana reduction + Huang: s >= d^{1/4}/k (folklore). No source proves s(C) -> infinity uniformly",
-"claimed_result": "Uniform lower bound: every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) has s(C) >= (d/2)^{1/4} (>= d^{1/4} via Tal), independent of min-width k. Method: corner-cube function G(z)=C(sum z_i b_i e_i) has bs >= d at 0 so deg G >= sqrt(d/2) (Nisan-Szegedy); telescoping identity transfers a nonzero top Fourier coefficient on S to a nonzero unit mixed difference at some lattice point x, i.e. C restricted to the unit cube x+{0,1}^S has full degree |S|; Huang gives a vertex of that cube with >= sqrt|S| sensitive directions",
-"result_summary": "PROVED (exactly as stated): Boppana arXiv:1207.1824 Conjecture 1 (attributed to Aaronson) -- there exist constants c, k such that every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) satisfies d <= c s(C)^k -- holds with c = 2, k = 4; equivalently s(C) >= r(C) >= (d/2)^{1/4} where r(C) = max number of axes with a differently coloured neighbour. Two independent derivations (corner function + Nisan-Szegedy + telescoping + Huang; and the dual). Exact small cases: min s = 2 for d <= 6, >= 3 for d >= 11, >= 4 for d >= 48 (tight for the degree method); d = 7..10 open. NOT proved: the k*sqrt(d) example from MO 31482, which is conditionally FALSE given the 2026 superquadratic bs/s separation. True exponent in [1/4, 1/alpha].",
-"verification_level": "6.1 fidelity: Boppana Conj 1 quoted verbatim and matched; 6.2 novelty NEW (med-high); 6.3 three independent adversarial verifiers + two further readers, two independent derivations; 6.4 LEAN COMPLETE: lattice_sensitivity_lower_bound (exists x, d <= 3 * sens C x ^ 4), 0 sorry, axioms propext/Classical.choice/Quot.sound, Huang byte-identical to Mathlib Archive, Nisan-Szegedy variant proved in Lean; Lean statement fidelity FAITHFUL (separate verifier, 97%). Constant 2 informal only, constant 3 formal. STILL recommend human expert review of novelty before announcement.",
-"blocked_on_human": "",
-"writeup_pdf": true,
-"updated": "2026-11-27T20:45:50+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T18:07:19+00:00",
-"note": "lit-check batch 3 dispatched"
-},
-{
-"t": "2026-11-27T18:14:03+00:00",
-"note": "lit-check done. Target: any uniform (k-free) lower bound tending to infinity, ideally Omega(sqrt d) or d^{1/4}. Route: remove min-width factor from Boppana reduction, then Huang. Dispatching 2 solvers."
-},
-{
-"t": "2026-11-27T18:19:46+00:00",
-"note": "Solver 01 claims FULL PROOF of Omega(d^{1/4}) uniform bound (answers the MO question as posed; sqrt d target still open). Dispatching 3 independent verifiers + novelty check (esp. Zeng-Hou products-of-paths Huang analogue, Aaronson blog comments)."
-},
-{
-"t": "2026-11-27T18:24:37+00:00",
-"note": "Verifiers V1 and V3: CORRECT (~90% each), no FATAL/GAP; cited theorems (Nisan-Szegedy bs<=2deg^2, Tal bs<=deg^2, Huang Thm 1.2 s>=sqrt(deg)) checked with exact hypotheses; telescoping and Fourier-to-corner-difference identities verified numerically by fresh code. Remaining doubt = novelty only. Awaiting V2 + novelty check."
-},
-{
-"t": "2026-11-27T18:33:38+00:00",
-"note": "Novelty: NEW (med-high). No k-free bound anywhere (MO thread ends 2019 with still open; Aaronson blog comments; citers of Boppana and HKP survey; product-graph Huang analogues need induced subgraphs of size > alpha, inapplicable). Must cite: Asensio-Filmus-Garcia-Marco-Knauer arXiv:2505.08951 Thm 1.2 (subcube restriction + Huang, Hamming sensitivity) as closest technique; telescoping = standard Newton forward differences. Consequence to state: OpenAI Lean-verified preprint (2026-09-25) bs >= s^alpha, alpha>2, + Boppana s4 reduction => nontrivial colourings with s(C)=o(sqrt d), so the sqrt d target is conditionally FALSE; true exponent in [1/4, 1/alpha]. Awaiting V2."
-},
-{
-"t": "2026-11-27T18:38:21+00:00",
-"note": "Promoted to PARTIAL. V2: CORRECT (90%), 4312 numerical checks on structured/random colourings d<=6, zero failures. Recommend informing Aaronson/domotorp after human review."
-},
-{
-"t": "2026-11-27T18:50:00+00:00",
-"note": "writeup.tex + writeup.pdf (11 pages) written; fourth reader found no error; framing: observation from Huang theorem, unit-step telescoping is the new ingredient, 2505.08951 credited; sqrt d form conditionally false via OpenAI 2026 preprint (unverified by us). Lean attempt in progress."
-},
-{
-"t": "2026-11-27T19:35:06+00:00",
-"note": "Solver 02 (constructions/small d) independently re-derived s(C) >= (d/2)^{1/4} via the dual route (Huang bounds unit-cube degree by r^2, telescoping, then Nisan-Szegedy), with refinement r(C) = max #axes with a differently coloured neighbour. Extras (UNVERIFIED): exact divided-difference certificates give s >= r >= 3 for all d >= 11 and >= 4 for d >= 48; min s(C) = 2 for d = 2..6, open for d = 7..10. Claims the result settles Boppana (arXiv:1207.1824) Conjecture 1 (d <= c s^k) -- to be checked against the paper. Dispatching verifier + writeup update."
-},
-{
-"t": "2026-11-27T19:44:02+00:00",
-"note": "Upgraded to SOLVED_INFORMAL for Boppana Conjecture 1. writeup.tex updated (15 pages): r(C) form, both derivations, exact small-d certificates with nodes/weights, Boppana Conj 1 quoted; Boppana typo (s<=r<=2s) corrected to r<=s<=2r. Recommend: human expert review, then notify Aaronson/Boppana/domotorp (MO thread)."
-},
-{
-"t": "2026-11-27T20:21:11+00:00",
-"note": "LEAN COMPLETE: lake build succeeds (4695 jobs), 0 sorry/admit/axiom/native_decide, #print axioms = propext/Classical.choice/Quot.sound for all theorems. Main: lattice_sensitivity_lower_bound: NontrivialColoring C -> exists x, d <= 3 * sens C x ^ 4 (constant 3 not 2: self-contained Nisan-Szegedy variant deg <= D -> d <= 3D^2 via symmetrisation + Lagrange interpolation at nodes m j^2; sharp Ehlich-Zeller not in Mathlib). Huang via Mathlib Archive/Sensitivity.lean copied verbatim + Gotsman-Linial step huang_full_degree. Also sens_ge_sqrt_of_corner_coeff and real-power form (d/3)^{1/4}. Boppana Conj 1 proved formally with c=3,k=4. Dispatching Lean statement-fidelity verifier (6.4)."
-},
-{
-"t": "2026-11-27T20:45:50+00:00",
-"note": "Promoted to SOLVED_FORMAL (Boppana Conjecture 1 with c=3, k=4). Writeup Lean paragraph updated."
 }
 ]
 },
@@ -453,6 +385,74 @@
 ]
 },
 {
+"slug": "lattice-sensitivity-zd-colorings",
+"status": "PARTIAL",
+"title": "lattice-sensitivity-zd-colorings",
+"N": 3.0,
+"T": 0.2,
+"source_short": "MO question 31482 (Aaronson)",
+"source": "Scott Aaronson, 'The \"sensitivity\" of 2-colorings of the d-dimensional integer lattice', MathOverflow Q31482, 2010-07-12, score 55. https://mathoverflow.net/q/31482 ; Aaronson et al., 'Variations on the Sensitivity Conjecture' (ToC Graduate Surveys, arXiv 1011.0354); M. Boppana, 'Lattice variant of the sensitivity conjecture' (arXiv 1207.1824).",
+"statement": "Consider the $d$-dimensional integer lattice, $Z^d$.  Call two points in $Z^d$ \"neighbors\" if their Euclidean distance is 1 (i.e., if they differ by 1 on exactly one coordinate).\n\nLet $C$ be a two-coloring of $Z^d$, which makes each point either red or blue.  We'll assume $C$ has the following \"nontriviality\" property: the origin is colored red, but on each of the $d$ axes through the origin, there's a point on that axis that's colored blue.\n\nLet the \"sensitivity\" of a point $x$ with respect to $C$, or $s_x(C)$, be the number of $x$'s neighbors that are colored differently from $x$.  Then let $s(C) = \\max_{x \\in Z^d} s_x(C)$.\n\nQUESTION: Can you give me any decent lower bound on $s(C)$ in terms of $d$?  For example, that $s(C) \\ge k \\sqrt{d}$ for some constant $k > 0$?",
+"partial_results": "Upper construction s(C)=O(sqrt d) (from Rubinstein's function); Pálvölgyi: with d blue axis-parallel affine subspaces, sensitivity s possible up to d=2s^2-s. Boppana (2012) proved partial results (e.g., for restricted colorings). Huang (2019) proved the Boolean sensitivity conjecture, but the lattice variant (which would imply it) is not implied by Huang's theorem.",
+"lit_verdict": "OPEN (med-high). MO 31482 (Aaronson). Huang 2019 does not settle it (domotorp on thread). Known: upper bound s=O(sqrt d) (d=2s^2-s colourings); lower bounds only with min-width k: Boppana s >= (1/k)(d/c_k)^{1/k}; via Boppana reduction + Huang: s >= d^{1/4}/k (folklore). No source proves s(C) -> infinity uniformly",
+"claimed_result": "Uniform lower bound: every nontrivial 2-colouring C of Z^d (origin red, a blue point on each axis) has s(C) >= (d/2)^{1/4} (>= d^{1/4} via Tal), independent of min-width k. Method: corner-cube function G(z)=C(sum z_i b_i e_i) has bs >= d at 0 so deg G >= sqrt(d/2) (Nisan-Szegedy); telescoping identity transfers a nonzero top Fourier coefficient on S to a nonzero unit mixed difference at some lattice point x, i.e. C restricted to the unit cube x+{0,1}^S has full degree |S|; Huang gives a vertex of that cube with >= sqrt|S| sensitive directions",
+"result_summary": "Boppana arXiv:1207.1824 Conjecture 1 (Aaronson): every nontrivial 2-colouring of Z^d has a point of sensitivity at least (d/3)^(1/4); Lean statement LatticeSensitivity.lattice_sensitivity_lower_bound",
+"verification_level": "shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1 / mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8; axioms ['Classical.choice', 'Quot.sound', 'propext']); fidelity partial; novelty new; theorems: LatticeSensitivity.lattice_sensitivity_lower_bound",
+"blocked_on_human": "",
+"writeup_pdf": true,
+"updated": "2026-12-01T21:03:57+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T18:07:19+00:00",
+"note": "lit-check batch 3 dispatched"
+},
+{
+"t": "2026-11-27T18:14:03+00:00",
+"note": "lit-check done. Target: any uniform (k-free) lower bound tending to infinity, ideally Omega(sqrt d) or d^{1/4}. Route: remove min-width factor from Boppana reduction, then Huang. Dispatching 2 solvers."
+},
+{
+"t": "2026-11-27T18:19:46+00:00",
+"note": "Solver 01 claims FULL PROOF of Omega(d^{1/4}) uniform bound (answers the MO question as posed; sqrt d target still open). Dispatching 3 independent verifiers + novelty check (esp. Zeng-Hou products-of-paths Huang analogue, Aaronson blog comments)."
+},
+{
+"t": "2026-11-27T18:24:37+00:00",
+"note": "Verifiers V1 and V3: CORRECT (~90% each), no FATAL/GAP; cited theorems (Nisan-Szegedy bs<=2deg^2, Tal bs<=deg^2, Huang Thm 1.2 s>=sqrt(deg)) checked with exact hypotheses; telescoping and Fourier-to-corner-difference identities verified numerically by fresh code. Remaining doubt = novelty only. Awaiting V2 + novelty check."
+},
+{
+"t": "2026-11-27T18:33:38+00:00",
+"note": "Novelty: NEW (med-high). No k-free bound anywhere (MO thread ends 2019 with still open; Aaronson blog comments; citers of Boppana and HKP survey; product-graph Huang analogues need induced subgraphs of size > alpha, inapplicable). Must cite: Asensio-Filmus-Garcia-Marco-Knauer arXiv:2505.08951 Thm 1.2 (subcube restriction + Huang, Hamming sensitivity) as closest technique; telescoping = standard Newton forward differences. Consequence to state: OpenAI Lean-verified preprint (2026-09-25) bs >= s^alpha, alpha>2, + Boppana s4 reduction => nontrivial colourings with s(C)=o(sqrt d), so the sqrt d target is conditionally FALSE; true exponent in [1/4, 1/alpha]. Awaiting V2."
+},
+{
+"t": "2026-11-27T18:38:21+00:00",
+"note": "Promoted to PARTIAL. V2: CORRECT (90%), 4312 numerical checks on structured/random colourings d<=6, zero failures. Recommend informing Aaronson/domotorp after human review."
+},
+{
+"t": "2026-11-27T18:50:00+00:00",
+"note": "writeup.tex + writeup.pdf (11 pages) written; fourth reader found no error; framing: observation from Huang theorem, unit-step telescoping is the new ingredient, 2505.08951 credited; sqrt d form conditionally false via OpenAI 2026 preprint (unverified by us). Lean attempt in progress."
+},
+{
+"t": "2026-11-27T19:35:06+00:00",
+"note": "Solver 02 (constructions/small d) independently re-derived s(C) >= (d/2)^{1/4} via the dual route (Huang bounds unit-cube degree by r^2, telescoping, then Nisan-Szegedy), with refinement r(C) = max #axes with a differently coloured neighbour. Extras (UNVERIFIED): exact divided-difference certificates give s >= r >= 3 for all d >= 11 and >= 4 for d >= 48; min s(C) = 2 for d = 2..6, open for d = 7..10. Claims the result settles Boppana (arXiv:1207.1824) Conjecture 1 (d <= c s^k) -- to be checked against the paper. Dispatching verifier + writeup update."
+},
+{
+"t": "2026-11-27T19:44:02+00:00",
+"note": "Upgraded to SOLVED_INFORMAL for Boppana Conjecture 1. writeup.tex updated (15 pages): r(C) form, both derivations, exact small-d certificates with nodes/weights, Boppana Conj 1 quoted; Boppana typo (s<=r<=2s) corrected to r<=s<=2r. Recommend: human expert review, then notify Aaronson/Boppana/domotorp (MO thread)."
+},
+{
+"t": "2026-11-27T20:21:11+00:00",
+"note": "LEAN COMPLETE: lake build succeeds (4695 jobs), 0 sorry/admit/axiom/native_decide, #print axioms = propext/Classical.choice/Quot.sound for all theorems. Main: lattice_sensitivity_lower_bound: NontrivialColoring C -> exists x, d <= 3 * sens C x ^ 4 (constant 3 not 2: self-contained Nisan-Szegedy variant deg <= D -> d <= 3D^2 via symmetrisation + Lagrange interpolation at nodes m j^2; sharp Ehlich-Zeller not in Mathlib). Huang via Mathlib Archive/Sensitivity.lean copied verbatim + Gotsman-Linial step huang_full_degree. Also sens_ge_sqrt_of_corner_coeff and real-power form (d/3)^{1/4}. Boppana Conj 1 proved formally with c=3,k=4. Dispatching Lean statement-fidelity verifier (6.4)."
+},
+{
+"t": "2026-11-27T20:45:50+00:00",
+"note": "Promoted to SOLVED_FORMAL (Boppana Conjecture 1 with c=3, k=4). Writeup Lean paragraph updated."
+}
+]
+},
+{
 "slug": "meunier-stable-kneser-chromatic-number",
 "status": "PARTIAL",
 "title": "meunier-stable-kneser-chromatic-number",
@@ -540,11 +540,11 @@
 "partial_results": "OBS_2, OBS_3, OBS_4 known (17x17 4-colorable: Steinbach–Posthoff 2012). For 5 colors, 25x30 is 5-colorable while e.g. 26x26 status was open (per Gasarch et al.).",
 "lit_verdict": "OPEN (med). OBS_5 undetermined. 2026 Zelenskiy et al. settle 6-10 rows. 20 open cells: 11x36-39, 12x36, 16x31-33, 17x31-32, 18-20x31, 26x26-29, 27x27-29. Squares: 26 <= b5(2) <= 28",
 "claimed_result": "Four previously open grid sizes are rectangle-free 5-colourable: 11x36, 11x37, 11x38, 12x36 (explicit colourings, 3 independent checkers incl. orchestrator). Corollaries: 12 rows -> max width exactly 36; new OBS_5 members G_{12,37}, G_{13,36}",
-"result_summary": "Four previously open grid sizes (11x36, 11x37, 11x38, 12x36) admit rectangle-free 5-colourings (explicit certificates); hence the max 5-colourable width for 12 rows is exactly 36, and G_{12,37}, G_{13,36} (and transposes) are new members of OBS_5. Remaining open cells: 11x39, 16-20x31, 16x32-33, 17x32, 26x26-29, 27x27-29.",
-"verification_level": "FORMAL (certificates): Lean 4 + Mathlib kernel-checked colourability of 11x36, 11x37, 11x38, 12x36 (decide +kernel, 0 sorry, axioms propext/Classical.choice/Quot.sound); Lean statement fidelity confirmed FAITHFUL by separate verifier; 6.1 fidelity CORRECT; 6.2 novelty NEW (med-high); 6.3 three independent checkers; OBS_5 corollaries rest on exact counting (verified, not formalized)",
+"result_summary": "Explicit rectangle-free 5-colourings of the 11x36, 11x37, 11x38 and 12x36 grids, kernel-checked (decide); 5-colourability only, not the full OBS_5 question",
+"verification_level": "shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1 / mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8; axioms ['Classical.choice', 'Quot.sound', 'propext']); fidelity partial; novelty new; theorems: RectangleFreeGrid5.exists_rectangleFree_11x36, RectangleFreeGrid5.exists_rectangleFree_11x37, RectangleFreeGrid5.exists_rectangleFree_11x38, RectangleFreeGrid5.exists_rectangleFree_12x36",
 "blocked_on_human": "",
 "writeup_pdf": false,
-"updated": "2026-11-27T19:08:05+00:00",
+"updated": "2026-12-01T21:03:46+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
