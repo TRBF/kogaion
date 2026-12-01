@@ -33,7 +33,7 @@ def mark_archive_pending(db, sid) -> bool:
 def archive_after_gate(db, sid, request, background) -> bool:
     """After any gate that may complete acceptance (a review, or the worker's verdict): mark the row pending and
     queue the archive run; also queue it when earlier rows are still waiting for a retry."""
-    if mark_archive_pending(db, sid) or db.one("""SELECT 1 AS x FROM submissions WHERE archive_state IN ('pending','opening','failed')
+    if mark_archive_pending(db, sid) or db.one(f"""SELECT 1 AS x FROM submissions WHERE {archive.ARCHIVE_DUE_SQL}
                                                  AND archive_attempts < %s LIMIT 1""", (archive.MAX_ATTEMPTS,)):
         return archive.schedule(background, request.app)
     return False

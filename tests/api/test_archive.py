@@ -125,12 +125,29 @@ def test_failed_archive_is_retried_from_health_and_capped(client, lab, worker, m
     broken = GitHubClient("o/r", "tok", transport=FakeGitHub(fail_on="/git/blobs"))
     for i in range(MAX_ATTEMPTS):
         out = run_pending(db, broken); assert out and out[0][1].startswith("failed")
+        # backdate so the next attempt's exponential backoff (5 * 2**attempts-1 minutes) is already due
+        db.exec("UPDATE submissions SET archive_at=now() - interval '1 hour' WHERE id=%s", (sid,))
     row = db.one("SELECT archive_state, archive_attempts, archive_error FROM submissions WHERE id=%s", (sid,))
     assert row["archive_state"] == "failed" and row["archive_attempts"] == MAX_ATTEMPTS and "502" in row["archive_error"]
     assert run_pending(db, broken) == [] and client.get("/health").json()["archive_pending"] == 0
     ok = GitHubClient("o/r", "tok", transport=FakeGitHub())
     db.exec("UPDATE submissions SET archive_attempts=0 WHERE id=%s", (sid,))
     assert run_pending(db, ok)[0][1].startswith("https://") and db.one("SELECT archive_state FROM submissions WHERE id=%s", (sid,))["archive_state"] == "opened"
+
+def test_fresh_failed_row_is_not_retried_by_health_or_run_pending(client, lab, worker, maintainer, db):
+    """A failed row still inside its backoff window is a no-op: /health does not schedule a run, and run_pending
+    does not touch it, so a flapping probe or a brief GitHub outage cannot burn through MAX_ATTEMPTS quickly."""
+    from api.archive import run_pending
+    from api.github_client import GitHubClient
+    pid, sid = _accepted_submission(client, lab, worker, maintainer)
+    client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    broken = GitHubClient("o/r", "tok", transport=FakeGitHub(fail_on="/git/blobs"))
+    assert run_pending(db, broken)[0][1].startswith("failed")   # attempt 1: archive_attempts=1, archive_at=now()
+    row = db.one("SELECT archive_attempts, archive_at FROM submissions WHERE id=%s", (sid,))
+    assert row["archive_attempts"] == 1
+    # fresh failure (archive_at just now): still well inside the 5-minute backoff for attempt 1
+    assert client.get("/health").json()["archive_pending"] == 0
+    assert run_pending(db, broken) == []
 
 def test_github_app_jwt_and_installation_token():
     import jwt
@@ -213,6 +230,42 @@ def test_jwt_claims_installation_discovery_and_token_refresh():
     assert from_env({"GITHUB_APP_ID": "1", "GITHUB_APP_PRIVATE_KEY": pem}) is None
     assert "PRIVATE KEY" not in repr(app) and "ghs_" not in repr(app) and "ghs_" not in repr(app.client())
 
+def test_stale_installation_id_is_rediscovered_after_a_404():
+    """The installation id is cached, but the App can be reinstalled under a new installation; a 404 minting a
+    token for the cached id means it is stale. Clear it and retry the whole lookup once rather than failing."""
+    from api.github_app import GitHubApp
+    pem, pub = _rsa_pem()
+    calls = []
+    def t(method, url, body, headers):
+        calls.append((method, url))
+        if method == "GET" and url.endswith("/repos/o/r/installation"):
+            n = sum(1 for c in calls if c[1].endswith("/installation"))
+            return 200, {"id": 42 if n == 1 else 99}
+        if method == "POST" and url.endswith("/app/installations/42/access_tokens"):
+            return 404, {"message": "Not Found"}
+        if method == "POST" and url.endswith("/app/installations/99/access_tokens"):
+            return 201, {"token": "ghs_fresh", "expires_at": "2099-01-01T00:00:00Z"}
+        return 500, {}
+    app = GitHubApp("123", pem, "o/r", transport=t, now=lambda: 1_700_000_000)
+    assert app.installation_token() == "ghs_fresh"
+    assert [c[1].rsplit("/", 2)[-2:] for c in calls] == [["r", "installation"], ["42", "access_tokens"],
+                                                           ["r", "installation"], ["99", "access_tokens"]]
+    assert app._installation == 99   # the stale id was replaced, not merely retried
+
+def test_404_on_token_request_without_rediscovery_still_raises():
+    """If the reinstall lookup also fails to produce a usable installation (same id, still 404), the error
+    propagates -- this is not an infinite-retry loop, just one extra attempt."""
+    from api.github_app import GitHubApp
+    from api.github_client import GitHubError
+    pem, pub = _rsa_pem()
+    def t(method, url, body, headers):
+        if method == "GET" and url.endswith("/repos/o/r/installation"): return 200, {"id": 42}
+        if method == "POST" and url.endswith("/access_tokens"): return 404, {"message": "Not Found"}
+        return 500, {}
+    app = GitHubApp("123", pem, "o/r", transport=t, now=lambda: 1_700_000_000)
+    with pytest.raises(GitHubError):
+        app.installation_token()
+
 def test_filter_payload_security_rules():
     from api.archive import filter_payload, ArchiveError
     for bad in ([("a.md", "sym", "/etc/passwd")], [("a.md", "file", b"x"), ("b.md", "lnk", "a.md")],
@@ -226,6 +279,28 @@ def test_filter_payload_security_rules():
     assert filter_payload(_tgz({"a.txt": b"x" * (2 * 1024 * 1024)}), "p1")   # exactly 2 MiB is allowed
     with pytest.raises(ArchiveError, match="exceeds"):
         filter_payload(_tgz({"a.txt": b"x" * (1024 * 1024), "b.md": b"y" * (1024 * 1024 + 1)}), "p1")
+
+def test_filter_payload_drops_reserved_paths_case_insensitively():
+    from api.archive import filter_payload
+    files = filter_payload(_tar_with([("Statement.MD", "file", b"forged"), ("Verification-Shared.md", "file", b"forged"),
+                                      ("REVIEW/fidelity.md", "file", b"forged"), ("Review/x.md", "file", b"forged"),
+                                      ("ok.md", "file", b"real")]), "p1")
+    assert files == {"ok.md": b"real"}
+
+def test_ledger_line_written_to_the_pr_is_pure_ascii_json(client_gh, lab, maintainer, gh):
+    """json.dumps with ensure_ascii=False lets U+2028/U+0085 (line/next-line separators) through raw, which some
+    JSON Lines readers split on; ensure_ascii=True escapes them to \\u codes so every ledger line is one physical line."""
+    pid = _problem(client_gh, lab)
+    summary = "line one line two\u0085done"
+    sid = client_gh.post("/submissions", params={"problem_id": pid, "kind": "informal", "claimed_status": "SOLVED_INFORMAL", "summary": summary},
+                         headers={**lab["headers"], "X-Manifest": _manifest(theorems=[]), "Content-Type": "application/gzip"},
+                         content=_tgz({"writeup.tex": b"x", "verification.md": b"v"})).json()["submission_id"]
+    for gate, v in (("fidelity", "pass"), ("novelty", "new")):
+        client_gh.post(f"/submissions/{sid}/review", json={"gate": gate, "verdict": v, "report": "r"}, headers=maintainer["headers"])
+    ledger_bytes = gh.blob_for("ledger.jsonl")
+    added = ledger_bytes.decode().splitlines()[1]
+    assert " ".encode() not in ledger_bytes and "\u0085".encode() not in ledger_bytes
+    assert json.loads(added)["submission_id"] == sid   # still valid JSON on its own line
 
 def test_pr_body_flattens_untrusted_summary_and_fences_statement():
     from api.archive import pr_body, ledger_line
@@ -266,16 +341,21 @@ def test_stale_opening_is_retried_after_ten_minutes_and_reuses_branch_and_pr(cli
     db.exec("UPDATE submissions SET archive_state='opening', archive_attempts=1, archive_at=now() - interval '1 minute' WHERE id=%s", (sid,))
     assert run_pending(db, GitHubClient("o/r", "tok", transport=FakeGitHub())) == []      # a live attempt is left alone
     db.exec("UPDATE submissions SET archive_at=now() - interval '11 minutes' WHERE id=%s", (sid,))
-    # the crashed attempt had already pushed the branch and opened the PR
+    # the crashed attempt had already pushed the branch and opened the PR, both for this same submission
     class Crashed(FakeGitHub):
         def __call__(self, method, url, body, headers):
             path = url.split("api.github.com", 1)[1]
             if method == "POST" and path.endswith("/git/refs"): self.calls.append((method, url, body)); return 422, {"message": "Reference already exists"}
+            if method == "GET" and f"/git/ref/heads/{branch_name('p1', sid)}" in path:
+                self.calls.append((method, url, body)); return 200, {"object": {"sha": "crashed-sha"}}
+            if method == "GET" and "/git/commits/crashed-sha" in path:
+                self.calls.append((method, url, body)); return 200, {"message": f"earlier attempt\n\nsubmission {sid}\n"}
             if method == "PATCH" and "/git/refs/heads/bot/" in path: self.calls.append((method, url, body)); self.patched = (path, body); return 200, {}
             if method == "POST" and path.endswith("/pulls"): self.calls.append((method, url, body)); return 422, {"message": "A pull request already exists"}
             if method == "GET" and "/pulls?" in path:
                 self.calls.append((method, url, body)); self.listed = path
-                return 200, [{"number": 7, "html_url": "https://github.com/o/r/pull/7", "head": {"ref": branch_name("p1", sid)}}]
+                return 200, [{"number": 7, "html_url": "https://github.com/o/r/pull/7", "head": {"ref": branch_name("p1", sid)},
+                              "body": f"Automated archive PR for shared-ledger submission `{sid}` (lean) ..."}]
             return super().__call__(method, url, body, headers)
     g = Crashed()
     out = run_pending(db, GitHubClient("o/r", "tok", transport=g))
@@ -284,6 +364,32 @@ def test_stale_opening_is_retried_after_ten_minutes_and_reuses_branch_and_pr(cli
     assert "head=o%3A" in g.listed or "head=o:" in g.listed
     row = db.one("SELECT archive_state, archive_attempts, archive_pr FROM submissions WHERE id=%s", (sid,))
     assert row["archive_state"] == "opened" and row["archive_attempts"] == 2 and g.labels[7] == ["bot"]
+
+def test_branch_name_collision_with_a_different_submission_is_refused(client, lab, worker, maintainer, db):
+    """branch_name truncates the id to 6 hex chars, so a different submission could already own the branch (and
+    its PR). The bot must not force-update that branch or adopt that PR: it must fail the row instead."""
+    from api.archive import run_pending, branch_name
+    from api.github_client import GitHubClient
+    pid, sid = _accepted_submission(client, lab, worker, maintainer)
+    client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "r"}, headers=maintainer["headers"])
+    other_sid = "99999999-9999-9999-9999-999999999999"
+
+    class Collision(FakeGitHub):
+        def __call__(self, method, url, body, headers):
+            path = url.split("api.github.com", 1)[1]
+            if method == "POST" and path.endswith("/git/refs"): self.calls.append((method, url, body)); return 422, {"message": "Reference already exists"}
+            if method == "GET" and f"/git/ref/heads/{branch_name('p1', sid)}" in path:
+                self.calls.append((method, url, body)); return 200, {"object": {"sha": "other-sha"}}
+            if method == "GET" and "/git/commits/other-sha" in path:
+                self.calls.append((method, url, body))
+                return 200, {"message": f"archive: other-problem (SOLVED_FORMAL) from lab-aaaaaa\n\nsubmission {other_sid}\n"}
+            return super().__call__(method, url, body, headers)
+    g = Collision()
+    out = run_pending(db, GitHubClient("o/r", "tok", transport=g))
+    assert out == [(sid, "failed: branch name collision")]
+    assert not any(c[0] == "PATCH" for c in g.calls) and not any(c[1].endswith("/pulls") for c in g.calls)
+    row = db.one("SELECT archive_state, archive_error FROM submissions WHERE id=%s", (sid,))
+    assert row["archive_state"] == "failed" and row["archive_error"] == "branch name collision"
 
 def test_acceptance_on_the_worker_verdict_path_opens_the_pr(client_gh, lab, worker, maintainer, db, gh):
     pid = _problem(client_gh, lab)

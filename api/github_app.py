@@ -4,7 +4,7 @@ Neither the key nor any token is ever logged or shown in repr()."""
 import os, time
 from datetime import datetime
 import jwt
-from .github_client import GitHubClient, urllib_transport
+from .github_client import GitHubClient, GitHubError, urllib_transport
 
 TOKEN_REFRESH_MARGIN_S = 300   # refresh the installation token 5 minutes before it expires
 
@@ -27,7 +27,15 @@ class GitHubApp:
         as_app = GitHubClient(self.repo, self.jwt(), transport=self.transport)
         if self._installation is None:
             self._installation = as_app.call("GET", f"/repos/{self.repo}/installation")["id"]
-        j = as_app.call("POST", f"/app/installations/{self._installation}/access_tokens", {})
+        try:
+            j = as_app.call("POST", f"/app/installations/{self._installation}/access_tokens", {})
+        except GitHubError as e:
+            # the App may have been reinstalled under a new installation id since we cached ours: forget it
+            # and look it up again, once, rather than failing on a cached id that is simply stale
+            if e.status != 404:
+                raise
+            self._installation = as_app.call("GET", f"/repos/{self.repo}/installation")["id"]
+            j = as_app.call("POST", f"/app/installations/{self._installation}/access_tokens", {})
         self._token = j["token"]
         self._expires = datetime.fromisoformat(j["expires_at"].replace("Z", "+00:00")).timestamp()
         return self._token

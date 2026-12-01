@@ -1,6 +1,14 @@
 """Archive bot: turns an accepted lean submission (or a twice-reviewed informal one) into a pull request.
 Runs inside the API as a background task started by the review that completes the third gate; failed rows are
-retried from the next review call or /health probe. Imports nothing from FastAPI so scripts/ can reuse the constants."""
+retried from the next review call or /health probe. Imports nothing from FastAPI so scripts/ can reuse the constants.
+
+Design note: every archive PR appends one line to ledger.jsonl on top of whatever is on `main` at the moment the
+PR's branch was built (`open_archive_pr` reads main's ledger.jsonl once, via `base_sha`). Two archive PRs open at
+the same time will each append their own line on top of the *same* base content, so once one of them merges, the
+other's branch tree is no longer a superset of main (it is missing the first PR's line) and the PR goes into
+merge conflict. This module does not resolve that: `scripts/archive_merge.py` (CI, after a merge) or a plain
+re-run of `open_archive_pr` for the conflicting submission -- which force-updates the branch via `_push_branch`
+and so rebuilds the tree from the now-current `main` -- are what is expected to rebuild a conflicting PR."""
 import json, logging, re
 from datetime import datetime, timezone
 from worker.extractor import PayloadError, extract_strict
@@ -15,6 +23,14 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LABEL_BOT, LABEL_INFORMAL = "bot", "informal"
 BASE_BRANCH = "main"
 STALE_OPENING = "10 minutes"   # an 'opening' row older than this is a crashed attempt and may be retried
+# A row is due for an archive attempt when: it is freshly 'pending'; or it is 'opening' but stale (a crashed
+# attempt); or it is 'failed' and its exponential backoff has elapsed (5, 10, 20, 40 minutes for attempts
+# 1, 2, 3, 4 -- archive_attempts is incremented before the row can go 'failed', so attempts-1 starts at 0).
+# One fragment, used by run_pending, /health's pre-check and archive_after_gate's retry probe, so a row that
+# is not due is never the reason GitHub gets called -- not from a hammered /health, not from a retry loop.
+ARCHIVE_DUE_SQL = ("(archive_state='pending' OR "
+                   f"(archive_state='opening' AND archive_at < now() - interval '{STALE_OPENING}') OR "
+                   "(archive_state='failed' AND archive_at < now() - (interval '5 minutes' * power(2, greatest(archive_attempts - 1, 0)))))")
 # paths the bot writes itself; a payload file at one of these is dropped so a lab cannot forge a review or the statement
 RESERVED_FILES = {"statement.md", "verification-shared.md"}
 RESERVED_DIRS = ("review/",)
@@ -35,7 +51,7 @@ def filter_payload(payload: bytes, lab_slug: str) -> dict[str, bytes]:
     except PayloadError as e:
         raise ArchiveError(f"payload: {e}")
     keep = {p: b for p, b in files.items() if any(p.endswith(ext) for ext in ARCHIVE_ALLOWLIST)
-            and p not in RESERVED_FILES and not p.startswith(RESERVED_DIRS)}
+            and p.lower() not in RESERVED_FILES and not p.lower().startswith(RESERVED_DIRS)}
     total = sum(len(b) for b in keep.values())
     if total > ARCHIVE_MAX_BYTES:
         raise ArchiveError(f"archive content {total} bytes exceeds {ARCHIVE_MAX_BYTES}")
@@ -159,27 +175,42 @@ def open_archive_pr(db, gh: GitHubClient, sid) -> str:
     if ledger and not ledger.endswith(b"\n"):
         ledger += b"\n"
     line = ledger_line(sub, problem)
-    files["ledger.jsonl"] = ledger + (json.dumps(line, ensure_ascii=False) + "\n").encode()
+    # ensure_ascii=True (the json default) so U+2028/U+0085 -- which some JSON Lines readers treat as a line
+    # break -- are escaped to \uXXXX rather than appended raw; every ledger line stays exactly one physical line.
+    files["ledger.jsonl"] = ledger + (json.dumps(line, ensure_ascii=True) + "\n").encode()
     entries = [{"path": p, "mode": "100644", "type": "blob", "sha": gh.create_blob(b)} for p, b in sorted(files.items())]
     tree = gh.create_tree(base_tree, entries)
     commit = gh.create_commit(f"{pr_title(sub, problem)}\n\nsubmission {sub['id']}\n", tree, base_sha)
     branch = branch_name(slug, sub["id"])
-    _push_branch(gh, branch, commit)
-    pr = _open_or_find_pull(gh, branch, pr_title(sub, problem), pr_body(sub, problem, files, line))
+    _push_branch(gh, branch, commit, sub["id"])
+    pr = _open_or_find_pull(gh, branch, pr_title(sub, problem), pr_body(sub, problem, files, line), sub["id"])
     gh.add_labels(pr["number"], [LABEL_BOT] + ([LABEL_INFORMAL] if sub["kind"] == "informal" else []))
     return pr["html_url"]
 
-def _push_branch(gh, branch, commit):
-    """A retry after a crash may find the branch already pushed: point it at the fresh commit."""
+def _belongs_to_submission(sid, text) -> bool:
+    """True when `text` (a PR body or a commit message) marks itself as belonging to submission `sid`, allowing
+    for the backtick the bot itself wraps ids in. `branch_name` truncates the id to 6 hex characters, so two
+    different submissions can share a branch name; this is what tells a legitimate retry apart from that collision."""
+    return bool(re.search(rf"submission\s*`?{re.escape(str(sid))}`?", text or ""))
+
+def _push_branch(gh, branch, commit, sid):
+    """A retry after a crash may find the branch already pushed: point it at the fresh commit. But the branch name
+    is only the slug plus 6 hex characters of the id, so a different submission could legitimately already own it;
+    force-updating that branch would silently discard someone else's commit. Refuse instead."""
     try:
         gh.create_branch(branch, commit)
     except GitHubError as e:
         if e.status != 422:
             raise
+        existing_sha = gh.branch_sha(branch)
+        existing_message = gh.call("GET", f"/repos/{gh.repo}/git/commits/{existing_sha}").get("message")
+        if not _belongs_to_submission(sid, existing_message):
+            raise ArchiveError("branch name collision")
         gh.update_ref(branch, commit, force=True)
 
-def _open_or_find_pull(gh, branch, title, body) -> dict:
-    """A retry after a crash may find the PR already open for this branch: reuse it."""
+def _open_or_find_pull(gh, branch, title, body, sid) -> dict:
+    """A retry after a crash may find the PR already open for this branch: reuse it. Same collision guard as
+    `_push_branch`: only adopt a PR that says it is for this submission."""
     try:
         return gh.create_pull(title, branch, BASE_BRANCH, body)
     except GitHubError as e:
@@ -188,6 +219,8 @@ def _open_or_find_pull(gh, branch, title, body) -> dict:
         owner = gh.repo.split("/", 1)[0]
         for pr in gh.list_pulls("open", head=f"{owner}:{branch}"):
             if (pr.get("head") or {}).get("ref") == branch:
+                if not _belongs_to_submission(sid, pr.get("body")):
+                    raise ArchiveError("branch name collision")
                 return pr
         raise
 
@@ -197,7 +230,7 @@ def run_pending(db, gh: GitHubClient, limit: int = 5) -> list:
     for _ in range(limit):
         row = db.one(f"""UPDATE submissions SET archive_state='opening', archive_attempts=archive_attempts+1, archive_at=now()
                          WHERE id = (SELECT id FROM submissions
-                                     WHERE (archive_state IN ('pending','failed') OR (archive_state='opening' AND archive_at < now() - interval '{STALE_OPENING}'))
+                                     WHERE {ARCHIVE_DUE_SQL}
                                        AND archive_attempts < %s AND NOT (id = ANY(%s::uuid[]))
                                      ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
                          RETURNING id""", (MAX_ATTEMPTS, seen))

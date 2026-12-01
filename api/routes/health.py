@@ -9,7 +9,7 @@ def health(request: Request, background: BackgroundTasks):
     q = db.one("""SELECT count(*) AS depth, COALESCE(EXTRACT(EPOCH FROM (now() - min(created_at))),0) AS oldest
                   FROM submissions WHERE worker_state='queued' AND kind='lean'""")
     hb = db.one("SELECT EXTRACT(EPOCH FROM (now()-seen_at)) AS age FROM worker_heartbeat WHERE id=1")
-    ap = db.one("SELECT count(*) AS n FROM submissions WHERE archive_state IN ('pending','opening','failed') AND archive_attempts < %s",
+    ap = db.one(f"SELECT count(*) AS n FROM submissions WHERE {archive.ARCHIVE_DUE_SQL} AND archive_attempts < %s",
                 (archive.MAX_ATTEMPTS,))
     if ap["n"]:
         archive.schedule(background, request.app)   # retry pending/failed archive PRs off the probe
