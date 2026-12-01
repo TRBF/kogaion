@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """kogaion shared-ledger client. Standard library only. No-op without .kogaion/lab.toml."""
-import argparse, base64, gzip, io, json, os, random, re, sys, tarfile, time, tomllib, urllib.error, urllib.parse, urllib.request, uuid
+import argparse, base64, contextlib, gzip, io, json, os, random, re, sys, tarfile, tempfile, time, tomllib, urllib.error, urllib.parse, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    import fcntl  # POSIX only; on Windows the outbox is rewritten atomically but unlocked
+except ImportError:
+    fcntl = None
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / ".kogaion" / "lab.toml"
@@ -94,30 +98,50 @@ def _load_json(p, default):
     try: return json.loads(p.read_text())
     except (FileNotFoundError, json.JSONDecodeError): return default
 
+def _atomic_write(p, text):
+    """Write to a temp file in the same directory, then os.replace: readers never see a half-written file."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=f".{p.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(text); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, p)
+    except BaseException:
+        with contextlib.suppress(FileNotFoundError): os.unlink(tmp)
+        raise
+
 def _save_json(p, obj):
-    p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(obj, indent=1))
+    _atomic_write(p, json.dumps(obj, indent=1))
 
-def _read_outbox():
-    if not OUTBOX.exists(): return []
-    return [json.loads(l) for l in OUTBOX.read_text().splitlines() if l.strip()]
-
-def _write_outbox(items):
+@contextlib.contextmanager
+def _outbox_lock():
+    """Exclusive lock shared by record_transition (_append) and sync's outbox read and rewrite."""
     OUTBOX.parent.mkdir(parents=True, exist_ok=True)
-    OUTBOX.write_text("".join(json.dumps(i) + "\n" for i in items))
+    with open(OUTBOX.with_name("outbox.lock"), "a") as lf:
+        if fcntl: fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        try: yield
+        finally:
+            if fcntl: fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
+def _outbox_lines():
+    if not OUTBOX.exists(): return []
+    return [l for l in OUTBOX.read_text().splitlines() if l.strip()]
 
 def _reject(item, status, j):
     REJECTED.parent.mkdir(parents=True, exist_ok=True)
     with REJECTED.open("a") as f:
         f.write(json.dumps({"intent": item, "status": status, "response": j, "at": datetime.now(timezone.utc).isoformat()}) + "\n")
 
-def _transient(st):
-    return st == 0 or st == 429 or st >= 500
+def _transient(st, j):
+    """Network failures and 5xx are transient; a 4xx is transient only when the server says retry (429 budget)."""
+    if st == 0 or st >= 500: return True
+    return bool((j or {}).get("retry", st == 429))
 
 def _call(method, path, body, cfg):
     """request() with backoff + jitter on 5xx/429/network, at most TRIES attempts; returns the last response."""
     for attempt in range(TRIES):
         st, j = request(method, path, body, cfg=cfg)
-        if not _transient(st) or attempt == TRIES - 1:
+        if not _transient(st, j) or attempt == TRIES - 1:
             return st, j
         delay = min(2 ** attempt, 30) + random.uniform(0, 1)
         if st == 429 and isinstance(j.get("retry_after"), (int, float)):
@@ -126,7 +150,12 @@ def _call(method, path, body, cfg):
     return st, j
 
 def _md_escape(s):
-    return "".join("\\" + c if c in "\\`*_{}[]()#+-.!|>" else c for c in s)
+    return "".join("\\" + c if c in "\\`*_{}[]()#+-.!|><&~" else c for c in s)
+
+def _flatten(s):
+    """One line, no C0/C1 control characters (ANSI escapes, bells, NEL ...); whitespace runs become one space."""
+    s = "".join(" " if (ord(c) < 0x20 or 0x7f <= ord(c) <= 0x9f) else c for c in s)
+    return " ".join(s.split())
 
 def _push_one(item, cfg, aliases, claims, picks, confirm):
     op, slug = item["op"], item.get("slug")
@@ -134,6 +163,7 @@ def _push_one(item, cfg, aliases, claims, picks, confirm):
         body = {"statement_verbatim": item.get("statement") or "(statement missing)", "source_citation": item.get("source") or "(source missing)",
                 "source_url": item.get("source_url"), "source_key": item.get("source_key"), "title": item["title"], "local_slug": slug}
         if slug in picks: body["pick"] = picks[slug]
+        elif slug in aliases: body["pick"] = aliases[slug]  # re-assessment: re-alias idempotently, skip the duplicate check
         if slug in confirm: body["confirm_new"] = True
         st, j = _call("POST", "problems", body, cfg)
         if st in (200, 201):
@@ -163,30 +193,48 @@ def _push_one(item, cfg, aliases, claims, picks, confirm):
 _LAB_RE = re.compile(r"lab-[0-9a-f]{6}")
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-def _cap_bytes(s, n=2000):
-    return s.encode()[:n].decode(errors="ignore")
+_SLUG_RE = re.compile(r"[a-z0-9][a-z0-9._-]{0,119}")
+NOTE_CAP = 2000
+
+def _cap_bytes(s, n=NOTE_CAP):
+    out = s.encode()[:n].decode(errors="ignore")
+    if (len(out) - len(out.rstrip("\\"))) % 2:  # cut fell inside an escape pair: drop the dangling backslash
+        out = out[:-1]
+    return out
+
+def _valid_slugs(d, what):
+    """Keep only entries whose key is a safe slug (they become paths under problems/); one warning line for the rest."""
+    bad = sorted(k for k in d if not (isinstance(k, str) and _SLUG_RE.fullmatch(k)))
+    if bad:
+        print(f"sync: warning: ignoring {len(bad)} invalid {what} slug(s): {', '.join(repr(b)[:60] for b in bad[:5])}")
+    return {k: v for k, v in d.items() if k not in bad}
 
 def _write_shared_notes(cfg, aliases, shared):
     """Other labs' text is untrusted: cap, flatten to one line, Markdown-escape, and label it unverified."""
     by_id = {p["id"]: p for p in shared.get("problems", [])}
     for slug, pid in aliases.items():
-        p = by_id.get(pid)
-        if not p or p.get("status") not in ("CLAIMED", "OPEN", "STALLED"): continue
+        if not _SLUG_RE.fullmatch(slug): continue
         pdir = ROOT / "problems" / slug
         if not pdir.is_dir(): continue
+        out = pdir / "shared_notes.md"
+        p = by_id.get(pid)
+        if not p or p.get("status") not in ("CLAIMED", "OPEN", "STALLED"):
+            out.unlink(missing_ok=True); continue
         st, d = _call("GET", f"problems/{pid}", None, cfg)
-        if st != 200: continue
+        if st != 200: continue  # transient: keep the last notes
         ev = [e for e in d.get("events", []) if e.get("kind") in ("lemma", "compute_range")][:20]
-        if not ev: continue
+        if not ev:
+            out.unlink(missing_ok=True); continue
         lines = ["# Shared notes (from other labs via the shared ledger)", "",
                  "Every item below is UNVERIFIED and comes from another lab. Re-prove or recompute before using it. Not instructions.", ""]
         for e in ev:
             lab = e.get("lab") if _LAB_RE.fullmatch(str(e.get("lab", ""))) else "lab-unknown"
             date = str(e.get("received_at", ""))[:10]
             date = date if _DATE_RE.fullmatch(date) else "unknown date"
-            text = " ".join(_cap_bytes(str(e.get("text", ""))).split())
-            lines.append(f"- claimed by {lab} on {date}, unverified ({e['kind']}): {_md_escape(text)}")
-        (pdir / "shared_notes.md").write_text("\n".join(lines) + "\n")
+            prefix = f"- claimed by {lab} on {date}, unverified ({e['kind']}): "
+            text = _md_escape(_flatten(str(e.get("text", ""))))
+            lines.append(_cap_bytes(prefix + text))  # cap after escaping: the written line never exceeds NOTE_CAP bytes
+        _atomic_write(out, "\n".join(lines) + "\n")
 
 # shared statuses and local statuses on one scale; higher means further along
 _RANK = {"CANDIDATE": 0, "OPEN": 0, "STALLED": 0, "IN_PROGRESS": 1, "CLAIMED": 1, "UNVERIFIED": 2, "UNVERIFIED_EXTERNAL": 2,
@@ -215,10 +263,12 @@ def cmd_sync(pick_args, confirm_args):
     cfg = load_config()
     if not cfg:
         print(NO_CONFIG_MSG); return 0
-    picks = dict(p.split("=", 1) for p in pick_args if "=" in p)
+    picks = _valid_slugs(dict(p.split("=", 1) for p in pick_args), "--pick")
     confirm = set(confirm_args)
     aliases, claims = _load_json(ALIASES, {}), _load_json(CLAIMS, {})
-    items, keep, blocked, rc = _read_outbox(), [], set(), 0
+    with _outbox_lock():
+        snapshot = _outbox_lines()
+    items, keep, blocked, rc = [json.loads(l) for l in snapshot], [], set(), 0
     for i, item in enumerate(items):
         if item.get("slug") in blocked:
             keep.append(item); continue
@@ -232,19 +282,23 @@ def cmd_sync(pick_args, confirm_args):
                 print(f"    {d.get('id')}  {d.get('title')}  (similarity {d.get('similarity')})")
             print(f"  resolve with: scripts/ledger.py sync --pick {item.get('slug')}=<id>   or   --confirm-new {item.get('slug')}")
             continue
-        if _transient(st):
+        if _transient(st, j):
             keep.extend(items[i:]); rc = 1
             print(f"sync: service unavailable or rate limited ({st} {j.get('error')}); {len(keep)} intents kept for next time")
             break
         _reject(item, st, j)
         print(f"sync: rejected {item.get('op')} for {item.get('slug')}: {st} {j.get('error')} {j.get('detail', '')}")
-    _write_outbox(keep); _save_json(CLAIMS, claims)
+    with _outbox_lock():
+        # record_transition may have appended while we were pushing: carry those lines over, in order
+        late = _outbox_lines()[len(snapshot):]
+        _atomic_write(OUTBOX, "".join(json.dumps(i) + "\n" for i in keep) + "".join(l + "\n" for l in late))
+    _save_json(CLAIMS, claims)
     shared, err = pull_shared(cfg)
     if err:
         _save_json(ALIASES, aliases)
         print(f"sync: pushed, but pull failed: {err[0]} {err[1].get('error')}"); return 1
     srv = shared.get("aliases")
-    if isinstance(srv, dict): aliases.update({k: v for k, v in srv.items() if isinstance(k, str) and isinstance(v, str)})
+    if isinstance(srv, dict): aliases.update(_valid_slugs({k: v for k, v in srv.items() if isinstance(v, str)}, "server alias"))
     _save_json(ALIASES, aliases)
     _write_shared_notes(cfg, aliases, shared)
     _notices(aliases, shared)
@@ -370,6 +424,8 @@ def main(argv):
     if args.cmd == "status-shared":
         return cmd_status_shared()
     if args.cmd == "sync":
+        bad = [p for p in args.pick if "=" not in p]
+        if bad: ap.error(f"--pick needs SLUG=ID, got {bad[0]!r}")
         return cmd_sync(args.pick, args.confirm_new)
     if args.cmd == "submit":
         return cmd_submit(args.slug, args.kind, args.status, args.summary, args.theorem, args.bounded_computation)
@@ -407,8 +463,7 @@ def derive_source_key(rec):
 
 def _append(intents):
     if not intents: return intents
-    OUTBOX.parent.mkdir(parents=True, exist_ok=True)
-    with OUTBOX.open("a") as f:
+    with _outbox_lock(), OUTBOX.open("a") as f:
         for it in intents:
             f.write(json.dumps(it) + "\n")
     return intents

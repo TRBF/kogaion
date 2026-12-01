@@ -31,6 +31,8 @@ class FakeApi:
             return 201, {"lab_id": "11111111-2222-3333-4444-555555555555", "key": "k" * 43}
         if method == "POST" and path == "problems":
             if body.get("source_key") in self.problems: return 200, {"problem_id": body["source_key"], "created": False}
+            if body.get("pick") and any(p["id"] == body["pick"] for p in self.problems.values()):
+                return 200, {"problem_id": body["pick"], "created": False}
             if body.get("title","").startswith("DUP") and not body.get("confirm_new") and not body.get("pick"):
                 return 409, {"error": "possible_duplicates", "possible_duplicates": [{"id": "existing", "title": "DUP twin", "similarity": 0.9}], "retry": False}
             pid = body.get("pick") or f"pid{self.next}"; self.next += 1
@@ -340,6 +342,112 @@ def test_sync_prints_notice_when_shared_outranks_local_and_never_writes_ledger(h
     fake.problems["kourovka:21.27"]["status"] = "OPEN"
     ks.main(["sync"])
     assert "notice" not in capsys.readouterr().out
+
+# ---- fix round after task-10 review ----
+
+def test_sync_429_without_retry_is_permanent_and_run_continues(home, monkeypatch):
+    tmp, fake = home; _registered(home)
+    ks._save_json(ks.ALIASES, {"a": "pidA", "b": "pidB"}); ks._save_json(ks.CLAIMS, {"b": "claim-b"})
+    ks._append([{"op": "claim", "id": "c1", "slug": "a"}, {"op": "release", "id": "r1", "slug": "b"}])
+    sleeps = []
+    def limited(method, url, body, headers, raw):
+        if method == "POST" and url.endswith("/claims"):
+            fake.calls.append((method, url, body)); return 429, {"error": "claim_limit", "detail": "release one first", "retry": False}
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", limited); monkeypatch.setattr(ks, "SLEEP", sleeps.append)
+    assert ks.main(["sync"]) == 0
+    rej = [json.loads(l) for l in ks.REJECTED.read_text().splitlines()]
+    assert len(rej) == 1 and rej[0]["intent"]["id"] == "c1" and rej[0]["response"]["error"] == "claim_limit"
+    assert sleeps == [] and any(c[1].endswith("/claims/claim-b/release") for c in fake.calls)
+    assert not ks.OUTBOX.read_text().strip()
+
+def test_sync_reassess_of_aliased_slug_sends_pick(home):
+    tmp, fake = home; _registered(home)
+    fake.problems["existing-key"] = {"id": "pid7", "title": "DUP x", "status": "OPEN", "live_claims": 0, "accepted": None, "assessment": {}}
+    ks._save_json(ks.ALIASES, {"dup": "pid7"})
+    ks.record_transition(None, _rec("OPEN", title="DUP goldbach", slug="dup", scout_record={"statement": "s", "source": "nowhere"}))
+    assert ks.main(["sync"]) == 0
+    posted = [c[2] for c in fake.calls if c[0] == "POST" and c[1].endswith("/problems")]
+    assert posted and posted[-1]["pick"] == "pid7"
+    assert not ks.OUTBOX.read_text().strip() and json.loads(ks.ALIASES.read_text())["dup"] == "pid7"
+
+def test_sync_keeps_intents_appended_during_the_run(home, monkeypatch):
+    tmp, fake = home; _registered(home)
+    ks.record_transition(None, _rec("OPEN"))
+    late = {"op": "event", "id": "late-1", "slug": "late", "kind": "note", "text": "appended mid-sync"}
+    state = {"done": False}
+    def racing(method, url, body, headers, raw):
+        if not state["done"]:
+            state["done"] = True; ks._append([late])
+        return fake(method, url, body, headers, raw)
+    monkeypatch.setattr(ks, "TRANSPORT", racing)
+    ks.main(["sync"])
+    kept = [json.loads(l) for l in ks.OUTBOX.read_text().splitlines() if l.strip()]
+    assert kept == [late]
+    assert (tmp / ".kogaion" / "outbox.lock").exists()
+    assert not [p for p in (tmp / ".kogaion").iterdir() if p.name.startswith(".tmp") or p.suffix == ".tmp"]
+
+def test_shared_notes_escape_html_and_strip_controls(home):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "kourovka-21-27").mkdir(parents=True)
+    fake.events = [{"kind": "lemma", "text": "<img src=x onerror=alert(1)> a&b ~~strike~~ \x1b[31mred\x1b[0m \x85\x07end",
+                    "lab": "lab-abc123", "received_at": "2026-12-01T00:00:00+00:00"}]
+    ks.record_transition(None, _rec("OPEN")); ks.main(["sync"])
+    notes = (tmp / "problems" / "kourovka-21-27" / "shared_notes.md").read_text()
+    item = [l for l in notes.splitlines() if l.startswith("- ")][0]
+    assert "\\<img" in item and "<img" not in item.replace("\\<img", "")
+    assert "a\\&b" in item and "\\~\\~strike\\~\\~" in item
+    assert not any(ord(c) < 0x20 or 0x7f <= ord(c) <= 0x9f for c in notes.replace("\n", ""))
+    assert "red" in item and "end" in item
+
+def test_shared_notes_cap_applies_after_escaping(home):
+    tmp, fake = home; _registered(home)
+    (tmp / "problems" / "kourovka-21-27").mkdir(parents=True)
+    fake.events = [{"kind": "lemma", "text": "*" * 5000, "lab": "lab-abc123", "received_at": "2026-12-01T00:00:00+00:00"}]
+    ks.record_transition(None, _rec("OPEN")); ks.main(["sync"])
+    item = [l for l in (tmp / "problems" / "kourovka-21-27" / "shared_notes.md").read_text().splitlines() if l.startswith("- ")][0]
+    assert len(item.encode()) <= 2000 and "\\*" in item
+    assert (len(item) - len(item.rstrip("\\"))) % 2 == 0  # no dangling half-escape at the cut
+
+def test_shared_notes_removed_when_no_longer_relevant(home):
+    tmp, fake = home; _registered(home)
+    notes = tmp / "problems" / "kourovka-21-27" / "shared_notes.md"
+    notes.parent.mkdir(parents=True)
+    ks.record_transition(None, _rec("OPEN")); ks.main(["sync"])
+    assert notes.exists()
+    fake.events = []
+    ks.main(["sync"])
+    assert not notes.exists()
+    fake.events = [{"kind": "lemma", "text": "x", "lab": "lab-abc123", "received_at": "2026-12-01T00:00:00+00:00"}]
+    ks.main(["sync"]); assert notes.exists()
+    fake.problems["kourovka:21.27"]["status"] = "SOLVED_FORMAL"
+    ks.main(["sync"])
+    assert not notes.exists()
+
+def test_sync_drops_invalid_alias_keys_with_one_warning(home, capsys):
+    tmp, fake = home; _registered(home)
+    fake.aliases = {"../evil": "pid9", "Bad Slug": "pid8", "good-1.x_y": "pid7"}
+    assert ks.main(["sync", "--pick", "../evil2=pid1"]) == 0
+    al = json.loads(ks.ALIASES.read_text())
+    assert al == {"good-1.x_y": "pid7"}
+    warnings = [l for l in capsys.readouterr().out.splitlines() if "invalid" in l]
+    assert len(warnings) == 2  # one line per source, not one per key
+    srv = [w for w in warnings if "server alias" in w]; pk = [w for w in warnings if "--pick" in w]
+    assert len(srv) == 1 and "'../evil'" in srv[0] and "'Bad Slug'" in srv[0] and len(pk) == 1 and "../evil2" in pk[0]
+    assert not (tmp / "evil").exists()
+
+def test_sync_pick_without_equals_is_an_error(home, capsys):
+    _registered(home)
+    with pytest.raises(SystemExit) as e:
+        ks.main(["sync", "--pick", "foo"])
+    assert e.value.code == 2 and "--pick" in capsys.readouterr().err
+
+def test_sync_without_fcntl_still_rewrites_atomically(home, monkeypatch):
+    tmp, fake = home; _registered(home)
+    monkeypatch.setattr(ks, "fcntl", None)
+    ks.record_transition(None, _rec("OPEN"))
+    assert ks.main(["sync"]) == 0 and not ks.OUTBOX.read_text().strip()
+    assert json.loads(ks.ALIASES.read_text())["kourovka-21-27"] == "pid1"
 
 # ---- Task 11: submit / review ----
 
