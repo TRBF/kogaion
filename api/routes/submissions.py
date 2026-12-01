@@ -23,6 +23,12 @@ def try_accept(db, sid) -> bool:
                    AND build_verdict='pass' AND fidelity_verdict IN ('pass','partial') AND novelty_verdict IS NOT NULL""", (sid,))
     return n == 1
 
+def mark_archive_pending(db, sid) -> bool:
+    """Eligible for an archive PR: accepted lean submission, or informal with both maintainer gates recorded and fidelity not 'fail'."""
+    n = db.exec("""UPDATE submissions SET archive_state='pending', archive_at=now() WHERE id=%s AND archive_state IS NULL AND
+                   (accepted_at IS NOT NULL OR (kind='informal' AND fidelity_verdict IN ('pass','partial') AND novelty_verdict IS NOT NULL))""", (sid,))
+    return n == 1
+
 def _public_row(db, r):
     return {"id": str(r["id"]), "problem_id": str(r["problem_id"]),
             "lab": display_name(db, str(r["lab_id"]), r["lab_name"]),
@@ -37,14 +43,15 @@ _FULL_FIELDS = """s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.cl
                    s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
                    s.lease_until, s.lease_count, s.worker_state, s.build_verdict, s.toolchain, s.checked_statement, s.axioms,
                    left(s.build_log, 65536) AS build_log, s.fidelity_verdict, s.fidelity_report, s.fidelity_at, s.novelty_verdict,
-                   s.novelty_citation, s.novelty_report, s.novelty_at, s.accepted_at, s.archive_pr, s.created_at"""
+                   s.novelty_citation, s.novelty_report, s.novelty_at, s.accepted_at, s.archive_pr,
+                   s.archive_state, s.archive_attempts, s.archive_error, s.archive_at, s.created_at"""
 
 def _full_row(r):
     """The full submission projection (everything but the raw payload bytes): a lab's own submissions,
     and -- for GET /submissions -- what maintainers and the worker see for every submission."""
     r = dict(r)
     for k in ("id", "problem_id", "lab_id"): r[k] = str(r[k])
-    for k in ("lease_until", "fidelity_at", "novelty_at", "accepted_at", "created_at", "payload_deleted_at"):
+    for k in ("lease_until", "fidelity_at", "novelty_at", "accepted_at", "created_at", "payload_deleted_at", "archive_at"):
         r[k] = r[k].isoformat() if r[k] else None
     del r["lab_name"]
     return r
@@ -112,7 +119,7 @@ def list_public(request: Request, me=require_role("lab", "maintainer", "worker")
     db = request.app.state.db
     rows = db.all(f"""SELECT {_FULL_FIELDS}
                      FROM submissions s JOIN labs l ON l.id=s.lab_id
-                     WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'')<>'fail' AND COALESCE(s.fidelity_verdict,'')<>'fail')
+                     WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'') NOT LIKE 'fail%' AND COALESCE(s.fidelity_verdict,'')<>'fail')
                      ORDER BY s.created_at DESC LIMIT 500""")
     if me["role"] in ("maintainer", "worker"):
         return {"submissions": [_full_row(r) for r in rows]}
@@ -132,4 +139,5 @@ def review(sid: str, body: Review, request: Request, me=require_role("maintainer
         db.exec("UPDATE submissions SET novelty_verdict=%s, novelty_citation=%s, novelty_report=%s, novelty_at=now() WHERE id=%s",
                 (body.verdict, body.citation, body.report, sid))
     accepted = try_accept(db, sid)
+    mark_archive_pending(db, sid)
     return {"ok": True, "accepted": accepted}

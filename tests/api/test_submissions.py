@@ -155,6 +155,27 @@ def test_build_fail_drops_problem_back_to_open(client, lab, worker):
     pid = _problem(client, lab)
     sid = _submit(client, lab, pid).json()["submission_id"]
     job = client.post("/worker/lease", headers=worker["headers"]).json()
-    v = {"id": sid, "build_verdict": "fail", "toolchain": "t", "checked_statement": "", "axioms": [], "log": "error", "lease_token": job["lease_token"]}
+    v = {"id": sid, "build_verdict": "fail:build", "toolchain": "t", "checked_statement": "", "axioms": [], "log": "error", "lease_token": job["lease_token"]}
     assert client.post("/worker/verdict", json=v, headers=worker["headers"]).status_code == 200
     assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "OPEN"
+
+def test_acceptance_marks_archive_pending_and_health_counts_it(client, lab, maintainer, db):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    db.exec("UPDATE submissions SET build_verdict='pass', worker_state='done' WHERE id=%s", (sid,))
+    client.post(f"/submissions/{sid}/review", json={"gate": "fidelity", "verdict": "pass", "report": "ok"}, headers=maintainer["headers"])
+    assert client.get(f"/submissions/{sid}", headers=lab["headers"]).json()["archive_state"] is None
+    r = client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "ok"}, headers=maintainer["headers"])
+    assert r.json()["accepted"] is True
+    assert client.get(f"/submissions/{sid}", headers=lab["headers"]).json()["archive_state"] == "pending"
+    assert client.get("/health").json()["archive_pending"] == 1
+
+def test_informal_reviewed_twice_is_archive_pending_but_not_accepted(client, lab, maintainer, db):
+    pid = _problem(client, lab)
+    sid = client.post("/submissions", params={"problem_id": pid, "kind": "informal", "claimed_status": "PARTIAL", "summary": "c"},
+                      headers={**lab["headers"], "X-Manifest": _manifest(theorems=[]), "Content-Type": "application/gzip"},
+                      content=gzip.compress(b"x")).json()["submission_id"]
+    for gate, v in (("fidelity", "partial"), ("novelty", "new")):
+        client.post(f"/submissions/{sid}/review", json={"gate": gate, "verdict": v, "report": "r"}, headers=maintainer["headers"])
+    d = client.get(f"/submissions/{sid}", headers=lab["headers"]).json()
+    assert d["accepted_at"] is None and d["archive_state"] == "pending"

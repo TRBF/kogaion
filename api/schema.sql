@@ -63,6 +63,14 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS lease_token uuid;
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_state text CHECK (archive_state IN ('pending','opening','opened','failed'));
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_attempts int NOT NULL DEFAULT 0;
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_error text;
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_at timestamptz;
+ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_build_verdict_check;
+ALTER TABLE submissions ADD CONSTRAINT submissions_build_verdict_check
+  CHECK (build_verdict IS NULL OR build_verdict = 'pass'
+         OR build_verdict ~ '^fail:(build|checker|missing_theorem|axioms|timeout|oom|payload)$');
 CREATE INDEX IF NOT EXISTS claims_problem_idx ON claims (problem_id);
 CREATE INDEX IF NOT EXISTS claims_lab_idx ON claims (lab_id);
 CREATE INDEX IF NOT EXISTS events_problem_received_idx ON events (problem_id, received_at DESC);
@@ -87,7 +95,7 @@ SELECT p.id AS problem_id,
        FROM assessments a JOIN labs l ON l.id=a.lab_id
        WHERE a.problem_id=p.id AND l.role='maintainer' AND a.lit_verdict IN ('known','already_solved') LIMIT 1),
     (SELECT 'UNVERIFIED_EXTERNAL' FROM submissions s WHERE s.problem_id=p.id AND s.accepted_at IS NULL
-       AND s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'') <> 'fail' AND COALESCE(s.fidelity_verdict,'') <> 'fail' LIMIT 1),
+       AND s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'') NOT LIKE 'fail%' AND COALESCE(s.fidelity_verdict,'') <> 'fail' LIMIT 1),
     (SELECT 'CLAIMED' FROM live_claims c WHERE c.problem_id=p.id LIMIT 1),
     (SELECT 'STALLED' FROM events e WHERE e.problem_id=p.id AND e.kind='stalled'
        AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.problem_id=p.id AND c.started_at > e.received_at)

@@ -28,7 +28,7 @@ def test_expired_lease_requeues_then_dies_after_three(client, lab, worker, db):
 
 def test_verdict_rejected_without_live_lease(client, lab, worker, db):
     pid = _problem(client, lab); sid = _submit(client, lab, pid).json()["submission_id"]
-    r = client.post("/worker/verdict", json={"id": sid, "build_verdict": "fail", "toolchain": "", "checked_statement": "", "axioms": [], "log": "no lease", "lease_token": "00000000-0000-0000-0000-000000000000"}, headers=worker["headers"])
+    r = client.post("/worker/verdict", json={"id": sid, "build_verdict": "fail:build", "toolchain": "", "checked_statement": "", "axioms": [], "log": "no lease", "lease_token": "00000000-0000-0000-0000-000000000000"}, headers=worker["headers"])
     assert r.status_code == 409
 
 def test_verdict_rejected_for_stale_lease_token_after_requeue(client, lab, worker, db):
@@ -60,3 +60,24 @@ def test_heartbeat_does_not_leak_between_tests(client):
     # the previous test wrote a heartbeat; the db fixture must truncate worker_heartbeat
     assert client.get("/toolchain").json() == {"lean": None, "mathlib_rev": None}
     assert client.get("/health").json()["worker_last_seen_s"] is None
+
+def _lease(client, worker):
+    r = client.post("/worker/lease", headers=worker["headers"]); assert r.status_code == 200; return r.json()
+
+def test_fail_class_verdict_drops_unverified_status(client, lab, worker, db):
+    pid = _problem(client, lab); sid = _submit(client, lab, pid).json()["submission_id"]
+    job = _lease(client, worker)
+    v = {"id": sid, "lease_token": job["lease_token"], "build_verdict": "fail:axioms", "toolchain": "t",
+         "checked_statement": "", "axioms": ["sorryAx"], "log": "disallowed axioms: ['sorryAx']"}
+    assert client.post("/worker/verdict", json=v, headers=worker["headers"]).status_code == 200
+    d = client.get(f"/submissions/{sid}", headers=lab["headers"]).json()
+    assert d["build_verdict"] == "fail:axioms" and d["archive_state"] is None
+    assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "OPEN"
+    assert client.get("/submissions", params={"public": 1}, headers=lab["headers"]).json()["submissions"] == []
+
+def test_verdict_rejects_unknown_fail_class(client, lab, worker, db):
+    pid = _problem(client, lab); sid = _submit(client, lab, pid).json()["submission_id"]
+    job = _lease(client, worker)
+    v = {"id": sid, "lease_token": job["lease_token"], "build_verdict": "fail:bogus", "toolchain": "t",
+         "checked_statement": "", "axioms": [], "log": ""}
+    assert client.post("/worker/verdict", json=v, headers=worker["headers"]).status_code == 422

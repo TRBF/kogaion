@@ -1,5 +1,4 @@
 import base64, json
-from typing import Literal
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, Field
 from ..auth import require_role
@@ -7,6 +6,7 @@ from ..errors import ApiError
 from .submissions import try_accept
 router = APIRouter()
 LEASE_MINUTES, MAX_LEASES = 45, 3
+BUILD_VERDICT = r"^(pass|fail:(build|checker|missing_theorem|axioms|timeout|oom|payload))$"
 
 class Heartbeat(BaseModel):
     lean: str = Field(max_length=80)
@@ -14,12 +14,12 @@ class Heartbeat(BaseModel):
 
 class Verdict(BaseModel):
     id: str
-    build_verdict: Literal["pass", "fail"]
+    lease_token: str
+    build_verdict: str = Field(pattern=BUILD_VERDICT)
     toolchain: str = Field(max_length=200)
     checked_statement: str = Field(max_length=65536)
     axioms: list[str]
     log: str = Field(max_length=1_000_000)
-    lease_token: str
 
 def _expire(db):
     db.exec("""UPDATE submissions SET worker_state = CASE WHEN lease_count >= %s THEN 'dead' ELSE 'queued' END, lease_until=NULL
