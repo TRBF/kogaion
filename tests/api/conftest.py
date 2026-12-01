@@ -10,6 +10,13 @@ def _free_port():
 
 @pytest.fixture(scope="session")
 def pg_dsn(tmp_path_factory):
+    live = os.environ.get("KOGAION_TEST_DSN")
+    if live:
+        dbname = live.split("?", 1)[0].rsplit("/", 1)[-1]
+        if not dbname.endswith("_ci"):
+            pytest.exit(f"KOGAION_TEST_DSN must name a *_ci database (the db fixture truncates every table), got {dbname!r}", returncode=2)
+        yield live  # the kogaion_ci database on the reference server, or any other *_ci database
+        return
     initdb, pg_ctl = shutil.which("initdb"), shutil.which("pg_ctl")
     if not (initdb and pg_ctl):
         pytest.skip("postgres binaries not installed")

@@ -37,3 +37,16 @@ def test_azure_env_example_has_every_name_and_no_secrets():
 def test_gitignore_covers_private_deploy_files():
     gi = (ROOT / ".gitignore").read_text().splitlines()
     assert "deploy/azure.env" in gi and "deploy/.env" in gi
+
+SECRET_VARS = ("$pw", "${pw", "$enc", "${enc", "$dsn", "${dsn", "$stored", "${stored")
+
+def test_postgres_script_matches_the_spec_and_never_prints_secrets():
+    txt = (DEPLOY / "10_postgres.sh").read_text()
+    for line in txt.splitlines():
+        code = line.split(" #", 1)[0]
+        if any(w in code for w in ("say ", "note ", "echo ")):
+            assert not any(v in code for v in SECRET_VARS), f"prints a secret: {line}"
+    for needle in ("openssl rand -base64 32", "70_secrets.sh", "--version 16", "--tier Burstable", "--sku-name Standard_B1ms",
+                   "--storage-size 32", "--backup-retention 7", "--zonal-resiliency Disabled", "-n azure.extensions",
+                   "AllowAllAzureServicesAndResourcesWithinAzureIps", "api.ipify.org", "kogaion_ci", "sslmode=require"):
+        assert needle in txt, needle
