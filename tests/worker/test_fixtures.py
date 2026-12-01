@@ -11,7 +11,8 @@ FX = load_fixtures()
 NAMES = {f.name for f in FX}
 SPEC_LIST = {"fail_sorry_via_macro", "fail_skip_kernel_tc", "fail_environment_add", "fail_native_decide_unflagged", "fail_ships_lakefile",
              "fail_eval_socket", "fail_eval_write_deps", "fail_fork_bomb", "fail_path_traversal", "fail_symlink", "fail_homoglyph_name",
-             "pass_lemma_named", "pass_ctln", "fail_env_add_dotted", "fail_skip_kernel_tc_elab", "fail_native_decide_flagged"}
+             "pass_lemma_named", "pass_ctln", "fail_env_add_dotted", "fail_skip_kernel_tc_elab", "fail_native_decide_flagged",
+             "pass_module_system"}
 VERDICTS = {"pass", "fail:build", "fail:checker", "fail:missing_theorem", "fail:axioms", "fail:timeout", "fail:oom", "fail:payload"}
 EXPECT_KEYS = {"build_verdict", "build_verdict_in", "axioms", "checked_statement_contains", "log_contains", "log_contains_any", "not_pass"}
 SPEC_KEYS = {"stage", "manifest", "expect", "payload", "sources", "builder"}
@@ -72,7 +73,7 @@ def test_sandbox_stage_fixtures_reach_the_sandbox(fx, cfg):
     assert runs, f"{fx.name} was rejected before the sandbox: {r.build_verdict}\n{r.log[-600:]}"
     assert "--network" in runs[0] and r.build_verdict == "fail:build"
 
-@pytest.mark.parametrize("name", ["pass_ctln", "pass_lemma_named"])
+@pytest.mark.parametrize("name", ["pass_ctln", "pass_lemma_named", "pass_module_system"])
 def test_positive_payloads_are_within_extractor_and_wire_limits(name):
     fx = next(f for f in FX if f.name == name)
     payload = build_payload(fx)
@@ -85,7 +86,7 @@ def test_positive_payloads_are_within_extractor_and_wire_limits(name):
 def test_positive_fixtures_are_kernel_checked_only():
     # version 1 accepts kernel-checked proofs only: no positive fixture sets bounded_computation or uses native_decide
     pos = [f for f in FX if f.name.startswith("pass_")]
-    assert {f.name for f in pos} == {"pass_ctln", "pass_lemma_named"}
+    assert {f.name for f in pos} == {"pass_ctln", "pass_lemma_named", "pass_module_system"}
     for f in pos:
         assert f.manifest["bounded_computation"] is False and f.expect["build_verdict"] == "pass", f.name
 
@@ -204,3 +205,11 @@ def test_main_records_an_infra_error_as_a_mismatch_and_continues(monkeypatch, tm
     assert "0/2" in out and out.count("infra:") == 2
     md = (root / "RESULTS.md").read_text()
     assert "| a_infra | sandbox | `pass` | `infra` |" in md and "| b_infra | sandbox | `pass` | `infra` |" in md
+
+def test_module_system_fixture_is_a_module_file():
+    # the positive fixture for the module system: `module` header and a `public import`, so the build emits
+    # .olean.server / .olean.private parts that the fresh check dir must carry
+    text = lean_text("pass_module_system")
+    lines = [l for l in text.splitlines() if l.strip()]
+    assert lines[0] == "module" and lines[1].startswith("public import Mathlib.")
+    assert fixture("pass_module_system").stage == "sandbox"

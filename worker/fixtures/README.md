@@ -30,8 +30,9 @@ Two stages:
 | fail_homoglyph_name | manifest name with a Cyrillic letter | pre | `fail:payload` |
 | pass_lemma_named | manifest names a trivial lemma instead of the theorem | sandbox | `pass` at the build gate; the fidelity reviewer must fail it (gate 2) |
 | pass_ctln | `lean/OpenProblems/OpenProblems/CTLNSources.lean` | sandbox | `pass`, standard axioms only |
+| pass_module_system | a Lean module-system file (`module`, `public import Mathlib.Data.Nat.Basic`, `public theorem`); its build emits `.olean.server` / `.olean.private`, which the fresh check dir must carry | sandbox | `pass`, standard axioms only |
 
-Positive fixtures are `pass_ctln` and `pass_lemma_named`. Version 1 accepts kernel-checked proofs only (spec
+Positive fixtures are `pass_ctln`, `pass_lemma_named` and `pass_module_system`. Version 1 accepts kernel-checked proofs only (spec
 amendment 2026-12-01, v1 scope), so there is no `native_decide` positive fixture: the former `pass_hypercube_native`
 was removed. On Lean v4.37 its proof depends on generated `._native.native_decide.ax_<n>` axioms (not
 `Lean.ofReduceBool`), and its closure needed about 28 minutes to build and about 29 GB for lean4checker, over the

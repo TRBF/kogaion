@@ -170,7 +170,7 @@ def test_run_script_checks_in_a_fresh_dir_after_killing_leftovers():
     assert "cp /job/lakefile.toml /job/lake-manifest.json /job/lean-toolchain /work/check/" in sh
     assert "ln -s /deps/packages /work/check/.lake/packages" in sh and "cd /work/check" in sh
     fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
-    assert "cp -r" not in fn and "cp -R" not in fn and fn.count("[ ! -L /work/proj/") == 2
+    assert "cp -r" not in fn and "cp -R" not in fn and fn.count("[ ! -L /work/proj/") == 6
 
 def test_run_script_shape():
     sh = run_script("S1", {"A"}, ["Foo.t"])
@@ -270,7 +270,8 @@ def test_fresh_check_dir_failures_after_build_are_fail_checker_not_infrastructur
     assert "c=1" in after
     fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
     assert "return 1" not in fn   # uniform: every fresh_check_dir failure is `return 2`, not infrastructure's `1`
-    assert fn.count("return 2") == 8   # mkdir+cp pins+ln (3) + 2 lines per carried olean x 2 modules (4) + cd (1)
+    # mkdir+cp pins+ln (3) + per module (2 modules): .olean check+copy (2) and .olean.server/.private check+copy (4); cd (1)
+    assert fn.count("return 2") == 16
 
 def test_bom_constant_is_an_escape_not_a_literal():
     assert BOM == "\ufeff"
@@ -334,3 +335,54 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 def test_lattice_sensitivity_archive_header_rewrites():
     src = LATTICE_HEADER + "\n@[expose] public noncomputable section\n"
     assert rewrite_imports(src, "S1", {"LatticeSensitivity.HuangArchive"}) == src
+
+def test_fresh_check_dir_carries_module_system_olean_parts():
+    # a `module` file compiles to .olean, .olean.server and .olean.private; lean4checker needs all three
+    sh = run_script("S1", {"A.B"}, ["Foo.t"])
+    fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {"))]
+    for mod in ("OpenProblems/Sub/S1", "OpenProblems/Sub/S1/A/B"):
+        for ext in (".olean", ".olean.server", ".olean.private"):
+            src, dst = f"/work/proj/.lake/build/lib/lean/{mod}{ext}", f"/work/check/.lake/build/lib/lean/{mod}{ext}"
+            assert f"[ -f {src} ] && [ ! -L {src} ] || return 2" in fn, (mod, ext)
+            assert f"cp {src} {dst} || return 2" in fn, (mod, ext)
+    assert ".ilean" not in fn and ".c\n" not in fn and ".trace" not in fn
+
+def _fresh_check_dir_in(tmp_path, sh):
+    """Run the rendered fresh_check_dir with /work, /job and /deps relocated under tmp_path."""
+    fn = sh[sh.index("fresh_check_dir() {"):sh.index("\n}\n", sh.index("fresh_check_dir() {")) + 3]
+    for d in ("/work/", "/job/", "/deps/"):
+        fn = fn.replace(d, f"{tmp_path}{d}")
+    (tmp_path / "job").mkdir(); (tmp_path / "deps" / "packages").mkdir(parents=True)
+    for f in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+        (tmp_path / "job" / f).write_text("pin")
+    return subprocess.run(["sh", "-c", fn + "fresh_check_dir"], capture_output=True, text=True, cwd=tmp_path)
+
+@pytest.mark.parametrize("variant", ["module", "plain", "symlink_olean", "symlink_server", "symlink_private",
+                                     "missing_olean"])
+def test_fresh_check_dir_copies_module_parts_and_refuses_symlinks(tmp_path, variant):
+    sh = run_script("S1", set(), ["Foo.t"])
+    lib = tmp_path / "work" / "proj" / ".lake" / "build" / "lib" / "lean" / "OpenProblems" / "Sub"
+    lib.mkdir(parents=True)
+    target = tmp_path / "elsewhere"; target.write_text("x")
+    parts = {".olean": "o", ".olean.server": "s", ".olean.private": "p"}
+    if variant == "plain":
+        parts = {".olean": "o"}
+    if variant == "missing_olean":
+        parts = {".olean.server": "s", ".olean.private": "p"}
+    for ext, body in parts.items():
+        p = lib / f"S1{ext}"
+        if variant == "symlink_" + ext.rsplit(".", 1)[-1]:
+            p.symlink_to(target)
+        else:
+            p.write_text(body)
+    (lib / "S1.ilean").write_text("not carried")
+    r = _fresh_check_dir_in(tmp_path, sh)
+    out = tmp_path / "work" / "check" / ".lake" / "build" / "lib" / "lean" / "OpenProblems" / "Sub"
+    if variant in ("module", "plain"):
+        assert r.returncode == 0, r.stderr
+        assert sorted(p.name for p in out.iterdir()) == sorted(f"S1{e}" for e in parts)
+        for ext, body in parts.items():
+            assert (out / f"S1{ext}").read_text() == body and not (out / f"S1{ext}").is_symlink()
+    else:
+        assert r.returncode == 2, (variant, r.stdout, r.stderr)
+        assert not out.exists() or all(not p.is_symlink() for p in out.iterdir())

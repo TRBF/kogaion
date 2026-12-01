@@ -162,12 +162,25 @@ def umbrella(tag: str, local_modules: set[str]) -> str:
     _check_tag(tag)
     return "".join(f"import OpenProblems.Sub.{tag}.{m}\n" for m in _check_modules(local_modules))
 
+OLEAN_PARTS = (".olean", ".olean.server", ".olean.private")
+
 def _carry_olean(rel: str) -> str:
-    """Every failure here happens strictly after the build, so it is the submission's doing (fail:checker, code 2),
+    """Carry one submission module's compiled parts into the check dir: `<rel>.olean` (required), and the module
+    system's `<rel>.olean.server` and `<rel>.olean.private` when present (a `module` file compiles to all three, and
+    lean4checker / kogaion_check must load all of them; a non-module file has only the `.olean`, so their absence is
+    fine). Each part that is carried must be a regular file, never a symlink; nothing else is copied.
+    Every failure here happens strictly after the build, so it is the submission's doing (fail:checker, code 2),
     never infrastructure: a hostile build can fill the tmpfs or leave something that races this copy."""
     src, dst = f"/work/proj/{OLEAN_DIR}/{rel}", f"/work/check/{OLEAN_DIR}/{rel}"
-    return (f"  [ -f {src} ] && [ ! -L {src} ] || return 2\n"
-            f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src} {dst} || return 2\n")
+    out = (f"  [ -f {src}.olean ] && [ ! -L {src}.olean ] || return 2\n"
+           f"  mkdir -p {dst.rsplit('/', 1)[0]} && cp {src}.olean {dst}.olean || return 2\n")
+    for ext in OLEAN_PARTS[1:]:
+        s, d = src + ext, dst + ext
+        out += (f"  if [ -e {s} ] || [ -L {s} ]; then\n"
+                f"    [ -f {s} ] && [ ! -L {s} ] || return 2\n"
+                f"    cp {s} {d} || return 2\n"
+                f"  fi\n")
+    return out
 
 DEPS_EXECUTABLES = ("/deps/toolchain/bin/lake", "/deps/toolchain/bin/lean", "/deps/lean4checker", "/deps/kogaion_check")
 
@@ -186,7 +199,7 @@ def run_script(tag: str, local_modules: set[str], theorems: list[str]) -> str:
     deps_check = _deps_check()
     mod_names = [f"OpenProblems.Sub.{tag}"] + [f"OpenProblems.Sub.{tag}.{m}" for m in _check_modules(local_modules)]
     mods = " ".join(mod_names)
-    carry = "".join(_carry_olean(m.replace(".", "/") + ".olean") for m in mod_names)
+    carry = "".join(_carry_olean(m.replace(".", "/")) for m in mod_names)
     return f"""#!/bin/sh
 # Written by the kogaion worker. Runs inside the podman sandbox as uid 65534 with no network, as PID 1.
 # No errexit: every step prints its exit marker even when the step fails; a non-zero step ends the script.
@@ -205,7 +218,8 @@ cd /work/proj || exit 70
 mkdir -p .lake && ln -s /deps/packages .lake/packages || exit 70
 # The build elaborates submission code, which can write anywhere under /work and leave processes behind. Nothing it
 # left is trusted: fresh_check_dir runs only after every other process is killed, and gives lean4checker and
-# kogaion_check a new project holding the worker's pins, the read-only packages, and the submission's module oleans.
+# kogaion_check a new project holding the worker's pins, the read-only packages, and the submission's module oleans
+# (each module's .olean, plus its .olean.server and .olean.private when the module system produced them).
 # Every step here runs strictly after the build, so every failure (a missing/symlinked module olean, ENOSPC on the
 # tmpfs, a leftover process racing one of these writes) is the submission's doing: fresh_check_dir returns 2 and
 # run.sh reports it as fail:checker, never infrastructure (exit 70 is reserved for the pre-build /job and /deps
