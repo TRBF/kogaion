@@ -1,5 +1,6 @@
-import json, uuid
+import asyncio, json, logging, uuid
 import gzip
+import psycopg
 from tests.api.test_claims_events import _problem, _writes
 from tests.api.test_submissions import _submit, _manifest
 
@@ -16,6 +17,28 @@ def test_malformed_problem_id_in_body_is_400(client, lab):
 def test_garbage_since_is_400(client, lab):
     r = client.get("/problems", params={"since": "garbage"}, headers=lab["headers"])
     assert r.status_code == 400 and r.json()["error"] == "invalid_id"
+
+def test_malformed_problem_id_detail_is_fixed_string(client, lab):
+    r = client.get("/problems/not-a-uuid", headers=lab["headers"])
+    assert r.json()["detail"] == "malformed id or timestamp"
+
+def test_data_error_handler_fixed_detail_and_logs_warning(caplog):
+    from api.errors import data_error_handler
+    exc = psycopg.errors.InvalidTextRepresentation('invalid input syntax for type uuid: "x"')
+    with caplog.at_level(logging.WARNING, logger="api.errors"):
+        resp = asyncio.run(data_error_handler(None, exc))
+    assert resp.status_code == 400
+    body = json.loads(resp.body)
+    assert body == {"error": "invalid_id", "detail": "malformed id or timestamp", "retry": False}
+    assert any(r.levelno == logging.WARNING for r in caplog.records)
+
+def test_data_error_handler_registered_only_for_narrow_subtypes():
+    from api.app import create_app
+    app = create_app(dsn="postgresql://unused/db", db=object())
+    handlers = app.exception_handlers
+    assert psycopg.errors.InvalidTextRepresentation in handlers
+    assert psycopg.errors.InvalidDatetimeFormat in handlers
+    assert psycopg.DataError not in handlers
 
 # ---- registration rate limit keys on the rightmost X-Forwarded-For hop (the one our ingress appended)
 
@@ -58,6 +81,22 @@ def test_chunked_json_body_without_length_is_413(client, lab):
     assert r.status_code == 413 and r.json()["error"] == "payload_too_large"
 
 # ---- the upload handler does its database work off the event loop
+
+# ---- /worker/verdict gets a larger body cap (1.25 MiB) to carry large Lean build logs
+
+def test_worker_verdict_with_900k_log_succeeds(client, lab, worker):
+    pid = _problem(client, lab)
+    sid = _submit(client, lab, pid).json()["submission_id"]
+    job = client.post("/worker/lease", headers=worker["headers"]).json()
+    v = {"id": sid, "build_verdict": "pass", "toolchain": "t", "checked_statement": "s", "axioms": [],
+         "log": "x" * 900_000, "lease_token": job["lease_token"]}
+    r = client.post("/worker/verdict", json=v, headers=worker["headers"])
+    assert r.status_code == 200
+
+def test_worker_verdict_over_1_25mib_is_413(client, worker):
+    r = client.post("/worker/verdict", content=b"{" + b"x" * (1_310_720 + 1),
+                    headers={**worker["headers"], "Content-Type": "application/json"})
+    assert r.status_code == 413 and r.json()["error"] == "payload_too_large"
 
 def test_upload_runs_db_work_in_threadpool(client, lab, monkeypatch):
     import api.routes.submissions as subs

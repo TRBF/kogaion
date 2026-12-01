@@ -1,7 +1,10 @@
+import logging
 import psycopg
 from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+logger = logging.getLogger(__name__)
 
 class ApiError(Exception):
     def __init__(self, status: int, code: str, detail: str = "", retry: bool = False, **extra):
@@ -18,6 +21,8 @@ async def validation_error_handler(_: Request, e: RequestValidationError):
     return JSONResponse(status_code=422, content={"error": "validation_error", "detail": detail, "retry": False})
 
 async def data_error_handler(_: Request, e: psycopg.DataError):
-    """Postgres rejected a value the client sent (malformed uuid, unparsable timestamp ...): a 400, not a 500."""
-    first = (str(e).strip().splitlines() or [""])[0][:200]
-    return JSONResponse(status_code=400, content={"error": "invalid_id", "detail": first, "retry": False})
+    """Postgres rejected a malformed uuid or timestamp the client sent: a 400, not a 500. Only the two
+    narrow DataError subtypes this is registered for reach here; any other DataError keeps propagating
+    as a 500, since that signals a real bug rather than a client mistake."""
+    logger.warning("rejecting malformed id or timestamp: %s", e, exc_info=e)
+    return JSONResponse(status_code=400, content={"error": "invalid_id", "detail": "malformed id or timestamp", "retry": False})

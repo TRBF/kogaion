@@ -33,22 +33,30 @@ def _public_row(db, r):
             "axioms": r["axioms"], "accepted_at": r["accepted_at"].isoformat() if r["accepted_at"] else None,
             "archive_pr": r["archive_pr"], "created_at": r["created_at"].isoformat()}
 
-def _row(db, sid, me=None):
-    r = db.one("""SELECT s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.manifest,
-                         s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
-                         s.lease_until, s.lease_count, s.worker_state, s.build_verdict, s.toolchain, s.checked_statement, s.axioms,
-                         left(s.build_log, 65536) AS build_log, s.fidelity_verdict, s.fidelity_report, s.fidelity_at, s.novelty_verdict,
-                         s.novelty_citation, s.novelty_report, s.novelty_at, s.accepted_at, s.archive_pr, s.created_at
-                  FROM submissions s JOIN labs l ON l.id=s.lab_id WHERE s.id=%s""", (sid,))
-    if not r:
-        raise ApiError(404, "not_found", "submission")
-    if me is not None and me["role"] == "lab" and me["id"] != str(r["lab_id"]):
-        return _public_row(db, r)
+_FULL_FIELDS = """s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.manifest,
+                   s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
+                   s.lease_until, s.lease_count, s.worker_state, s.build_verdict, s.toolchain, s.checked_statement, s.axioms,
+                   left(s.build_log, 65536) AS build_log, s.fidelity_verdict, s.fidelity_report, s.fidelity_at, s.novelty_verdict,
+                   s.novelty_citation, s.novelty_report, s.novelty_at, s.accepted_at, s.archive_pr, s.created_at"""
+
+def _full_row(r):
+    """The full submission projection (everything but the raw payload bytes): a lab's own submissions,
+    and -- for GET /submissions -- what maintainers and the worker see for every submission."""
+    r = dict(r)
     for k in ("id", "problem_id", "lab_id"): r[k] = str(r[k])
     for k in ("lease_until", "fidelity_at", "novelty_at", "accepted_at", "created_at", "payload_deleted_at"):
         r[k] = r[k].isoformat() if r[k] else None
     del r["lab_name"]
     return r
+
+def _row(db, sid, me=None):
+    r = db.one(f"""SELECT {_FULL_FIELDS}
+                  FROM submissions s JOIN labs l ON l.id=s.lab_id WHERE s.id=%s""", (sid,))
+    if not r:
+        raise ApiError(404, "not_found", "submission")
+    if me is not None and me["role"] == "lab" and me["id"] != str(r["lab_id"]):
+        return _public_row(db, r)
+    return _full_row(r)
 
 @router.post("/submissions")
 async def upload(request: Request, problem_id: str, kind: Literal["lean", "informal"], claimed_status: Literal[CLAIMED_STATUSES], summary: str = "",
@@ -102,11 +110,12 @@ def get_submission(sid: str, request: Request, me=require_role("lab", "maintaine
 @router.get("/submissions")
 def list_public(request: Request, me=require_role("lab", "maintainer", "worker")):
     db = request.app.state.db
-    rows = db.all("""SELECT s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.worker_state,
-                            s.build_verdict, s.fidelity_verdict, s.novelty_verdict, s.axioms, s.accepted_at, s.archive_pr, s.created_at
+    rows = db.all(f"""SELECT {_FULL_FIELDS}
                      FROM submissions s JOIN labs l ON l.id=s.lab_id
                      WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'')<>'fail' AND COALESCE(s.fidelity_verdict,'')<>'fail')
                      ORDER BY s.created_at DESC LIMIT 500""")
+    if me["role"] in ("maintainer", "worker"):
+        return {"submissions": [_full_row(r) for r in rows]}
     return {"submissions": [_public_row(db, r) for r in rows]}
 
 @router.post("/submissions/{sid}/review")

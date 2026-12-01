@@ -133,6 +133,16 @@ def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, mainta
     assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] == "proof"
     assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] == "proof"
 
+def test_maintainer_listing_includes_full_row_for_unaccepted_submission(client, lab, lab2, maintainer, worker):
+    pid = _problem(client, lab)
+    _submit(client, lab, pid)
+    maint_listed = client.get("/submissions", headers=maintainer["headers"]).json()["submissions"]
+    assert maint_listed and maint_listed[0]["summary"] == "proof" and "build_log" in maint_listed[0]
+    worker_listed = client.get("/submissions", headers=worker["headers"]).json()["submissions"]
+    assert worker_listed and worker_listed[0]["summary"] == "proof" and "build_log" in worker_listed[0]
+    lab_listed = client.get("/submissions", headers=lab2["headers"]).json()["submissions"]
+    assert lab_listed and lab_listed[0]["summary"] is None and "build_log" not in lab_listed[0]
+
 def test_fidelity_fail_drops_problem_back_to_open(client, lab, maintainer):
     pid = _problem(client, lab)
     sid = _submit(client, lab, pid).json()["submission_id"]
