@@ -43,5 +43,23 @@ def test_event_idempotent_by_id_and_stalled_status(client, lab):
 
 def test_event_rejects_bad_kind_and_long_text(client, lab):
     pid = _problem(client, lab)
-    assert client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "status_change", "text": "x"}, headers=lab["headers"]).status_code == 422
-    assert client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "note", "text": "x" * 5000}, headers=lab["headers"]).status_code == 422
+    r1 = client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "status_change", "text": "x"}, headers=lab["headers"])
+    assert r1.status_code == 422
+    b1 = r1.json()
+    assert b1["error"] == "validation_error" and b1["retry"] is False and "kind" in b1["detail"]
+    r2 = client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "note", "text": "x" * 5000}, headers=lab["headers"])
+    assert r2.status_code == 422
+    b2 = r2.json()
+    assert b2["error"] == "validation_error" and b2["retry"] is False
+
+def _writes(db, lab):
+    row = db.one("SELECT writes FROM budgets WHERE lab_id=%s AND day=(now() AT TIME ZONE 'UTC')::date", (lab["id"],))
+    return row["writes"] if row else 0
+
+def test_event_oversize_payload_is_422_and_not_charged(client, lab, db):
+    pid = _problem(client, lab)
+    before = _writes(db, lab)
+    payload = {f"k{i}": i for i in range(1200)}
+    r = client.post("/events", json={"id": str(uuid.uuid4()), "problem_id": pid, "kind": "note", "text": "x", "payload": payload}, headers=lab["headers"])
+    assert r.status_code == 422 and r.json()["error"] == "payload_too_large"
+    assert _writes(db, lab) == before

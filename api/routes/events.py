@@ -25,8 +25,10 @@ def post_event(body: Event, request: Request, me=require_role("lab", "maintainer
     if not db.one("SELECT 1 AS x FROM problems WHERE id=%s", (body.problem_id,)):
         raise ApiError(404, "not_found", "problem")
     payload = json.dumps(body.payload) if body.payload is not None else None
-    if payload and len(payload.encode()) > 16000:
-        raise ApiError(422, "payload_too_large", "payload must be under 16 kB")
+    if payload is not None:
+        n = db.one("SELECT pg_column_size(%s::jsonb) AS n", (payload,))["n"]
+        if n > 16384:
+            raise ApiError(422, "payload_too_large", "payload must be at most 16 kB as stored")
     charge(db, me["id"], "writes")
     db.exec("INSERT INTO events(id, problem_id, lab_id, kind, text, payload, client_time) VALUES (%s,%s,%s,%s,%s,%s::jsonb,%s)",
             (body.id, body.problem_id, me["id"], body.kind, body.text, payload, body.client_time))

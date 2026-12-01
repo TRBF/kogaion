@@ -1,4 +1,5 @@
 from fastapi import Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 class ApiError(Exception):
@@ -8,3 +9,9 @@ class ApiError(Exception):
 async def api_error_handler(_: Request, e: ApiError):
     body = {"error": e.code, "detail": e.detail, "retry": e.retry, **e.extra}
     return JSONResponse(status_code=e.status, content=body)
+
+async def validation_error_handler(_: Request, e: RequestValidationError):
+    detail = "; ".join(
+        f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}" for err in e.errors()
+    )
+    return JSONResponse(status_code=422, content={"error": "validation_error", "detail": detail, "retry": False})
