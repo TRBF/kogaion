@@ -1,0 +1,14 @@
+# Large / regenerable files (V3 verifier)
+# all_orig.jsonl, all_orig_shuf.jsonl: regenerate with the inline snippet documented in ../../verification_V3.md
+#   (parse compute/out/t12_739.nonconj.txt; shuffle with random.seed(2026))
+all_orig.jsonl
+all_orig_shuf.jsonl
+# dreadnaut binary: rebuild with
+#   cd tools/nauty2_8_9 && gcc -O3 -I. -o <V3>/dreadnaut dreadnaut.c naututil.c nautinv.c gtools.c traces.c nauty.c nautil.c nausparse.c naugraph.c schreier.c naurng.c
+dreadnaut
+__pycache__/
+w_*.cnf
+w_*.drat
+c10.*
+c12.cnf
+pc_*.cnf

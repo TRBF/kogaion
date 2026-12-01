@@ -1,0 +1,12 @@
+# compiled binaries
+genum
+genum_tie
+genum_tp
+genum2
+genum2min
+decomp
+__pycache__/
+# large regenerable outputs (regenerate: see verification_V2.md "Regeneration")
+out/*.nc
+!out/p_T739.nc
+out/*_rev*

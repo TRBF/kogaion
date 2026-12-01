@@ -1,0 +1,140 @@
+
+##### setup  2026-12-01T22:53:08Z
+built
+
+##### 1-gram T=739  2026-12-01T22:53:19Z
+gram wall 65s
+  142778 out/t12_739_EOEOEOEOEOEO.txt
+   92116 out/t12_739_EOEOEOEOEOOO.txt
+   54740 out/t12_739_EOEOEOEOOOOO.txt
+   25478 out/t12_739_EOEOEOOOOOOO.txt
+   19942 out/t12_739_EOEOOOOOOOOO.txt
+   12624 out/t12_739_EOOOOOOOOOOO.txt
+   44535 out/t12_739_OOOOOOOOOOOO.txt
+  392213 total
+sha256 glob-order:
+96b63cc6ca10638d6e490076ad71278b126758ae37d24777aa0043b1c7764d85  -
+sha256 a=0..6 order:
+218d2a19bbbe90a1758041dda9f5d35166c04a0f6ac868f01f92c8e9a8d927a1  -
+sha256 grep -v '#' glob:
+1a71277029ad3fd76640031235ab51b1ba520969c8c0b7aaac56792b77d98e48  -
+
+##### 1b-analyze  2026-12-01T22:54:24Z
+{"candidates_total_lines": 392206, "distinct_lines": 392206, "values_not_in_known_list": [739, 766, 770, 782, 790, 804, 808, 812, 817, 828, 836, 846, 852, 880, 900, 918, 936, 960, 990, 1008, 1080, 1134, 1152, 1296], "known_values_ge_T_missing_from_candidates": [], "n_nonconj_candidates": 7455}
+nonconj:
+7455 out/t12_739.nonconj.txt
+cf611f8e843496195accdf84373276e91f851236b03bd85ae3ee0ec2422df496  out/t12_739.nonconj.txt
+    442 739;    819 766;     27 770;    407 782;    262 790;    494 804;    561 808;    146 812;    976 817;   1127 828;     54 836;    521 846;      9 852;     54 880;    114 900;    113 918;    375 936;     90 960;    135 990;    465 1008;     28 1080;    121 1134;     70 1152;     45 1296;
+
+##### 2-frame decomposition  2026-12-01T22:55:00Z
+frame wall 22s
+   7455 NONE
+
+##### 2b-SAT decomposition (pysat)  2026-12-01T22:55:22Z
+sat wall 802s
+   7455 UNSAT
+
+##### 6-witnesses  2026-12-01T23:08:44Z
+verified 812 values; mismatches: 0
+[0,738] [740,765] [767,769] [771,774] [776,777] [779,780] [783,786] [788,789] [792,793] 795 [797,798] [800,801] 805 807 810 816 [818,819] 825 [832,833] 837 840 848 864 873 882 891 896 945 972 1024 1053 1215 1458
+
+##### 7-controls small orders  2026-12-01T23:08:48Z
+n=10 T=103 values:
+   1148 104;    956 105;   1347 108;    314 110;    466 112;     49 116;     37 117;    119 120;      9 125;     39 128;     25 132;      1 144;
+n=10 v=132:
+     25 NONE
+n=10 others:
+   4182 DECOMP
+    303 NONE
+n=8 T=19 values:
+      1 20;     16 24;      1 32;
+
+##### 3-V2 enumerator  2026-12-01T23:08:49Z
+n=12 T=739 a=0 job=0/1 leaves=2212005 cands=44388 nodes: 1 1 3 17 117 976 6893 37947 127893 310126 644047 1228280 2212005
+8.69user 0.00system 0:08.69elapsed 99%CPU (0avgtext+0avgdata 5344maxresident)k
+0inputs+888outputs (0major+6106minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=1 job=0/1 leaves=1390415 cands=12861 nodes: 1 1 3 16 128 850 5538 27575 89841 215324 441733 818667 1390415
+5.96user 0.00system 0:05.96elapsed 100%CPU (0avgtext+0avgdata 5200maxresident)k
+0inputs+312outputs (0major+6067minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=2 job=0/1 leaves=2366498 cands=20806 nodes: 1 1 3 16 177 1282 9016 46110 158076 402403 842655 1505568 2366498
+12.79user 0.00system 0:12.79elapsed 99%CPU (0avgtext+0avgdata 5212maxresident)k
+0inputs+216outputs (0major+6169minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=3 job=0/1 leaves=4272606 cands=37125 nodes: 1 1 3 16 175 1291 12758 58994 239863 688189 1527590 2793388 4272606
+27.34user 0.00system 0:27.35elapsed 99%CPU (0avgtext+0avgdata 5352maxresident)k
+0inputs+72outputs (0major+6141minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=4 job=0/1 leaves=6998352 cands=76315 nodes: 1 1 3 16 168 1289 11626 59180 380711 823543 2147291 4311893 6998352
+46.05user 0.00system 0:46.06elapsed 99%CPU (0avgtext+0avgdata 5348maxresident)k
+0inputs+904outputs (0major+6167minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=5 job=0/1 leaves=9603694 cands=109059 nodes: 1 1 3 16 165 1299 10766 59943 318080 800975 3065497 5069533 9603694
+53.76user 0.00system 0:53.76elapsed 100%CPU (0avgtext+0avgdata 5240maxresident)k
+0inputs+352outputs (0major+6087minor)pagefaults 0swaps
+exit 0
+n=12 T=739 a=6 job=0/1 leaves=9836618 cands=130751 nodes: 1 1 3 16 157 1316 10044 61347 266307 829641 2147695 5206656 9836618
+49.08user 0.00system 0:49.08elapsed 99%CPU (0avgtext+0avgdata 5364maxresident)k
+0inputs+944outputs (0major+6050minor)pagefaults 0swaps
+exit 0
+V2 wall 100s
+434806 out/p_T739_a0.nc
+146031 out/p_T739_a1.nc
+86964 out/p_T739_a2.nc
+14099 out/p_T739_a3.nc
+440460 out/p_T739_a4.nc
+160170 out/p_T739_a5.nc
+470132 out/p_T739_a6.nc
+
+##### 5-myenum (maintainer enumerator)  2026-12-01T23:10:29Z
+myenum wall 433s
+    44697 my_739_a0.txt
+    64826 my_739_a1.txt
+    27067 my_739_a2.txt
+    20565 my_739_a3.txt
+    49133 my_739_a4.txt
+   177078 my_739_a5.txt
+  1069578 my_739_a6.txt
+  1452944 total
+
+##### 5b-invariant comparison  2026-12-01T23:17:43Z
+Terminated
+/home/azureuser/pr2-review/kogaion/problems/binary-determinant-spectrum/compute/out/t12_739_*.txt classes 1155 values 97 | /home/azureuser/pr2-review/my_739_a*.txt classes 1126737 values 97
+A-B classes 1120 B-A classes 1126702 values A-B [] values B-A []
+  only in B: (739, 6, 2048, 31776, 523200, 9003584, 160258688, 2928477696, 54639481856)
+  only in B: (739, 6, 2048, 31776, 523456, 9013824, 160496768, 2932068864, 54652425216)
+  only in B: (739, 6, 2048, 31776, 524224, 9045184, 161333888, 2950978048, 55053267968)
+  only in B: (739, 6, 2048, 31776, 524224, 9056064, 162029696, 2978270208, 55901770752)
+  only in B: (739, 6, 2048, 31776, 524224, 9060544, 162427520, 2998802944, 56715392000)
+  only in B: (739, 6, 2048, 31776, 524736, 9086784, 163280000, 3021070336, 57221706752)
+  only in B: (739, 6, 2048, 31872, 526784, 9096384, 162264704, 2965790720, 55210128384)
+  only in B: (739, 6, 2048, 31968, 528832, 9111104, 161843840, 2944620032, 54617191424)
+  only in B: (739, 6, 2048, 31968, 529600, 9146944, 162877568, 2967657984, 55028110336)
+  only in B: (739, 6, 2048, 31968, 530112, 9193024, 165107840, 3049158144, 57574142976)
+
+##### 4-DRAT 49 reps + controls  2026-12-01T23:20:11Z
+46 1134 20 4.68 VERIFIED 3.39 7364281
+47 1152 20 2.52 VERIFIED 1.98 4846343
+48 1296 20 4.65 VERIFIED 3.62 7931191
+drat reps wall 22s
+reps 49 rc20 49 VERIFIED 49 other []
+positive values: 811 incl 0: True max 1458 gaps in [739,1457]: 647
+witnesses_fill.json entries 812 bad 0 equal to conj set: True missing [] extra []
+witnesses_ge739.json entries 67 bad 0 equal to conj set: False missing [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] extra []
+signed: swapping two rows of B negates det, so signed spectrum = +-S; sizes 2*811+1 = 1623
+896 74 1 True
+945 8 1 True
+972 531 15 True
+1024 1 1 True
+1053 1 1 True
+1215 1 1 True
+1458 1 1 True
+values with SAT witness: 73 / 73
+
+##### 4b-DRAT all 7455  2026-12-01T23:26:29Z
+wrote 7455
+drat all wall 1729s (rc 0)
+done 7455 rc20 7455 VERIFIED 7455 non-verified []
+
+##### ALL DONE  2026-12-01T23:55:18Z

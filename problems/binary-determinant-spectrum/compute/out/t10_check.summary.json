@@ -1,0 +1,48 @@
+{
+ "n": 10,
+ "T": 103,
+ "files": [
+  "out/t10_EOEOEOEOEO.txt",
+  "out/t10_EOEOEOEOOO.txt",
+  "out/t10_EOEOEOOOOO.txt",
+  "out/t10_EOEOOOOOOO.txt",
+  "out/t10_EOOOOOOOOO.txt",
+  "out/t10_OOOOOOOOOO.txt"
+ ],
+ "candidates_total_lines": 4510,
+ "distinct_lines": 4510,
+ "exact_duplicates": 0,
+ "sha256_sorted_input_order": "696c5bf8d4ec623b747014ad7fa91a05079f6ef47762f44117bfd704cd428ec5",
+ "tally": {
+  "104": 1148,
+  "105": 956,
+  "108": 1347,
+  "110": 314,
+  "112": 466,
+  "116": 49,
+  "117": 37,
+  "120": 119,
+  "125": 9,
+  "128": 39,
+  "132": 25,
+  "144": 1
+ },
+ "values_known_or_conjectured_found": [
+  104,
+  105,
+  108,
+  110,
+  112,
+  116,
+  117,
+  120,
+  125,
+  128,
+  144
+ ],
+ "values_not_in_known_list": [
+  132
+ ],
+ "known_values_ge_T_missing_from_candidates": [],
+ "n_nonconj_candidates": 25
+}
