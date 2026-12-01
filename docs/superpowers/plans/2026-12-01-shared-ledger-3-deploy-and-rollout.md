@@ -30,7 +30,7 @@ Spec: `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` (sections Open
 
 - Resource group `kogaion-rg` in `swedencentral` holds VM `kogaion-hunt` (Standard_D16s_v5, Ubuntu; was `VM running` at plan time, often deallocated when idle at about $0.77/h). The worker runs on it. `az` 2.90.0 is logged in on the laptop (subscription "Azure subscription 1"); no `az` extensions installed; `az postgres flexible-server list-skus -l swedencentral` lists `Standard_B1ms` under Burstable and PostgreSQL versions 11–18; provider `Microsoft.DBforPostgreSQL` is `NotRegistered` (Task 4's script registers it). The Azure Native Neon integration is not available in this subscription, which is why the owner chose Flexible Server (spec, Amendment 2026-12-01).
 - DNS for `kogaion-lab.com` is at Namecheap (manual records). The static site is GitHub Pages on `kogaion-lab.com`; `kogaion-lab.eu` redirects. GitHub repo `TRBF/kogaion`; `gh` is logged in as `TRBF`. Local tools present: `gh`, `jq`, `openssl`, `psql`, `initdb`, `node`/`npm`; `dig` is required by Task 6 (install `bind` / `dnsutils` if missing).
-- Four existing Lean results (`ledger.jsonl`): `ctln-proper-sources-die` (SOLVED_FORMAL, `CTLN.proper_source_dies_legal`, 1 file), `lattice-sensitivity-zd-colorings` (SOLVED_FORMAL, `LatticeSensitivity.lattice_sensitivity_lower_bound`, 7 files incl. `LatticeSensitivity/*.lean` and `PrintAxioms.lean`), `rectangle-free-grid-5-coloring` (PARTIAL, four `RectangleFreeGrid5.exists_rectangleFree_*` theorems; `lean/header.lean` is a generator template, not a module), `behague-hypercube-connected-1-factorization-r-d` (PARTIAL; `problems/<slug>/lean/` has no `.lean` files; the proof `HypercubeFactorization.r_eq_three_native` lives in `lean/OpenProblems/OpenProblems/HypercubeFactorization{,Native}` with a 60-module import closure (1.6 MB, largest file 50 kB), uses `native_decide`; it fits plan 2's `MAX_LEAN_FILES = 120` and the client's 1 MiB per-file limit, so it is copied, not restructured).
+- Four existing Lean results (`ledger.jsonl`): `ctln-proper-sources-die` (SOLVED_FORMAL, `CTLN.proper_source_dies_legal`, 1 file), `lattice-sensitivity-zd-colorings` (SOLVED_FORMAL, `LatticeSensitivity.lattice_sensitivity_lower_bound`, 7 files incl. `LatticeSensitivity/*.lean` and `PrintAxioms.lean`), `rectangle-free-grid-5-coloring` (PARTIAL, four `RectangleFreeGrid5.exists_rectangleFree_*` theorems; `lean/header.lean` is a generator template, not a module), `behague-hypercube-connected-1-factorization-r-d` (PARTIAL; `problems/<slug>/lean/` has no `.lean` files; the proof `HypercubeFactorization.r_eq_three_native` lives in `lean/OpenProblems/OpenProblems/HypercubeFactorization{,Native}` with a 60-module import closure (1.6 MB, largest file 50 kB), uses `native_decide`; amendment 2026-12-01 (v1 scope): version 1 accepts kernel-checked proofs only, so it is not re-submitted and stays represented by the maintainer assessment, see Task 11).
 - Names fixed by plan 2 and used verbatim here: systemd *user* units `worker/systemd/kogaion-worker.service` (`WorkingDirectory=/opt/kogaion/kogaion`, `ExecStart=/usr/bin/python3 -m worker.runner`, `EnvironmentFile=/etc/kogaion/worker.env`), `worker/systemd/kogaion-review.service` + `kogaion-review.timer` (hourly); env files `/etc/kogaion/worker.env` (`KOGAION_API_URL`, `KOGAION_WORKER_KEY`, `KOGAION_LEAN_ROOT`, `KOGAION_DEPS_DIR`) and `/etc/kogaion/review.env` (`KOGAION_API_URL`, `KOGAION_REVIEW_KEY`, `KOGAION_REVIEW_DIR`); deps layout `toolchain/ packages/ lean4checker kogaion_check` under `KOGAION_DEPS_DIR`, world-readable; `python3 -m worker.run_fixtures [--only NAME] [--write-results]` (writes `worker/fixtures/RESULTS.md`); `python3 -m worker.review_job <submission_id> --gate fidelity|novelty` or `--pending`, reports at `$KOGAION_REVIEW_DIR/<submission_id>/{fidelity,novelty}.md`; API env `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_REPO` (the installation is discovered through `/repos/<owner>/<name>/installation`; there is no installation-id variable); `build_verdict` values `pass` and `fail:<build|checker|missing_theorem|axioms|timeout|oom|payload>`; PR labels `bot`, `informal`, `veto`; `ARCHIVE_VETO_HOURS = 24` in `scripts/archive_merge.py`; `.github/workflows/archive-merge.yml` hourly. The two known duplicate pairs are `kobon-triangles-k18` (OPEN) / `kobon-triangles-18-lines` (CANDIDATE) and `pierce-expansion-length` / `pierce-expansion-length-shallit` (both CANDIDATE): the seed skips CANDIDATE, so neither pair produces two rows.
 
 ---
@@ -73,7 +73,6 @@ site/
   lib/shared.ts                       # types, staleness rule, lookups, unreviewed()
   components/SharedBadge.tsx  components/SharedLine.tsx
   app/page.tsx  app/p/[slug]/page.tsx  app/globals.css   (modified)
-problems/behague-hypercube-connected-1-factorization-r-d/lean/sync_payload.py + the 60 copied modules
 worker/review.env.example             # modified: CLAUDE_CODE_OAUTH_TOKEN= (name only)
 problems/*/lean/MANIFEST.json         # theorems per result (read by `ledger.py submit`)
 docs/SELF-HOSTING.md  docs/OPS.md  docs/RUNNING.md (link)  CONTRIBUTING.md  README.md  ORCHESTRATOR.md
@@ -1675,17 +1674,19 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ---
 
-### Task 11: Acceptance test: re-submit the four Lean results through all three gates
+### Task 11: Acceptance test: re-submit three Lean results through all three gates
 
-Prerequisite: Task 10 (worker live, fixtures green). Budget: 5 submissions per UTC day per lab; this task uses 4.
+Prerequisite: Task 10 (worker live, fixtures green). Budget: 5 submissions per UTC day per lab; this task uses 3.
+
+**Amendment 2026-12-01 (v1 scope).** Version 1 of the worker accepts kernel-checked proofs only (spec, Worker and sandbox step 4): `bounded_computation: true` is `fail:axioms` before the sandbox, and `native_decide`'s generated `<thm>._native.native_decide.ax_<n>` axioms are `fail:axioms` too. The hypercube proof (`HypercubeFactorization.r_eq_three_native`) depends on 52 such axioms, and its closure needed about 28 minutes to build and about 29 GB for lean4checker, so it is **not re-submitted**: the hypercube result stays represented by the maintainer assessment only, and its `PARTIAL` status stays local. This task re-submits three results: ctln, lattice-sensitivity and rectangle-free.
 
 **Files:**
-- Create: `problems/ctln-proper-sources-die/lean/MANIFEST.json`, `problems/lattice-sensitivity-zd-colorings/lean/MANIFEST.json`, `problems/rectangle-free-grid-5-coloring/lean/MANIFEST.json`, `problems/behague-hypercube-connected-1-factorization-r-d/lean/MANIFEST.json`, `problems/behague-hypercube-connected-1-factorization-r-d/lean/sync_payload.py` (+ the 60 `.lean` files it copies)
+- Create: `problems/ctln-proper-sources-die/lean/MANIFEST.json`, `problems/lattice-sensitivity-zd-colorings/lean/MANIFEST.json`, `problems/rectangle-free-grid-5-coloring/lean/MANIFEST.json`
 - Modify: `problems/rectangle-free-grid-5-coloring/lean/gen_lean.py:32` (`header.lean` becomes `header.lean.in`), `docs/OPS.md`
 
 **Interfaces:**
-- Consumes: `scripts/ledger.py submit <slug> --status S --summary T [--theorem NAME] [--bounded-computation]` (plan 1 Task 11; packs `problems/<slug>/lean/**/*.lean`, reads `lean/MANIFEST.json` `{"theorems": [...]}` when `--theorem` is absent, refuses files over 1 MiB), `scripts/ledger.py review <id> --fidelity V --report F` / `--novelty V --citation C --report F` / `--list`; plan 2's worker limits (`MAX_LEAN_FILES = 120`, 400 members, 8 MiB unpacked, text pre-reject on `sorry` and friends with comments stripped first, imports of local modules rewritten to `OpenProblems.Sub.<tag>.*`) and `python3 -m worker.review_job <id> --gate fidelity|novelty` writing `$KOGAION_REVIEW_DIR/<id>/{fidelity,novelty}.md` (Task 10's hourly timer also runs `--pending`).
-- Produces: four accepted submissions; shared statuses `SOLVED_FORMAL` (ctln, flag `independent_reproof`), `SOLVED_FORMAL` (lattice), `PARTIAL` (rectangle-free), `PARTIAL` (hypercube, flag `ofReduceBool`).
+- Consumes: `scripts/ledger.py submit <slug> --status S --summary T [--theorem NAME]` (plan 1 Task 11; `--bounded-computation` exists but version 1 rejects it; packs `problems/<slug>/lean/**/*.lean`, reads `lean/MANIFEST.json` `{"theorems": [...]}` when `--theorem` is absent, refuses files over 1 MiB), `scripts/ledger.py review <id> --fidelity V --report F` / `--novelty V --citation C --report F` / `--list`; plan 2's worker limits (`MAX_LEAN_FILES = 120`, 400 members, 8 MiB unpacked, text pre-reject on `sorry` and friends with comments stripped first, imports of local modules rewritten to `OpenProblems.Sub.<tag>.*`) and `python3 -m worker.review_job <id> --gate fidelity|novelty` writing `$KOGAION_REVIEW_DIR/<id>/{fidelity,novelty}.md` (Task 10's hourly timer also runs `--pending`).
+- Produces: three accepted submissions; shared statuses `SOLVED_FORMAL` (ctln, flag `independent_reproof`), `SOLVED_FORMAL` (lattice), `PARTIAL` (rectangle-free). The hypercube keeps only its maintainer assessment (no submission, `PARTIAL` local).
 
 What each payload is and why it needs preparation:
 
@@ -1694,7 +1695,6 @@ What each payload is and why it needs preparation:
 | `ctln-proper-sources-die` | `CTLNSources.lean` | `CTLN.proper_source_dies_legal` | `SOLVED_FORMAL` | pass / pass / `independent_reproof` (two earlier public proofs, see the ledger `result_summary`) |
 | `lattice-sensitivity-zd-colorings` | `LatticeSensitivity.lean`, `LatticeSensitivity/{Factorial,HuangArchive,HuangCorollary,Mobius,NisanSzegedy}.lean`, `PrintAxioms.lean` | `LatticeSensitivity.lattice_sensitivity_lower_bound` | `SOLVED_FORMAL` | pass / pass / `new` |
 | `rectangle-free-grid-5-coloring` | `RectangleFree.lean` (after `header.lean` stops being a `.lean` file) | `RectangleFreeGrid5.exists_rectangleFree_11x36`, `_11x37`, `_11x38`, `_12x36` | `PARTIAL` | pass / `partial` (5-colourability of four grids, not the full OBS_5 question) / `new` |
-| `behague-hypercube-connected-1-factorization-r-d` | the 60-module import closure of `HypercubeFactorizationNative.lean`, copied from `lean/OpenProblems/OpenProblems/` | `HypercubeFactorization.r_eq_three_native` with `--bounded-computation` | `PARTIAL` | pass (axioms include `Lean.ofReduceBool`) / `partial` (3 ≤ d ≤ 54) / `new` |
 
 - [ ] **Step 1: Prepare the rectangle-free payload**
 
@@ -1708,86 +1708,30 @@ for s in ctln-proper-sources-die lattice-sensitivity-zd-colorings rectangle-free
 ```
 Expected: the `gen_lean.py` line now reads `header.lean.in`; `1`; the `diff` loop prints nothing but `Only in problems/...` lines for `PrintAxioms.lean` (the problem copies are byte-identical to the canonical modules).
 
-- [ ] **Step 2: Write the hypercube payload sync script**
+- [ ] **Step 2: Hypercube: not re-submitted (v1 scope)**
 
-`problems/behague-hypercube-connected-1-factorization-r-d/lean/sync_payload.py`:
-```python
-#!/usr/bin/env python3
-"""Copy the Lean payload for `scripts/ledger.py submit` from the canonical sources in lean/OpenProblems.
-
-The proof of `HypercubeFactorization.r_eq_three_native` (r(d) = 3 for 3 <= d <= 54, certificate checks by `native_decide`)
-is `HypercubeFactorizationNative.lean` plus its import closure inside OpenProblems.HypercubeFactorization (60 modules).
-This script computes that closure by following `import OpenProblems.*` lines and copies exactly those files here,
-mirroring the module layout, so `submit` packs them and the worker rewrites their imports to OpenProblems.Sub.<tag>.*.
-Re-run after any change to the canonical sources; never edit the copies.
-"""
-import re, shutil, sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-SRC = HERE.parents[2] / "lean" / "OpenProblems" / "OpenProblems"
-ROOT_MODULE = "OpenProblems.HypercubeFactorizationNative"
-IMPORT = re.compile(r"^import\s+(OpenProblems\.\S+)\s*$", re.M)
-MAX_FILES, MAX_FILE_BYTES = 120, 1024 * 1024   # plan 2 MAX_LEAN_FILES; plan 1 client per-file limit
-
-def path_of(module: str) -> Path:
-    return SRC.joinpath(*module.split(".")[1:]).with_suffix(".lean")
-
-def closure(root: str) -> list[str]:
-    seen, stack = [], [root]
-    while stack:
-        m = stack.pop()
-        if m in seen:
-            continue
-        seen.append(m)
-        stack.extend(IMPORT.findall(path_of(m).read_text()))
-    return sorted(seen)
-
-def main() -> int:
-    mods = closure(ROOT_MODULE)
-    for old in HERE.rglob("*.lean"):
-        old.unlink()
-    for m in mods:
-        dst = HERE.joinpath(*m.split(".")[1:]).with_suffix(".lean")
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(path_of(m), dst)
-    files = sorted(HERE.rglob("*.lean"))
-    largest = max(f.stat().st_size for f in files)
-    print(f"{len(files)} modules copied, largest {largest} bytes, total {sum(f.stat().st_size for f in files)} bytes")
-    if len(files) > MAX_FILES or largest > MAX_FILE_BYTES:
-        print("payload exceeds the worker or client limits", file=sys.stderr)
-        return 1
-    return 0
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
+Nothing to prepare. `problems/behague-hypercube-connected-1-factorization-r-d/` gets no `MANIFEST.json` and no payload copy; its proof uses `native_decide`, which version 1 does not accept (amendment above). Confirm the hypercube has a maintainer assessment in the shared ledger (seeded in Task 8) and leave it there:
 ```bash
-python3 problems/behague-hypercube-connected-1-factorization-r-d/lean/sync_payload.py
-ls problems/behague-hypercube-connected-1-factorization-r-d/lean/HypercubeFactorization | head -3
-diff -rq problems/behague-hypercube-connected-1-factorization-r-d/lean/HypercubeFactorization lean/OpenProblems/OpenProblems/HypercubeFactorization | grep -v 'Only in lean/' || echo "copies identical"
-grep -c 'native_decide' problems/behague-hypercube-connected-1-factorization-r-d/lean/HypercubeFactorization/NativeCerts.lean
+.venv/bin/python scripts/ledger.py status-shared | grep -E 'hypercube|behague'
 ```
-Expected: `60 modules copied, largest <about 50000> bytes, total <about 1580000> bytes`; `copies identical` (the 51 kernel-certificate modules `CertK*.lean` stay out: they are not imported by the native proof); `53` (`native_decide` is admitted only because the manifest sets `bounded_computation`, which allows `Lean.ofReduceBool`).
+Expected: one line with the maintainer assessment (`PARTIAL` locally); no submission.
 
-- [ ] **Step 3: Write the four manifests and commit the payload preparation**
+- [ ] **Step 3: Write the three manifests and commit the payload preparation**
 
 ```bash
 echo '{"theorems": ["CTLN.proper_source_dies_legal"]}' > problems/ctln-proper-sources-die/lean/MANIFEST.json
 echo '{"theorems": ["LatticeSensitivity.lattice_sensitivity_lower_bound"]}' > problems/lattice-sensitivity-zd-colorings/lean/MANIFEST.json
 echo '{"theorems": ["RectangleFreeGrid5.exists_rectangleFree_11x36", "RectangleFreeGrid5.exists_rectangleFree_11x37", "RectangleFreeGrid5.exists_rectangleFree_11x38", "RectangleFreeGrid5.exists_rectangleFree_12x36"]}' > problems/rectangle-free-grid-5-coloring/lean/MANIFEST.json
-echo '{"theorems": ["HypercubeFactorization.r_eq_three_native"], "bounded_computation": true}' > problems/behague-hypercube-connected-1-factorization-r-d/lean/MANIFEST.json
-for s in ctln-proper-sources-die lattice-sensitivity-zd-colorings rectangle-free-grid-5-coloring behague-hypercube-connected-1-factorization-r-d; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" problems/$s/lean/MANIFEST.json && echo "$s manifest ok"; done
+for s in ctln-proper-sources-die lattice-sensitivity-zd-colorings rectangle-free-grid-5-coloring; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" problems/$s/lean/MANIFEST.json && echo "$s manifest ok"; done
 .venv/bin/python scripts/lint_ledger.py && .venv/bin/python -m pytest tests -q --ignore=tests/api
-git add problems/ctln-proper-sources-die/lean/MANIFEST.json problems/lattice-sensitivity-zd-colorings/lean/MANIFEST.json problems/rectangle-free-grid-5-coloring/lean problems/behague-hypercube-connected-1-factorization-r-d/lean
-git commit -m "lean payloads: MANIFEST.json for the four results; hypercube native-proof closure copied next to the problem; rectangle-free header is a template, not a module
+git add problems/ctln-proper-sources-die/lean/MANIFEST.json problems/lattice-sensitivity-zd-colorings/lean/MANIFEST.json problems/rectangle-free-grid-5-coloring/lean
+git commit -m "lean payloads: MANIFEST.json for the three kernel-checked results; rectangle-free header is a template, not a module
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 ```
-Expected: four `manifest ok`, `ledger lint: 0 error(s)`, tests pass.
+Expected: three `manifest ok`, `ledger lint: 0 error(s)`, tests pass.
 
-- [ ] **Step 4: Submit the four results**
+- [ ] **Step 4: Submit the three results**
 
 Make sure the VM is running (`deploy/60_vm_worker.sh --check`; `az vm start -g "$AZ_RESOURCE_GROUP" -n "$VM_NAME"` if not), then:
 ```bash
@@ -1798,15 +1742,13 @@ Make sure the VM is running (`deploy/60_vm_worker.sh --check`; `az vm start -g "
   --summary "Boppana arXiv:1207.1824 Conjecture 1 (Aaronson): every nontrivial 2-colouring of Z^d has a point of sensitivity at least (d/3)^(1/4); Lean statement LatticeSensitivity.lattice_sensitivity_lower_bound"
 .venv/bin/python scripts/ledger.py submit rectangle-free-grid-5-coloring --status PARTIAL \
   --summary "Explicit rectangle-free 5-colourings of the 11x36, 11x37, 11x38 and 12x36 grids, kernel-checked (decide); 5-colourability only, not the full OBS_5 question"
-.venv/bin/python scripts/ledger.py submit behague-hypercube-connected-1-factorization-r-d --status PARTIAL --bounded-computation \
-  --summary "r(d) = 3 for every 3 <= d <= 54 (Behague Q5): lifted 1-factorizations of Q_d with every 3 matchings connected; certificates checked by native_decide (Lean.ofReduceBool)"
 cat .kogaion/submissions.json
 ```
-Expected: four `submitted <slug> as <uuid> (<n> files, <bytes> bytes gzip)` lines with `1`, `7`, `1`, `60` files, and `.kogaion/submissions.json` mapping the four slugs to ids. The client prints a warning if `lean/OpenProblems/lean-toolchain` differs from `GET /toolchain`; it should not.
+Expected: three `submitted <slug> as <uuid> (<n> files, <bytes> bytes gzip)` lines with `1`, `7`, `1` files, and `.kogaion/submissions.json` mapping the three slugs to ids. The client prints a warning if `lean/OpenProblems/lean-toolchain` differs from `GET /toolchain`; it should not.
 
 - [ ] **Step 5: Watch the build gate**
 
-The worker takes one job at a time, 30 minutes maximum each, so allow up to two hours:
+The worker takes one job at a time, 30 minutes maximum each, so allow up to an hour and a half:
 ```bash
 MAINT_KEY="$(az keyvault secret show --vault-name "$AZ_KEYVAULT_NAME" -n maintainer-key --query value -o tsv)"
 watch_builds() { for s in $(jq -r '.[]' .kogaion/submissions.json); do
@@ -1814,14 +1756,14 @@ watch_builds() { for s in $(jq -r '.[]' .kogaion/submissions.json); do
 watch_builds
 curl -s https://api.kogaion-lab.com/health
 ```
-Re-run `watch_builds` every few minutes. Expected final state: all four `state: "done"`, `build: "pass"`, `lease_count: 1`; axioms `["propext","Classical.choice","Quot.sound"]` for three and additionally `"Lean.ofReduceBool"` for the hypercube; `toolchain` equal to the pinned one. A `fail:<class>` is a real finding: read `build_log` (`| jq -r .build_log | tail -50`), fix the payload (Steps 1–3) and re-submit; a `fail:timeout` on the hypercube means the native checks exceed the 30-minute wall clock on the VM, in which case the hypercube stays on the manual PR path, the other three remain the acceptance test for formal status, and the outcome is recorded in `docs/OPS.md`.
+Re-run `watch_builds` every few minutes. Expected final state: all three `state: "done"`, `build: "pass"`, `lease_count: 1`; axioms within `["propext","Classical.choice","Quot.sound"]`; `toolchain` equal to the pinned one. A `fail:<class>` is a real finding: read `build_log` (`| jq -r .build_log | tail -50`), fix the payload (Steps 1–3) and re-submit.
 
 - [ ] **Step 6: Fidelity and novelty gates**
 
 Task 10's hourly timer (`python3 -m worker.review_job --pending`) has probably written the reports already; run the explicit form for anything missing, then copy each report next to its problem and read the worker-printed `#check` statement beside the source quote:
 ```bash
 rj() { ssh "$VM_SSH" "sudo -u kogaion-review -H env \$(sudo cat /etc/kogaion/review.env | xargs) bash -c 'cd $VM_REPO_DIR && python3 -m worker.review_job $1 --gate $2'"; }
-for slug in ctln-proper-sources-die lattice-sensitivity-zd-colorings rectangle-free-grid-5-coloring behague-hypercube-connected-1-factorization-r-d; do
+for slug in ctln-proper-sources-die lattice-sensitivity-zd-colorings rectangle-free-grid-5-coloring; do
   sid="$(jq -r --arg s "$slug" '.[$s]' .kogaion/submissions.json)"
   for gate in fidelity novelty; do
     ssh "$VM_SSH" "sudo test -s /var/lib/kogaion/reviews/$sid/$gate.md" || rj "$sid" "$gate"
@@ -1841,10 +1783,8 @@ rv lattice-sensitivity-zd-colorings --fidelity pass --report problems/lattice-se
 rv lattice-sensitivity-zd-colorings --novelty new --citation "Boppana arXiv:1207.1824 Conjecture 1; no proof found in the literature (lit_check.md, novelty report)" --report problems/lattice-sensitivity-zd-colorings/reviews/shared-novelty-*.md
 rv rectangle-free-grid-5-coloring --fidelity partial --report problems/rectangle-free-grid-5-coloring/reviews/shared-fidelity-*.md
 rv rectangle-free-grid-5-coloring --novelty new --citation "Fenner-Gasarch-Glover-Purewal, Rectangle Free Coloring of Grids; the four grids were open" --report problems/rectangle-free-grid-5-coloring/reviews/shared-novelty-*.md
-rv behague-hypercube-connected-1-factorization-r-d --fidelity partial --report problems/behague-hypercube-connected-1-factorization-r-d/reviews/shared-fidelity-*.md
-rv behague-hypercube-connected-1-factorization-r-d --novelty new --citation "Behague, Discrete Math 342 (2019) Q5; covering lemma is Gross-Tucker (1987) 2.5, values for d=5,7..54 new" --report problems/behague-hypercube-connected-1-factorization-r-d/reviews/shared-novelty-*.md
 ```
-Expected: each `review:` line prints `200 {"ok": true, "accepted": false}` for the first gate of a submission and `{"ok": true, "accepted": true}` for the second. The verdicts above are what the ledger already records; if a report disagrees, the report wins and the verdict changes (that is the point of the gate). For the hypercube, confirm in the fidelity report that the claim is finite (`3 ≤ d ≤ 54`) before `partial`; `bounded_computation` demands it.
+Expected: each `review:` line prints `200 {"ok": true, "accepted": false}` for the first gate of a submission and `{"ok": true, "accepted": true}` for the second. The verdicts above are what the ledger already records; if a report disagrees, the report wins and the verdict changes (that is the point of the gate).
 
 - [ ] **Step 7: Verify the shared view, then the archive PRs**
 
@@ -1855,7 +1795,7 @@ curl -s -H "Authorization: Bearer $MAINT_KEY" "https://api.kogaion-lab.com/probl
 curl -s -H "Authorization: Bearer $MAINT_KEY" "https://api.kogaion-lab.com/submissions?public=1" | jq -r '.submissions[] | "\(.id[0:8]) \(.claimed_status) accepted=\(.accepted_at != null) archive=\(.archive_pr)"'
 gh pr list --repo TRBF/kogaion --label bot --json number,title,headRefName
 ```
-Expected: `SOLVED_FORMAL` for ctln (novelty `independent_reproof`, lab `kogaion`, the verified name now that the lab has an accepted result) and lattice; `PARTIAL` for rectangle-free and hypercube; all four submissions `accepted=true`; four `bot/<slug>-<id6>` PRs. Read each PR (`gh pr diff <n> --stat`): the only changes should be additions under `problems/<slug>/submissions/<id6>/` (the payload copy, `review/{fidelity,novelty}.md`, `verification-shared.md`) and one appended `ledger.jsonl` line; at the top level of `problems/<slug>/` only a new `verification-shared.md` pointer (the bot adds `statement.md`, `writeup.tex` and `verification-shared.md` when absent by that exact name on `main`; these four problems already have `statement.md` and `writeup.tex` but their verification files are named `verification.md`/`verification_V*.md`, so the pointer is added and is expected, not a reason to veto). Let CI (`check.yml` + `scripts/check_archive_pr.py`) pass and let `archive-merge.yml` merge them after the veto window, or stop one with the label `veto`. If the archive bot is not yet enabled (plan 2), the board already shows `accepted`; only the archive waits, as the spec says.
+Expected: `SOLVED_FORMAL` for ctln (novelty `independent_reproof`, lab `kogaion`, the verified name now that the lab has an accepted result) and lattice; `PARTIAL` for rectangle-free; the hypercube still shows only its maintainer assessment (no submission); all three submissions `accepted=true`; three `bot/<slug>-<id6>` PRs. Read each PR (`gh pr diff <n> --stat`): the only changes should be additions under `problems/<slug>/submissions/<id6>/` (the payload copy, `review/{fidelity,novelty}.md`, `verification-shared.md`) and one appended `ledger.jsonl` line; at the top level of `problems/<slug>/` only a new `verification-shared.md` pointer (the bot adds `statement.md`, `writeup.tex` and `verification-shared.md` when absent by that exact name on `main`; these three problems already have `statement.md` and `writeup.tex` but their verification files are named `verification.md`/`verification_V*.md`, so the pointer is added and is expected, not a reason to veto). Let CI (`check.yml` + `scripts/check_archive_pr.py`) pass and let `archive-merge.yml` merge them after the veto window, or stop one with the label `veto`. If the archive bot is not yet enabled (plan 2), the board already shows `accepted`; only the archive waits, as the spec says.
 
 - [ ] **Step 8: Record and commit**
 
@@ -1863,11 +1803,11 @@ Append to `docs/OPS.md`:
 ```markdown
 ## Acceptance test (<date>)
 
-The maintainer lab re-submitted the four existing Lean results with `scripts/ledger.py submit`. Outcome: `ctln-proper-sources-die` SOLVED_FORMAL (build pass, fidelity pass, novelty independent_reproof); `lattice-sensitivity-zd-colorings` SOLVED_FORMAL (pass / pass / new); `rectangle-free-grid-5-coloring` PARTIAL (pass / partial / new); `behague-hypercube-connected-1-factorization-r-d` PARTIAL (pass with `Lean.ofReduceBool` / partial / new). Worker build times: `<minutes each>`. Deviations, if any: `<none | hypercube fail:timeout, kept on the manual path>`.
+The maintainer lab re-submitted three existing Lean results with `scripts/ledger.py submit`. Outcome: `ctln-proper-sources-die` SOLVED_FORMAL (build pass, fidelity pass, novelty independent_reproof); `lattice-sensitivity-zd-colorings` SOLVED_FORMAL (pass / pass / new); `rectangle-free-grid-5-coloring` PARTIAL (pass / partial / new). `behague-hypercube-connected-1-factorization-r-d` was not re-submitted: its proof uses `native_decide`, which version 1 does not accept; it stays represented by the maintainer assessment (`PARTIAL` local). Worker build times: `<minutes each>`. Deviations, if any: `<none | ...>`.
 ```
 ```bash
 git add docs/OPS.md problems/*/reviews/shared-*.md
-git commit -m "acceptance: four Lean results accepted through build, fidelity and novelty gates; shared board shows them
+git commit -m "acceptance: three Lean results accepted through build, fidelity and novelty gates; shared board shows them; hypercube stays local (v1 scope)
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 ```

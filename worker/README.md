@@ -18,6 +18,20 @@ spare for a build will do.
 5. Decide the verdict from the worker's own markers and `kogaion_check` records only (`verdict.py`), post it with
    the lease token, delete the job directory.
 
+## What passes (version 1)
+
+Version 1 accepts kernel-checked proofs only. Every manifest name must be a plain `theorem` whose axioms are among
+`propext`, `Classical.choice` and `Quot.sound`; that set is the same for every submission.
+
+- `native_decide` is not accepted. On Lean v4.37 it adds per-theorem axioms named
+  `<thm>._native.native_decide.ax_<n>` (not `Lean.ofReduceBool`), and a submission could declare such an axiom
+  itself, so they cannot be allowed by name. They end `fail:axioms`.
+- `bounded_computation` stays in the manifest schema (it must be a boolean), but `true` ends `fail:axioms` in the
+  manifest check, before the sandbox, so no build time is spent on it. The detail says that native_decide / bounded
+  computation proofs are not accepted in version 1.
+- Future work: a worker-owned check of the generated axiom statements (re-evaluating each `decide P = true` claim),
+  and limits that fit large native closures, before such proofs can pass.
+
 If the worker itself is at fault (pins unreadable, job directory not writable, podman missing or exiting 125, or
 the container's setup step exiting 70), it posts nothing. Exit 70 always means infrastructure, never a verdict
 about the submission. The lease then runs out and the API hands the job out again (and gives up after 3 tries).

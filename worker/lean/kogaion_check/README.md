@@ -79,9 +79,24 @@ copies. A possible hardening is a per-module sequential compile with a hash take
 ## What counts as a pass
 
 The verdict accepts a name only when its kind is exactly `theorem` (no `unsafe`, no `partial`). Definitions,
-axioms, opaques and the rest are `fail:axioms`, including under `bounded_computation`: a `native_decide` proof is
-still a theorem, so this stays simple. The axiom rule is unchanged: everything must be in `{propext,
-Classical.choice, Quot.sound}`, plus `Lean.ofReduceBool` when the manifest sets `bounded_computation: true`.
+axioms, opaques and the rest are `fail:axioms`. The axiom rule: everything must be in `{propext, Classical.choice,
+Quot.sound}`, for every submission.
+
+Version 1 accepts kernel-checked proofs only (spec amendment 2026-12-01, v1 scope). `native_decide` proofs are not
+accepted, with or without `bounded_computation`:
+
+- On Lean v4.37 `native_decide` no longer reports `Lean.ofReduceBool`. It adds one axiom per use,
+  `<thm>._native.native_decide.ax_<n> : decide P = true` (`Lean/Meta/Native.lean`, `nativeEqTrue`), and
+  `KOGAION_AXIOMS` lists those names. A submission could declare an axiom with the same name itself, so allowing
+  them by name would be unsafe.
+- A manifest with `bounded_computation: true` is rejected in the manifest check, before the sandbox
+  (`fail:axioms`); any other axiom, including `Lean.ofReduceBool` and the generated `ax_<n>` names, is `fail:axioms`
+  after the check step. The detail says that native_decide / bounded computation proofs are not accepted in
+  version 1.
+- Future work: a worker-owned check of the generated axiom statements, i.e. re-evaluating each `ax_<n>`'s claim the
+  way `nativeEqTrue` does, before such proofs can pass. This conflicts with `importModules (loadExts := false)` and
+  needs its own design, plus time and memory limits that fit large native closures (the hypercube closure needed
+  about 28 minutes to build and about 29 GB for lean4checker).
 
 ## Build (on the worker VM)
 
@@ -110,9 +125,9 @@ The program was written without a Lean toolchain at hand. On the first build, co
    `definition unsafe`; a `partial def` may compile to an `opaque` plus an implementation, so it may print as
    `opaque` (or `opaque partial`) rather than `definition partial`; record what it prints. A missing name prints the
    missing record and exit 1.
-5. `KOGAION_AXIOMS` equals `#print axioms` for the same constant, including `sorryAx`, `Lean.ofReduceBool`, and
-   whether `native_decide` on v4.37 also reports `Lean.trustCompiler`. If it does, the allowed set under
-   `bounded_computation` in `worker/verdict.py` and the Native fixture need updating.
+5. `KOGAION_AXIOMS` equals `#print axioms` for the same constant, including `sorryAx` and what `native_decide`
+   reports. (Done on v4.37.0-rc1: equal; `native_decide` reports `<thm>._native.native_decide.ax_<n>`, neither
+   `Lean.ofReduceBool` nor `Lean.trustCompiler`; version 1 rejects all of them, see "What counts as a pass".)
 6. `KOGAION_CONSTS` on a fixture: Mathlib constants print `@Mathlib.<module>`, core ones `@Init...`, the
    submission's own `@OpenProblems.Sub.<tag>.<M>`; a submission `def` used in a statement produces a `LOCAL_DEF` with
    its unfolded value; a homoglyph name (`Nat.Prіme`) ends `fail:payload`; 51 local definitions print the error.
