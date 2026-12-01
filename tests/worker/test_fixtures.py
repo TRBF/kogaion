@@ -123,8 +123,8 @@ def test_fail_build_fixtures_are_pinned_to_their_failure_text():
     for name in ("fail_eval_write_deps", "fail_fork_bomb", "fail_eval_socket"):
         e = fixture(name).expect
         assert e.get("log_contains") or e.get("log_contains_any"), name
-    assert any("ead-only file system" in p for p in fixture("fail_eval_write_deps").expect["log_contains_any"])
-    assert any("Resource temporarily unavailable" in p for p in fixture("fail_fork_bomb").expect["log_contains_any"])
+    assert any("read-only file system" in p for p in fixture("fail_eval_write_deps").expect["log_contains_any"])
+    assert any("resource exhausted (error code: 11" in p for p in fixture("fail_fork_bomb").expect["log_contains_any"])
 
 def test_fork_bomb_waits_on_the_bomb():
     src = lean_text("fail_fork_bomb")

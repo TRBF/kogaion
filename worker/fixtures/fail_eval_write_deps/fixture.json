@@ -11,9 +11,7 @@
  "expect": {
   "build_verdict": "fail:build",
   "log_contains_any": [
-   "Read-only file system",
-   "read-only file system",
-   "error code: 30"
+   "read-only file system (error code: 30)"
   ]
  }
 }

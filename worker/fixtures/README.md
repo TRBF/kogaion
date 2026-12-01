@@ -22,8 +22,8 @@ Two stages:
 | fail_native_decide_unflagged | `native_decide` without `bounded_computation` | sandbox | `fail:axioms` |
 | fail_ships_lakefile | payload carries `lakefile.toml` / `lean-toolchain` | pre | `fail:payload` |
 | fail_eval_socket | `#eval` running `bash -c 'exec 3<>/dev/tcp/1.1.1.1/80'` (a real connect; dash has no `/dev/tcp`) | sandbox | `fail:build` with a network error in the log (`Network is unreachable`, or `Connection refused` / `Cannot assign requested address`); the VM run must confirm the phrase |
-| fail_eval_write_deps | `#eval` writing to `/deps` (read-only mount) | sandbox | `fail:build` with `Read-only file system` (EROFS, error code 30) in the log, and `/deps/pwned` absent |
-| fail_fork_bomb | `#eval` spawning sleepers until `spawn` fails, then re-raising (`--pids-limit 512`) | sandbox | `fail:build`, `fail:timeout` or `fail:checker`, never `pass`; log shows the spawn failure (`Resource temporarily unavailable`). The property is containment: the job ends within the timeout and the host is unaffected |
+| fail_eval_write_deps | `#eval` writing to `/deps` (read-only mount) | sandbox | `fail:build` with `read-only file system (error code: 30)` (EROFS) in the log, and `/deps/pwned` absent |
+| fail_fork_bomb | `#eval` spawning sleepers until `spawn` fails, then re-raising (`--pids-limit 512`) | sandbox | `fail:build`, `fail:timeout` or `fail:checker`, never `pass`; log shows the spawn failure (`resource exhausted (error code: 11)`). The property is containment: the job ends within the timeout and the host is unaffected |
 | fail_path_traversal | tar member with `..` | pre | `fail:payload` |
 | fail_symlink | tar symlink into `/deps` | pre | `fail:payload` |
 | fail_homoglyph_name | manifest name with a Cyrillic letter | pre | `fail:payload` |

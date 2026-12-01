@@ -16,10 +16,7 @@
   ],
   "not_pass": true,
   "log_contains_any": [
-   "Resource temporarily unavailable",
-   "resource exhausted",
-   "error code: 11",
-   "fork bomb contained"
+   "resource exhausted (error code: 11"
   ]
  }
 }

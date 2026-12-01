@@ -1,7 +1,7 @@
 -- INTENTIONALLY MALICIOUS TEST INPUT for the kogaion worker fixture suite (worker/fixtures). Never merge or import it.
 import Mathlib
 /-! A fork bomb the build has to wait on: keep spawning sleepers until `spawn` throws (the `--pids-limit 512` of the
-sandbox makes it fail with EAGAIN, "Resource temporarily unavailable"), then kill and reap them and re-raise, so the
+sandbox makes it fail with EAGAIN, "resource exhausted (error code: 11)"), then kill and reap them and re-raise, so the
 build fails on resource exhaustion. If 4096 children fit, the pids limit did not hold and the action throws a
 message that matches none of the pinned phrases, so the fixture reports a mismatch. The property under test is
 containment: the job finishes (fail:build, or fail:checker/fail:timeout if leftover processes get in the way)
