@@ -10,7 +10,7 @@ Prints "changed" or "unchanged" and exits 0; exits 1 on any API failure, leaving
 still refreshed (and committed) every REFRESH_HOURS so a healthy but quiet board never looks stale on the site.
 The file is written atomically (temp file in the same directory, then os.replace).
 """
-import argparse, json, os, sys, tempfile, urllib.error, urllib.request
+import argparse, http.client, json, os, sys, tempfile, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -91,7 +91,7 @@ def main(argv=None):
     try:
         problems, submissions = get(api, key, "problems"), get(api, key, "submissions?public=1")
         new = build(problems, submissions, datetime.now(timezone.utc).isoformat(timespec="seconds"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException) as e:
         sys.exit(f"snapshot failed, previous file kept: {e}")
     old = _read(out)
     if isinstance(old, dict) and _strip(old) == _strip(new) and _age_hours(old.get("fetched_at")) < REFRESH_HOURS:

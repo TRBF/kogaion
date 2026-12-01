@@ -60,6 +60,18 @@ def test_failure_keeps_previous_file(env, capsys):
         ss.main()
     assert e.value.code != 0 and out.read_text() == before
 
+def test_http_exception_keeps_previous_file(env, monkeypatch, capsys):
+    out, calls = env
+    ss.main(); before = out.read_text()
+
+    def raise_http_exception(api, key, path):
+        raise ss.http.client.HTTPException("bad chunk")
+    monkeypatch.setattr(ss, "get", raise_http_exception)
+    with pytest.raises(SystemExit) as e:
+        ss.main()
+    assert e.value.code != 0 and out.read_text() == before
+
+
 def test_cli_flags_override_env_and_write_atomically(env, tmp_path, capsys):
     out, calls = env
     other = tmp_path / "sub" / "x.json"; other.parent.mkdir()

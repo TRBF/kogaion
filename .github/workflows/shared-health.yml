@@ -2,7 +2,8 @@ name: Shared ledger health
 
 # Daily probe of GET /health (scripts/shared_health.py). Failure = unreachable, db != ok, jobs queued while the worker
 # has not been seen for 15 minutes, or the oldest queued job older than 24 hours. On failure one issue is opened
-# (labels shared-ledger, bot) unless one is already open. Optional repo variable: KOGAION_API_URL.
+# (labels shared-ledger, bot); if one is already open, the run comments on it instead. Optional repo variable:
+# KOGAION_API_URL.
 
 on:
   schedule:
@@ -33,7 +34,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           open="$(gh issue list --label shared-ledger --state open --search 'in:title health check failed' --json number --jq '.[0].number')"
-          [ -z "$open" ] || { echo "issue #$open already open"; exit 0; }
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Another health probe failed. Log: $run_url"
+            echo "issue #$open already open; commented"
+            exit 0
+          fi
           gh issue create --title "Shared ledger health check failed" --label shared-ledger --label bot \
-            --body "$(printf 'Daily probe failed.\n\n```\n%s\n```\n\nRunbook: docs/OPS.md. Log: %s/%s/actions/runs/%s\n' "$(cat health.txt 2>/dev/null)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+            --body "$(printf 'Daily probe failed.\n\n```\n%s\n```\n\nRunbook: docs/OPS.md. Log: %s\n' "$(cat health.txt 2>/dev/null)" "$run_url")"

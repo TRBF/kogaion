@@ -6,8 +6,11 @@ name: Shared ledger snapshot
 # with the Actions token trigger no workflows, so this workflow dispatches pages.yml itself (needs actions: write).
 # check.yml ignores pushes that touch only site/data/shared.json.
 # Two consecutive failures open one issue (labels shared-ledger, bot): a failing run looks at the conclusion of the
-# previous completed run of this workflow (`gh run list`); no state file is kept.
+# previous completed run of this workflow (`gh run list`); if one is already open, the run comments on it instead.
+# No state file is kept.
 # Repo secret: KOGAION_SNAPSHOT_KEY. Optional repo variable: KOGAION_API_URL.
+# When KOGAION_SNAPSHOT_KEY is unset (e.g. a fork, or before the secret is provisioned) the run ends green with a
+# ::notice:: and does nothing else.
 
 on:
   schedule:
@@ -29,8 +32,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Check for the snapshot key
+        id: key
+        run: echo "has_key=${{ secrets.KOGAION_SNAPSHOT_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - name: No key, nothing to do
+        if: steps.key.outputs.has_key != 'true'
+        run: echo "::notice::KOGAION_SNAPSHOT_KEY not set; snapshot skipped"
       - name: Fetch the board
         id: fetch
+        if: steps.key.outputs.has_key == 'true'
         env:
           KOGAION_API_URL: ${{ vars.KOGAION_API_URL || 'https://api.kogaion-lab.com' }}
           KOGAION_SNAPSHOT_KEY: ${{ secrets.KOGAION_SNAPSHOT_KEY }}
@@ -40,7 +50,7 @@ jobs:
           echo "result=$result" >> "$GITHUB_OUTPUT"
           echo "$result"
       - name: Commit and rebuild the site
-        if: steps.fetch.outputs.result == 'changed' && github.ref == 'refs/heads/main'
+        if: steps.key.outputs.has_key == 'true' && steps.fetch.outputs.result == 'changed' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -53,14 +63,19 @@ jobs:
           git push origin HEAD:main
           gh workflow run pages.yml --ref main   # pushes made with the Actions token do not trigger pages.yml on their own
       - name: Open an issue after two consecutive failures
-        if: failure()
+        if: failure() && steps.key.outputs.has_key == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          prev="$(gh run list --workflow shared-snapshot.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion')"
+          prev="$(gh run list --workflow shared-snapshot.yml --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion')"
           [ "$prev" = "failure" ] || { echo "first failure (previous run: ${prev:-none}); no issue yet"; exit 0; }
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           open="$(gh issue list --label shared-ledger --state open --search 'in:title snapshot failing' --json number --jq '.[0].number')"
-          [ -z "$open" ] || { echo "issue #$open already open"; exit 0; }
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Another snapshot run failed. Log: $run_url"
+            echo "issue #$open already open; commented"
+            exit 0
+          fi
           gh issue create --title "Shared ledger snapshot failing" --label shared-ledger --label bot \
-            --body "Two consecutive snapshot runs failed; the site keeps the last good shared.json and falls back to ledger.json after 24 hours. Runbook: docs/OPS.md. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "Two consecutive snapshot runs failed; the site keeps the last good shared.json and falls back to ledger.json after 24 hours. Runbook: docs/OPS.md. Log: $run_url"
