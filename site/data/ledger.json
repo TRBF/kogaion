@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-01T22:19:23+00:00",
+"generated": "2026-12-02T13:09:37+00:00",
 "counts": {
-"PARTIAL": 9,
+"PARTIAL": 11,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
 "CANDIDATE": 124,
-"UNVERIFIED": 4,
-"OPEN": 18,
+"UNVERIFIED": 3,
+"OPEN": 17,
 "SKIPPED": 10,
 "AMBIGUOUS": 2,
 "POLICY": 1,
@@ -169,6 +169,54 @@
 ]
 },
 {
+"slug": "binary-determinant-spectrum",
+"status": "PARTIAL",
+"title": "binary-determinant-spectrum",
+"N": 2.0,
+"T": 0.35,
+"source_short": "MO answer (big-list); Orrick–Solomon determinant spectrum",
+"source": "Gerhard Paseman, answer 358430 to MathOverflow Q358385 'List of long open, elementary problems which are computational in nature', 2020-04-24, score 9. https://mathoverflow.net/a/358430 ; W. Orrick & B. Solomon, spectrum page (http://www.indiana.edu/~maxdet/spectrum.html, archived); Brent–Orrick–Osborn–Zimmermann, 'Maximal determinants and saturated D-optimal designs of orders 19 and 37' (arXiv 1112.4160).",
+"statement": "Fix n, look at the set of n by n binary (I like 0-1 matrices, others prefer 1,-1, but they are morally equivalent) matrices, and compute their determinants over the integers. What is the set of values thus obtained? This is open for n=11, 13, and larger. (Unfortunately, Will Orrick's website at Indiana.edu is down at present, so you have to find an archived copy. The index n shifts by one sometimes, so it may be reported as 12, and 14 or larger.)",
+"partial_results": "Full spectrum known for ±1 matrices up to order 11 (0-1 up to order 10), Orrick 2005; conjectured spectra for ±1 orders 12 and 14–17 (Orrick–Solomon). Maximal determinant known for 0-1 order 11 and more. Fibonacci-matrix constructions hit all determinants in (-2F(n-1),2F(n-1)) (Paseman).",
+"lit_verdict": "OPEN (med-high) for 0-1 order 11 (=+-1 order 12): conjectured spectrum [0,738] + 73 sparse values to 1458; even A013588(11)=739 unproven. Order 12 solved (BOOZ 2011). Gram route for even order ~1e12-1e13 candidate classes",
+"claimed_result": "Computational claim (UNVERIFIED): the |det| spectrum of 11x11 0-1 matrices (= |det|/2^11 of 12x12 +-1) is exactly the Orrick-Solomon conjectured set: [0,738] plus 73 values in [740,1458]; hence A013588(11)=739, A089472(11)=1623. Method: Gram enumeration with exact pruning down to T=739 (392,206 candidates), 7,455 candidates with non-conjectured values shown non-decomposable by frame search and by SAT (CaDiCaL, no DRAT); witnesses for all 812 values. Validated on +-1 orders 8 and 10. See compute/report.md.",
+"result_summary": "Order-11 case settled (computer-assisted, maintainer verified, needs expert review): the |det| spectrum of 11x11 (0,1)-matrices (= normalized spectrum of 12x12 +-1 matrices) is exactly the Orrick-Solomon conjectured set [0,738] plus 73 values in [740,1458]; A013588(11)=739, A089472(11)=1623. Orders >= 13 remain open. External PR #2 by c-delort, merged 2026-12-02 after a full reproduction on the lab VM: identical candidate hashes (392,206 candidates, 7,455 non-conjectured), three independently written enumerators (PR, V2, maintainer) agree on the same 1,155 invariant classes at T=739, frame search 7,455 NONE, SAT 7,455 UNSAT, DRAT proofs 7,455/7,455 verified by drat-trim, 812 witnesses recomputed exactly.",
+"verification_level": "maintainer: proof review CORRECT WITH GAPS (minor wording only; reviews/maintainer-proof.md); novelty NEW, PARTIAL (reviews/maintainer-novelty.md; one prior public attempt, Siddhartha-Mahajan/spectrum_det May 2026, witnesses only, should be cited); reproduction REPRODUCED with no discrepancy (reviews/maintainer-reproduction.md, job script and log alongside). No Lean (lean: none; the enumeration's completeness rests on the written argument plus three implementations). Needs a human expert before it is announced or cited.",
+"blocked_on_human": "",
+"writeup_pdf": true,
+"updated": "2026-12-01T23:56:26+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T18:07:17+00:00",
+"note": "lit-check batch 3 dispatched"
+},
+{
+"t": "2026-11-27T18:16:24+00:00",
+"note": "lit-check done. Park; incremental target (prove spectrum above threshold) is heavy."
+},
+{
+"t": "2026-12-01T01:15:30+00:00",
+"note": "2026-12-01 /attack (user choice, fresh clone on a laptop: 8 GB RAM, 8 cores, no GAP/Lean). One computation-only round: Gram-method threshold descent for 0-1 order 11 (+-1 order 12) to prove the Orrick-Solomon conjectured spectrum above a threshold T."
+},
+{
+"t": "2026-12-01T02:18:26+00:00",
+"note": "2026-12-01 computer round done (T=739 reached, ~2 h wall). Pending: 6.1 fidelity, 6.2 novelty, 6.3 three verifiers with own code (independent Gram enumerator, DRAT for the non-decomposition)."
+},
+{
+"t": "2026-12-01T03:53:55+00:00",
+"note": "2026-12-01: verification complete (verification.md), writeup.tex. Tool note from V3: tools/cadical 3.1.0 default config sometimes prints invalid SAT models (exit codes correct); use --plain or kissat when extracting models."
+},
+{
+"t": "2026-12-01T23:56:26+00:00",
+"note": "2026-12-02 maintainer gate for external PR #2: merged; ledger record appended, not edited. Follow-ups for the author: cite the spectrum_det repository in novelty_check.md and writeup.tex; add an attempts/ note saying the round was computation-only."
+}
+]
+},
+{
 "slug": "hahn-rainbow-connection-dirac-rc2",
 "status": "PARTIAL",
 "title": "hahn-rainbow-connection-dirac-rc2",
@@ -257,6 +305,54 @@
 {
 "t": "2026-11-27T19:17:26+00:00",
 "note": "writeup.tex + pdf (10 pages). Fourth reader audited the two drat-trim-checked N=10 CNFs against a third independent enumeration: all 237090 disjointness clauses, 484 groups, counter and no-ear clauses exact. Fan remark strengthened (fractional clique cover number > C_{N-3}). N=11 marked uncertified."
+}
+]
+},
+{
+"slug": "kamatchi-arumugam-distance-antimagic",
+"status": "PARTIAL",
+"title": "kamatchi-arumugam-distance-antimagic",
+"N": 3.0,
+"T": 0.25,
+"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
+"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
+"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
+"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
+"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
+"claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
+"result_summary": "",
+"verification_level": "",
+"blocked_on_human": "",
+"writeup_pdf": false,
+"updated": "2026-12-02T13:09:37+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"note": "lit-check batch 4 dispatched"
+},
+{
+"t": "2026-11-27T21:41:55+00:00",
+"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
+},
+{
+"t": "2026-11-30T22:36:25+00:00",
+"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the cloud machine."
+},
+{
+"t": "2026-12-02T13:09:37+00:00",
+"note": "Computation VERIFIED by independent C checker (verify_indep/kv.c): every twin-free graph of order <=10 (10,014,882) and every twin-free tree of order <=26 is distance antimagic; novelty NEW (refereed record order 8, unrefereed order 9). SEPARATE CLAIM, NOT YET FULLY VERIFIED: the general conjecture (all twin-free graphs) appears FALSE for order ~10^7 via subdivision of G(N,p) + Axenovich-Caro-Yuster arXiv:2102.02487 Lemma 2; 1 of 3 required adversarial verifiers says CORRECT (verification_disproof.md); lit-checker found no prior publication but did not search for the disproof as a stated target. Tree conjecture unaffected. Needs 2 more verifiers + a novelty re-check on the disproof before any claim; non-constructive, Lean not attempted (probabilistic). Computation certificates (millions) infeasible for the Lean kernel one by one: lean none."
 }
 ]
 },
@@ -625,50 +721,6 @@
 ]
 },
 {
-"slug": "kamatchi-arumugam-distance-antimagic",
-"status": "UNVERIFIED",
-"title": "kamatchi-arumugam-distance-antimagic",
-"N": 3.0,
-"T": 0.25,
-"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
-"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
-"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
-"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
-"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
-"claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-30T22:36:25+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T21:28:58+00:00",
-"note": "lit-check batch 4 dispatched"
-},
-{
-"t": "2026-11-27T21:41:55+00:00",
-"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
-},
-{
-"t": "2026-11-27T22:46:37+00:00",
-"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
-},
-{
-"t": "2026-11-30T22:09:13+00:00",
-"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
-},
-{
-"t": "2026-11-30T22:36:25+00:00",
-"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the cloud machine."
-}
-]
-},
-{
 "slug": "kourovka-20-37-hooshmand-subset-factorization",
 "status": "UNVERIFIED",
 "title": "kourovka-20-37-hooshmand-subset-factorization",
@@ -801,38 +853,6 @@
 {
 "t": "2026-11-27T21:45:08+00:00",
 "note": "lit-check done. Medium-hard: candidate generation among 5-variable formulas + SAT for 5-unavoidability (finite but possibly huge) + morphic 6-avoidability construction. Statement fix: index-4 pattern is abwbcxcaybazac. Park (low T), possible future computation round."
-}
-]
-},
-{
-"slug": "binary-determinant-spectrum",
-"status": "OPEN",
-"title": "binary-determinant-spectrum",
-"N": 2.0,
-"T": 0.08,
-"source_short": "MO answer (big-list); Orrick–Solomon determinant spectrum",
-"source": "Gerhard Paseman, answer 358430 to MathOverflow Q358385 'List of long open, elementary problems which are computational in nature', 2020-04-24, score 9. https://mathoverflow.net/a/358430 ; W. Orrick & B. Solomon, spectrum page (http://www.indiana.edu/~maxdet/spectrum.html, archived); Brent–Orrick–Osborn–Zimmermann, 'Maximal determinants and saturated D-optimal designs of orders 19 and 37' (arXiv 1112.4160).",
-"statement": "Fix n, look at the set of n by n binary (I like 0-1 matrices, others prefer 1,-1, but they are morally equivalent) matrices, and compute their determinants over the integers. What is the set of values thus obtained? This is open for n=11, 13, and larger. (Unfortunately, Will Orrick's website at Indiana.edu is down at present, so you have to find an archived copy. The index n shifts by one sometimes, so it may be reported as 12, and 14 or larger.)",
-"partial_results": "Full spectrum known for ±1 matrices up to order 11 (0-1 up to order 10), Orrick 2005; conjectured spectra for ±1 orders 12 and 14–17 (Orrick–Solomon). Maximal determinant known for 0-1 order 11 and more. Fibonacci-matrix constructions hit all determinants in (-2F(n-1),2F(n-1)) (Paseman).",
-"lit_verdict": "OPEN (med-high) for 0-1 order 11 (=+-1 order 12): conjectured spectrum [0,738] + 73 sparse values to 1458; even A013588(11)=739 unproven. Order 12 solved (BOOZ 2011). Gram route for even order ~1e12-1e13 candidate classes",
-"claimed_result": "",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-27T18:16:24+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T18:07:17+00:00",
-"note": "lit-check batch 3 dispatched"
-},
-{
-"t": "2026-11-27T18:16:24+00:00",
-"note": "lit-check done. Park; incremental target (prove spectrum above threshold) is heavy."
 }
 ]
 },
