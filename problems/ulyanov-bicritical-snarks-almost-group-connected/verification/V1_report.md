@@ -83,7 +83,10 @@ I used two independent methods of my own.
 - Results:
   - Every nonempty even T is witnessed good, so **Bad(G) = {∅}**, for Petersen, both Blanuša snarks, the bicritical n = 20 snark, both bicritical n = 22 snarks, and **all 111 bicritical n = 26 snarks**.
   - For the non-bicritical n = 20 and n = 22 snarks, the size of Bad(G) agrees with the lab on 6/6 and 20/20 graphs.
-  - n = 28: Bad(G) = {∅} witnessed for the first 3 of the 33 bicritical snarks (indices 0–2 of `4_vertex_critical_snarks.28`). The run takes about 6 minutes per graph, so I stopped it for time. The remaining 30 are NOT CHECKED by V1.
+  - n = 28: Bad(G) = {∅} witnessed for **all 33** bicritical snarks of `4_vertex_critical_snarks.28`, with no failing T.
+    - 2026-12-01: indices 0–2 (`V1/cover_28.jsonl`).
+    - 2026-12-02, at the orchestrator's request: indices 3–32 (`V1/cover_28a.jsonl`, `V1/cover_28b.jsonl`). Each run used 400k trees plus the SAT/CEGAR search per leftover T. Every graph has `complete_witnessed = true` and `bad_nonempty = 0`.
+    - Comparison (`V1/cmp28.py`): my 33 graphs are exactly the lab's bicritical set in `compute/results/snarks_28.jsonl`, which also equals the HoG list. The lab records |Bad| = 1 (only ∅), n_nonadmissible = 1 and almost_connected = true in both groups for 33/33, so it agrees with V1 on every graph.
 - I checked the proof of L0.8 (★) line by line and found no error. Key points:
   - the Z4 block-sum computation Σ_K ∂f_H ≡ 2|K| (mod 4);
   - the T = ∅ step of Cor 1.5, where σ swaps (1,0) and (0,1) and L0.10 is used.
@@ -91,7 +94,7 @@ I used two independent methods of my own.
   - The counts it predicts equal the M1 automaton counts on the n = 20 snarks with 16 and 28 non-admissible boundaries.
   - For the bicritical n = 20 snark and both bicritical n = 22 snarks it gives 1 and 1, i.e. only b = 0 (Z2^2 / Z4).
   - The (★) count for the 1360/976 graph did not finish (stopped after about 50 CPU-min). That count was confirmed by M1 instead.
-- Hence, for the bicritical snarks with n = 10, 18, 20, 22, 26, and for 3 of the 33 with n = 28, Theorem 1(a) is reproduced: almost-Z2^2- and almost-Z4-connected. This rests on (★), which is proved and which I verified.
+- Hence, for the bicritical snarks with n = 10, 18, 20, 22, 26, and all 33 with n = 28, Theorem 1(a) is reproduced: almost-Z2^2- and almost-Z4-connected. This rests on (★), which is proved and which I verified.
 
 ### Item 6 certificates: CORRECT. Confidence: high.
 
@@ -121,7 +124,7 @@ My own enumeration (`V1/v1certs.py`) uses a one-hot CNF with per-vertex forbidde
 ## Issues found
 1. **claims.md §0, line 39 (MINOR).** The definition of almost-A-connected omits "and b = 0 is not admissible", while the source's "except ∂f = 0" reads as exact. This is harmless for class-2 graphs.
 2. **Theorem 1, headline sentence (MINOR).** "Problem 7.1 holds for every bicritical snark on at most 32 vertices". For n = 30 and 32 this rests on HoG's *bicritical* lists, not on a re-filtered complete snark list. §1.4 discloses this; the headline should too.
-3. **Scope of my independent check (not an error in the claims).** My lemma-free method (M1) covers only Petersen, the Blanuša snarks and the non-bicritical graphs. For the bicritical n ≥ 20 graphs, my confirmation goes through (★)/Cor 1.5, which I checked by hand and validated computationally on non-trivial cases. I did not check n = 30, 32, the n = 34 sample, or 30 of the 33 bicritical n = 28 graphs.
+3. **Scope of my independent check (not an error in the claims).** My lemma-free method (M1) covers only Petersen, the Blanuša snarks and the non-bicritical graphs. For the bicritical n ≥ 20 graphs, my confirmation goes through (★)/Cor 1.5, which I checked by hand and validated computationally on non-trivial cases. I did not check n = 30, 32 or the n = 34 sample. (The n = 28 bicritical graphs were completed on 2026-12-02.)
 
 ## Verdict: CORRECT (for the scope I checked). Problem 7.1 remains OPEN, as claims.md says.
 ## Confidence: high

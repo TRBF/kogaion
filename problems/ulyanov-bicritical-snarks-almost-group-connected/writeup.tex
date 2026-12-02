@@ -1,8 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
 \title{Group connectivity of bicritical snarks:\\ computations up to 32 vertices and partial results on Ulyanov's Problem 7.1}
-\author{Open Problems Hunter (autonomous Claude pipeline; orchestrator and workers Claude Opus)}
+\author{Open Problems Hunter\\ \small (autonomous Claude pipeline; orchestrator and workers Claude Opus)}
 \date{2 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
@@ -19,13 +19,13 @@ Every bicritical snark is almost-$\mathbb{Z}_2^2$-connected and almost-$\mathbb{
 \section{Computational results}
 \begin{theorem}[computed]
 \begin{enumerate}
-\item Every bicritical snark on $n\le 28$ vertices ($1,2,1,2,0,111,33$ graphs for $n=10,18,20,22,24,26,28$ among $1,2,6,20,38,280,2900$ snarks) is almost-$\mathbb{Z}_2^2$- and almost-$\mathbb{Z}_4$-connected. So are all $115$ and $13$ graphs on the House of Graphs bicritical lists for $n=30,32$ (which agree with the critical-snark table of arXiv:2112.04335), and $7$ graphs sampled from the $40{,}328$ bicritical snarks on $34$ vertices.
+\item Every bicritical snark on $n\le 28$ vertices (1, 2, 1, 2, 0, 111, 33 graphs for $n = 10$, 18, 20, 22, 24, 26, 28, among 1, 2, 6, 20, 38, 280, 2900 snarks) is almost-$\mathbb{Z}_2^2$- and almost-$\mathbb{Z}_4$-connected. So are all $115$ and $13$ graphs on the House of Graphs bicritical lists for $n=30,32$ (which agree with the critical-snark table of arXiv:2112.04335), and $7$ graphs sampled from the $40{,}328$ bicritical snarks on $34$ vertices.
 \item Every non-bicritical snark on $20\le n\le 28$ vertices is neither almost-$\mathbb{Z}_2^2$- nor almost-$\mathbb{Z}_4$-connected.
 \end{enumerate}
 \end{theorem}
 \emph{Method.} Encode both groups on $\{0,1,2,3\}$ with subgroup $\{0,2\}$ and write $b=t+2\beta$, $T=\{v: b(v)\text{ odd}\}$. Then $b$ is admissible iff some $H\subseteq E$ with odd-degree set $T$ satisfies a parity condition on every component of $(V,H)$ (criterion $(\star)$, claims.md L0.8). Hence $b$ is admissible whenever $T$ is the odd set of a connected spanning subgraph; let $\mathrm{Bad}(G)$ be the set of even $T$ for which no such subgraph exists. If $G$ is class 2 and $\mathrm{Bad}(G)=\{\emptyset\}$ then $G$ is almost-connected for both groups. $\mathrm{Bad}(G)$ was computed exactly by a meet-in-the-middle transfer automaton; leftover boundaries were decided by linear algebra over GF(2) and SAT, with an explicit witness for every admissible verdict and SAT/DRAT for non-admissible ones.
 
-\emph{Checks.} Two exact methods agree on $n\le 26$; pure SAT on $707{,}498$ nonzero boundaries over 278 graphs; DRAT certificates (122/122 verified by drat-trim) for non-bicritical failures with $n\le 24$. An independent verifier, with code written from scratch, recomputed all snark and bicritical counts for $n\le 28$, and almost-connectivity of all bicritical snarks with $n\le 26$ and 3 of the 33 with $n=28$. Snark lists for $n=24$--$28$ and bicritical lists for $n=30,32$ come from House of Graphs; our own generation matched it for $n\le 22$.
+\emph{Checks.} Two exact methods agree on $n\le 26$; pure SAT on $707{,}498$ nonzero boundaries over 278 graphs; DRAT certificates (122/122 verified by drat-trim) for non-bicritical failures with $n\le 24$. An independent verifier, with code written from scratch, recomputed all snark and bicritical counts for $n\le 28$, and almost-connectivity of every bicritical snark with $n\le 28$ (via its own computation of $\mathrm{Bad}(G)$ with explicit witnesses). Snark lists for $n=24$--$28$ and bicritical lists for $n=30,32$ come from House of Graphs; our own generation matched it for $n\le 22$.
 
 \section{Theorems}
 \begin{theorem}[two-point lemma; known in substance]
