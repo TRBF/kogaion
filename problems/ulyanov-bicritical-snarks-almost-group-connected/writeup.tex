@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
 \title{Group connectivity of bicritical snarks:\\ computations up to 32 vertices and partial results on Ulyanov's Problem 7.1}
@@ -47,7 +48,7 @@ Problem 7.1 holds for a class-2 cubic graph $G$ if (C1) every nonempty even $T\s
 (C1) held in every bicritical snark tested ($n\le 32$, exhaustively over all $T$), and failed in every non-bicritical snark tested.
 
 \section{Negative results}
-Call KC the claim: if $G$ is class 2 and $G-x-y$ is colourable, then every vertex $z$ lies in the Kempe component of $x$ and $y$ for some realization. KC holds for all class-2 cubic graphs with $n\le16$ and for all bicritical snarks on House of Graphs lists with $n\le 36$. It fails in general: e.g.\ \texttt{S????A?O@\_D?BAD@BOF??OW?Ao?M?CA\_?} ($n=20$, girth 5, 3-edge-connected, $x=2$, $y=15$, $z\in\{6,18\}$). It also fails in 31 non-bicritical 28-vertex snarks. So any proof of KC must use bicriticality. The ``all pairs'' form of the generalised Kempe cover fails in 4 bicritical 26-vertex snarks.
+Call KC the claim: if $G$ is class 2 and $G-x-y$ is colourable, then every vertex $z$ lies in the Kempe component of $x$ and $y$ for some realization. KC holds for all class-2 cubic graphs with $n\le16$ and for all bicritical snarks on House of Graphs lists with $n\le 36$. It fails in general: e.g.\ \verb|S????A?O@_D?BAD@BOF??OW?Ao?M?CA_?| ($n=20$, girth 5, 3-edge-connected, $x=2$, $y=15$, $z\in\{6,18\}$). It also fails in 31 non-bicritical 28-vertex snarks. So any proof of KC must use bicriticality. The ``all pairs'' form of the generalised Kempe cover fails in 4 bicritical 26-vertex snarks.
 
 \section{Status}
 The conjecture remains open. No counterexample was found among bicritical snarks with at most 32 vertices. Open: (C1), (ND) and KC for bicritical snarks, and the general $\mathbb{Z}_4$ transfer. Full statements, proofs and certificates are in \texttt{claims.md}, the computations in \texttt{compute/report.md}, and the verification reports in \texttt{verification.md}. No Lean formalization was attempted: Lean is not installed on the machine used.
