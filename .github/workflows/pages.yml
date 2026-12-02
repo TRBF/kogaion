@@ -28,6 +28,19 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      # Fresh numbers on every build: GitHub never delivers the hourly/15-minute schedules for this repo, so the
+      # committed installs.json and shared.json can lag by a day. Each is refreshed in place here (not committed;
+      # the committed copy stays the fallback) and a refresh failure only warns.
+      - name: Refresh install stats and the shared board for this build
+        working-directory: .
+        env:
+          GITHUB_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          KOGAION_API_URL: ${{ vars.KOGAION_API_URL || 'https://api.kogaion-lab.com' }}
+          KOGAION_SNAPSHOT_KEY: ${{ secrets.KOGAION_SNAPSHOT_KEY }}
+        run: |
+          if [ -n "$GITHUB_TOKEN" ]; then python3 scripts/record_traffic.py || echo "::warning::install stats not refreshed"; else echo "::warning::TRAFFIC_TOKEN unset; using committed install stats"; fi
+          if [ -n "$KOGAION_SNAPSHOT_KEY" ]; then python3 scripts/shared_snapshot.py || echo "::warning::board snapshot not refreshed"; else echo "::warning::KOGAION_SNAPSHOT_KEY unset; using committed board snapshot"; fi
       - run: npm run build
       - name: The ledger page is in the export
         run: test -s out/ledger/index.html && grep -q 'id="main"' out/ledger/index.html

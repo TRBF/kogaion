@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-02T13:33:17+00:00",
+"generated": "2026-12-02T15:14:30+00:00",
 "counts": {
 "PARTIAL": 11,
 "ALREADY_SOLVED": 3,
@@ -72,11 +72,11 @@
 "partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
 "lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
 "claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
-"result_summary": "",
-"verification_level": "",
+"result_summary": "DISPROVED (the general conjecture, exactly as stated): the Kamatchi-Arumugam conjecture that every twin-free graph is distance antimagic (JCMCC 84 (2013) Conj 3.1; AimPL 1.45) is FALSE. Explicit counterexamples: the subdivision S(K_n) for n >= 203 (order 20,706), via a weak-Sidon bound (Ruzsa 1993); a second, non-constructive route via subdivisions of G(N,p) + Axenovich-Caro-Yuster (arXiv:2102.02487) Lemma 2. Lean: S(K_60) (1830 vertices) is connected, twin-free and not distance antimagic, with a self-contained weak-Sidon bound, no Ruzsa assumed. Also verified as positive evidence: every twin-free graph of order <= 10 (10,014,882 graphs) and every twin-free tree of order <= 26 is distance antimagic (refereed record was order 8). The tree conjecture (KA Conj 3.2) remains open. Apparently also refutes Susanto et al. Conj 5.2 (not confirmed by a verifier). Novelty: NEW as a statement, but every ingredient is published, so a referee may call it an easy corollary. NEEDS HUMAN EXPERT REVIEW before any announcement.",
+"verification_level": "6.1 fidelity: statement matches Kamatchi-Arumugam 2013 Conj 3.1 / AimPL 1.45 and is refuted as stated (tree version Conj 3.2 untouched); 6.2 novelty: NEW as a statement, all ingredients published (two lit-check rounds, novelty_check.md); 6.3: three independent adversarial verifiers CORRECT on the informal disproof (verification_disproof.md, _A, _B); the order <= 10 / trees <= 26 computation re-verified by an independent C checker (verify_indep/kv.c, verification.md); 6.4 LEAN COMPLETE: kamatchi_arumugam_conjecture_false in lean/DistanceAntimagic.lean (also lean/OpenProblems), 0 sorry, axioms propext/Classical.choice/Quot.sound, Lean statement FAITHFUL by a separate verifier (verification_lean.md). Reviewers are the same model family; human expert review recommended.",
 "blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-12-02T13:33:17+00:00",
+"writeup_pdf": true,
+"updated": "2026-12-02T15:06:55+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -113,6 +113,10 @@
 {
 "t": "2026-12-02T13:33:17+00:00",
 "note": "FORMAL: lean/OpenProblems/OpenProblems/DistanceAntimagic.lean theorem kamatchi_arumugam_conjecture_false: exists a connected, twin-free finite simple graph (S(K_60), 1830 vertices) that is NOT distance antimagic. 0 sorry; #print axioms = propext, Classical.choice, Quot.sound; self-contained weak-Sidon bound (Lindstrom-type), no Ruzsa assumed. Separate verifier: Lean statement FAITHFUL (verification_lean.md, sanity P4 DA / P3 not DA). Informal disproof 3/3 verifiers + novelty NEW (all ingredients published; easy corollary). Disproves the general conjecture (Kamatchi-Arumugam 2013, AimPL 1.45); tree conjecture (KA Conj 3.2) remains open. NEEDS HUMAN EXPERT REVIEW before any announcement."
+},
+{
+"t": "2026-12-02T15:06:55+00:00",
+"note": "Ledger bookkeeping (maintainer, laptop): result_summary and verification_level recorded from the verification reports so CI lint passes; no change to the result."
 }
 ]
 },
@@ -428,11 +432,11 @@
 "partial_results": "Notebook comment of 2025: any minimal counterexample must be a simple group without prime-index subgroups (Bildanov, Goryachenko, Vasil'ev, Sib. Electron. Math. Rep. 17 (2020); Hooshmand, Commun. Algebra 49 (2021)).",
 "lit_verdict": "OPEN (high). Bildanov-Goryachenko-Vasilev 2020: true for all groups whose nonabelian composition factors have order <= 10000 (GAP double-coset + exact cover). Smallest unsettled: PSL(2,29) (order 12180; a in {21,35,42,70,84,87,105}), PSL(2,31), PSL(2,37); M12 with a=270 explicitly open",
 "claimed_result": "Kourovka 20.37 (every |G|=ab admits G=AB with |A|=a,|B|=b): BGV 2020 bound extended -- every finite group whose nonabelian composition factors have order < 29120 satisfies it (new simple groups settled with explicit, independently GAP-verified factorizations: L2(29), L2(31), L2(37), L2(32), L3(4) [missed by lit-check], A8, U4(2); also L2(41), L2(43), L2(47), U3(4), L2(53); M12 a=135,297 reproduced). Open: Sz(8) (29120), L2(49) partially, M12 (a,b)=(270,352).",
-"result_summary": "",
-"verification_level": "",
+"result_summary": "PARTIAL: Kourovka 20.37 holds for every finite group all of whose nonabelian composition factors have order < 29120, i.e. for every factorization |G| = ab there are subsets A, B with |A| = a, |B| = b and G = AB. Previously known for composition factors of order <= 10000 (Bildanov-Goryachenko-Vasilev 2020, Thm 3). The six simple groups of order between 10000 and 29120 (L2(29), L2(31), A8, L3(4), L2(37), U4(2)) are settled by explicit certificates for every divisor not handled by a subgroup; A8 and U4(2) already follow from BGV Prop. 1(ii) and are credited so. Further certificates: all remaining divisors for L2(32), L2(41), L2(43), L2(47), U3(4), L2(53) and part of L2(49). Still open: Sz(8), L2(49) with a in {105, 120, 140, 210, 240}, M12 with a = 270 (claimed in the withdrawn arXiv:2006.06396, which also claimed L3(4)), and everything of order >= 29120. The full question remains open.",
+"verification_level": "6.1 fidelity: verbatim Kourovka 20.37 (No. 21, arXiv:1401.0300v50); proved as a special case (bound on composition factors), PARTIAL by design; 6.2 novelty: NEW beyond the BGV 10000 bound (novelty_check.md; Hooshmand, MO 518284, Nov 2026, still calls it open); 6.3: one independent verifier with its own GAP code (verification_compute/V3_*, verification.md) rebuilt every group from generators and re-checked all 23 certificate files (|A| = a, |B| = b, |AB| = |G|), re-derived the list of simple groups of order < 29120 and the BGV reduction to simple groups; the earlier >5 MB result files were deleted and replaced by small certificates; 6.4: the certificates are explicit subsets and checkable by any CAS; Lean not attempted. Reviewers are the same model family; human expert review recommended.",
 "blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-12-02T13:28:12+00:00",
+"writeup_pdf": true,
+"updated": "2026-12-02T15:06:55+00:00",
 "history": [
 {
 "t": "2026-11-27T14:58:09+00:00",
@@ -469,6 +473,10 @@
 {
 "t": "2026-12-02T13:28:12+00:00",
 "note": "VERIFIED (1 verifier, own code V3_*): every finite group all of whose nonabelian composition factors have order < 29120 lies in F (factorizes AB for every |G|=ab). Rests on BGV Thm 3 (arXiv:2005.12003) for orders <=10000; six simple groups 10000<n<29120 (L2(29),L2(31),A8,L3(4),L2(37),U4(2)) handled by explicit certificates, all 23 certificate files re-checked. NOT solved: Sz(8), L2(49) a in {105,120,140,210,240}, M12 a=270, all of order >=29120 open. Novelty: NEW; A8 and U4(2) follow from BGV Prop 1(ii) (credit); cite withdrawn Gasimli arXiv:2006.06396. Deleted >5MB results_g2/g5/g8 replaced by small V3 certificates. Statement fidelity OK (special case). Lean: not yet attempted."
+},
+{
+"t": "2026-12-02T15:06:55+00:00",
+"note": "Ledger bookkeeping (maintainer, laptop): result_summary and verification_level recorded from the verification reports so CI lint passes; no change to the result."
 }
 ]
 },

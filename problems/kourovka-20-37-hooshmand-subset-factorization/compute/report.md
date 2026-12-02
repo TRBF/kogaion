@@ -1,5 +1,8 @@
 # Computation report: Kourovka 20.37 (Hooshmand), 2-fold subset factorizations of small simple groups
 
+
+> **Deleted artifacts (2026-12-02).** `results_g2.json`, `results_g5.json` and `results_g8.json` were over 5 MB and were removed from the repository (see `.gitignore`); the small certificates under `../verification_compute/V3_*` replace them as evidence. To regenerate them run, from this directory, `bash run_all.sh 2 5 8` (inputs `groups/g2.json`, `groups/g5.json`, `groups/g8.json` are still here; about an hour each with GAP 4.16 via `tools/gap.sh`).
+
 ## What was computed
 - Definition: for |G| = ab we want A, B ⊆ G with |A| = a, |B| = b and AB = G. Since |A||B| = |G|, this is the same as every g having exactly one expression g = xy. By inversion, (a,b) is solvable iff (b,a) is, so only a ≤ √|G| was considered.
 - Groups: all nonabelian simple groups of order 10001..200000, listed by `AllSmallNonabelianSimpleGroups` (`list_groups.out`). For each group, the BGV Prop. 1(ii) filter was applied using the orders of the maximal subgroups: a is covered if a or b divides the order of some maximal subgroup. All the maximal subgroups involved have nonabelian composition factors of order ≤ 10000, so they are in F by BGV.
