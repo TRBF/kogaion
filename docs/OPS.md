@@ -13,7 +13,7 @@ Public notes for the shared ledger that runs at `https://api.kogaion-lab.com`. R
 | domain | `api.kogaion-lab.com`, managed certificate, DNS at Namecheap | `deploy/50_domain.sh` |
 | worker | the research VM, systemd `kogaion-worker.service`, rootless podman | `deploy/60_vm_worker.sh` |
 | archive bot | GitHub App installed on `TRBF/kogaion` only | `deploy/80_github_app_check.sh` |
-| board | `.github/workflows/shared-snapshot.yml` every 15 min, `shared-health.yml` daily | — |
+| board | `GET /board` (public, cached 60 s) read live by the site's `/ledger/` page; `.github/workflows/shared-snapshot.yml` every 15 min for the committed fallback, `shared-health.yml` daily | — |
 
 ## Database
 

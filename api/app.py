@@ -6,7 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from .db import Db
 from .errors import ApiError, api_error_handler, validation_error_handler, data_error_handler
-from .routes import health, labs, problems, claims, events, submissions, worker
+from .routes import health, labs, problems, claims, events, submissions, worker, board
 from . import github_app
 
 MAX_JSON_BODY = 256 * 1024  # every route but the gzip upload, which enforces its own 3 MiB cap
@@ -62,7 +62,7 @@ def create_app(dsn: str | None = None, db: Db | None = None, github=None) -> Fas
     app.add_exception_handler(psycopg.errors.InvalidTextRepresentation, data_error_handler)
     app.add_exception_handler(psycopg.errors.InvalidDatetimeFormat, data_error_handler)
     app.add_middleware(BodyCap)
-    for r in (health, labs, problems, claims, events, submissions, worker):
+    for r in (health, labs, problems, claims, events, submissions, worker, board):
         app.include_router(r.router)
     return app
 

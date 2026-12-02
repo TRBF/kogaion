@@ -29,6 +29,8 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: The ledger page is in the export
+        run: test -s out/ledger/index.html && grep -q 'id="main"' out/ledger/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/out

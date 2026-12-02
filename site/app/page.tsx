@@ -124,7 +124,7 @@ export default function Home() {
           ))}
         </ul>
         <p className="after muted">
-          {ledger.problems.length} problems tracked as of {fmtDate(ledger.generated)}, including the ones it failed on. <a href={`${REPO}/blob/main/STATUS.md`}>Full ledger ↗</a> <SharedBadge />
+          {ledger.problems.length} problems tracked as of {fmtDate(ledger.generated)}, including the ones it failed on. <Link href="/ledger/">Full ledger →</Link> <SharedBadge />
         </p>
       </section>
 

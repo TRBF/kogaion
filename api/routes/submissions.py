@@ -56,6 +56,9 @@ def _public_row(db, r):
         row["axioms"] = r["axioms"]
     return row
 
+# which submissions any lab (and GET /board) may list: accepted ones, and live ones that have not failed a gate
+PUBLIC_WHERE = """s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'') NOT LIKE 'fail%' AND COALESCE(s.fidelity_verdict,'')<>'fail')"""
+
 _FULL_FIELDS = """s.id, s.problem_id, s.lab_id, l.name AS lab_name, s.kind, s.claimed_status, s.summary, s.manifest,
                    s.payload_sha256, s.payload_bytes, s.payload_deleted_at,
                    s.lease_until, s.lease_count, s.worker_state, s.build_verdict, s.toolchain, s.checked_statement, s.axioms,
@@ -137,7 +140,7 @@ def list_public(request: Request, me=require_role("lab", "maintainer", "worker")
     db = request.app.state.db
     rows = db.all(f"""SELECT {_FULL_FIELDS}
                      FROM submissions s JOIN labs l ON l.id=s.lab_id
-                     WHERE s.accepted_at IS NOT NULL OR (s.worker_state <> 'dead' AND COALESCE(s.build_verdict,'') NOT LIKE 'fail%' AND COALESCE(s.fidelity_verdict,'')<>'fail')
+                     WHERE {PUBLIC_WHERE}
                      ORDER BY s.created_at DESC LIMIT 500""")
     if me["role"] in ("maintainer", "worker"):
         return {"submissions": [_full_row(r) for r in rows]}

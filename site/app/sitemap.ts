@@ -12,5 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: RESULT_STATUSES.includes(p.status) ? 0.8 : 0.4,
   }));
-  return [{ url: `${SITE_URL}/`, lastModified: generated, changeFrequency: "daily", priority: 1 }, ...problems];
+  return [
+    { url: `${SITE_URL}/`, lastModified: generated, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/ledger/`, lastModified: generated, changeFrequency: "hourly", priority: 0.9 },
+    ...problems,
+  ];
 }

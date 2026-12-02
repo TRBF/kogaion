@@ -214,3 +214,26 @@ h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.0
 .sub th { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
 .sub td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 @media (max-width: 760px) { .sub { white-space: nowrap; } }
+
+/* ledger page (the shared board, live) */
+.ledger h1 { font-size: clamp(32px, 5.4vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
+.board__state { font-size: 12px; margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.board__state .badge { margin-left: 0; }
+.counts--board { margin-top: 24px; }
+.count--btn { font: inherit; color: inherit; background: none; text-align: left; cursor: pointer; }
+.count--btn:hover, .count--btn.is-on { background: var(--ink); color: var(--paper); }
+.count--btn .count__l { text-align: left; }
+.board__bar { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-top: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12px; padding: 6px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.chip:hover, .chip.is-on { background: var(--ink); color: var(--paper); }
+.search { font-size: 13px; padding: 7px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); min-width: 240px; flex: 1 1 240px; max-width: 360px; }
+.search:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.board .sub__scroll { margin-top: 20px; }
+.board__tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.board__prob a { font-weight: 500; }
+.board__prob .mono { display: block; font-size: 11px; margin-top: 2px; }
+.board__h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 56px; }
+.board__lede { margin-top: 8px; max-width: 64ch; }
+.board .sub th, .board .sub td { font-size: 13px; }
+@media (max-width: 760px) { .board__tbl { white-space: normal; min-width: 720px; } }

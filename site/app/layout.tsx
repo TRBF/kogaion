@@ -42,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/#run">run it</Link>
             <Link href="/#results">what it found</Link>
             <Link href="/#how">how it works</Link>
+            <Link href="/ledger/">ledger</Link>
             <a href={REPO} rel="noopener">github ↗</a>
           </nav>
         </header>

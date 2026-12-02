@@ -31,6 +31,10 @@ export function boardState(now: number = Date.now()): "live" | "stale" | "absent
 
 export const shared: Shared | null = boardState() === "live" ? raw : null;
 export const sharedFetchedAt: string | null = raw.fetched_at;
+/** The committed snapshot whatever its age: the ledger page renders it first and then fetches the live board. */
+export const snapshot: Shared = raw;
+/** Public, read-only, cached a minute on the server; CORS open. Same shape as the snapshot (api/board.py). */
+export const BOARD_URL = "https://api.kogaion-lab.com/board";
 
 const bySlug = new Map<string, SharedProblem>();
 const byId = new Map<string, SharedProblem>();
@@ -55,6 +59,20 @@ export function ageDays(iso: string, now: number = Date.now()): number {
 export const SHARED_STATUS_LABEL: Record<string, string> = {
   OPEN: "open", CLAIMED: "claimed", STALLED: "stalled", UNVERIFIED_EXTERNAL: "submitted, unreviewed",
   SOLVED_FORMAL: "solved, formal", PARTIAL: "partial", KNOWN_RESULT: "known result", ALREADY_SOLVED: "already solved",
+};
+
+/** Display order of shared statuses: results first, then work in flight, then the rest. */
+export const SHARED_STATUS_ORDER = ["SOLVED_FORMAL", "PARTIAL", "UNVERIFIED_EXTERNAL", "CLAIMED", "OPEN", "STALLED", "KNOWN_RESULT", "ALREADY_SOLVED"];
+
+export const SHARED_STATUS_MEANING: Record<string, string> = {
+  OPEN: "Registered on the shared board and not claimed by any lab right now.",
+  CLAIMED: "At least one lab is working on it; a claim expires unless renewed.",
+  STALLED: "Labs have given up on it for now; partial results may exist.",
+  UNVERIFIED_EXTERNAL: "A lab submitted a result; it is being rebuilt and reviewed and counts for nothing yet.",
+  SOLVED_FORMAL: "A submission passed the build, statement-fidelity and novelty gates with a kernel-checked proof.",
+  PARTIAL: "An accepted result weaker than the full statement.",
+  KNOWN_RESULT: "Correct, but already in the literature.",
+  ALREADY_SOLVED: "Solved before the board existed.",
 };
 
 export function gateText(v: string | null | undefined): string { return v ?? "pending"; }

@@ -11,6 +11,14 @@ and logs a deprecation warning). The reference instance uses Azure Database for
 PostgreSQL Flexible Server; nothing in the code depends on it. See
 `.env.example` for the variable names (no values are committed).
 
+## Public board
+
+`GET /board` needs no key. It returns the whole shared ledger in the shape of `site/data/shared.json` (`fetched_at`,
+`problems`, `submissions`; structured fields only, a submitter's summary only once accepted), from a 60-second
+in-process cache, with `Cache-Control: public, max-age=60` and `Access-Control-Allow-Origin: *`. The website's
+`/ledger/` page fetches it in the browser; `api/board.py` and `scripts/shared_snapshot.py` build the same shape
+and `tests/api/test_board.py` keeps them equal.
+
 ## Run the tests
 
 Needs the Postgres server binaries (`initdb`, `pg_ctl`) on the `PATH`; the
