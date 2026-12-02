@@ -1,12 +1,13 @@
 {
-"generated": "2026-12-02T13:09:37+00:00",
+"generated": "2026-12-02T13:22:25+00:00",
 "counts": {
-"PARTIAL": 11,
+"PARTIAL": 10,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
 "CANDIDATE": 124,
 "UNVERIFIED": 3,
 "OPEN": 17,
+"SOLVED_INFORMAL": 1,
 "SKIPPED": 10,
 "AMBIGUOUS": 2,
 "POLICY": 1,
@@ -57,6 +58,58 @@
 {
 "t": "2026-12-01T10:48:35+00:00",
 "note": "Merged from PR #1 (external contributor). Maintainer re-verification: Lean build + axioms OK, Lean fidelity CORRECT, proof CORRECT (~90%), novelty NOT FIRST (two earlier public unrefereed proofs, 2026-11-27 and 2026-11-30). Status kept SOLVED_FORMAL as a formally verified independent proof; needs human expert review before any announcement."
+}
+]
+},
+{
+"slug": "kamatchi-arumugam-distance-antimagic",
+"status": "SOLVED_INFORMAL",
+"title": "kamatchi-arumugam-distance-antimagic",
+"N": 3.0,
+"T": 0.25,
+"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
+"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
+"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
+"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
+"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
+"claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
+"result_summary": "",
+"verification_level": "",
+"blocked_on_human": "",
+"writeup_pdf": false,
+"updated": "2026-12-02T13:22:25+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"note": "lit-check batch 4 dispatched"
+},
+{
+"t": "2026-11-27T21:41:55+00:00",
+"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
+},
+{
+"t": "2026-11-30T22:36:25+00:00",
+"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the cloud machine."
+},
+{
+"t": "2026-12-02T13:09:37+00:00",
+"note": "Computation VERIFIED by independent C checker (verify_indep/kv.c): every twin-free graph of order <=10 (10,014,882) and every twin-free tree of order <=26 is distance antimagic; novelty NEW (refereed record order 8, unrefereed order 9). SEPARATE CLAIM, NOT YET FULLY VERIFIED: the general conjecture (all twin-free graphs) appears FALSE for order ~10^7 via subdivision of G(N,p) + Axenovich-Caro-Yuster arXiv:2102.02487 Lemma 2; 1 of 3 required adversarial verifiers says CORRECT (verification_disproof.md); lit-checker found no prior publication but did not search for the disproof as a stated target. Tree conjecture unaffected. Needs 2 more verifiers + a novelty re-check on the disproof before any claim; non-constructive, Lean not attempted (probabilistic). Computation certificates (millions) infeasible for the Lean kernel one by one: lean none."
+},
+{
+"t": "2026-12-02T13:22:25+00:00",
+"note": "DISPROOF of the conjecture (every twin-free graph is distance antimagic): 3/3 independent verifiers CORRECT (verification_disproof.md, _A, _B); novelty round 2: NEW as a statement, all ingredients published (easy corollary). Route 2 (explicit): S(K_n) for n>=203 (order 20,706) via Ruzsa 1993 weak-Sidon bound; Route 1: subdivision of G(N,p) + Axenovich-Caro-Yuster Lemma 2. Depends on cited published theorems (Ruzsa/ACY), NEEDS HUMAN EXPERT REVIEW. Also apparently refutes Susanto et al. Conj 5.2 (unconfirmed by verifier) and the D={1} D-antimagic case. Earlier computation (order<=10, trees<=26) verified as PARTIAL evidence; tree conjecture untouched. Next: formalizer for S(K_n) route (self-contained weak-Sidon bound, any n), else lean/INFEASIBLE.md."
 }
 ]
 },
@@ -305,54 +358,6 @@
 {
 "t": "2026-11-27T19:17:26+00:00",
 "note": "writeup.tex + pdf (10 pages). Fourth reader audited the two drat-trim-checked N=10 CNFs against a third independent enumeration: all 237090 disjointness clauses, 484 groups, counter and no-ear clauses exact. Fan remark strengthened (fractional clique cover number > C_{N-3}). N=11 marked uncertified."
-}
-]
-},
-{
-"slug": "kamatchi-arumugam-distance-antimagic",
-"status": "PARTIAL",
-"title": "kamatchi-arumugam-distance-antimagic",
-"N": 3.0,
-"T": 0.25,
-"source_short": "AIM workshop problem list (AimPL graph structure/labelings),",
-"source": "AimPL: Graph Theory: structural properties, labelings, and connections to applications, http://aimpl.org/graphstructureapp/1/ (Conjecture 1.45, from R. Simanjuntak); originally Kamatchi and Arumugam (2013).",
-"statement": "Given a graph $G$, we label the vertices with integers {1,2,...,|V(G)|} with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [...] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.",
-"partial_results": "Holds for paths, cycles, many circulants (one generator; C(n;{1,k}) with n odd), some products; computationally verified for all graphs of order <= 8 (per literature).",
-"lit_verdict": "OPEN (med-high). Kamatchi-Arumugam JCMCC 84 (2013) Conj 3.1 (and tree version Conj 3.2). Proved for paths, cycles, wheels, Q_n, some circulants/Kneser/products. Verified exhaustively order <= 8 (Simanjuntak et al. Symmetry 2021); order 9 by an unrefereed AI-assisted repo (Aug 2026). Order 10 (~10M twin-free graphs) unclaimed",
-"claimed_result": "Kamatchi-Arumugam Conj 3.1 verified for every graph of order <= 10: all 8,047 / 205,914 / 10,014,882 twin-free graphs on 8 / 9 / 10 vertices (counts match OEIS A004110) admit an explicit distance antimagic labelling; every labelling re-checked by a networkx checker sharing no code with the C search (12,287,883 lines, 0 failures). Previously known: order <= 8 (Simanjuntak et al. 2021), order 9 unrefereed. Conj 3.2 (trees) verified for all twin-free trees of order <= 26 (6,798,293 at n = 26; counts match OEIS A002988). Random labellings succeed with probability >= ~2.7% at n = 10 (hardest graph ICOedPKL?). Order 11 (912,908,876 twin-free graphs) feasible in hours on the VM. Certificates: compute/n10/*.txt.xz (103 MB) and compute/trees/*.txt.xz (324 MB), gitignored; regeneration commands in compute/report.md.",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-12-02T13:09:37+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-},
-{
-"t": "2026-11-27T21:28:58+00:00",
-"note": "lit-check batch 4 dispatched"
-},
-{
-"t": "2026-11-27T21:41:55+00:00",
-"note": "lit-check done. Dispatching one computation round: order 9 re-verification + order 10 exhaustive with certificates (+ tree conjecture small orders)."
-},
-{
-"t": "2026-11-27T22:46:37+00:00",
-"note": "SESSION SHUTDOWN: order-10 computation stopped; check compute/ for partial results. One computation round was in progress; resume or re-dispatch."
-},
-{
-"t": "2026-11-30T22:09:13+00:00",
-"note": "2026-11-30 session: interrupted computation-only round re-dispatched (same round, not a new one)."
-},
-{
-"t": "2026-11-30T22:36:25+00:00",
-"note": "Computer round complete (order <= 10, trees <= 26). Set UNVERIFIED pending: (a) a separate verifier re-deriving twin-free counts and spot-checking labellings with its own code (cheap), (b) novelty lit-check for order-10 / tree results, then PARTIAL + writeup. To do on the cloud machine."
-},
-{
-"t": "2026-12-02T13:09:37+00:00",
-"note": "Computation VERIFIED by independent C checker (verify_indep/kv.c): every twin-free graph of order <=10 (10,014,882) and every twin-free tree of order <=26 is distance antimagic; novelty NEW (refereed record order 8, unrefereed order 9). SEPARATE CLAIM, NOT YET FULLY VERIFIED: the general conjecture (all twin-free graphs) appears FALSE for order ~10^7 via subdivision of G(N,p) + Axenovich-Caro-Yuster arXiv:2102.02487 Lemma 2; 1 of 3 required adversarial verifiers says CORRECT (verification_disproof.md); lit-checker found no prior publication but did not search for the disproof as a stated target. Tree conjecture unaffected. Needs 2 more verifiers + a novelty re-check on the disproof before any claim; non-constructive, Lean not attempted (probabilistic). Computation certificates (millions) infeasible for the Lean kernel one by one: lean none."
 }
 ]
 },
