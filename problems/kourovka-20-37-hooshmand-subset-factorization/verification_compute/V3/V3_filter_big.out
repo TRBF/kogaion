@@ -1,0 +1,25 @@
+Syntax warning: Unbound global variable in V3_filter_big.g:5
+  prop := Filtered(Set(List(cc, c -> Size(Representative(c)))), o -> o < n);
+                                                                         ^
+Syntax warning: Unbound global variable in V3_filter_big.g:6
+  D := Filtered(DivisorsInt(n), a -> a*a <= n);
+                                            ^
+Syntax warning: Unbound global variable in V3_filter_big.g:7
+  R1 := Filtered(D, a -> ForAll(prop, m -> m mod a <> 0 and m mod (n/a) <> 0))\
+;
+                                ^^^^
+Syntax warning: Unbound global variable in V3_filter_big.g:7
+  R1 := Filtered(D, a -> ForAll(prop, m -> m mod a <> 0 and m mod (n/a) <> 0))\
+;
+                                                                   ^
+A(1,41) = L(2,41) ~ B(1,41) = O(3,41) ~ C(1,41) = S(2,41) ~ 2A(1,41) = U(2,41)\
+ n=34440 maxproper=820 R1=[ 28, 35, 56, 70, 105, 120, 123, 140 ]
+A(1,43) = L(2,43) ~ B(1,43) = O(3,43) ~ C(1,43) = S(2,43) ~ 2A(1,43) = U(2,43)\
+ n=39732 maxproper=903 R1=[ 28, 33, 66, 77, 84, 86, 154, 172 ]
+A(1,47) = L(2,47) ~ B(1,47) = O(3,47) ~ C(1,47) = S(2,47) ~ 2A(1,47) = U(2,47)\
+ n=51888 maxproper=1081 R1=[ 69, 92, 94, 138, 141, 184, 188 ]
+A(1,49) = L(2,49) ~ B(1,49) = O(3,49) ~ C(1,49) = S(2,49) ~ 2A(1,49) = U(2,49)\
+ n=58800 maxproper=1176 R1=[ 35, 40, 70, 75, 80, 105, 120, 140, 210, 240 ]
+2A(2,4) = U(3,4) n=62400 maxproper=960 R1=[ 26, 52, 78, 104, 156, 200 ]
+A(1,53) = L(2,53) ~ B(1,53) = O(3,53) ~ C(1,53) = S(2,53) ~ 2A(1,53) = U(2,53)\
+ n=74412 maxproper=1378 R1=[ 36, 39, 78, 117, 156, 159, 212, 234 ]

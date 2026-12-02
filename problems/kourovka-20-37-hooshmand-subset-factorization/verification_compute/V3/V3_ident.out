@@ -1,0 +1,108 @@
+Syntax warning: Unbound global variable in /tmp/v3_ident_run.g:10
+  Print("\n   found a: ", SortedList(List(Filtered(RecNames(r.results), k -> r\
+.results.(k).found = true), k -> r.results.(k).a)), "\n");
+                                                                             ^
+Syntax warning: Unbound global variable in /tmp/v3_ident_run.g:10
+  Print("\n   found a: ", SortedList(List(Filtered(RecNames(r.results), k -> r\
+.results.(k).found = true), k -> r.results.(k).a)), "\n");
+                                                                              \
+                                 ^
+V3_L2_31.json |G|=
+14880
+  simple=true type=A(1,31) = L(2,31) ~ B(1,31) = O(3,31) ~ C(1,31) = S(2,31) ~\
+ 2A(1,31) = U(2,31)
+   found a: [ 40, 48, 62, 80, 120 ]
+V3_L2_37.json |G|=
+25308
+  simple=true type=A(1,37) = L(2,37) ~ B(1,37) = O(3,37) ~ C(1,37) = S(2,37) ~\
+ 2A(1,37) = U(2,37)
+   found a: [ 57, 148 ]
+V3_L2_29.json |G|=
+12180
+  simple=true type=A(1,29) = L(2,29) ~ B(1,29) = O(3,29) ~ C(1,29) = S(2,29) ~\
+ 2A(1,29) = U(2,29)
+   found a: [ 21, 35, 42, 70, 84, 87, 105 ]
+V3_L3_4.json |G|=20160 simple=true type=A(2,4) = L(3,4) nrClasses=
+10 (L3(4):10, A8:14)
+   found a: [ 35, 70, 140 ]
+../../compute/results_g1.json |G|=
+12180
+  simple=true type=A(1,29) = L(2,29) ~ B(1,29) = O(3,29) ~ C(1,29) = S(2,29) ~\
+ 2A(1,29) = U(2,29)
+   found a: [ 1, 2, 3, 4, 5, 6, 7, 10, 12, 14, 15, 20, 21, 28, 29, 30, 35, 
+  42, 58, 60, 70, 84, 87, 105 ]
+../../compute/results_rem_g4.json |G|=
+20160 simple=true type=A(2,4) = L(3,4) nrClasses=10 (L3(4):10, A8:14)
+   found a: [ 70, 140 ]
+../../compute/results_rem2_g4.json |G|=
+20160 simple=true type=A(2,4) = L(3,4) nrClasses=10 (L3(4):10, A8:14)
+   found a: [ 35 ]
+../../compute/results_rem_g9.json |G|=
+34440
+  simple=true type=A(1,41) = L(2,41) ~ B(1,41) = O(3,41) ~ C(1,41) = S(2,41) ~\
+ 2A(1,41) = U(2,41)
+   found a: [ 35, 56, 70, 105, 120, 123, 140 ]
+../../compute/results_rem2_g9.json |G|=
+34440
+  simple=true type=A(1,41) = L(2,41) ~ B(1,41) = O(3,41) ~ C(1,41) = S(2,41) ~\
+ 2A(1,41) = U(2,41)
+   found a: [ 28 ]
+../../compute/results_rem_g10.json |G|=
+39732
+  simple=true type=A(1,43) = L(2,43) ~ B(1,43) = O(3,43) ~ C(1,43) = S(2,43) ~\
+ 2A(1,43) = U(2,43)
+   found a: [ 33, 66, 77, 84, 86, 154, 172 ]
+../../compute/results_rem2_g10.json |G|=
+39732
+  simple=true type=A(1,43) = L(2,43) ~ B(1,43) = O(3,43) ~ C(1,43) = S(2,43) ~\
+ 2A(1,43) = U(2,43)
+   found a: [ 28 ]
+../../compute/results_rem_g11.json |G|=
+51888
+  simple=true type=A(1,47) = L(2,47) ~ B(1,47) = O(3,47) ~ C(1,47) = S(2,47) ~\
+ 2A(1,47) = U(2,47)
+   found a: [ 92, 94, 138, 141, 184, 188 ]
+../../compute/results_rem2_g11.json |G|=
+51888
+  simple=true type=A(1,47) = L(2,47) ~ B(1,47) = O(3,47) ~ C(1,47) = S(2,47) ~\
+ 2A(1,47) = U(2,47)
+   found a: [ 69 ]
+../../compute/results_rem2_g12.json |G|=
+58800
+  simple=true type=A(1,49) = L(2,49) ~ B(1,49) = O(3,49) ~ C(1,49) = S(2,49) ~\
+ 2A(1,49) = U(2,49)
+   found a: [ 35 ]
+../../compute/results_rem4_g12.json |G|=
+58800
+  simple=true type=A(1,49) = L(2,49) ~ B(1,49) = O(3,49) ~ C(1,49) = S(2,49) ~\
+ 2A(1,49) = U(2,49)
+   found a: [ 40, 70, 75, 80 ]
+../../compute/results_rem_g13.json |G|=62400 simple=true type=2A(2,4) = U(3,4)
+   found a: [ 52, 78, 104, 156, 200 ]
+../../compute/results_rem2_g13.json |G|=
+62400 simple=true type=2A(2,4) = U(3,4)
+   found a: [ 26 ]
+../../compute/results_rem_g14.json |G|=
+74412
+  simple=true type=A(1,53) = L(2,53) ~ B(1,53) = O(3,53) ~ C(1,53) = S(2,53) ~\
+ 2A(1,53) = U(2,53)
+   found a: [ 39, 78, 117, 156, 159, 212, 234 ]
+../../compute/results_rem2_g14.json |G|=
+74412
+  simple=true type=A(1,53) = L(2,53) ~ B(1,53) = O(3,53) ~ C(1,53) = S(2,53) ~\
+ 2A(1,53) = U(2,53)
+   found a: [ 36 ]
+../../compute/found_M12_135.json |G|=95040 simple=true type=M(12)
+   found a: [ 135 ]
+../../compute/found_M12_297.json |G|=95040 simple=true type=M(12)
+   found a: [ 297 ]
+../V2_L2_32.json |G|=
+32736
+  simple=true type=A(1,32) = L(2,32) ~ B(1,32) = O(3,32) ~ C(1,32) = S(2,32) ~\
+ 2A(1,32) = U(2,32)
+   found a: [ 12, 24, 44, 48, 88, 93, 96, 176 ]
+../V2_L2_32b.json |G|=
+32736
+  simple=true type=A(1,32) = L(2,32) ~ B(1,32) = O(3,32) ~ C(1,32) = S(2,32) ~\
+ 2A(1,32) = U(2,32)
+   found a: [ 24, 44, 48, 88, 93, 96, 176 ]

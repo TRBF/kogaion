@@ -1,0 +1,15 @@
+V3_L2_29.json L2(29) stated 12180 generated 12180 OK
+   a=21 b=580 |AB|=12180 (opp conv 7697) OK
+   a=35 b=348 |AB|=12180 (opp conv 7837) OK
+   a=42 b=290 |AB|=12180 (opp conv 7789) OK
+   a=70 b=174 |AB|=12180 (opp conv 8205) OK
+   a=84 b=145 |AB|=12180 (opp conv 7846) OK
+   a=87 b=140 |AB|=12180 (opp conv 7531) OK
+   a=105 b=116 |AB|=12180 (opp conv 7752) OK
+  FILE OK
+V3_L3_4.json L3(4) stated 20160 generated 20160 OK
+   a=35 b=576 |AB|=20160 (opp conv 13652) OK
+   a=70 b=288 |AB|=20160 (opp conv 12549) OK
+   a=140 b=144 |AB|=20160 (opp conv 12294) OK
+  FILE OK
+V3 ALL OK

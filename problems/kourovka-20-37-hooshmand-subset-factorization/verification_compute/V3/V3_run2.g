@@ -1,0 +1,10 @@
+LoadPackage("json");
+Read("V3_lib.g");
+Reset(GlobalMersenneTwister, 777);
+G := Image(IsomorphismPermGroup(PSL(2,29)));; G := Group(SmallGeneratingSet(G));;
+RunGroup("L2(29)", G, [21,35,42,70,84,87,105], "V3_L2_29.json");
+G := Image(IsomorphismPermGroup(PSL(3,4)));; G := Group(SmallGeneratingSet(G));;
+RunGroup("L3(4)", G, [35,70,140], "V3_L3_4.json");
+G := Image(IsomorphismPermGroup(PSL(2,32)));; G := Group(SmallGeneratingSet(G));;
+RunGroup("L2(32)", G, [12,24,44,48,88,93,96,176], "V3_L2_32.json");
+QUIT;

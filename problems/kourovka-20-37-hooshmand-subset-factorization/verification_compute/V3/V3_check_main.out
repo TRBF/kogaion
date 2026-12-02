@@ -1,0 +1,45 @@
+V3_L2_31.json L2(31) stated 14880 generated 14880 OK
+   a=40 b=372 |AB|=14880 (opp conv 9255) OK
+   a=48 b=310 |AB|=14880 (opp conv 10290) OK
+   a=62 b=240 |AB|=14880 (opp conv 10074) OK
+   a=80 b=186 |AB|=14880 (opp conv 9336) OK
+   a=120 b=124 |AB|=14880 (opp conv 10740) OK
+  FILE OK
+V3_L2_37.json L2(37) stated 25308 generated 25308 OK
+   a=57 b=444 |AB|=25308 (opp conv 17112) OK
+   a=148 b=171 |AB|=25308 (opp conv 15368) OK
+  FILE OK
+../../compute/results_g1.json PSL(2,29) stated 12180 generated 12180 OK
+   a=1 b=12180 |AB|=12180 (opp conv 12180) OK
+   a=2 b=6090 |AB|=12180 (opp conv 10962) OK
+   a=3 b=4060 |AB|=12180 (opp conv 8772) OK
+   a=4 b=3045 |AB|=12180 (opp conv 8144) OK
+   a=5 b=2436 |AB|=12180 (opp conv 8640) OK
+   a=6 b=2030 |AB|=12180 (opp conv 8542) OK
+   a=7 b=1740 |AB|=12180 (opp conv 7644) OK
+   a=10 b=1218 |AB|=12180 (opp conv 6900) OK
+   a=12 b=1015 |AB|=12180 (opp conv 7872) OK
+   a=14 b=870 |AB|=12180 (opp conv 8372) OK
+   a=15 b=812 |AB|=12180 (opp conv 9240) OK
+   a=20 b=609 |AB|=12180 (opp conv 8736) OK
+   a=21 b=580 |AB|=12180 (opp conv 8160) OK
+   a=28 b=435 |AB|=12180 (opp conv 9240) OK
+   a=29 b=420 |AB|=12180 (opp conv 7656) OK
+   a=30 b=406 |AB|=12180 (opp conv 9338) OK
+   a=35 b=348 |AB|=12180 (opp conv 7634) OK
+   a=42 b=290 |AB|=12180 (opp conv 7536) OK
+   a=58 b=210 |AB|=12180 (opp conv 8336) OK
+   a=60 b=203 |AB|=12180 (opp conv 12180) OK
+   a=70 b=174 |AB|=12180 (opp conv 7622) OK
+   a=84 b=145 |AB|=12180 (opp conv 8548) OK
+   a=87 b=140 |AB|=12180 (opp conv 7584) OK
+   a=105 b=116 |AB|=12180 (opp conv 8136) OK
+  FILE OK
+../../compute/results_rem_g4.json PSL(3,4) stated 20160 generated 20160 OK
+   a=70 b=288 |AB|=20160 (opp conv 13233) OK
+   a=140 b=144 |AB|=20160 (opp conv 12905) OK
+  FILE OK
+../../compute/results_rem2_g4.json PSL(3,4) stated 20160 generated 20160 OK
+   a=35 b=576 |AB|=20160 (opp conv 12630) OK
+  FILE OK
+V3 ALL OK

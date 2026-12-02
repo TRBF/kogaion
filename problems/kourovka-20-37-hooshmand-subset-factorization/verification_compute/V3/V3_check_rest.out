@@ -1,0 +1,103 @@
+../../compute/results_rem_g9.json PSL(2,41) stated 34440 generated 34440 OK
+   a=35 b=984 |AB|=34440 (opp conv 22216) OK
+   a=56 b=615 |AB|=34440 (opp conv 22049) OK
+   a=70 b=492 |AB|=34440 (opp conv 21033) OK
+   a=105 b=328 |AB|=34440 (opp conv 22352) OK
+   a=120 b=287 |AB|=34440 (opp conv 22916) OK
+   a=123 b=280 |AB|=34440 (opp conv 23484) OK
+   a=140 b=246 |AB|=34440 (opp conv 23715) OK
+  FILE OK
+../../compute/results_rem2_g9.json PSL(2,41) stated 34440 generated 34440 OK
+   a=28 b=1230 |AB|=34440 (opp conv 22830) OK
+  FILE OK
+../../compute/results_rem_g10.json PSL(2,43) stated 39732 generated 39732 OK
+   a=33 b=1204 |AB|=39732 (opp conv 25525) OK
+   a=66 b=602 |AB|=39732 (opp conv 27314) OK
+   a=77 b=516 |AB|=39732 (opp conv 26330) OK
+   a=84 b=473 |AB|=39732 (opp conv 26164) OK
+   a=86 b=462 |AB|=39732 (opp conv 23856) OK
+   a=154 b=258 |AB|=39732 (opp conv 25644) OK
+   a=172 b=231 |AB|=39732 (opp conv 26168) OK
+  FILE OK
+../../compute/results_rem2_g10.json PSL(2,43) stated 39732 generated 39732 OK
+   a=28 b=1419 |AB|=39732 (opp conv 26164) OK
+  FILE OK
+../../compute/results_rem_g11.json PSL(2,47) stated 51888 generated 51888 OK
+   a=92 b=564 |AB|=51888 (opp conv 33336) OK
+   a=94 b=552 |AB|=51888 (opp conv 33342) OK
+   a=138 b=376 |AB|=51888 (opp conv 33964) OK
+   a=141 b=368 |AB|=51888 (opp conv 32604) OK
+   a=184 b=282 |AB|=51888 (opp conv 32200) OK
+   a=188 b=276 |AB|=51888 (opp conv 34348) OK
+  FILE OK
+../../compute/results_rem2_g11.json PSL(2,47) stated 51888 generated 51888 OK
+   a=69 b=752 |AB|=51888 (opp conv 35520) OK
+  FILE OK
+../../compute/results_rem2_g12.json PSL(2,49) stated 58800 generated 58800 OK
+   a=35 b=1680 |AB|=58800 (opp conv 36174) OK
+  FILE OK
+../../compute/results_rem4_g12.json PSL(2,49) stated 58800 generated 58800 OK
+   a=40 b=1470 |AB|=58800 (opp conv 38050) OK
+   a=70 b=840 |AB|=58800 (opp conv 37106) OK
+   a=75 b=784 |AB|=58800 (opp conv 37562) OK
+   a=80 b=735 |AB|=58800 (opp conv 38908) OK
+  FILE OK
+../../compute/results_rem_g13.json PSU(3,4) stated 62400 generated 62400 OK
+   a=52 b=1200 |AB|=62400 (opp conv 40654) OK
+   a=78 b=800 |AB|=62400 (opp conv 40417) OK
+   a=104 b=600 |AB|=62400 (opp conv 38310) OK
+   a=156 b=400 |AB|=62400 (opp conv 38341) OK
+   a=200 b=312 |AB|=62400 (opp conv 39017) OK
+  FILE OK
+../../compute/results_rem2_g13.json PSU(3,4) stated 62400 generated 62400 OK
+   a=26 b=2400 |AB|=62400 (opp conv 41765) OK
+  FILE OK
+../../compute/results_rem_g14.json PSL(2,53) stated 74412 generated 74412 OK
+   a=39 b=1908 |AB|=74412 (opp conv 46950) OK
+   a=78 b=954 |AB|=74412 (opp conv 53028) OK
+   a=117 b=636 |AB|=74412 (opp conv 50833) OK
+   a=156 b=477 |AB|=74412 (opp conv 48720) OK
+   a=159 b=468 |AB|=74412 (opp conv 48569) OK
+   a=212 b=351 |AB|=74412 (opp conv 46932) OK
+   a=234 b=318 |AB|=74412 (opp conv 50974) OK
+  FILE OK
+../../compute/results_rem2_g14.json PSL(2,53) stated 74412 generated 74412 OK
+   a=36 b=2067 |AB|=74412 (opp conv 48462) OK
+  FILE OK
+../../compute/found_M12_135.json M12 stated 95040 generated 95040 OK
+   a=135 b=704 |AB|=95040 (opp conv 60136) OK
+  FILE OK
+../../compute/found_M12_297.json M12 stated 95040 generated 95040 OK
+   a=297 b=320 |AB|=95040 (opp conv 61762) OK
+  FILE OK
+../V2_L2_31.json None stated 14880 generated 14880 OK
+   a=40 b=372 |AB|=14880 (opp conv 9329) OK
+   a=48 b=310 |AB|=14880 (opp conv 10290) OK
+   a=62 b=240 |AB|=14880 (opp conv 10038) OK
+   a=80 b=186 |AB|=14880 (opp conv 10248) OK
+   a=120 b=124 |AB|=14880 (opp conv 9636) OK
+  FILE OK
+../V2_L2_32.json None stated 32736 generated 32736 OK
+   a=12 b=2728 |AB|=32736 (opp conv 21076) OK
+   a=24 b=1364 |AB|=32736 (opp conv 20854) OK
+   a=44 b=744 |AB|=32736 (opp conv 21408) OK
+   a=48 b=682 |AB|=32736 (opp conv 20821) OK
+   a=88 b=372 |AB|=32736 (opp conv 21122) OK
+   a=93 b=352 |AB|=32736 (opp conv 18414) OK
+   a=96 b=341 |AB|=32736 (opp conv 20592) OK
+   a=176 b=186 |AB|=32736 (opp conv 21017) OK
+  FILE OK
+../V2_L2_32b.json None stated 32736 generated 32736 OK
+   a=24 b=1364 |AB|=32736 (opp conv 20857) OK
+   a=44 b=744 |AB|=32736 (opp conv 20428) OK
+   a=48 b=682 |AB|=32736 (opp conv 21393) OK
+   a=88 b=372 |AB|=32736 (opp conv 20674) OK
+   a=93 b=352 |AB|=32736 (opp conv 18936) OK
+   a=96 b=341 |AB|=32736 (opp conv 15186) OK
+   a=176 b=186 |AB|=32736 (opp conv 20993) OK
+  FILE OK
+../V2_L2_37.json None stated 25308 generated 25308 OK
+   a=57 b=444 |AB|=25308 (opp conv 17064) OK
+   a=148 b=171 |AB|=25308 (opp conv 16052) OK
+  FILE OK
+V3 ALL OK
