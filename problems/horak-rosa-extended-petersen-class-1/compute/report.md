@@ -47,6 +47,10 @@ because the verifier's coverage check needs a complete file.
   of 0-9a-zA-Z, and the string runs along the canonical edge order (for x=0..n-1: layer-1 edges (x,x+d) for d in sorted S;
   layer-2 edges (x,x+d) for d in sorted Sbar; spoke (x,1)(x,2)). `certs/k{K}_log.jsonl` holds per-S times.
   Sizes: k8 0.38 MB, k9 0.99 MB, k10 would be about 4.2 MB (under 5 MB).
+  Sizes: k10 4.1 MB (committed). k11 is 31 MB (18.7 MB gzipped), over the 5 MB limit, so `certs/k11.txt` is gitignored and
+  NOT in the repository; `certs/k11_log.jsonl` (3.2 MB, per-S times, 29,520 orbits all SAT) is. Regenerate k11 with
+  `python solve.py 11 NPROC plain` in this directory (about 75 min wall on 15 cores, see `run_plain_k11.log`), then check it
+  with `python verify_independent.py 11`. A copy of the generated file is kept off-repo by the maintainer.
 - `verify_independent.py K`: INDEPENDENT checker. It does not import xp/solve. It rebuilds the graph from the literal
   definition (all pairs, d(x,y)=min(|x-y|,n-|x-y|)), re-implements the edge order from its documentation, and checks
   that the decoded edges equal the edge set, that colours are in 0..2k, and that every vertex sees 2k+1 distinct colours. It also checks
