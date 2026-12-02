@@ -13,7 +13,7 @@ Checks for certs/k{K}.txt:
     corresponding vertex map (x,l) -> (a*x mod n, l or 3-l) is checked edge-by-edge to be an
     isomorphism XP(2n,T) -> XP(2n,S).
 """
-import sys, itertools, random
+import sys, itertools, random, gzip, os
 from math import gcd, comb
 CH = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -58,7 +58,9 @@ def main():
     k = int(sys.argv[1]); ns = int(sys.argv[2]) if len(sys.argv) > 2 else 300
     n = 4 * k + 1
     certs = {}
-    for line in open(f'certs/k{k}.txt'):
+    fn = f'certs/k{k}.txt'
+    fh = open(fn) if os.path.exists(fn) else gzip.open(fn + '.gz', 'rt')  # k>=11 certs are stored gzipped
+    for line in fh:
         a, b = line.split()
         S = tuple(int(t) for t in a.split(','))
         assert len(S) == k and len(set(S)) == k and all(1 <= t <= 2 * k for t in S)

@@ -1,0 +1,5 @@
+P1 L6(2) deg=63 ncl=60 delta=5731/19845 (0.2887881078357269) unwitnessed=0 singleclass=[ 15, 447971328 ]
+P1 L7(2) deg=127 ncl=117 delta=358142/1240155 (0.2887880950365075) unwitnessed=0 singleclass=[ 93, 1761827880960 ]
+P1 L8(2) deg=255 ncl=246 delta=45303553/156874725 (0.2887880950867006) unwitnessed=0 singleclass=fail
+P1 L4(3) deg=40 ncl=29 delta=101/320 (0.315625) unwitnessed=0 singleclass=[ 20, 303264 ]
+P1 L5(2) deg=31 ncl=27 delta=188/651 (0.2887864823348694) unwitnessed=0 singleclass=[ 21, 476160 ]

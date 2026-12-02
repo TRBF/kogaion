@@ -1,0 +1,36 @@
+Syntax warning: Unbound global variable in l44.g:20
+  mx := List(ML, M -> Group(List(GeneratorsOfGroup(M), x -> ImageElm(hom, x)))\
+);
+                                                                     ^^^
+Syntax warning: Unbound global variable in l44.g:23
+  if pr <> [4,4] then mx := Filtered(mx, H -> Size(G)/Size(H) = (q^n-1)/(q-1))\
+; fi;
+                                                   ^
+Syntax warning: Unbound global variable in l44.g:23
+  if pr <> [4,4] then mx := Filtered(mx, H -> Size(G)/Size(H) = (q^n-1)/(q-1))\
+; fi;
+                                                                 ^
+Syntax warning: Unbound global variable in l44.g:23
+  if pr <> [4,4] then mx := Filtered(mx, H -> Size(G)/Size(H) = (q^n-1)/(q-1))\
+; fi;
+                                                                   ^
+Syntax warning: Unbound global variable in l44.g:23
+  if pr <> [4,4] then mx := Filtered(mx, H -> Size(G)/Size(H) = (q^n-1)/(q-1))\
+; fi;
+                                                                         ^
+GROUP L4(4) |G|=987033600 ncl=84 nmax=8
+  MAX |H|=11612160 index=85 delta=139/425 (0.3270588235294118) unwitnessed=0 singleclass=[ [ 15, 13160448 ] ]
+  MAX |H|=2764800 index=357 delta=592/1071 (0.5527544351073763) unwitnessed=0 singleclass=[ [ 63, 15667200 ] ]
+  MAX |H|=11612160 index=85 delta=139/425 (0.3270588235294118) unwitnessed=0 singleclass=[ [ 15, 13160448 ] ]
+  MAX |H|=21600 index=45696 delta=163333/274176 (0.5957231851073763) unwitnessed=0 singleclass=[ [ 12, 20563200 ] ]
+  MAX |H|=40800 index=24192 delta=1462339/2322432 (0.6296584786981922) unwitnessed=0 singleclass=[ [ 6, 27417600 ] ]
+  MAX |H|=20160 index=48960 delta=237037/275400 (0.8607007988380537) unwitnessed=0 singleclass=[ [ 15, 21934080 ] ]
+  MAX |H|=979200 index=1008 delta=45748517/61689600 (0.7415920511723207) unwitnessed=0 singleclass=[ [ 15, 21934080 ] ]
+  MAX |H|=25920 index=38080 delta=7492/8925 (0.8394397759103641) unwitnessed=0 singleclass=[ [ 15, 21934080 ] ]
+GROUP L4(5) |G|=7254000000 ncl=49 nmax=2
+  MAX |H|=46500000 index=156 delta=625/1872 (0.3338675213675213) unwitnessed=0 singleclass=[ [ 12, 201500000 ] ]
+  MAX |H|=46500000 index=156 delta=625/1872 (0.3338675213675213) unwitnessed=0 singleclass=[ [ 12, 201500000 ] ]
+GROUP L5(3) |G|=237783237120 ncl=116 nmax=2
+  MAX |H|=1965150720 index=121 delta=987/3146 (0.3137317228226319) unwitnessed=0 singleclass=[ [ 104, 2286377280 ] ]
+  MAX |H|=1965150720 index=121 delta=987/3146 (0.3137317228226319) unwitnessed=0 singleclass=[ [ 52, 2286377280 ] ]
+GROUP L4(9) |G|=50759843097600 ncl=219 nmax=2

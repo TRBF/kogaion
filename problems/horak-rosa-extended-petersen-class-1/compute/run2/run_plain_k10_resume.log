@@ -1,0 +1,24 @@
+k=10 n=41 orbits=4654 SAT=4654 UNSAT=[] new_max_time=10.30s at S=(1, 2, 3, 4, 8, 11, 12, 17, 18, 20) wall=407.0s mode=plain
+	Command being timed: "/home/azureuser/kogaion/.venv/bin/python solve.py 10 15 plain"
+	User time (seconds): 4460.28
+	System time (seconds): 53.68
+	Percent of CPU this job got: 1071%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:01.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 232448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 23123869
+	Voluntary context switches: 14212
+	Involuntary context switches: 515009
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 7704
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

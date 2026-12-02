@@ -1,0 +1,9 @@
+2F4(2)' on 2^2.2^8:s3 delta=89/325 equal=true minN=1054720 minratio(g<>1)=0.7826125582721972
+L4(3) on 3^3:L3(3) delta=101/320 equal=true minN=588888 minratio(g<>1)=0.9746283928553641
+L5(2) on 2^4:a8 delta=188/651 equal=true minN=807168 minratio(g<>1)=0.967916760977818
+U4(2) on 3^3:S4` delta=31/80 equal=true minN=3564 minratio(g<>1)=0.9157127991675338
+A5 on a4 delta=2/5 equal=true minN=8 minratio(g<>1)=0.8333333333333334
+L3(2) on Symm(4) delta=2/7 equal=true minN=12 minratio(g<>1)=0.875
+A6 on A5 delta=13/36 equal=true minN=37 minratio(g<>1)=0.7881656804733728
+L2(11) on A5 delta=23/66 equal=true minN=72 minratio(g<>1)=0.8982986767485822
+M11 on A6.2_3 delta=23/66 equal=true minN=867 minratio(g<>1)=0.9014177693761815
