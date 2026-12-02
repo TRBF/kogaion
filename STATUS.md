@@ -1,11 +1,10 @@
-# STATUS — regenerated 2026-12-02T13:28+00:00
+# STATUS — regenerated 2026-12-02T13:33+00:00
 
 ## Counts per status
 
 | status | count |
 |---|---|
-| SOLVED_FORMAL | 1 |
-| SOLVED_INFORMAL | 1 |
+| SOLVED_FORMAL | 2 |
 | PARTIAL | 11 |
 | UNVERIFIED | 2 |
 | OPEN | 17 |
@@ -18,8 +17,8 @@
 
 ## Results (SOLVED_* / PARTIAL)
 
+- **[SOLVED_FORMAL] kamatchi-arumugam-distance-antimagic** —  (verification: none) — `problems/kamatchi-arumugam-distance-antimagic/`
 - **[SOLVED_FORMAL] ctln-proper-sources-die** — Every proper source of a CTLN dies: x_j(t) -> 0 for a source node j with an outgoing edge (CTLN.proper_source_dies_legal); independent third proof, see novelty review (verification: shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1 / mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8; axioms ['Classical.choice', 'Quot.sound', 'propext']); fidelity pass; novelty independent_reproof; theorems: CTLN.proper_source_dies_legal) — `problems/ctln-proper-sources-die/`
-- **[SOLVED_INFORMAL] kamatchi-arumugam-distance-antimagic** —  (verification: none) — `problems/kamatchi-arumugam-distance-antimagic/`
 - **[PARTIAL] behague-hypercube-connected-1-factorization-r-d** — r(d) = 3 for every 3 <= d <= 54 (previously known only for d = 3, 4, 6): there is a 1-factorization of Q_d in which every 3 perfect matchings have connected union. Certificates are 1-factorizations invariant under a subgroup ker L, lifted from 1-factorizations of Cayley graphs Cay(F_2^m, {L e_i}) on 32-256 vertices, checked via the standard voltage-graph covering criterion (components of the lifted union = sum over base components of 2^{(d-m)-rank of cycle voltages}). Also: a reduction of the full question (is r(d) bounded?) to well-mixed 1-factorizations of poly(d)-vertex Cayley bases; obstruction lemmas for product/doubling constructions. The general question remains open. (verification: 6.1 fidelity CORRECT (Behague Q5 as stated); 6.2 novelty: values and lift-based attack NEW, covering lemma = standard Gross-Tucker (attributed); 6.3: certificate verifier (independent reimplementation: explicit all-triples check d<=20, covering criterion d<=54, d=22 sampled) + two independent lemma verifiers CORRECT (~95%) + second solver independently reproduced d<=24; 6.4 Lean formalization in progress) — `problems/behague-hypercube-connected-1-factorization-r-d/`
 - **[PARTIAL] kardos-strong-6-edge-colouring-truncated-cubic** — Kardos question (chi_s(T(G)) = 6 for every simple cubic G): verified for all 7,875,918 connected simple cubic G with n <= 22 and all bridged G with n <= 24 (previously: bases <= 4 vertices). Cut reductions for simple graphs (bridge lemma = standard; 2-edge-cut reduction via 12 boundary-state kinds, rung operator, w-gadget). Conditional on our 1-pole computation (k <= 19): a minimum counterexample to (C) is 3-edge-connected with >= 24 vertices or not 3-edge-connected with >= 42; to (B): 3-edge-connected >= 24 or P + bridge + Z5 with >= 26. Question open in both versions. (verification: 6.1 fidelity: reductions stated for simple G (PARTIAL by design); 6.2 novelty: computation NEW, ladder/rung analysis NEW, bridge lemma and gadget ROUTINE/KNOWN (credited); 6.3: one independent verifier recomputed every finite fact (state kinds, closure operator, witnesses, 1-poles k<=13) CORRECT ~90%; three computational pipelines agree on samples; 6.4 not attempted (certificates = colourings regenerable by tcol -a)) — `problems/kardos-strong-6-edge-colouring-truncated-cubic/`
 - **[PARTIAL] hahn-rainbow-connection-dirac-rc2** — Caro-Lev-Roditty-Tuza-Yuster Problem 4.3 / Hahn: every non-complete graph with delta >= ceil(n/2) has rc = 2 for all n <= 12 (exhaustive; n <= 11 independently re-verified by a second exact solver; n = 12 (495,369,039 graphs) by one pipeline with in-program certificate checks, 4.7% + all 6-regular graphs independently replicated); all n=13 graphs with degrees in {7,8}; ~205k structured graphs to n=32. Below the threshold (delta = ceil(n/2)-1, diameter 2) graphs with rc >= 3 exist for every n = 5..11 (counts 1,3,1,22,4,195,5; independently confirmed, DRAT for n=9..11), including n = 7 and 11, so extremal examples are not only the circulants C_{4k+1}^k. Question remains open. (verification: 6.1 fidelity MATCHES (arXiv:2411.10046 Problem 4.1 = CLRTY Problem 4.3; reduction to 2-path colouring condition verified); 6.2 novelty: lit-check found no exhaustive small-n search in print (BBF 2026 mention only small Cayley experiments); 6.3: independent exact solver confirms n<=11 exhaustively and all below-threshold examples (brute force n<=9, DRAT n=9..11); n=12 partially replicated; 6.4: not applicable beyond DRAT for the rc>=3 examples) — `problems/hahn-rainbow-connection-dirac-rc2/`

@@ -2,3 +2,4 @@ import OpenProblems.Basic
 import OpenProblems.RectangleFree
 import OpenProblems.LatticeSensitivity
 import OpenProblems.CTLNSources
+import OpenProblems.DistanceAntimagic
