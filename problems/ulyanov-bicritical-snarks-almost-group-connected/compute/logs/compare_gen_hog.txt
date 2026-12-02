@@ -1,0 +1,4 @@
+n=10 gen=       1 hog=       1 canon_hash_gen=bb8661ee68c8 canon_hash_hog=bb8661ee68c8 SAME
+n=18 gen=       2 hog=       2 canon_hash_gen=e20d7b1c2934 canon_hash_hog=e20d7b1c2934 SAME
+n=20 gen=       6 hog=       6 canon_hash_gen=9639dc50bfee canon_hash_hog=9639dc50bfee SAME
+n=22 gen=      20 hog=      20 canon_hash_gen=ba95508933b5 canon_hash_hog=ba95508933b5 SAME

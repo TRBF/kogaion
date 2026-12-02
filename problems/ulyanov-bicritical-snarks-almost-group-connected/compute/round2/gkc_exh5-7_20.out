@@ -1,0 +1,2 @@
+graph 0 n=20 b'=8410920 inadmissible=0 GKC_tests=114729600 GKC_fail=0 GKC0_tests=542640 GKC0_fail=0
+SUMMARY graphs=1 b'=8410920 inadmissible=0 GKC_tests=114729600 GKC_fail=0 (b' with a fail: 0) GKC0_tests=542640 GKC0_fail=0 (b' with a fail: 0) cpu=49.6s

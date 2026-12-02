@@ -1,0 +1,7 @@
+S?hW@eOGG??B_?O@g???C?a???wC@??Oc n 20 Bad 4 level1_match True Z22 nonadm 16 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 16 L2_vs_automaton True sat_mismatches 0 time 7.3
+S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c n 20 Bad 4 level1_match True Z22 nonadm 16 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 16 L2_vs_automaton True sat_mismatches 0 time 8.2
+S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S n 20 Bad 4 level1_match True Z22 nonadm 16 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 16 L2_vs_automaton True sat_mismatches 0 time 8.7
+S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C n 20 Bad 6 level1_match True Z22 nonadm 28 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 28 L2_vs_automaton True sat_mismatches 0 time 9.9
+S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS n 20 Bad 6 level1_match True Z22 nonadm 28 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 28 L2_vs_automaton True sat_mismatches 0 time 8.0
+S?gQ@eOOGC?AP??BO@@?GB????o?E???[ n 20 Bad 1 level1_match True Z22 nonadm 1 L2_vs_automaton True sat_mismatches 0 Z4 nonadm 1 L2_vs_automaton True sat_mismatches 0 time 11.3
+../../../.venv/bin/python validate_small.py   52,15s user 0,85s system 98% cpu 53,602 total

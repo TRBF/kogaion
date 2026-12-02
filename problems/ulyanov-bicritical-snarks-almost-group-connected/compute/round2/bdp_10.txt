@@ -1,0 +1,2 @@
+graph 0 I?`cspoX? n=10 nonadm_Z22=65536 nonadm_Z4=65536 noncolourable_pairs=20 almostZ22=0 almostZ4=0 T_with_nonadm_Z22=256 T_with_nonadm_Z4=256 T_emptiness_differs=0 (Z22-empty-but-Z4-not=0, Z4-empty-but-Z22-not=0) T_count_differs=0 twin_tests=23552 twin_violations=0
+graph 1 ICOf@pSb? n=10 nonadm_Z22=1 nonadm_Z4=1 noncolourable_pairs=0 almostZ22=1 almostZ4=1 T_with_nonadm_Z22=1 T_with_nonadm_Z4=1 T_emptiness_differs=0 (Z22-empty-but-Z4-not=0, Z4-empty-but-Z22-not=0) T_count_differs=0 twin_tests=23552 twin_violations=0

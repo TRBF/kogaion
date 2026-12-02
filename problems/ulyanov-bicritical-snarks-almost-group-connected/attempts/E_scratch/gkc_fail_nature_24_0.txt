@@ -1,0 +1,1 @@
+graph 0 n 24 uncovered (b,x,d,w): 16 forced (target non-admissible): 16 genuine: 0

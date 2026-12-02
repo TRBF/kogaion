@@ -1,0 +1,13 @@
+# output of: python kempe3.py compute/results/snarks_{10,18,20,22}.jsonl  (bicritical graphs only)
+{"g6": "I?h]@eOWG", "n": 10, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 10}
+{"g6": "Q?hY@eOGG??B_??@g???T?a??@g", "n": 18, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 18}
+{"g6": "Q?gY@eOGGC?B_??@g_??DO?O?GW", "n": 18, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 18}
+{"g6": "S?gQ@eOOGC?AP??BO@@?GB????o?E???[", "n": 20, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 20}
+{"g6": "UCGI@eAGGO?AC??BO??G@?@??AY??O?EDC???AGG", "n": 22, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 22}
+{"g6": "U?GY@COOGCC?@??Ap??a@?G??DK?OA?CE??G?D?G", "n": 22, "triples_failing_kempe": 0, "pairs_not_covering_all": 0, "min_cover": 22}
+# output of: python kempe_cover_nb.py compute/results/snarks_20.jsonl 5  (first 5 NON-bicritical 20-vertex snarks)
+S?hW@eOGG??B_?O@g???C?a???wC@??Oc colourable pairs 187 pairs with incomplete cover 0 min 20
+S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c colourable pairs 187 pairs with incomplete cover 0 min 20
+S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C colourable pairs 185 pairs with incomplete cover 0 min 20
+S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S colourable pairs 187 pairs with incomplete cover 0 min 20
+S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS colourable pairs 185 pairs with incomplete cover 0 min 20

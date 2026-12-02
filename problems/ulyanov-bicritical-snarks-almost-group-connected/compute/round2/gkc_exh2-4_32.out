@@ -1,0 +1,14 @@
+graph 0 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 1 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 2 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 3 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 4 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 5 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 6 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 7 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 8 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 9 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 10 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 11 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+graph 12 n=32 b'=149296 inadmissible=0 GKC_tests=1182464 GKC_fail=0 GKC0_tests=1021760 GKC0_fail=0
+SUMMARY graphs=13 b'=1940848 inadmissible=0 GKC_tests=15372032 GKC_fail=0 (b' with a fail: 0) GKC0_tests=13282880 GKC0_fail=0 (b' with a fail: 0) cpu=122.1s

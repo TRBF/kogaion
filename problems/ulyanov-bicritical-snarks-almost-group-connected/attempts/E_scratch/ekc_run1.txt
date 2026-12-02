@@ -1,0 +1,8 @@
+graph 0 n 20 pairs 190 {'KC': (3420, 0), 'KC2': (29070, 0), 'ALL': (190, 0), 'rand': (11400, 0)}
+$P attempts/E_scratch/ekc.py $D/4_vertex_critical_snarks.20.g6 0 1000 1  2,25s user 0,03s system 98% cpu 2,324 total
+graph 0 n 22 pairs 231 {'KC': (4620, 0), 'KC2': (43890, 0), 'ALL': (231, 0), 'rand': (13860, 0)}
+graph 1 n 22 pairs 231 {'KC': (4620, 0), 'KC2': (43890, 0), 'ALL': (231, 0), 'rand': (13860, 0)}
+graph 0 n 26 pairs 40 {'KC': (960, 0), 'KC2': (11040, 0), 'ALL': (40, 0), 'rand': (2400, 0)}
+graph 5 n 26 pairs 40 {'KC': (960, 0), 'KC2': (11040, 0), 'ALL': (40, 0), 'rand': (2400, 0)}
+graph 17 n 26 pairs 40 {'KC': (960, 0), 'KC2': (11040, 0), 'ALL': (40, 0), 'rand': (2400, 0)}
+graph 40 n 26 pairs 40 {'KC': (960, 0), 'KC2': (11040, 0), 'ALL': (40, 0), 'rand': (2400, 0)}

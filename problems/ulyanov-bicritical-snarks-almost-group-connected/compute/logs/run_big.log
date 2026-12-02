@@ -1,0 +1,1 @@
+./run_big.sh: line 9: 47983 Terminated: 15          $PY pipeline.py data_hog/4_vertex_critical_snarks.32.g6 results/vcrit_32.jsonl 3 --only-bicritical > logs/pipeline_vc32.log 2>&1

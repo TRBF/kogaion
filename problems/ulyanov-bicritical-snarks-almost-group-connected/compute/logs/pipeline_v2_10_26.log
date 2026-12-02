@@ -1,0 +1,244 @@
+1 graphs to do (0 done)
+10 I?h]@eOWG bicrit True Z22 1 Z4 1 0.0s
+2 graphs to do (0 done)
+18 Q?hY@eOGG??B_??@g??? bicrit True Z22 1 Z4 1 0.1s
+18 Q?gY@eOGGC?B_??@g_?? bicrit True Z22 1 Z4 1 0.1s
+6 graphs to do (0 done)
+20 S?hW@eOGG??B_?O@g??? bicrit False Z22 16 Z4 16 0.5s
+20 S?hW@eOGGC?A_A?@gO?? bicrit False Z22 16 Z4 16 0.5s
+20 S?`W@e?GG?GA_A??g?GC bicrit False Z22 28 Z4 28 0.5s
+20 S?GW@E?GG?GB_AO_g_?C bicrit False Z22 16 Z4 16 0.6s
+20 S?hW@eOGG?GB_A?_G?GC bicrit False Z22 28 Z4 28 0.7s
+20 S?gQ@eOOGC?AP??BO@@? bicrit True Z22 1 Z4 1 1.2s
+20 graphs to do (0 done)
+22 U?hW@aOGGC?A_?O@g??? bicrit False Z22 256 Z4 256 1.7s
+22 UCGI@eAGGO?AC??BO??G bicrit True Z22 1 Z4 1 2.1s
+22 U?HA@cAGGO?@_G??o@?_ bicrit False Z22 256 Z4 256 2.6s
+22 U?HI?cA?GO?B_G??o@?_ bicrit False Z22 256 Z4 256 3.1s
+22 U?hW@eOGGC?A_AO@GO?? bicrit False Z22 256 Z4 256 2.2s
+22 U??G@eOGG?GB_AO_g_?C bicrit False Z22 256 Z4 256 1.8s
+22 U?_W@C?GG?GB_AO_g_?C bicrit False Z22 256 Z4 256 1.7s
+22 U?gW@eOGG?GA_?O_g_?? bicrit False Z22 256 Z4 256 1.4s
+22 U?hW@eOGG?GB_??_G?G? bicrit False Z22 256 Z4 256 1.8s
+22 U?hW@eOGG?GB_A?_G??? bicrit False Z22 256 Z4 256 2.2s
+22 U?hW@eOGG?GB_??_g?G? bicrit False Z22 448 Z4 448 4.0s
+22 U?hW@eOGG?GB_??_g??C bicrit False Z22 448 Z4 448 3.5s
+22 U?hW@eOGG?GB_A?_g??? bicrit False Z22 640 Z4 640 4.4s
+22 U?hW@eOGG?GA_A??g??C bicrit False Z22 256 Z4 256 3.3s
+22 U?hW@eOGG?GA_A?_g??? bicrit False Z22 448 Z4 448 5.5s
+22 U?hW@eOGKCGA?_?@???? bicrit False Z22 784 Z4 784 4.7s
+22 U?_W@a?OGCCAP??Bo??C bicrit False Z22 256 Z4 256 1.9s
+22 U?`W@e?GKCGA?_?@G??? bicrit False Z22 1360 Z4 976 3.4s
+22 U?GY@COOGCC?@??Ap??a bicrit True Z22 1 Z4 1 2.2s
+22 U?GY@EOOKCCAP??B_??A bicrit False Z22 256 Z4 256 2.1s
+38 graphs to do (0 done)
+24 W?GG@cAGGOG@_G??o@?_ bicrit False Z22 4096 Z4 4096 10.1s
+24 W?@G@cAGGO?B_G??o@?_ bicrit False Z22 4096 Z4 4096 22.1s
+24 W?@I@cAGGO?@_G??o@?_ bicrit False Z22 4096 Z4 4096 23.1s
+24 W?GI?cA?GO?A_G??o@?_ bicrit False Z22 4096 Z4 4096 27.3s
+24 W?@G@cAGG??B_G??o@?_ bicrit False Z22 4096 Z4 4096 21.2s
+24 W?HA@_AGGO?@_G??o@?_ bicrit False Z22 4096 Z4 4096 13.3s
+24 W?H?@cA?GO?@_G??o@?_ bicrit False Z22 4096 Z4 4096 23.5s
+24 W?hW@eOGGC?A_AO??O?? bicrit False Z22 4096 Z4 4096 10.8s
+24 W?@A@cAGGOGA_G??o@?_ bicrit False Z22 4096 Z4 4096 23.1s
+24 W??W?EOG??GB_AO_g_?C bicrit False Z22 4099 Z4 4099 10.3s
+24 W?hW@aOGGC?A_??@g??? bicrit False Z22 4096 Z4 4096 27.8s
+24 W?gW@eOGG?GB_??_g_?? bicrit False Z22 4096 Z4 4096 22.5s
+24 W?gW@eOGG?GB_??___?? bicrit False Z22 4096 Z4 4096 31.7s
+24 W?gW@eOGG?GB_?O_g_?? bicrit False Z22 4096 Z4 4096 20.5s
+24 W?gW@eOGG?GB_??_g_?? bicrit False Z22 4096 Z4 4096 41.6s
+24 W?hW@eOGG?GB_??_g?G? bicrit False Z22 4096 Z4 4096 20.2s
+24 W?hW@eOGG?GB_??_???? bicrit False Z22 4384 Z4 4192 16.3s
+24 W?hW@eOGG?GB_??_g?G? bicrit False Z22 7168 Z4 7168 42.6s
+24 W?hW@eOGG?GB_??_g??? bicrit False Z22 4096 Z4 4096 43.7s
+24 W?gW@eOGG?GB_A?_G??? bicrit False Z22 4384 Z4 4192 41.2s
+24 W?hW@eOGG?GA_??__??C bicrit False Z22 4096 Z4 4096 44.4s
+24 W?hW@eOGG?GA_A?__??C bicrit False Z22 4096 Z4 4096 44.7s
+24 W?hW@eOGG?GA_A?_???C bicrit False Z22 4384 Z4 4192 39.2s
+24 W?hW@eOGG?GA_A?__??C bicrit False Z22 7168 Z4 7168 33.3s
+24 W?hW@eOGG?GA_A?_g??? bicrit False Z22 4096 Z4 4096 22.0s
+24 W?gW@eOGG?GA_A??g??C bicrit False Z22 4096 Z4 4096 30.4s
+24 W?hW@eOGG?GA_A?_g??C bicrit False Z22 4096 Z4 4096 37.2s
+24 W?hW@eOGG?GA_A?__??C bicrit False Z22 7168 Z4 7168 53.7s
+24 W?hW@eOGKCGA?_?@???? bicrit False Z22 7744 Z4 7232 34.0s
+24 W?hW@eOGG?GA_A?_g??C bicrit False Z22 7168 Z4 7168 54.8s
+24 W?HI@eO???C?_?OCa_?C bicrit False Z22 4 Z4 4 5.2s
+24 W??Y?EO??CCAP??Bo@A? bicrit False Z22 4 Z4 4 4.8s
+24 W?hW@eOGKCGA?_?@???? bicrit False Z22 7360 Z4 7232 37.4s
+24 W?hW@eOGKCGA?_?@???? bicrit False Z22 7168 Z4 7168 57.2s
+24 W?_W@a?OGCC?O??Bo??C bicrit False Z22 4096 Z4 4096 20.2s
+24 W?_W@a?OGC?A@??Bo??C bicrit False Z22 4096 Z4 4096 30.5s
+24 W?GW@e?O?CCAP??A`??_ bicrit False Z22 4384 Z4 4192 16.8s
+24 W?hW@eOGKCGA?_?@???? bicrit False Z22 7168 Z4 7168 56.4s
+280 graphs to do (0 done)
+26 YCHW@cAGKO?@?GO@???? bicrit True Z22 1 Z4 1 5.9s
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-1:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-3:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/connection.py", line 405, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-nigz3di9', '/mp-r440e826', '/mp-kr5fdqzz', '/mp-smd64tjk', '/mp-q0o9_yej', '/mp-bh5w8j1x'}
+  warnings.warn(

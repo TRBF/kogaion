@@ -1,0 +1,23 @@
+A {'n': 20, 'cubic': True, 'girth': 5, 'c4': False, 'class2': True}
+ G-x-y colourable True
+ #realizations 648 missing z [6, 18]
+  z 6 dist to {x,y} 4 triple admissible flags [False, False, False, False, False, False, False, False, False, False, False, False] G-x-z col False G-y-z col False
+  z 18 dist to {x,y} 4 triple admissible flags [False, False, False, False, False, False, False, False, False, False, False, False] G-x-z col False G-y-z col False
+ bicritical False
+B {'n': 28, 'cubic': True, 'girth': 5, 'c4': True, 'class2': True}
+ G-x-y colourable True
+ #realizations 1728 missing z [1, 11]
+  z 1 dist to {x,y} 4 triple admissible flags [False, False, False, False, False, False, False, False, False, False, False, False] G-x-z col False G-y-z col False
+  z 11 dist to {x,y} 4 triple admissible flags [False, False, False, False, False, False, False, False, False, False, False, False] G-x-z col False G-y-z col False
+ bicritical False
+C {'n': 26, 'cubic': True, 'girth': 5, 'c4': True, 'class2': True}
+ bicritical True
+ #real of 1(1_3+1_9) 96 all separate 10,18 in H_1: True
+ 1_{3,9,10,18} admissible: True # 172
+ some real. of 1_S with 10~18 in H_1: False
+  split (3, 9) [10, 18] works False # 96
+  split (3, 10) [9, 18] works True # 156
+  split (3, 18) [9, 10] works True # 116
+  split (9, 10) [3, 18] works True # 120
+  split (9, 18) [3, 10] works True # 116
+  split (10, 18) [3, 9] works True # 194

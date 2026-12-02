@@ -1,0 +1,2 @@
+{"idx": 0, "g6": "Q?hY@eOGG??B_??@g???T?a??@g", "width": 6, "Z22": {"nonadm_zero_sum": 1, "accepted": 17179869183, "zero_sum_words": 17179869184, "maxstates": 1178234}, "Z4": {"nonadm_zero_sum": 1, "accepted": 17179869183, "zero_sum_words": 17179869184, "maxstates": 762318}, "time": 112.43}
+{"idx": 1, "g6": "Q?gY@eOGGC?B_??@g_??DO?O?GW", "width": 6, "Z22": {"nonadm_zero_sum": 1, "accepted": 17179869183, "zero_sum_words": 17179869184, "maxstates": 497512}, "Z4": {"nonadm_zero_sum": 1, "accepted": 17179869183, "zero_sum_words": 17179869184, "maxstates": 191239}, "time": 50.51}

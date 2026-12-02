@@ -1,0 +1,22 @@
+failgraph S????A?O@_D?BAD@BOF??OW?Ao?M?CA_? edgeconn 3 triangles 0 bridges [] fail_triples 2
+failgraph S????A?O@_@_K_K_WOAB??MA@O?Y??WG? edgeconn 1 triangles 2 bridges [(7, 18)] fail_triples 30
+failgraph S????A?O@_@_K_K_?XEA??[@G_CG_?WG? edgeconn 1 triangles 2 bridges [(7, 14)] fail_triples 28
+failgraph S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG? edgeconn 1 triangles 4 bridges [(7, 18)] fail_triples 20
+failgraph S????A?O@_@_KAK_OWAE??[@G_CG_?WG? edgeconn 1 triangles 4 bridges [(6, 13)] fail_triples 20
+failgraph S????A?O@_@_KAK_OKEC??s?GoAI??WG? edgeconn 1 triangles 5 bridges [(6, 13)] fail_triples 20
+failgraph S????A?O@_@_GaK_AWEA??[@G_CG_?WG? edgeconn 1 triangles 3 bridges [(7, 14)] fail_triples 28
+failgraph S????A?WA_@_?oB@D_E?_KGAQ??BO?EC? edgeconn 1 triangles 5 bridges [(2, 14)] fail_triples 20
+failgraph S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG? edgeconn 1 triangles 4 bridges [(5, 14)] fail_triples 30
+failgraph S???C@?G?_@_oOoGEG?c_?M?aG?[??WG? edgeconn 1 triangles 4 bridges [(6, 18)] fail_triples 30
+failgraph S???C@?G?_@_oOoG?[@c??e?WO@GO?WG? edgeconn 1 triangles 4 bridges [(6, 14)] fail_triples 28
+failgraph S???C@?G?_@_oO_WGS@c??e?WO@GO?WG? edgeconn 1 triangles 5 bridges [(6, 14)] fail_triples 28
+failgraph S???C@?G?_@__o_oKO@`?OE?WG?H_?WG? edgeconn 1 triangles 5 bridges [(6, 14)] fail_triples 20
+failgraph S???C@?G?_@__o_oKCA`??e?WO@GO?WG? edgeconn 1 triangles 6 bridges [(6, 16)] fail_triples 160
+failgraph S???C@?G?_@__o_oGSB_??M?WO@GO?WG? edgeconn 1 triangles 5 bridges [(6, 14)] fail_triples 60
+failgraph S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO? edgeconn 1 triangles 3 bridges [(0, 13)] fail_triples 30
+class (1, 'notri') graphs 254 KC-failing graphs 0
+class (1, 'tri') graphs 12417 KC-failing graphs 15
+class (2, 'notri') graphs 39 KC-failing graphs 0
+class (2, 'tri') graphs 502 KC-failing graphs 0
+class (3, 'notri') graphs 128 KC-failing graphs 1
+class (3, 'tri') graphs 719 KC-failing graphs 0

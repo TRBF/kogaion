@@ -1,0 +1,12 @@
+  step 0 |front|=3 states=2
+  step 1 |front|=4 states=5
+  step 2 |front|=5 states=15
+  step 3 |front|=6 states=51
+  step 4 |front|=7 states=187
+  step 5 |front|=8 states=715
+  step 6 |front|=7 states=2795
+  step 7 |front|=8 states=11051
+  step 8 |front|=7 states=43945
+  step 9 |front|=8 states=175263
+  step 10 |front|=7 states=700019
+  step 11 |front|=6 states=1976695

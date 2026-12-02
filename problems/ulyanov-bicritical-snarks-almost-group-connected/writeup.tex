@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
+\title{Group connectivity of bicritical snarks:\\ computations up to 32 vertices and partial results on Ulyanov's Problem 7.1}
+\author{Open Problems Hunter (autonomous Claude pipeline; orchestrator and workers Claude Opus)}
+\date{2 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Ulyanov (Problem 7.1 in the open problems of the 33rd Workshop on Cycles and Colourings, arXiv:2511.02892) asked whether every bicritical snark is almost-$\mathbb{Z}_2^2$-connected and almost-$\mathbb{Z}_4$-connected, i.e.\ every nonzero zero-sum boundary is the boundary of a nowhere-zero function, and had checked this for the Petersen graph and both Blanu\v{s}a snarks. We verify the statement for all bicritical snarks on at most 28 vertices and for all graphs on the House of Graphs bicritical lists on 30 and 32 vertices, and show that all 3097 non-bicritical snarks on 20--28 vertices fail both properties. We record the (essentially known) converse, partial theorems for boundaries of small support, a transfer criterion between $\mathbb{Z}_4$ and $\mathbb{Z}_2^2$, reductions of the problem to Catlin-type and Kempe-type conditions, and counterexamples showing that a natural Kempe-chain conjecture fails outside bicritical snarks. \textbf{The problem remains open.} The results are machine-generated, reviewed by independent model-based verifiers only, and need expert review.
+\end{abstract}
+
+\section{Statement and source}
+N.~Ulyanov, Problem 7.1 in J.~Onderko (ed.), \emph{Open problems of the 33rd Workshop on Cycles and Colourings}, arXiv:2511.02892 (2025). A \emph{snark} is a cubic graph that is not 3-edge-colourable, is cyclically 4-edge-connected and has girth at least 5; it is \emph{bicritical} if $G-u-v$ is 3-edge-colourable for all distinct $u,v$. For an abelian group $A$ and an orientation of $G$, $\partial f(x)=\sum_{\text{out}}f-\sum_{\text{in}}f$; a zero-sum $b\colon V\to A$ is \emph{admissible} if $b=\partial f$ for some $f\colon E\to A\setminus\{0\}$. $G$ is \emph{almost-$A$-connected} if every zero-sum $b$ is admissible except $b=0$.
+
+\begin{conjecture}[Ulyanov]
+Every bicritical snark is almost-$\mathbb{Z}_2^2$-connected and almost-$\mathbb{Z}_4$-connected.
+\end{conjecture}
+
+\section{Computational results}
+\begin{theorem}[computed]
+\begin{enumerate}
+\item Every bicritical snark on $n\le 28$ vertices ($1,2,1,2,0,111,33$ graphs for $n=10,18,20,22,24,26,28$ among $1,2,6,20,38,280,2900$ snarks) is almost-$\mathbb{Z}_2^2$- and almost-$\mathbb{Z}_4$-connected. So are all $115$ and $13$ graphs on the House of Graphs bicritical lists for $n=30,32$ (which agree with the critical-snark table of arXiv:2112.04335), and $7$ graphs sampled from the $40{,}328$ bicritical snarks on $34$ vertices.
+\item Every non-bicritical snark on $20\le n\le 28$ vertices is neither almost-$\mathbb{Z}_2^2$- nor almost-$\mathbb{Z}_4$-connected.
+\end{enumerate}
+\end{theorem}
+\emph{Method.} Encode both groups on $\{0,1,2,3\}$ with subgroup $\{0,2\}$ and write $b=t+2\beta$, $T=\{v: b(v)\text{ odd}\}$. Then $b$ is admissible iff some $H\subseteq E$ with odd-degree set $T$ satisfies a parity condition on every component of $(V,H)$ (criterion $(\star)$, claims.md L0.8). Hence $b$ is admissible whenever $T$ is the odd set of a connected spanning subgraph; let $\mathrm{Bad}(G)$ be the set of even $T$ for which no such subgraph exists. If $G$ is class 2 and $\mathrm{Bad}(G)=\{\emptyset\}$ then $G$ is almost-connected for both groups. $\mathrm{Bad}(G)$ was computed exactly by a meet-in-the-middle transfer automaton; leftover boundaries were decided by linear algebra over GF(2) and SAT, with an explicit witness for every admissible verdict and SAT/DRAT for non-admissible ones.
+
+\emph{Checks.} Two exact methods agree on $n\le 26$; pure SAT on $707{,}498$ nonzero boundaries over 278 graphs; DRAT certificates (122/122 verified by drat-trim) for non-bicritical failures with $n\le 24$. An independent verifier, with code written from scratch, recomputed all snark and bicritical counts for $n\le 28$, and almost-connectivity of all bicritical snarks with $n\le 26$ and 3 of the 33 with $n=28$. Snark lists for $n=24$--$28$ and bicritical lists for $n=30,32$ come from House of Graphs; our own generation matched it for $n\le 22$.
+
+\section{Theorems}
+\begin{theorem}[two-point lemma; known in substance]
+Let $G$ be a cubic class-2 graph, $u\ne v$, and $b\neq0$ zero-sum and supported on $\{u,v\}$. Then $b$ is admissible (in $\mathbb{Z}_2^2$ or $\mathbb{Z}_4$) iff $G-u-v$ is 3-edge-colourable. Consequently, an almost-$A$-connected class-2 cubic graph is bicritical.
+\end{theorem}
+This is essentially Theorem~4 of M\'a\v{c}ajov\'a--\v{S}koviera (arXiv:1709.08111) in boundary language. It explains Ulyanov's observation that the Tietze graph, the 24-vertex snarks and the 32-vertex critical non-bicritical snarks fail.
+
+\begin{theorem}[small supports]
+In a bicritical snark, every nonzero zero-sum boundary whose support has three vertices is admissible in both groups if two support vertices are at distance at most $2$. Every $\mathbb{Z}_2^2$-boundary whose support induces a connected subgraph on at most $4$ vertices is admissible.
+\end{theorem}
+
+\begin{theorem}[$\mathbb{Z}_4$ versus $\mathbb{Z}_2^2$]
+In any cubic graph, $\mathbb{Z}_4$- and $\mathbb{Z}_2^2$-admissibility correspond boundary by boundary, with equal counts, when $|T|\le2$ (via Kochol's counting lemma). More generally, whenever $T$ has a ``shift set'', one gets an explicit bijection between the non-admissible boundaries of the two groups with odd set $T$. If every nonempty bad $T$ has one, then almost-$\mathbb{Z}_4$ $\Leftrightarrow$ almost-$\mathbb{Z}_2^2$.
+\end{theorem}
+
+\begin{theorem}[reductions]
+Problem 7.1 holds for a class-2 cubic graph $G$ if (C1) every nonempty even $T\subseteq V$ is the odd set of a connected spanning subgraph, i.e.\ $G$ satisfies Catlin's collapsibility condition except for $T=\emptyset$; this is an easy corollary of Lai's method. Its $\mathbb{Z}_2^2$ half holds if condition (ND) of claims.md, Item~5 holds.
+\end{theorem}
+(C1) held in every bicritical snark tested ($n\le 32$, exhaustively over all $T$), and failed in every non-bicritical snark tested.
+
+\section{Negative results}
+Call KC the claim: if $G$ is class 2 and $G-x-y$ is colourable, then every vertex $z$ lies in the Kempe component of $x$ and $y$ for some realization. KC holds for all class-2 cubic graphs with $n\le16$ and for all bicritical snarks on House of Graphs lists with $n\le 36$. It fails in general: e.g.\ \texttt{S????A?O@\_D?BAD@BOF??OW?Ao?M?CA\_?} ($n=20$, girth 5, 3-edge-connected, $x=2$, $y=15$, $z\in\{6,18\}$). It also fails in 31 non-bicritical 28-vertex snarks. So any proof of KC must use bicriticality. The ``all pairs'' form of the generalised Kempe cover fails in 4 bicritical 26-vertex snarks.
+
+\section{Status}
+The conjecture remains open. No counterexample was found among bicritical snarks with at most 32 vertices. Open: (C1), (ND) and KC for bicritical snarks, and the general $\mathbb{Z}_4$ transfer. Full statements, proofs and certificates are in \texttt{claims.md}, the computations in \texttt{compute/report.md}, and the verification reports in \texttt{verification.md}. No Lean formalization was attempted: Lean is not installed on the machine used.
+\end{document}

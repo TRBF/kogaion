@@ -1,0 +1,22 @@
+  split k=18 cut=6 left prefixes 262144 right 16384 (47.4s)
+  compat built (52.4s)
+  unique left rows 240214 (57.2s)
+_????_?OGCC?P??Bo???`O_?_?K?O@A?C?_?A??GW???G?@C??GA?G????a????F_G????CO?Gg????C??GC n_bad 1 sizes [(0, 1)] time 139.5
+      139,71 real       124,90 user        14,23 sys
+          2386984960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             6270025  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                9926  involuntary context switches
+       1707089517310  instructions retired
+        461191158122  cycles elapsed
+          6812309264  peak memory footprint

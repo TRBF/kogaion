@@ -1,0 +1,5 @@
+{"idx": 0, "g6": "S?hW@eOGG??B_?O@g???C?a???wC@??Oc", "width": 6, "Z22": {"nonadm_zero_sum": 16, "maxstates": 182715}, "Z4": {"nonadm_zero_sum": 16, "maxstates": 363745}, "time": 40.11}
+{"idx": 1, "g6": "S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c", "width": 6, "Z22": {"nonadm_zero_sum": 16, "maxstates": 72820}, "Z4": {"nonadm_zero_sum": 16, "maxstates": 244142}, "time": 27.04}
+{"idx": 2, "g6": "S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S", "width": 6, "Z22": {"nonadm_zero_sum": 16, "maxstates": 72820}, "Z4": {"nonadm_zero_sum": 16, "maxstates": 244142}, "time": 26.72}
+{"idx": 3, "g6": "S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C", "width": 6, "Z22": {"nonadm_zero_sum": 28, "maxstates": 582441}, "Z4": {"nonadm_zero_sum": 28, "maxstates": 1273514}, "time": 139.43}
+{"idx": 4, "g6": "S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS", "width": 6, "Z22": {"nonadm_zero_sum": 28, "maxstates": 227469}, "Z4": {"nonadm_zero_sum": 28, "maxstates": 406281}, "time": 38.42}

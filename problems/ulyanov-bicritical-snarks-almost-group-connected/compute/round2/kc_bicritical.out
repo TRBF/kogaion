@@ -1,0 +1,8 @@
+bicrit 10: SUMMARY graphs=1 pairs=45 colourable_pairs=45 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+bicrit 18: SUMMARY graphs=2 pairs=306 colourable_pairs=306 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+bicrit 20: SUMMARY graphs=1 pairs=190 colourable_pairs=190 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+bicrit 22: SUMMARY graphs=2 pairs=462 colourable_pairs=462 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+bicrit 26: SUMMARY graphs=111 pairs=36075 colourable_pairs=36075 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.1s
+bicrit 28: SUMMARY graphs=33 pairs=12474 colourable_pairs=12474 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+bicrit 30: SUMMARY graphs=115 pairs=50025 colourable_pairs=50025 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.3s
+bicrit 32: SUMMARY graphs=13 pairs=6448 colourable_pairs=6448 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.1s

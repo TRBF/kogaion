@@ -1,0 +1,2 @@
+{"n": 18, "trees": 20000, "solved_by_cpsat": 4, "bad_nonempty": 0, "bad_sample": [], "trees_": 20000, "target": 131071, "covered": 131067, "uncovered": 4, "sample_uncovered": [2469, 18788, 173059, 231554], "time": 1.4, "idx": 0, "g6": "Q?hY@eOGG??B_??@g???T?a??@g"}
+{"n": 18, "trees": 20000, "solved_by_cpsat": 6, "bad_nonempty": 0, "bad_sample": [], "trees_": 20000, "target": 131071, "covered": 131065, "uncovered": 6, "sample_uncovered": [621, 41986, 42523, 88348, 172390], "time": 0.8, "idx": 1, "g6": "Q?gY@eOGGC?B_??@g_??DO?O?GW"}

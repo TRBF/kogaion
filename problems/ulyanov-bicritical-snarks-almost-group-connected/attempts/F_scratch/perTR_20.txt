@@ -1,0 +1,5 @@
+graph 0 reported 16 16 badT 3 withR 3 noR 0
+graph 1 reported 16 16 badT 3 withR 3 noR 0
+graph 2 reported 28 28 badT 5 withR 5 noR 0
+graph 3 reported 16 16 badT 3 withR 3 noR 0
+graph 4 reported 28 28 badT 5 withR 5 noR 0
