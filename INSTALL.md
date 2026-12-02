@@ -1,6 +1,6 @@
 # Installing kogaion with a coding agent
 
-This file is written for an AI coding agent (Claude Code today; others later).
+This file is written for an AI coding agent (Claude Code or Antigravity today; others later).
 A human can follow it too. If you are the agent: do the steps in order, run
 the verification at the end, and report exactly what is and is not installed.
 Do not skip a step silently; if one fails, say which and why.
@@ -29,7 +29,7 @@ Clone only what the lab needs (no website, no CI):
 ```bash
 git clone --filter=blob:none --sparse https://github.com/TRBF/kogaion ~/kogaion
 cd ~/kogaion
-git sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs
+git sparse-checkout set .claude .agents plugin gemini-plugin scripts tests tools lean problems discovery docs
 ```
 
 A plain `git clone https://github.com/TRBF/kogaion` also works and checks out everything.
@@ -74,7 +74,7 @@ all tests pass.
 
 ```
 cd ~/kogaion
-claude            # or your coding agent, started inside the folder
+claude            # Claude Code, or open ~/kogaion in Antigravity / run `agy`
 /hunt                                  # find and attack open problems on its own
 /attack "<a conjecture, URL, or arXiv id>"   # bring one problem
 ```

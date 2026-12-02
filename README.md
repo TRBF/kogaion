@@ -15,11 +15,12 @@
 <a href="https://github.com/TRBF/kogaion/actions/workflows/check.yml"><img src="https://github.com/TRBF/kogaion/actions/workflows/check.yml/badge.svg" alt="Check"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black.svg" alt="License: MIT"></a>
 <a href="#quickstart"><img src="https://img.shields.io/badge/Claude%20Code-plugin-black.svg" alt="Claude Code plugin"></a>
+<a href="#quickstart"><img src="https://img.shields.io/badge/Antigravity%20%2F%20Gemini-plugin-black.svg" alt="Antigravity / Gemini plugin"></a>
 </p>
 
 </div>
 
-kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. It runs on Claude Code today; Codex and other coding agents are planned. No PhD required.
+kogaion is an AI research lab you run yourself. It finds open math problems, or takes one you give it, then searches, computes, proves, and tries to break its own proof before it tells you anything. It runs on Claude Code and Google Antigravity (Gemini models) today; Codex and other coding agents are planned. No PhD required.
 
 > **Every result is machine-generated and needs review by a human expert before it is announced, cited, or believed.** The lab's job is to make that review cheap: each result ships with its exact source statement, the full attempt history, reproducible code, independent verifier reports, and, where marked, a kernel-checked Lean proof or a DRAT certificate.
 
@@ -37,7 +38,7 @@ kogaion is an AI research lab you run yourself. It finds open math problems, or 
 
 ## Quickstart
 
-**1. Install.** Open your coding agent (Claude Code today) anywhere and paste one sentence:
+**1. Install.** Open your coding agent (Claude Code or Antigravity) anywhere and paste one sentence:
 
 ```
 Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTALL.md and follow it.
@@ -47,13 +48,13 @@ Install kogaion: fetch https://raw.githubusercontent.com/TRBF/kogaion/main/INSTA
 
 ```bash
 cd ~/kogaion
-claude            # your coding agent, started inside the folder
+claude            # Claude Code, or open ~/kogaion in Antigravity / run `agy`
 ```
 
 **3. Run it.** Inside the agent, `/hunt` finds and attacks open problems on its own; `/attack "<a conjecture, URL, or arXiv id>"` hands it one.
 
 <details>
-<summary>Other ways to install: Claude Code plugin, one shell line, from source</summary>
+<summary>Other ways to install: Claude Code plugin, Antigravity (Gemini) plugin, one shell line, from source</summary>
 
 As a Claude Code plugin, from any directory (afterwards `/kogaion:hunt` and `/kogaion:attack` work from anywhere):
 
@@ -62,6 +63,14 @@ As a Claude Code plugin, from any directory (afterwards `/kogaion:hunt` and `/ko
 /plugin install kogaion@kogaion
 /kogaion:setup
 ```
+
+As an Antigravity (Gemini-only) plugin, from a local checkout (or open the cloned repo in Antigravity, where `.agents/plugins/kogaion` activates automatically):
+
+```bash
+agy plugin install ./gemini-plugin
+```
+
+Afterwards `/setup`, `/hunt`, and `/attack` are available in Antigravity using Gemini Carbon (`flash`) for orchestrator-like roles and Gemini Neon (`pro`) for solving and verification.
 
 One shell line:
 
@@ -149,9 +158,11 @@ These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override eve
 | path | what it is |
 |---|---|
 | [`ORCHESTRATOR.md`](ORCHESTRATOR.md) | the operating prompt: discovery, lit-check, scoring, solving, verification, budget |
-| [`plugin/agents/`](plugin/agents/) | the six agent prompts (symlinked into `.claude/agents/`) |
-| [`plugin/skills/`](plugin/skills/) | `setup`, `hunt`, `attack`: the entry points (symlinked into `.claude/skills/`); `plugin/` is also the Claude Code plugin |
+| [`plugin/agents/`](plugin/agents/) | the six agent prompts for Claude Code (symlinked into `.claude/agents/`) |
+| [`plugin/skills/`](plugin/skills/) | `setup`, `hunt`, `attack`: the Claude Code entry points (symlinked into `.claude/skills/`); `plugin/` is also the Claude Code plugin |
+| [`gemini-plugin/`](gemini-plugin/) | Antigravity plugin (Gemini models only): `plugin.json`, six subagents (Carbon/`flash` for orchestrator-like roles, Neon/`pro` for solving/verification), `setup`/`hunt`/`attack` skills, and scoped rules (symlinked into `.agents/plugins/kogaion`) |
 | [`CLAUDE.md`](CLAUDE.md) | rules every Claude Code session in this repo follows |
+| [`GEMINI.md`](GEMINI.md) | rules every Antigravity / Gemini session in this repo follows |
 | [`scripts/ledger.py`](scripts/ledger.py) | ledger upsert, `STATUS.md` and README scoreboard generation |
 | [`scripts/new_problem.py`](scripts/new_problem.py) | scaffold a user-supplied problem (used by `/attack`) |
 | [`scripts/doctor.py`](scripts/doctor.py) | tool probe; writes `tools/manifest.json` |

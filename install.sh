@@ -47,7 +47,7 @@ if [ -d "$DIR/.git" ]; then
 else
   say "Cloning kogaion into $DIR (lab files only)"
   git clone --filter=blob:none --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs
+  git -C "$DIR" sparse-checkout set .claude .agents plugin gemini-plugin scripts tests tools lean problems discovery docs
 fi
 
 if [ "$RUN_SETUP" = 1 ]; then
