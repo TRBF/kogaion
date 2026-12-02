@@ -2,6 +2,12 @@
 
 Read first: ORCHESTRATOR.md (incl. §9 budget policy), ledger.jsonl (via `scripts/ledger.py status|show <slug>`), STATUS.md.
 
+## Operator priority (set 2026-12-02 by the owner): more SOLVED_FORMAL results
+1. Finish the four UNVERIFIED items below first; verification is never budget-limited.
+2. Then work the formalization backlog: every PARTIAL without `lean: yes` gets a `formalizer` dispatch (or an honest `lean/INFEASIBLE.md`) before any new problem is started. The goal is more results at the FORMAL level, not more PARTIALs.
+3. When picking new problems from the queue, prefer those whose plausible outcome is a kernel-checkable Lean theorem or certificate (finite or combinatorial statements, explicit constructions, decidable instances) over ones that would end as an informal PARTIAL. Score this in the priority alongside N×T.
+4. The honesty rules are unchanged: SOLVED_FORMAL still needs 6.1–6.4 in full. Never lower the bar to raise the count.
+
 ## Where the lab runs now
 - From this point the hunt loop runs on a dedicated cloud machine (16 vCPU, 64 GB; all tool tiers OK: venv, cadical, kissat, drat-trim, nauty, lean, gap). The laptop that ran earlier sessions has 7 GB RAM and must not run compute agents. Only ONE orchestrator may run at a time on this ledger.
 - Before dispatching anything: `git pull --ff-only origin main`. Commit after every problem-level event and push (if the push is rejected because of a non-fast-forward, pull --rebase and retry; never force-push). If the push fails for AUTHENTICATION reasons, keep committing locally and continue; the operator pulls from this machine.
