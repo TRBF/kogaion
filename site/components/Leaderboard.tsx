@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { fmtDate } from "@/lib/data";
 import { OUTCOME_LABEL, OUTCOME_MEANING, safeUrl, type Leaderboard as Data, type LeaderboardUser } from "@/lib/shared";
@@ -46,13 +46,23 @@ export default function Leaderboard({ initial, url, localSlugs, localTitles }: P
     const gh = ghUrl(u.login);
     const avatar = safeUrl(u.avatar);
     const isOpen = open === u.github_id;
+    const solvesId = `lb-solves-${u.github_id}`;
     return (
-      <>
-        <tr key={u.github_id} className={isOpen ? "is-open" : undefined}>
+      <Fragment key={u.github_id}>
+        <tr>
           <td className="mono num">{u.rank}</td>
           <td className="lb__user">
-            {avatar && <img className="lb__avatar" src={avatar} alt="" width={24} height={24} loading="lazy" />}
-            {gh ? <a href={gh} rel="noopener">{u.login}</a> : <span>{u.login}</span>}
+            {gh ? (
+              <a href={gh} rel="noopener">
+                {avatar && <img className="lb__avatar" src={avatar} alt="" width={24} height={24} loading="lazy" />}
+                {u.login}
+              </a>
+            ) : (
+              <span>
+                {avatar && <img className="lb__avatar" src={avatar} alt="" width={24} height={24} loading="lazy" />}
+                {u.login}
+              </span>
+            )}
             {u.labs > 1 && <span className="mono muted" title="labs registered under this GitHub account"> · {u.labs} labs</span>}
           </td>
           <td className="mono num">{u.formal}</td>
@@ -61,13 +71,13 @@ export default function Leaderboard({ initial, url, localSlugs, localTitles }: P
           <td className="mono num">{u.known}</td>
           <td className="mono">{fmtDate(u.last_accepted_at)}</td>
           <td>
-            <button type="button" className="chip mono" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : u.github_id)}>
+            <button type="button" className="chip mono" aria-expanded={isOpen} aria-controls={solvesId} onClick={() => setOpen(isOpen ? null : u.github_id)}>
               {isOpen ? "hide" : `${u.solves.length} solved`}
             </button>
           </td>
         </tr>
         {isOpen && (
-          <tr key={`${u.github_id}-solves`} className="lb__solves">
+          <tr id={solvesId} className="lb__solves">
             <td colSpan={8}>
               <ul className="lb__list">
                 {u.solves.map((s) => {
@@ -88,19 +98,19 @@ export default function Leaderboard({ initial, url, localSlugs, localTitles }: P
             </td>
           </tr>
         )}
-      </>
+      </Fragment>
     );
   };
 
   return (
-    <div className="board lb">
+    <div className="board">
       <p className="board__state mono muted">
         {source === "live" && <><span className="badge mono">live</span> fetched from the API {hhmm(data.fetched_at)}</>}
         {source === "snapshot" && <><span className="badge mono">snapshot</span> as of {hhmm(data.fetched_at) || "an unknown time"}; fetching the live board…</>}
         {source === "unreachable" && <><span className="badge badge--warn mono">snapshot</span> as of {hhmm(data.fetched_at) || "an unknown time"}; the live board could not be reached</>}
       </p>
       <div className="sub__scroll" role="region" aria-label="Leaderboard" tabIndex={0}>
-        <table className="sub board__tbl lb__tbl">
+        <table className="sub board__tbl">
           <thead>
             <tr>
               <th scope="col" className="num">#</th><th scope="col">GitHub user</th>
