@@ -142,9 +142,11 @@ def rings(events, current_status):
 def export_journey(slug, lines, rec):
     """The website's `journey` object for one problem, from the raw ledger lines.
 
-    Events are the note-bearing lines (one bead each, promote lines excluded), with `status` the
-    status in force after the line and `h` the index of the note in rec['history'] (ledger.load()
-    appends every truthy note there, so h counts truthy notes, including whitespace-only ones).
+    Events are the note-bearing lines (one bead each), with `status` the status in force after the
+    line and `h` the index of the note in rec['history'] (ledger.load() appends every truthy note
+    there, so h counts truthy notes, including whitespace-only ones). A note that classifies as
+    `promote` still makes a bead, of kind `other`, whose note is hoverable; only status-only lines
+    (no note) produce no event, though their status carries into the next event and the rings.
     """
     events, status, h = [], None, 0
     for l in lines:

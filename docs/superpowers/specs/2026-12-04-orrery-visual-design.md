@@ -21,8 +21,9 @@ Out of scope: a front-page wall of orreries, a sigil stamp in PDFs or archive PR
 
 Events come from `scripts/journey.py` (already on main), which classifies every ledger line of a problem into
 one of `scout, litcheck, novelty, compute, solve, verify, promote, writeup, lean, session, other`.
-For drawing, `scout`/`litcheck`/`novelty` collapse to **lit**, `session` becomes **break**, `promote` is not a
-bead (it moves the status ring instead).
+For drawing, `scout`/`litcheck`/`novelty` collapse to **lit**, `session` becomes **break**, and `promote`
+(like any kind without its own bead) draws as **other**; a status change without a note is not a bead (it
+moves the status ring instead).
 
 | kind | bead |
 |---|---|
@@ -62,10 +63,11 @@ and going clockwise: 6.1, 6.2, 6.3, 6.4. `done` = thick notch, `partial` = thin 
 }
 ```
 
-- `events` are the journey module's events in ledger order, with `promote` events dropped and kinds collapsed
-  as above. `status` is the status in force after the event. `h` is the index of the matching entry in the
-  problem's existing `history` array (the note lives there once; `null` when the event has no note, which
-  happens only for status-only lines).
+- `events` are the problem's note-bearing ledger lines in order, one per line, kinds collapsed as above (a
+  note classified `promote` is a bead of kind `other`, its note hoverable); status-only lines (no note)
+  produce no event. `status` is the status in force after the event. `h` is the index of the matching entry in the
+  problem's existing `history` array (the note lives there once; the type allows `null`, but since only
+  note-bearing lines become events, every exported event has an index).
 - `rings` groups events into phases. A new ring starts at every change of status; `from` is inclusive and
   `to` exclusive over `events`. `locked` is true when a later ring exists, or when the problem's current
   status is settled: anything other than CANDIDATE, LITCHECK, OPEN, IN_PROGRESS, UNVERIFIED. Hence a live
@@ -147,7 +149,7 @@ block, inside its own `.block` with no heading. The History block below it stays
 
 - Python (`tests/test_journey_rings.py`): ring boundaries on status change; `locked` for a live problem
   (last ring unlocked), for a finished one (all locked), for a single-line problem; `h` indices line up with
-  `history`; promote events produce no bead but move the status; `export_site` writes `journey` for every
+  `history`; status-only promotions produce no bead but move the status; `export_site` writes `journey` for every
   problem and the CLI output is unchanged.
 - TypeScript (`site/lib/sigil.test.ts`, vitest, run with `npm test` inside `site/`): `clockLayout` angles and
   radii, `statusArcs` run detection, `strokeFor` fallback for unknown status, `project` of known points,
