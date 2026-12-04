@@ -17,7 +17,7 @@ def test_no_absolute_machine_paths():
 
     bad = []
     skip_parts = {".lake", "gap", "cadical", "kissat", "drat-trim", "nauty2_8_9", "__pycache__", "superpowers"}
-    for sub in ["plugin", "scripts", "docs", "tools"]:
+    for sub in ["plugin", "gemini-plugin", "scripts", "docs", "tools"]:
         base = ROOT / sub
         if not base.exists():
             continue
@@ -38,7 +38,7 @@ def test_no_absolute_machine_paths():
             txt = p.read_text(errors="ignore")
             if "/data/code/" in txt or "/home/trbf" in txt:
                 bad.append(str(p.relative_to(ROOT)))
-    for name in ["ORCHESTRATOR.md", "README.md", "CLAUDE.md"]:
+    for name in ["ORCHESTRATOR.md", "README.md", "CLAUDE.md", "GEMINI.md"]:
         p = ROOT / name
         if p.exists():
             txt = p.read_text(errors="ignore")
