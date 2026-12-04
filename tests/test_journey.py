@@ -80,3 +80,73 @@ def test_parse_ladder_shared_ledger_form():
     vl = ("shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1; axioms ['propext']); "
           "fidelity partial; novelty new; theorems: RectangleFreeGrid5.exists_rectangleFree_11x36")
     assert journey.parse_ladder(vl) == {'6.1': 'partial', '6.2': 'done', '6.3': 'unknown', '6.4': 'done'}
+
+
+FIX_LINES = [
+    {"slug": "fx", "status": "CANDIDATE", "N": 2, "T": 0.5, "title": "fx", "source_short": "Test source",
+     "note": "discovered by scout", "t": "2026-11-27T14:58:09+00:00"},
+    {"slug": "fx", "status": "LITCHECK", "note": "lit-check batch 1 dispatched", "t": "2026-11-27T14:58:30+00:00"},
+    {"slug": "fx", "note": "Verifier 1: CORRECT (95%). Independent reimplementation.", "t": "2026-11-28T18:05:00+00:00"},
+    {"slug": "fx", "status": "PARTIAL", "result_summary": "r(d)=3 for d<=54",
+     "verification_level": "6.1 fidelity MATCHES; 6.2 novelty NEW; 6.3: one verifier CORRECT; 6.4 not attempted",
+     "t": "2026-11-28T18:44:00+00:00"},
+    {"slug": "fx", "status": "PARTIAL", "verification_level": "6.1 fidelity MATCHES; 6.2 novelty NEW; 6.3 CORRECT; 6.4 not attempted",
+     "t": "2026-11-28T19:00:00+00:00"},
+    {"slug": "other", "status": "CANDIDATE", "note": "discovered by scout", "t": "2026-11-27T14:58:09+00:00"},
+]
+
+
+def make_fixture(tmp_path):
+    p = write_ledger(tmp_path, FIX_LINES)
+    pd = tmp_path / "problems" / "fx"
+    (pd / "attempts").mkdir(parents=True)
+    (pd / "attempts" / "01-algebraic.md").write_text("# Attempt\n")
+    (pd / "verification.md").write_text("# Verification report\n\n## Statement fidelity: MATCHES\nbody\n")
+    (pd / "lean").mkdir()
+    (pd / "lean" / "gen.py").write_text("")
+    (pd / "compute" / "sat").mkdir(parents=True)
+    (pd / "verification_compute").mkdir()
+    (pd / "writeup.tex").write_text("\\documentclass{article}")
+    return p, str(tmp_path / "problems")
+
+
+def load_fixture_recs(p):
+    old = ledger.LEDGER; ledger.LEDGER = p
+    try:
+        return ledger.load()
+    finally:
+        ledger.LEDGER = old
+
+
+def test_build_journey_events_and_artifacts(tmp_path):
+    p, problems = make_fixture(tmp_path)
+    lines = ledger.load_events(p)
+    recs = load_fixture_recs(p)
+    j = journey.build_journey("fx", lines, recs["fx"], str(tmp_path / "problems" / "fx"))
+    assert j.status == "PARTIAL" and j.N == 2 and j.source == "Test source"
+    assert [e.kind for e in j.events] == ["scout", "litcheck", "verify", "promote"]
+    assert [e.status for e in j.events] == ["CANDIDATE", "LITCHECK", None, "PARTIAL"]
+    assert j.events[0].text == "Test source"          # scout row shows the source
+    assert j.events[3].text == "PARTIAL"              # status-only line
+    a = j.artifacts
+    assert a.attempts == ["01-algebraic"]
+    assert a.verifications == [("verification.md", "Statement fidelity: MATCHES")]
+    assert a.lean == "wip" and "gen.py" in a.lean_detail
+    assert a.writeup == "tex"
+    assert sorted(a.compute_dirs) == ["sat", "verification_compute"]
+    assert a.ladder == {"6.1": "done", "6.2": "done", "6.3": "done", "6.4": "none"}
+
+
+def test_build_journey_without_problem_dir(tmp_path):
+    p, problems = make_fixture(tmp_path)
+    lines = ledger.load_events(p)
+    j = journey.build_journey("other", lines, {"slug": "other", "status": "CANDIDATE"}, str(tmp_path / "problems" / "other"))
+    assert j.artifacts is None and len(j.events) == 1
+
+
+def test_build_all_sorted_by_order(tmp_path):
+    p, problems = make_fixture(tmp_path)
+    lines = ledger.load_events(p)
+    recs = load_fixture_recs(p)
+    js = journey.build_all(lines, recs, problems)
+    assert [j.slug for j in js] == ["fx", "other"]   # PARTIAL sorts before CANDIDATE
