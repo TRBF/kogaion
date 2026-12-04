@@ -44,6 +44,24 @@ def load():
             recs[slug]=cur
     return recs
 
+def load_events(path=None):
+    """Raw ledger lines in file order, one dict per line, with each line's own status.
+
+    load() merges fields per slug and loses which line set which status; the journey
+    view needs the per-line sequence. Malformed lines are skipped with a stderr note.
+    """
+    path = path or LEDGER
+    out = []
+    with open(path) as f:
+        for n, line in enumerate(f, 1):
+            line = line.strip()
+            if not line: continue
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                print(f"ledger: skipping malformed line {n}", file=sys.stderr)
+    return out
+
 def upsert(obj):
     cur = load().get(obj.get('slug')) or {}
     prev = dict(cur) if cur else None
