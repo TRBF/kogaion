@@ -70,7 +70,7 @@ Artifacts(attempts: list[str], verifications: list[(filename, verdict)],
   | litcheck | `lit-check`, `litcheck`, `lit check` |
   | novelty | `novelty` |
   | compute | `computer`, `computation`, `gap round`, `drat-instance`, `\bsat\b` |
-  | solve | `solver`, `attempt`, `round` (compute patterns are tested first, so `gap round` and `computer round` are compute) |
+  | solve | `solver`, `attempt`, `round` at the start of the note (compute patterns are tested first, so `gap round` and `computer round` are compute) |
   | verify | `verifier`, `verification`, `lemma verifier`, `verifiers`, `critique` |
   | promote | `promoted to`, `upgraded to`, `downgraded to` |
   | writeup | `writeup`, `write-up` |
