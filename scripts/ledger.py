@@ -88,9 +88,15 @@ def upsert(obj):
     except Exception as e:  # never break the local ledger
         print(f"shared ledger (ignored): {e}", file=sys.stderr)
 
-def export_site(recs=None, path=None):
-    """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
+def export_site(recs=None, path=None, lines=None):
+    """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md.
+
+    `lines` are the raw ledger lines (load_events()); each problem gets a `journey` object from them
+    (scripts/journey.py export_journey) for the website's orrery and sigil figures.
+    """
+    import journey  # scripts/ is on sys.path when ledger.py runs; tests insert it
     recs = recs if recs is not None else load()
+    lines = lines if lines is not None else load_events()
     path = path or os.path.join(ROOT, 'site', 'data', 'ledger.json')  # ROOT may be overridden by callers
     if path == os.path.join(ROOT, 'site', 'data', 'ledger.json') and not os.path.isdir(os.path.join(ROOT, 'site')):
         return  # sparse install without the website: nothing to export
@@ -112,6 +118,7 @@ def export_site(recs=None, path=None):
             'blocked_on_human': r.get('blocked_on_human',''),
             'writeup_pdf': os.path.exists(os.path.join(ROOT,'problems',r['slug'],'writeup.pdf')),
             'updated': r.get('t'), 'history': r.get('history', []),
+            'journey': journey.export_journey(r['slug'], lines, r),
         })
     out.sort(key=lambda r: ((ORDER.index(r['status']) if r['status'] in ORDER else 99), r['slug']))
     os.makedirs(os.path.dirname(path), exist_ok=True)

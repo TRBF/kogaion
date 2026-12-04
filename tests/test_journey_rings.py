@@ -84,3 +84,24 @@ def test_other_slugs_are_ignored_and_whitespace_notes_count_in_history():
              L("a", note="Verifier 1: CORRECT", t="t3")]
     j = journey.export_journey("a", lines, {"slug": "a", "status": "OPEN"})
     assert [(e["kind"], e["h"]) for e in j["events"]] == [("verify", 1)]
+
+
+import json
+import ledger  # noqa: E402
+
+
+def test_export_site_writes_journey_for_every_problem(tmp_path, monkeypatch):
+    led = tmp_path / "ledger.jsonl"
+    led.write_text("\n".join(json.dumps(l) for l in MEUNIER + [
+        L("c", status="CANDIDATE", note="discovered by scout", t="2026-12-01T00:00:00+00:00")]) + "\n")
+    monkeypatch.setattr(ledger, "LEDGER", str(led))
+    out = tmp_path / "ledger.json"
+    ledger.export_site(path=str(out))
+    data = json.loads(out.read_text())
+    by = {p["slug"]: p for p in data["problems"]}
+    assert set(by) == {"m", "c"}
+    jm = by["m"]["journey"]
+    assert [e["kind"] for e in jm["events"]][:3] == ["lit", "lit", "lit"]
+    assert jm["rings"][-1] == {"status": "PARTIAL", "from": 7, "to": 9, "locked": True}
+    assert by["m"]["history"][jm["events"][5]["h"]]["note"] == "Verifier V3: CORRECT"   # h indexes history
+    assert by["c"]["journey"]["rings"] == [{"status": "CANDIDATE", "from": 0, "to": 1, "locked": False}]

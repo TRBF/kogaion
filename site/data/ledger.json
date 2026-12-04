@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-04T11:30:08+00:00",
+"generated": "2026-12-04T21:06:34+00:00",
 "counts": {
 "PARTIAL": 12,
 "ALREADY_SOLVED": 3,
@@ -58,7 +58,49 @@
 "t": "2026-12-01T10:48:35+00:00",
 "note": "Merged from PR #1 (external contributor). Maintainer re-verification: Lean build + axioms OK, Lean fidelity CORRECT, proof CORRECT (~90%), novelty NOT FIRST (two earlier public unrefereed proofs, 2026-11-27 and 2026-11-30). Status kept SOLVED_FORMAL as a formally verified independent proof; needs human expert review before any announcement."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-12-01T00:01:36+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 0
+},
+{
+"t": "2026-12-01T00:20:46+00:00",
+"kind": "verify",
+"status": "SOLVED_FORMAL",
+"h": 1
+},
+{
+"t": "2026-12-01T10:48:35+00:00",
+"kind": "break",
+"status": "SOLVED_FORMAL",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "UNVERIFIED",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "SOLVED_FORMAL",
+"from": 1,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "unknown",
+"6.4": "done"
+}
+}
 },
 {
 "slug": "kamatchi-arumugam-distance-antimagic",
@@ -118,7 +160,127 @@
 "t": "2026-12-02T15:06:55+00:00",
 "note": "Ledger bookkeeping (maintainer, laptop): result_summary and verification_level recorded from the verification reports so CI lint passes; no change to the result."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T21:41:55+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 3
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 4
+},
+{
+"t": "2026-11-30T22:36:25+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-12-02T13:09:37+00:00",
+"kind": "compute",
+"status": "PARTIAL",
+"h": 6
+},
+{
+"t": "2026-12-02T13:22:25+00:00",
+"kind": "other",
+"status": "SOLVED_INFORMAL",
+"h": 7
+},
+{
+"t": "2026-12-02T13:33:17+00:00",
+"kind": "lean",
+"status": "SOLVED_FORMAL",
+"h": 8
+},
+{
+"t": "2026-12-02T15:06:55+00:00",
+"kind": "break",
+"status": "SOLVED_FORMAL",
+"h": 9
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 3,
+"to": 5,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 5,
+"to": 6,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 6,
+"to": 7,
+"locked": true
+},
+{
+"status": "SOLVED_INFORMAL",
+"from": 7,
+"to": 8,
+"locked": true
+},
+{
+"status": "SOLVED_FORMAL",
+"from": 8,
+"to": 10,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "done"
+}
+}
 },
 {
 "slug": "barat-non-nested-matching-ordered-ramsey",
@@ -166,7 +328,91 @@
 "t": "2026-11-27T20:40:16+00:00",
 "note": "writeup.tex + pdf (9 pages). Fourth reader proved the lower-bound family for all n (blue A-C edge forces all B-internal edges nested under it; remaining blue edges meet C) and confirmed certificate logic."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:19+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:15:26+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T19:55:15+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T20:00:47+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T20:35:55+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 5
+},
+{
+"t": "2026-11-27T20:40:16+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 6
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 5,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 5,
+"to": 7,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "behague-hypercube-connected-1-factorization-r-d",
@@ -226,7 +472,109 @@
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: Lean formalizer stopped mid-work (was benchmarking d=12 checker). Partial Lean files may exist under lean/OpenProblems/OpenProblems/HypercubeFactorization*.lean and problems/.../lean/. TO RESUME: inspect, complete Tier 1-2 (statement + small-d kernel-checked certificates), report ceiling."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:20:53+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T16:47:23+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T17:19:50+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T18:05:41+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-27T18:09:39+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 6
+},
+{
+"t": "2026-11-27T18:44:23+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 7
+},
+{
+"t": "2026-11-27T18:54:08+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 8
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "PARTIAL",
+"h": 9
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 7,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 7,
+"to": 10,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "partial"
+}
+}
 },
 {
 "slug": "binary-determinant-spectrum",
@@ -274,7 +622,91 @@
 "t": "2026-12-01T23:56:26+00:00",
 "note": "2026-12-02 maintainer gate for external PR #2: merged; ledger record appended, not edited. Follow-ups for the author: cite the spectrum_det repository in novelty_check.md and writeup.tex; add an attempts/ note saying the round was computation-only."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:17+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:16:24+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-12-01T01:15:30+00:00",
+"kind": "other",
+"status": "OPEN",
+"h": 3
+},
+{
+"t": "2026-12-01T02:18:26+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-12-01T03:53:55+00:00",
+"kind": "verify",
+"status": "PARTIAL",
+"h": 5
+},
+{
+"t": "2026-12-01T23:56:26+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 6
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 4,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 4,
+"to": 5,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 5,
+"to": 7,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "hahn-rainbow-connection-dirac-rc2",
@@ -318,7 +750,85 @@
 "t": "2026-11-27T21:32:46+00:00",
 "note": "writeup.tex + pdf (8 pages); fourth reader confirmed lemma; n=12 single-pipeline caveat disclosed."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:18+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:16:24+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T21:15:32+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T21:28:29+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 4
+},
+{
+"t": "2026-11-27T21:32:46+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 5
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 4,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 4,
+"to": 6,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "unknown",
+"6.3": "partial",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "intersecting-triangulations-ekr",
@@ -366,7 +876,91 @@
 "t": "2026-11-27T19:17:26+00:00",
 "note": "writeup.tex + pdf (10 pages). Fourth reader audited the two drat-trim-checked N=10 CNFs against a third independent enumeration: all 237090 disjointness clauses, 484 groups, counter and no-ear clauses exact. Fan remark strengthened (fractional clique cover number > C_{N-3}). N=11 marked uncertified."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:06:40+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T16:05:21+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T18:58:57+00:00",
+"kind": "verify",
+"status": "PARTIAL",
+"h": 4
+},
+{
+"t": "2026-11-27T19:11:08+00:00",
+"kind": "lit",
+"status": "PARTIAL",
+"h": 5
+},
+{
+"t": "2026-11-27T19:17:26+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 6
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 4,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 4,
+"to": 7,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "kardos-strong-6-edge-colouring-truncated-cubic",
@@ -418,7 +1012,97 @@
 "t": "2026-11-27T19:36:17+00:00",
 "note": "writeup.tex + pdf (12 pages); fourth reader re-checked kinds (writeup_compute/kinds.py) and witnesses; corollary tightened; overstatement fixed."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:16:29+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T17:42:10+00:00",
+"kind": "compute",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T18:41:53+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T19:19:03+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-27T19:26:34+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 6
+},
+{
+"t": "2026-11-27T19:36:17+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 7
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 4,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 4,
+"to": 6,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 6,
+"to": 8,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "partial",
+"6.2": "done",
+"6.3": "done",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "kourovka-20-37-hooshmand-subset-factorization",
@@ -478,7 +1162,115 @@
 "t": "2026-12-02T15:06:55+00:00",
 "note": "Ledger bookkeeping (maintainer, laptop): result_summary and verification_level recorded from the verification reports so CI lint passes; no change to the result."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:19+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:16:24+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T20:19:38+00:00",
+"kind": "other",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T22:40:20+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"kind": "break",
+"status": "UNVERIFIED",
+"h": 6
+},
+{
+"t": "2026-11-30T22:10:09+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 7
+},
+{
+"t": "2026-12-02T13:28:12+00:00",
+"kind": "verify",
+"status": "PARTIAL",
+"h": 8
+},
+{
+"t": "2026-12-02T15:06:55+00:00",
+"kind": "break",
+"status": "PARTIAL",
+"h": 9
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 3,
+"to": 4,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 4,
+"to": 8,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 8,
+"to": 10,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "partial",
+"6.2": "done",
+"6.3": "unknown",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "kourovka-21-130-sun-distinct-cyclic-sums",
@@ -550,7 +1342,133 @@
 "t": "2026-11-27T21:27:50+00:00",
 "note": "writeup.tex + pdf (16 pages). Fourth reader: no proof errors; re-ran AP orderings (even L<80), extremal counts, small CN coefficients. TODO before release: fill Javaheri-de Wolf bib entry; AFR constant flagged as from memory (discussion only)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:50+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:04:30+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T15:15:36+00:00",
+"kind": "solve",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T15:42:32+00:00",
+"kind": "solve",
+"status": "IN_PROGRESS",
+"h": 4
+},
+{
+"t": "2026-11-27T16:48:18+00:00",
+"kind": "compute",
+"status": "IN_PROGRESS",
+"h": 5
+},
+{
+"t": "2026-11-27T16:57:04+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 6
+},
+{
+"t": "2026-11-27T17:02:04+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 7
+},
+{
+"t": "2026-11-27T18:35:25+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 8
+},
+{
+"t": "2026-11-27T18:46:46+00:00",
+"kind": "lit",
+"status": "PARTIAL",
+"h": 9
+},
+{
+"t": "2026-11-27T20:32:58+00:00",
+"kind": "compute",
+"status": "PARTIAL",
+"h": 10
+},
+{
+"t": "2026-11-27T21:19:14+00:00",
+"kind": "verify",
+"status": "PARTIAL",
+"h": 11
+},
+{
+"t": "2026-11-27T21:27:50+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 12
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 3,
+"to": 6,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 6,
+"to": 9,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 9,
+"to": 13,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "done",
+"6.3": "unknown",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "lattice-sensitivity-zd-colorings",
@@ -618,7 +1536,139 @@
 "t": "2026-11-27T20:45:50+00:00",
 "note": "Promoted to SOLVED_FORMAL (Boppana Conjecture 1 with c=3, k=4). Writeup Lean paragraph updated."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:19+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:14:03+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T18:19:46+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T18:24:37+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T18:33:38+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-27T18:38:21+00:00",
+"kind": "other",
+"status": "PARTIAL",
+"h": 6
+},
+{
+"t": "2026-11-27T18:50:00+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 7
+},
+{
+"t": "2026-11-27T19:35:06+00:00",
+"kind": "solve",
+"status": "PARTIAL",
+"h": 8
+},
+{
+"t": "2026-11-27T19:44:02+00:00",
+"kind": "other",
+"status": "SOLVED_INFORMAL",
+"h": 9
+},
+{
+"t": "2026-11-27T20:21:11+00:00",
+"kind": "lean",
+"status": "SOLVED_INFORMAL",
+"h": 10
+},
+{
+"t": "2026-11-27T20:45:50+00:00",
+"kind": "other",
+"status": "SOLVED_FORMAL",
+"h": 11
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 6,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 6,
+"to": 9,
+"locked": true
+},
+{
+"status": "SOLVED_INFORMAL",
+"from": 9,
+"to": 11,
+"locked": true
+},
+{
+"status": "SOLVED_FORMAL",
+"from": 11,
+"to": 12,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 12,
+"to": 12,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "partial",
+"6.2": "done",
+"6.3": "unknown",
+"6.4": "done"
+}
+}
 },
 {
 "slug": "meunier-stable-kneser-chromatic-number",
@@ -694,7 +1744,133 @@
 "t": "2026-11-30T22:41:11+00:00",
 "note": "Ledger lint fix: result_summary and verification_level fields added (CI Check was failing since the PARTIAL promotion)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:18+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:17:24+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T20:59:04+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T21:06:27+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T21:38:10+00:00",
+"kind": "solve",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-27T21:41:07+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 6
+},
+{
+"t": "2026-11-27T21:59:07+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 7
+},
+{
+"t": "2026-11-27T22:38:28+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 8
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "UNVERIFIED",
+"h": 9
+},
+{
+"t": "2026-11-30T22:09:12+00:00",
+"kind": "break",
+"status": "UNVERIFIED",
+"h": 10
+},
+{
+"t": "2026-11-30T22:25:12+00:00",
+"kind": "verify",
+"status": "PARTIAL",
+"h": 11
+},
+{
+"t": "2026-11-30T22:34:12+00:00",
+"kind": "writeup",
+"status": "PARTIAL",
+"h": 12
+},
+{
+"t": "2026-11-30T22:41:11+00:00",
+"kind": "break",
+"status": "PARTIAL",
+"h": 13
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 11,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 11,
+"to": 14,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "rectangle-free-grid-5-coloring",
@@ -746,7 +1922,97 @@
 "t": "2026-11-27T19:08:05+00:00",
 "note": "6.4 complete for the colourability part. Full 6.1-6.4 passed for the four cells; OBS_5 membership of G_{12,37}, G_{13,36} verified informally (counting + 13x35 certificate)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:14:24+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T18:02:18+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 3
+},
+{
+"t": "2026-11-27T18:09:04+00:00",
+"kind": "verify",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T18:09:39+00:00",
+"kind": "lit",
+"status": "PARTIAL",
+"h": 5
+},
+{
+"t": "2026-11-27T19:03:35+00:00",
+"kind": "lean",
+"status": "PARTIAL",
+"h": 6
+},
+{
+"t": "2026-11-27T19:08:05+00:00",
+"kind": "lean",
+"status": "PARTIAL",
+"h": 7
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 3,
+"to": 5,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 5,
+"to": 8,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "partial",
+"6.2": "done",
+"6.3": "unknown",
+"6.4": "done"
+}
+}
 },
 {
 "slug": "ulyanov-bicritical-snarks-almost-group-connected",
@@ -782,7 +2048,61 @@
 "t": "2026-12-01T19:53:47+00:00",
 "note": "Round 1 (2026-12-01): no counterexample; all bicritical snarks n<=28 and HoG bicritical lists n=30,32 (+7 sampled n=34) almost-Z2^2 and almost-Z4 (exact, cross-checked, UNVERIFIED by 6.3). Converse (non-bicritical => fails) proved by solvers A/B/C, critic: correct but KNOWN in substance (Macajova-Skoviera arXiv:1709.08111 Thm 4). Partial Z2^2 support cases (A Thms B-D). Round 2 running: prove KC (critic_round1.md), GKC induction, Z4 transfer."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-12-01T17:28:18+00:00",
+"kind": "other",
+"status": "CANDIDATE",
+"h": 1
+},
+{
+"t": "2026-12-01T17:34:56+00:00",
+"kind": "other",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-12-01T19:53:47+00:00",
+"kind": "solve",
+"status": "OPEN",
+"h": 3
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 4,
+"locked": true
+},
+{
+"status": "PARTIAL",
+"from": 4,
+"to": 4,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "done",
+"6.2": "done",
+"6.3": "done",
+"6.4": "none"
+}
+}
 },
 {
 "slug": "horak-rosa-extended-petersen-class-1",
@@ -826,7 +2146,85 @@
 "t": "2026-11-30T22:36:26+00:00",
 "note": "Computer round paused (local RAM): k = 2..9 complete with certificates, k = 10 partial. Set UNVERIFIED pending a separate verifier (own graph builder + colouring checker on all certs, re-derive the symmetry reduction) and a novelty check; finish k = 10, 11 on the cloud machine (k = 11 certs ~31 MB: gzip + gitignore). Resume commands in compute/report.md."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:59+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T21:51:02+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 3
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 4
+},
+{
+"t": "2026-11-30T22:36:26+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 5
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 3,
+"to": 5,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 5,
+"to": 6,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-21-27-derangement-products",
@@ -878,7 +2276,97 @@
 "t": "2026-11-30T22:15:19+00:00",
 "note": "Novelty check done (novelty_check.md): PARTIALLY KNOWN; 21.27 still OPEN and unmarked (v50 + Dec-2026 update). BF = arXiv:2409.01043 / Forum Math. Sigma 13 (2025) e98; LST conjecture is BF Conj 8, strong form Conj 11 (our 'Conj 7' label wrong); Remark 3.17 bound is q <= 7^481 not 7481. NEW: Remark 3.17 P1/P_{n-1} cases (4,3),(4,4),(4,5),(4,9),(5,2),(5,3),(6,2),(7,2),(8,2); all insoluble-stabiliser delta<=1/2 actions of the listed U/S/O/exceptional groups. NOT new: non-P1 L_n actions, soluble stabilisers, delta>1/2 (BF Lemma 3.22), O8+(3) entirely (delta 0.5003 > 1/2). Our-claim defects: S10(2) only 10/12 maximal classes (report says all); O12+(2) partial. ClassicalMaximals bug already fixed upstream (PR #181, v1.2 of 2026-11-27) -> reword; v1.2 also fixes duplicated/missing Omega+- classes for odd q -> rerun O8-(3) and phase-3 groups under v1.2 before PARTIAL. Awaiting verifier."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:07+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:06:40+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T20:19:39+00:00",
+"kind": "other",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T22:40:19+00:00",
+"kind": "compute",
+"status": "UNVERIFIED",
+"h": 4
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 5
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"kind": "break",
+"status": "UNVERIFIED",
+"h": 6
+},
+{
+"t": "2026-11-30T22:15:19+00:00",
+"kind": "lit",
+"status": "UNVERIFIED",
+"h": 7
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 3,
+"to": 4,
+"locked": true
+},
+{
+"status": "UNVERIFIED",
+"from": 4,
+"to": 8,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "avoidability-index-6-pattern",
@@ -910,7 +2398,55 @@
 "t": "2026-11-27T21:45:08+00:00",
 "note": "lit-check done. Medium-hard: candidate generation among 5-variable formulas + SAT for 5-unavoidability (finite but possibly huge) + morphic 6-avoidability construction. Statement fix: index-4 pattern is abwbcxcaybazac. Park (low T), possible future computation round."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:57+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T21:45:08+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "covering-system-moduli-p-minus-1",
@@ -942,7 +2478,55 @@
 "t": "2026-11-27T15:12:06+00:00",
 "note": "lit-check done. Both directions wide open; search space already exhausted far beyond our compute. Low T; park unless a structural idea appears."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:12:06+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "factor-difference-sets-intersection",
@@ -974,7 +2558,55 @@
 "t": "2026-11-27T15:07:55+00:00",
 "note": "lit-check done. Only tractable target is k=5 (a 6x5 all-square-sums grid), which is a hard Diophantine search; general answer likely NO but unprovable unconditionally. Low T; park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:07:55+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "great-circle-arrangement-3-colorability",
@@ -1006,7 +2638,55 @@
 "t": "2026-11-27T15:04:18+00:00",
 "note": "lit-check done. Next case n=12 = 1.03e10 arrangements (Scheucher-Rote 2019 enumeration, not downloadable at our disk budget); antipodal-colouring strengthening apparently refuted (Seamons 2026, unrefereed). Proof needs new ideas. Low T; keep for a structural-proof attempt later."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:04:18+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "guy-c8-distinct-subset-sums-a11",
@@ -1038,7 +2718,55 @@
 "t": "2026-11-27T15:04:18+00:00",
 "note": "lit-check done. Settling a(11) needs ~100-1000x Dyson n=10 effort or much stronger pruning; infeasible on this machine without a new idea. Keep OPEN, low T."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:04:18+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "gyarfas-3-colour-6-chromatic-monochromatic-p3",
@@ -1082,7 +2810,79 @@
 "t": "2026-11-30T22:35:14+00:00",
 "note": "Computer round paused (local RAM): no counterexample up to n=10 exhaustive, SAT-conditional to n=13. Resume on the cloud machine: n=11,12 decomposition test, n=13 geng, SAT n=14-16. Then a verifier on the SAT encoding + DRAT logging before any status change."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:59+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T21:42:36+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 3
+},
+{
+"t": "2026-11-30T22:09:13+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 4
+},
+{
+"t": "2026-11-30T22:35:14+00:00",
+"kind": "compute",
+"status": "OPEN",
+"h": 5
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 3,
+"to": 6,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "hoffman-singleton-decomposition-k50",
@@ -1114,7 +2914,55 @@
 "t": "2026-11-27T15:04:18+00:00",
 "note": "lit-check done. Symmetric searches likely duplicate unpublished Macaj/Wilsch work. New contributions: spectral/algebraic obstruction to 7 (or 6) copies, or asymmetric SAT search. Medium-low T."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:04:18+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "johnson-wickes-six-permutations-shatter-triples",
@@ -1146,7 +2994,55 @@
 "t": "2026-11-27T15:12:06+00:00",
 "note": "lit-check done. Experts actively closing the 0.43% gap; small-n computation useless for the limit. Park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:07+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:12:06+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kobon-triangles-k18",
@@ -1178,7 +3074,55 @@
 "t": "2026-11-27T18:16:24+00:00",
 "note": "lit-check done. Park. Side option: independently check Srirangam certificates."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:18+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:16:24+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-14-74-pyber-class-number-sylow-product",
@@ -1214,7 +3158,67 @@
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: GAP sweep stopped at launch; check compute/. One computation round was in progress; resume or re-dispatch."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:59+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T22:38:28+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 3
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 3,
+"to": 4,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-15-29-mann-p-group-iso-aut",
@@ -1254,7 +3258,79 @@
 "t": "2026-11-27T22:46:37+00:00",
 "note": "SESSION SHUTDOWN: GAP Aut(G)=G scan stopped; check compute/ for partial order-128/256 results. One computation round was in progress; resume or re-dispatch."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:17+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:15:27+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T20:19:38+00:00",
+"kind": "other",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T22:46:37+00:00",
+"kind": "break",
+"status": "OPEN",
+"h": 4
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 3,
+"to": 4,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 4,
+"to": 5,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-115-wilde-character-zero-order",
@@ -1286,7 +3362,55 @@
 "t": "2026-11-27T21:38:44+00:00",
 "note": "lit-check done. Active expert work (MNT 2026); a GAP sweep of the current CTblLib is cheap but unlikely to find anything. Park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T21:38:44+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-21-verret-normal-subgroups-index-12",
@@ -1318,7 +3442,55 @@
 "t": "2026-11-27T22:40:19+00:00",
 "note": "lit-check done. Expected answer NO; needs a new necessary condition for solvable groups; search is evidence only. Park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:28:58+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T22:40:19+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-50-lytkina-involutions-xy4",
@@ -1350,7 +3522,55 @@
 "t": "2026-11-27T18:27:19+00:00",
 "note": "lit-check done. Computational route: iterate 2-quotients (ANUPQ/NQ) adding (uv)^4 relators for short involution words until stable, then verify law; gives a quotient / lower bound only, finiteness needs theory. Revisit once GAP+anupq works."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:17+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:27:19+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-51-machale-odd-order-class-number",
@@ -1382,7 +3602,55 @@
 "t": "2026-11-27T15:31:11+00:00",
 "note": "lit-check done. Full proof out of reach by known families; park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:07+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:31:11+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-52-machale-order-minus-classes",
@@ -1414,7 +3682,55 @@
 "t": "2026-11-27T15:31:12+00:00",
 "note": "lit-check done. Open: j=14 (r(G)=2^18, |G|<=442368), 34, 64, >120. Needs GAP-scale group constructions; park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:07+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:31:12+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "triangle-into-n-congruent-triangles",
@@ -1446,7 +3762,55 @@
 "t": "2026-11-27T15:10:02+00:00",
 "note": "lit-check done. Scout target N=19 is dead. Active competition; low novelty. Park."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:10:02+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "agrawal-conjecture-counterexample",
@@ -1470,7 +3834,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "barbeau-prime-reciprocal-product",
@@ -1494,7 +3882,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "berge-fulkerson",
@@ -1518,7 +3930,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "binomial-least-prime-factor-exceptions",
@@ -1542,7 +3978,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-erdos-integral-8-points-general-position",
@@ -1566,7 +4026,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-erdos-szekeres-es7",
@@ -1590,7 +4074,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-halving-lines-h28",
@@ -1614,7 +4122,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-rectilinear-crossing-number-k28",
@@ -1638,7 +4170,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-thrackle-13-vertices",
@@ -1662,7 +4218,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "calbet-two-families-intersection-two",
@@ -1686,7 +4266,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "cambie-list-packing-exceeds-choosability-plus-one",
@@ -1710,7 +4314,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings",
@@ -1734,7 +4362,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "casas-alvero",
@@ -1758,7 +4410,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "central-binomial-coprime-105",
@@ -1782,7 +4458,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "convex-polygon-vertex-distinct-distances",
@@ -1806,7 +4506,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "conway-99-graph",
@@ -1830,7 +4554,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "conway-thrackle-conjecture",
@@ -1854,7 +4602,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dag-equal-linear-extensions-cequalsp",
@@ -1878,7 +4650,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "distance-multiplicities-1-to-n-1-general-position",
@@ -1902,7 +4698,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dniester-1-126-slinko-min-dim-nonspecial-jordan",
@@ -1926,7 +4746,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dniester-2-54-kostrikin-orthogonal-decomposition-sl6",
@@ -1950,7 +4794,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dniester-2-91-slinko-min-dim-nilpotent-exceptional-jordan",
@@ -1974,7 +4842,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "earth-moon-biplanar-chromatic",
@@ -1998,7 +4890,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "edge-coloring-complete-geometric-graphs",
@@ -2022,7 +4938,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "edge-unfolding-polycubes",
@@ -2046,7 +4986,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-clique-building-game-blue-wins",
@@ -2070,7 +5034,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-faber-lovasz-small-n",
@@ -2094,7 +5082,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-furedi-loebl-sos-trees-small-n",
@@ -2118,7 +5130,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-gyarfas-power-of-two-cycle",
@@ -2142,7 +5178,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-hypercube-c4-free-half",
@@ -2166,7 +5226,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-min-diameter-equilateral-triangle",
@@ -2190,7 +5274,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-nesetril-strong-chromatic-index",
@@ -2214,7 +5322,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-rousseau-sparse-halves-triangle",
@@ -2238,7 +5370,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-selfridge-tau-max",
@@ -2262,7 +5418,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-straus-consecutive-product-divisibility",
@@ -2286,7 +5466,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "erdos-szekeres-es7",
@@ -2310,7 +5514,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "graceful-tree",
@@ -2334,7 +5562,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "graham-folkman-graph-under-100-vertices",
@@ -2358,7 +5610,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-16-ruzsa-x-3y-2z-2w",
@@ -2382,7 +5658,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-20-ellenberg-isosceles-free-grid",
@@ -2406,7 +5706,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-21-rado-three-variable-sharp-constant",
@@ -2430,7 +5754,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-24-affine-copies-013",
@@ -2454,7 +5802,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-27-no-unique-sums-zp",
@@ -2478,7 +5850,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-28-unfair-01-uniform-sum",
@@ -2502,7 +5898,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-33-additive-basis-zq-sqrt2",
@@ -2526,7 +5946,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-35-autoconvolution-cinfty",
@@ -2550,7 +5994,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-40-linear-covering-codes-f2",
@@ -2574,7 +6042,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-61-erdos-newman-squares",
@@ -2598,7 +6090,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-68-four-on-a-line-fp2",
@@ -2622,7 +6138,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-70-big-line-big-clique-next-case",
@@ -2646,7 +6186,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-72-no-three-in-line-2n",
@@ -2670,7 +6234,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "green-75-kupitz-perles-balanced-line",
@@ -2694,7 +6282,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "guy-d21-perfect-triangle",
@@ -2718,7 +6330,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "haxell-cycles-plus-k4s-4-colourable",
@@ -2742,7 +6378,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "heesch-number-7",
@@ -2766,7 +6426,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "herzog-schonheim-nonsolvable",
@@ -2790,7 +6474,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "independence-sequence-trees-unimodal",
@@ -2814,7 +6522,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "intersecting-ap-families",
@@ -2838,7 +6570,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "johnson-graph-j2k-k-chromatic",
@@ -2862,7 +6618,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kobon-triangles-18-lines",
@@ -2886,7 +6666,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-12-55-mann-number-of-p-groups-monotone",
@@ -2910,7 +6714,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-14-44-kazarin-sangroniz-class-number-coprime-product",
@@ -2934,7 +6762,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-15-99-number-of-groups-of-order-n-surjective",
@@ -2958,7 +6810,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-16-3-arad-distinct-class-sizes",
@@ -2982,7 +6858,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-16-4-arad-product-of-classes-simple",
@@ -3006,7 +6906,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-18-117-shumyatsky-coprime-commutators",
@@ -3030,7 +6954,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-18-56-cutolo-2-groups-core-index",
@@ -3054,7 +7002,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-19-108-wilde-p-group-character-zero",
@@ -3078,7 +7050,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-113-vaughan-lee-schur-multiplier-exponent",
@@ -3102,7 +7098,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-49-lucchini-2-generated-exponent",
@@ -3126,7 +7146,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-78-qian-codegree-element-order",
@@ -3150,7 +7194,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-20-99-sun-disjoint-cosets-gcd",
@@ -3174,7 +7242,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-21-109-qian-derived-length-codegrees",
@@ -3198,7 +7290,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-21-25-sylow-2-generation-simple",
@@ -3222,7 +7338,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-21-89-partitions-divide-factorial",
@@ -3246,7 +7386,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-21-93-herzog-schonheim",
@@ -3270,7 +7434,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kourovka-4-13-berkovich-noninner-automorphism",
@@ -3294,7 +7482,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "kusner-l1-equilateral-dim7",
@@ -3318,7 +7530,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "leader-long-antipodal-geodesic-one-colour-change",
@@ -3342,7 +7578,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "lonely-runner-16",
@@ -3366,7 +7626,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic",
@@ -3390,7 +7674,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "lyapin-5-1-power-semigroups-finite-tamura",
@@ -3414,7 +7722,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "mattiolo-5-edge-connected-5-regular-class-2",
@@ -3438,7 +7770,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "mattiolo-poorly-matchable-5-edge-connected-5-graph",
@@ -3462,7 +7818,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "meir-moser-reciprocal-rectangles",
@@ -3486,7 +7866,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "monochromatic-empty-triangles",
@@ -3510,7 +7914,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "most-circular-partition-of-square",
@@ -3534,7 +7962,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "murty-simon-diameter-2-critical",
@@ -3558,7 +8010,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "nc0-3-permutation-complexity",
@@ -3582,7 +8058,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "odd-covering-system",
@@ -3606,7 +8106,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "odd-distinct-covering-system",
@@ -3630,7 +8154,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "one-third-two-thirds-conjecture",
@@ -3654,7 +8202,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "partition-n-two-sets-avoid-monotone-3ap",
@@ -3678,7 +8250,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "perfect-1-factorization-k64",
@@ -3702,7 +8298,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "pierce-expansion-length",
@@ -3726,7 +8346,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "pierce-expansion-length-shallit",
@@ -3750,7 +8394,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "pointed-pseudotriangulations-vs-triangulations",
@@ -3774,7 +8442,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "product-of-linear-polynomials-nlogn",
@@ -3798,7 +8490,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "quartic-rationally-derived-polynomial",
@@ -3822,7 +8538,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "rajnik-half-flow-pair-conjecture",
@@ -3846,7 +8586,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "ramsey-c4-star",
@@ -3870,7 +8634,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "randomized-vs-quantum-query-gap-total-functions",
@@ -3894,7 +8682,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "rectangling-a-rectangle-rational",
@@ -3918,7 +8730,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "reflexivity-of-point-sets",
@@ -3942,7 +8778,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "regular-pentagon-faced-sphere-polyhedra",
@@ -3966,7 +8826,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "rolling-die-labeled-board-complexity",
@@ -3990,7 +8874,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "sets-distinct-subset-sums",
@@ -4014,7 +8922,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "seymour-second-neighbourhood",
@@ -4038,7 +8970,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "shannon-capacity-c7",
@@ -4062,7 +9018,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "sidon-with-one-exception",
@@ -4086,7 +9066,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "sierpinski-2k3l-covering",
@@ -4110,7 +9114,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "simplexity-of-cube",
@@ -4134,7 +9162,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "star-chromatic-index-subcubic",
@@ -4158,7 +9210,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "strong-edge-colouring-delta-4",
@@ -4182,7 +9258,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "szemeredi-distinct-distances-no-three-collinear",
@@ -4206,7 +9306,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "szymanski-hypercube-routing-n5",
@@ -4230,7 +9354,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "three-longest-paths-common-vertex",
@@ -4254,7 +9402,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "triangle-free-5n-bipartite-n2",
@@ -4278,7 +9450,31 @@
 "t": "2026-11-27T15:00:47+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "tuza-type-a-order-complexity",
@@ -4302,7 +9498,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "unfair-01-polynomial-conjecture",
@@ -4326,7 +9546,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "union-closed-sets",
@@ -4350,7 +9594,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "vertex-pi-floodlights",
@@ -4374,7 +9642,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "word-representable-rep-number-above-half-n",
@@ -4398,7 +9690,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "discovered by scout"
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": false
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "graham-3-coloring-plane-avoid-triangle",
@@ -4434,7 +9750,67 @@
 "t": "2026-11-27T18:00:13+00:00",
 "note": "Computation: no 4-chromatic T-copy hypergraph found (up to ~11k points). Residue-colouring lemma gives necessary conditions on any counterexample (coordinate field degree >= 4, no small conjugation-fixed primes). Side product: 3 fully certified (DRAT) new 2-Ramsey triangles (1,.801,.294), (1,.9085,.126), (1,.984,.252) -- relevant to Erdos #173; novelty unchecked. Stalled on P58; report in compute/report.md."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:06:40+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T18:00:13+00:00",
+"kind": "compute",
+"status": "STALLED",
+"h": 3
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "STALLED",
+"from": 3,
+"to": 4,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "luzar-sotak-2-homogeneous-cubic-four-colours",
@@ -4478,7 +9854,85 @@
 "t": "2026-11-27T22:23:55+00:00",
 "note": "Round complete (computer + 2 solvers). Partials (UNVERIFIED, recorded): exhaustive truth of 5.1 for n<=20 and exactly 6 bridgeless cubic graphs without 2-homog colouring up to n=20; Type Lemma h(G)=min_s chi(H_s); quotient characterisation h(G)=min_s chi(Q_s); Theorem B bridge decomposition reducing 5.1 to bridgeless + 2-connected {2,3}-graphs; Theorem P 2-edge-cut gluing via 7 boundary patterns; naive merging provably fails; split-structure hypothesis refuted (n=8). Obstruction: 4-colourability across a 2-edge cut is non-local (D-pattern pieces need >=5 colours). Two solvers hit the same wall -> STALLED per policy."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:50+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:03:20+00:00",
+"kind": "lit",
+"status": "OPEN",
+"h": 2
+},
+{
+"t": "2026-11-27T16:16:11+00:00",
+"kind": "compute",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T17:03:31+00:00",
+"kind": "solve",
+"status": "IN_PROGRESS",
+"h": 4
+},
+{
+"t": "2026-11-27T22:23:55+00:00",
+"kind": "compute",
+"status": "STALLED",
+"h": 5
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "OPEN",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 3,
+"to": 5,
+"locked": true
+},
+{
+"status": "STALLED",
+"from": 5,
+"to": 6,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "monotone-ap-permutations-of-z",
@@ -4522,7 +9976,79 @@
 "t": "2026-11-27T18:06:12+00:00",
 "note": "Round 1 complete (2 solvers + computer): no progress on k in {3,4}. Partials: no finite-window certificate can exist (2-adic order 3AP-free on finite sets); bounded-lag lists impossible (certified UNSAT up to lag 4 at n=92; cross-sign lag 7/4 theorem by hand); Ho-type block constructions on Z fail via two-sided reflection traps; negation-symmetric merges die at once. Crowded by active AI-assisted repos. Stalled."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:09:40+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T16:45:53+00:00",
+"kind": "solve",
+"status": "IN_PROGRESS",
+"h": 3
+},
+{
+"t": "2026-11-27T16:56:20+00:00",
+"kind": "solve",
+"status": "IN_PROGRESS",
+"h": 4
+},
+{
+"t": "2026-11-27T18:06:12+00:00",
+"kind": "compute",
+"status": "STALLED",
+"h": 5
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 5,
+"locked": true
+},
+{
+"status": "STALLED",
+"from": 5,
+"to": 6,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "rainbow-multiples-coloring-n-smooth",
@@ -4558,7 +10084,67 @@
 "t": "2026-11-27T17:57:14+00:00",
 "note": "n=195 undecided after computation. Finite-interval SAT cannot decide (known-NO cases 205/211 are SAT at same N). Periodic single-prime-quotient colourings excluded for small levels (unrefereed reduction); Wang-Wang method fails for three prime factors. Needs a new three-prime argument. Stalled; partial data in compute/report.md."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:10:02+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T17:57:14+00:00",
+"kind": "compute",
+"status": "STALLED",
+"h": 3
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "STALLED",
+"from": 3,
+"to": 4,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "salia-double-hall-cycle-covering-a",
@@ -4594,7 +10180,67 @@
 "t": "2026-11-27T20:46:05+00:00",
 "note": "Computation round: |A|=8 not decided (1/19 root cases complete, no counterexample; Hamiltonian-path case killed after 150 nodes). n<=6 independently confirmed by two LP-based branch-and-bound implementations (no certificate; HiGHS floating point). Pure SAT/CP-SAT do not scale past n=6 (Hall counting). Finishing n=8 needs ~1e5 nodes = compiled B&B, days of CPU. No bound on |B| for a minimal counterexample found (N-hat not supermodular). Stalled per policy; resumable from bnb2_n8 checkpoints."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T18:07:19+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T18:15:26+00:00",
+"kind": "lit",
+"status": "IN_PROGRESS",
+"h": 2
+},
+{
+"t": "2026-11-27T20:46:05+00:00",
+"kind": "compute",
+"status": "STALLED",
+"h": 3
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "IN_PROGRESS",
+"from": 2,
+"to": 3,
+"locked": true
+},
+{
+"status": "STALLED",
+"from": 3,
+"to": 4,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "minimum-circles-small-n",
@@ -4626,7 +10272,55 @@
 "t": "2026-11-27T15:10:02+00:00",
 "note": "lit-check done: already solved."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T15:00:47+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:06+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:10:02+00:00",
+"kind": "lit",
+"status": "ALREADY_SOLVED",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "ALREADY_SOLVED",
+"from": 2,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "propp-benzel-t103-n-2n-3-formula",
@@ -4658,7 +10352,55 @@
 "t": "2026-11-27T15:06:39+00:00",
 "note": "lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:06:39+00:00",
+"kind": "lit",
+"status": "ALREADY_SOLVED",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "ALREADY_SOLVED",
+"from": 2,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "propp-benzel-type-013-existence",
@@ -4690,7 +10432,55 @@
 "t": "2026-11-27T22:23:55+00:00",
 "note": "lit-check done: already solved. Open remainder: counting type-013 tilings."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T21:29:00+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T22:23:55+00:00",
+"kind": "lit",
+"status": "ALREADY_SOLVED",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "ALREADY_SOLVED",
+"from": 2,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "bmp-unit-distances-u23",
@@ -4722,7 +10512,55 @@
 "t": "2026-11-27T15:09:10+00:00",
 "note": "lit-check done. Compute far beyond this machine (AMP: ~5000 CPU-h for n=18-19). Demoted."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T15:01:07+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:09:10+00:00",
+"kind": "lit",
+"status": "AMBIGUOUS",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "AMBIGUOUS",
+"from": 2,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "cfg-heilbronn-square-n10",
@@ -4754,7 +10592,55 @@
 "t": "2026-11-27T15:04:18+00:00",
 "note": "lit-check done. Effectively claimed by another group; demoted. Scout had conflated Sudermann-Merx MINLP (no Lean) with the separate Lean n=9 proof."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "CANDIDATE",
+"h": 0
+},
+{
+"t": "2026-11-27T14:58:49+00:00",
+"kind": "lit",
+"status": "LITCHECK",
+"h": 1
+},
+{
+"t": "2026-11-27T15:04:18+00:00",
+"kind": "lit",
+"status": "AMBIGUOUS",
+"h": 2
+}
+],
+"rings": [
+{
+"status": "CANDIDATE",
+"from": 0,
+"to": 1,
+"locked": true
+},
+{
+"status": "LITCHECK",
+"from": 1,
+"to": 2,
+"locked": true
+},
+{
+"status": "AMBIGUOUS",
+"from": 2,
+"to": 3,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "behague-tournament-inversion-dijoin-constant",
@@ -4778,7 +10664,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "deb-higher-order-stirling-cycle-log-concave",
@@ -4802,7 +10712,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: SOLVED (claimed) Oct 2026, arXiv:2610.09362."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dimitrov-square-patterns-wilf-equivalence",
@@ -4826,7 +10760,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: SOLVED (claimed) Oct 2025, arXiv:2510.18761. Not to be pursued."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "dudek-rodl-size-ramsey-k13-minus-edge",
@@ -4850,7 +10808,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: n=4 case SOLVED (McKay 2016). General question open but n>=5 is out of reach (r_3(5,5) unknown)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-barnette-conjecture",
@@ -4874,7 +10856,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: LIKELY SOLVED: OpenAI-announced proof (2026) with human exposition and strengthening by Li, arXiv 2610.30490 (Oct 2026). Wikipedia still lists open."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-brouwer-conjecture",
@@ -4898,7 +10904,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: LIKELY SOLVED: arXiv 2607.17293 (2026) states the conjecture 'has been confirmed by Kothari and Tudose (2026)'. Wikipedia article not yet updated."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-gamma-theta-eternal-domination",
@@ -4922,7 +10952,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: DISPROVED 2026 per the dedicated Wikipedia article (complement of the 243-vertex Berlekamp–van Lint–Seidel graph); list page still shows it as open."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-imbalance-conjecture",
@@ -4946,7 +11000,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedia/OPG stale."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-sister-beiter-corrected",
@@ -4970,7 +11048,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "flag-three-chromatic-0-2-graphs",
@@ -4994,7 +11096,31 @@
 "t": "2026-11-27T14:58:09+00:00",
 "note": "scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026)."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"kind": "lit",
+"status": "SKIPPED",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "SKIPPED",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 },
 {
 "slug": "_policy",
@@ -5018,7 +11144,31 @@
 "t": "2026-11-27T20:13:05+00:00",
 "note": "2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; verification never budget-limited; revisit only on new external input. See ORCHESTRATOR.md section 9."
 }
-]
+],
+"journey": {
+"events": [
+{
+"t": "2026-11-27T20:13:05+00:00",
+"kind": "other",
+"status": "POLICY",
+"h": 0
+}
+],
+"rings": [
+{
+"status": "POLICY",
+"from": 0,
+"to": 1,
+"locked": true
+}
+],
+"ladder": {
+"6.1": "unknown",
+"6.2": "unknown",
+"6.3": "unknown",
+"6.4": "unknown"
+}
+}
 }
 ]
 }
