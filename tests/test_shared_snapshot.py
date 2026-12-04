@@ -28,10 +28,11 @@ def env(tmp_path, monkeypatch):
     out = tmp_path / "shared.json"; out_lb = tmp_path / "leaderboard.json"
     monkeypatch.setattr(ss, "OUT", str(out)); monkeypatch.setattr(ss, "OUT_LEADERBOARD", str(out_lb))
     monkeypatch.setenv("KOGAION_SNAPSHOT_KEY", "k")
-    calls = {"fail": False, "seen": [], "lb": LB}
+    calls = {"fail": False, "fail_lb": False, "seen": [], "lb": LB}
     def fake_get(api, key, path):
         calls["seen"].append((api, key, path))
         if calls["fail"]: raise ss.urllib.error.URLError("down")
+        if calls["fail_lb"] and path == "leaderboard": raise ss.urllib.error.URLError("down")
         return PROBLEMS if path == "problems" else SUBS if path == "submissions" else calls["lb"]
     monkeypatch.setattr(ss, "get", fake_get)
     return out, calls
@@ -131,3 +132,18 @@ def test_leaderboard_failure_keeps_both_files(env, capsys):
     with pytest.raises(SystemExit):
         ss.main()
     assert (out.read_text(), (out.parent / "leaderboard.json").read_text()) == before
+
+def test_leaderboard_failure_still_refreshes_the_board(env, capsys):
+    out, calls = env
+    ss.main(); capsys.readouterr()
+    lb_path = out.parent / "leaderboard.json"
+    board_before = out.read_text(); lb_before = lb_path.read_text()
+    doc = json.loads(board_before); doc["fetched_at"] = "2020-01-01T00:00:00+00:00"; out.write_text(json.dumps(doc))
+    calls["fail_lb"] = True
+    with pytest.raises(SystemExit) as e:
+        ss.main()
+    err = capsys.readouterr().err
+    assert e.value.code != 0 and e.value.code
+    assert "leaderboard failed" in err
+    assert json.loads(out.read_text())["fetched_at"] != "2020-01-01T00:00:00+00:00"  # the board file was refreshed
+    assert lb_path.read_text() == lb_before  # the leaderboard file kept its previous content

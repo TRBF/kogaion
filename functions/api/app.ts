@@ -7,7 +7,7 @@ import type { Background } from "./archive.ts";
 import type { Env } from "./auth.ts";
 import type { Db } from "./db.ts";
 import { ApiError, INVALID_ID_BODY, isDataError } from "./errors.ts";
-import { githubUsersFromEnv } from "./github.ts";
+import { GitHubUsers } from "./github.ts";
 import type { GitHubApp, GitHubClient, GitHubUserLookup } from "./github.ts";
 import { BoardCache, boardRoutes } from "./routes/board.ts";
 import { claimsRoutes } from "./routes/claims.ts";
@@ -33,7 +33,8 @@ export interface AppOptions {
   testHooks?: boolean;
   /** awaited before every request: the schema migration */
   ready?: Promise<unknown>;
-  /** resolves registration tokens to GitHub users; the stub when KOGAION_GITHUB_USERS_STUB=1 */
+  /** resolves registration tokens to GitHub users; defaults to the real lookup. bin/serve.ts passes
+   *  githubUsersFromEnv(), which substitutes the stub when KOGAION_GITHUB_USERS_STUB=1 (tests only). */
   githubUsers?: GitHubUserLookup;
 }
 
@@ -70,7 +71,7 @@ export function createApp(opts: AppOptions): App {
   const archive = new Archive(opts.github ?? null, background);
   const board = new BoardCache();
   const leaderboard = new LeaderboardCache();
-  const users = opts.githubUsers ?? githubUsersFromEnv();
+  const users = opts.githubUsers ?? new GitHubUsers();
   const app = new Hono<Env>();
 
   app.onError((e, c) => {

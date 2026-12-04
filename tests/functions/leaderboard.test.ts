@@ -16,6 +16,8 @@ describe("classify", () => {
     expect(classify("partial", "independent_reproof")).toBe("reproof");
     expect(classify("pass", "known")).toBe("known");
     expect(classify("partial", "known")).toBe("known");
+    expect(classify("fail", "known")).toBeNull();
+    expect(classify(null, "known")).toBeNull();
     expect(classify("fail", "new")).toBeNull();
     expect(classify("pass", null)).toBeNull();
     expect(classify(null, "new")).toBeNull();

@@ -86,13 +86,19 @@ The archive bot's GitHub App (`kogaion-archive-bot`) is installed on `TRBF/kogai
 ## Leaderboard
 
 `GET /leaderboard` is public and cached 60 s; `scripts/shared_snapshot.py` commits `site/data/leaderboard.json`
-next to the board snapshot. Owner steps after deploy:
+next to the board snapshot. Rollout order:
 
-1. GitHub → Settings → Developer settings → OAuth Apps → New. Any name and homepage; enable **Device flow**. Paste
-   the Client ID into `GITHUB_OAUTH_CLIENT_ID` in `scripts/kogaion_sync.py` and commit. No client secret is used.
-2. Run `scripts/ledger.py link-github` once with the maintainer lab's `.kogaion/lab.toml` so the owner's accepted
+1. Create the GitHub OAuth App (Settings → Developer settings → OAuth Apps → New; any name and homepage; enable
+   **Device flow**; no client secret is used). Paste the Client ID into `GITHUB_OAUTH_CLIENT_ID` in
+   `scripts/kogaion_sync.py` and commit it on the feature branch before merging, or set `KOGAION_GITHUB_CLIENT_ID`
+   in the environment of every machine that registers. Until the id is set, `register` prints instructions and
+   exits 1.
+2. `neon deploy` the API. From this moment `POST /labs` rejects registrations without a token (older clients get
+   400 `github_required`), and `GET /leaderboard` exists.
+3. Merge to main. The snapshot workflow starts writing `site/data/leaderboard.json`; if the API is not deployed
+   yet it keeps the previous file and still refreshes the board.
+4. Run `scripts/ledger.py link-github` once with the maintainer lab's `.kogaion/lab.toml` so the owner's accepted
    submissions appear under their GitHub login.
-3. `neon deploy` as usual; the schema change is additive and applies on the function's first request.
 
 ## Daily surface
 

@@ -32,7 +32,7 @@ export interface Leaderboard { fetched_at: string; skipped: number; users: Leade
 
 /** The spec's outcome table; null for any pair outside it (should not occur after acceptance). */
 export function classify(fidelity: string | null, novelty: string | null): Outcome | null {
-  if (novelty === "known") return "known";
+  if (novelty === "known") return fidelity === "pass" || fidelity === "partial" ? "known" : null;
   if (novelty === "independent_reproof") return fidelity === "pass" || fidelity === "partial" ? "reproof" : null;
   if (novelty === "new") return fidelity === "pass" ? "formal" : fidelity === "partial" ? "partial" : null;
   return null;

@@ -5,7 +5,8 @@ import { Db, databaseUrl, isoTimestamp } from "../../functions/api/db.ts";
 import { ApiError } from "../../functions/api/errors.ts";
 import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
 import { GitHubError, GitHubUsers, StubGitHubUsers, githubUsersFromEnv } from "../../functions/api/github.ts";
-import type { Transport } from "../../functions/api/github.ts";
+import type { GitHubUserLookup, Transport } from "../../functions/api/github.ts";
+import { lookupUser } from "../../functions/api/routes/labs.ts";
 
 describe("db", () => {
   it("timestamps are serialized like Python's datetime.isoformat()", () => {
@@ -79,5 +80,33 @@ describe("github user lookup", () => {
     await expect(s.user("gho_real")).rejects.toMatchObject({ status: 401 });
     expect(githubUsersFromEnv({ KOGAION_GITHUB_USERS_STUB: "1" })).toBeInstanceOf(StubGitHubUsers);
     expect(githubUsersFromEnv({})).toBeInstanceOf(GitHubUsers);
+  });
+});
+
+describe("lookupUser", () => {
+  it("maps a GitHub transport failure to a retryable 502 github_unavailable", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new GitHubError(500, "boom"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject(
+        { status: 502, code: "github_unavailable", retry: true });
+    } finally { console.warn = orig; }
+  });
+
+  it("maps a 401 to a non-retryable 400 github_token_invalid", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new GitHubError(401, "Bad credentials"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject(
+        { status: 400, code: "github_token_invalid" });
+    } finally { console.warn = orig; }
+  });
+
+  it("maps a plain Error to a 502 as well", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new Error("socket reset"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject({ status: 502, code: "github_unavailable" });
+    } finally { console.warn = orig; }
   });
 });

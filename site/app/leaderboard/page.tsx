@@ -23,7 +23,7 @@ export default function LeaderboardPage() {
         <div>
           <h1>Who solved what.</h1>
           <p className="lede" style={{ marginTop: 12 }}>
-            Every lab registers with a GitHub account. A solve counts when one of that user's labs submits a Lean proof that the shared ledger rebuilds, checks against the original statement, and finds new. Nothing else moves the board.
+            Labs tie themselves to a GitHub account at registration, or later with link-github. A solve counts when one of that user's labs submits a Lean proof that the shared ledger rebuilds, checks against the original statement, and reviews for novelty. New results rank above independent reproofs, which rank above known results. Nothing else moves the board.
           </p>
         </div>
       </div>

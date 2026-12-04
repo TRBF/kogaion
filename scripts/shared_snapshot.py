@@ -5,7 +5,10 @@ Usage: shared_snapshot.py [--api URL] [--key KEY] [--out PATH] [--out-leaderboar
 Env:   KOGAION_API_URL (default https://api.kogaion-lab.com), KOGAION_SNAPSHOT_KEY (an ordinary lab key such as
        `snapshot-bot`, never the maintainer key; it only reads). Flags override the environment.
 
-Prints "changed" or "unchanged" and exits 0; exits 1 on any API failure, leaving the previous file untouched.
+Prints "changed" or "unchanged" and exits 0 on success. Exits 1 if the problems/submissions fetch fails, leaving
+both files untouched. If only the leaderboard fetch fails (e.g. the API is deployed but /leaderboard is not live
+yet), site/data/shared.json is still refreshed and site/data/leaderboard.json keeps its previous content; a
+"leaderboard failed, previous file kept: <e>" message goes to stderr and the process still exits 1.
 "unchanged" compares everything except fetched_at, so the Action commits only when the board moved; fetched_at is
 still refreshed (and committed) every REFRESH_HOURS so a healthy but quiet board never looks stale on the site.
 The leaderboard (GET /leaderboard, public) is stored as the API returns it; "changed" is printed when either file moved.
@@ -103,15 +106,22 @@ def main(argv=None):
     out = a.out or OUT
     if not key:
         sys.exit("KOGAION_SNAPSHOT_KEY not set")
+    out_lb = a.out_leaderboard or OUT_LEADERBOARD
+    exc = (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException)
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         problems, submissions = get(api, key, "problems"), get(api, key, "submissions")
         new = build(problems, submissions, fetched_at)
-        lb = _leaderboard(get(api, key, "leaderboard"), fetched_at)
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException) as e:
+    except exc as e:
         sys.exit(f"snapshot failed, previous files kept: {e}")
+    try:
+        lb = _leaderboard(get(api, key, "leaderboard"), fetched_at)
+    except exc as e:
+        print(f"leaderboard failed, previous file kept: {e}", file=sys.stderr)
+        _refresh(out, new)
+        sys.exit(1)
     changed = _refresh(out, new)
-    changed = _refresh(a.out_leaderboard or OUT_LEADERBOARD, lb) or changed
+    changed = _refresh(out_lb, lb) or changed
     print("changed" if changed else "unchanged"); return 0
 
 if __name__ == "__main__":

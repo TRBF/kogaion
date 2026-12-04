@@ -89,10 +89,11 @@ verdicts:
 | `formal` | `pass` | `new` |
 | `partial` | `partial` | `new` |
 | `reproof` | `pass` or `partial` | `independent_reproof` |
-| `known` | any | `known` |
+| `known` | `pass` or `partial` | `known` |
 
 Everything else (informal, queued, building, failed build, failed fidelity, awaiting review) contributes nothing
-and is not listed. A disabled lab's past solves still count: history is history.
+and is not listed. A disabled lab's past solves still count: history is history. A submission whose fidelity was
+later re-reviewed to `fail` scores nothing, whatever its novelty.
 
 **Rank** is lexicographic on `(formal desc, partial desc, reproof desc, known desc, first_accepted_at asc,
 github_login asc)`. The rank number increments for every row (no shared ranks).
