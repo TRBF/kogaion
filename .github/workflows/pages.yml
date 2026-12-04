@@ -42,8 +42,10 @@ jobs:
           if [ -n "$GITHUB_TOKEN" ]; then python3 scripts/record_traffic.py || echo "::warning::install stats not refreshed"; else echo "::warning::TRAFFIC_TOKEN unset; using committed install stats"; fi
           if [ -n "$KOGAION_SNAPSHOT_KEY" ]; then python3 scripts/shared_snapshot.py || echo "::warning::board snapshot not refreshed"; else echo "::warning::KOGAION_SNAPSHOT_KEY unset; using committed board snapshot"; fi
       - run: npm run build
-      - name: The ledger page is in the export
-        run: test -s out/ledger/index.html && grep -q 'id="main"' out/ledger/index.html
+      - name: The ledger and leaderboard pages are in the export
+        run: |
+          test -s out/ledger/index.html && grep -q 'id="main"' out/ledger/index.html
+          test -s out/leaderboard/index.html && grep -q 'id="main"' out/leaderboard/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/out
