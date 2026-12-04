@@ -1,5 +1,6 @@
 import raw from "@/data/ledger.json";
 import installsRaw from "@/data/installs.json";
+import type { Journey } from "@/lib/sigil";
 
 export type HistoryEntry = { t: string | null; note: string };
 export type Problem = {
@@ -20,6 +21,7 @@ export type Problem = {
   writeup_pdf?: boolean;
   updated: string | null;
   history: HistoryEntry[];
+  journey?: Journey;
 };
 export type Ledger = { generated: string; counts: Record<string, number>; order: string[]; problems: Problem[] };
 

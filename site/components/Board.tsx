@@ -2,11 +2,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
+import Sigil from "@/components/Sigil";
 import { fmtDate } from "@/lib/data";
+import type { Journey } from "@/lib/sigil";
 import { SHARED_STATUS_LABEL, SHARED_STATUS_MEANING, SHARED_STATUS_ORDER, ageDays, gateText, safeUrl, type Shared, type SharedProblem } from "@/lib/shared";
 
 type Source = "snapshot" | "live" | "unreachable";
-type Props = { initial: Shared; boardUrl: string; localSlugs: string[]; localTitles: Record<string, string> };
+type Props = { initial: Shared; boardUrl: string; localSlugs: string[]; localTitles: Record<string, string>; localJourneys: Record<string, { journey: Journey; status: string }> };
 
 const FETCH_TIMEOUT_MS = 20000;
 
@@ -26,7 +28,7 @@ function hhmm(iso: string | null): string {
   return `${fmtDate(iso)} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
 }
 
-export default function Board({ initial, boardUrl, localSlugs, localTitles }: Props) {
+export default function Board({ initial, boardUrl, localSlugs, localTitles, localJourneys }: Props) {
   const [data, setData] = useState<Shared>(initial);
   const [source, setSource] = useState<Source>("snapshot");
   const [status, setStatus] = useState<string | null>(null);
@@ -122,6 +124,7 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
                 <tr key={p.id}>
                   <td><span className="tbl__status"><Glyph status={p.status} size={12} />{SHARED_STATUS_LABEL[p.status] ?? p.status.toLowerCase()}</span></td>
                   <td className="board__prob">
+                    {here && p.slug && localJourneys[p.slug] && <Sigil journey={localJourneys[p.slug].journey} status={localJourneys[p.slug].status} size={22} />}
                     {here ? <Link href={`/p/${p.slug}/`}>{title(p)}</Link> : <span>{title(p)}</span>}
                     {p.slug && title(p) !== p.slug && <span className="mono muted">{p.slug}</span>}
                   </td>
