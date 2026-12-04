@@ -1,6 +1,7 @@
+#!/usr/bin/env python3
 """Seed a shared ledger from a local ledger.jsonl using a maintainer key. Standard library only.
 
-    python -m api.seed_from_ledger --ledger ledger.jsonl --api URL [--key MAINTAINER_KEY | env KOGAION_MAINTAINER_KEY] [--aliases PATH] [--dry-run]
+    scripts/seed_from_ledger.py --ledger ledger.jsonl --api URL [--key MAINTAINER_KEY | env KOGAION_MAINTAINER_KEY] [--aliases PATH] [--dry-run]
 
 Every record whose status is not CANDIDATE/SKIPPED/REJECTED/POLICY becomes a shared problem (POST /problems with
 confirm_new=true, matched by source_key when one can be derived) plus the maintainer's assessment (POST /assessments).
@@ -62,7 +63,7 @@ def assessment_body(pid, r):
             "lit_verdict": lit_verdict(r), "local_status": r["status"]}
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m api.seed_from_ledger")
+    ap = argparse.ArgumentParser(prog="scripts/seed_from_ledger.py")
     ap.add_argument("--ledger", default=str(ROOT / "ledger.jsonl")); ap.add_argument("--api", required=True)
     ap.add_argument("--key", default=os.environ.get("KOGAION_MAINTAINER_KEY"),
                     help="maintainer key (default: $KOGAION_MAINTAINER_KEY; prefer the env var, argv is visible in ps)"); ap.add_argument("--aliases", default=str(ROOT / ".kogaion" / "aliases.json"))

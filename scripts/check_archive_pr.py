@@ -5,12 +5,20 @@ single `<id6>` equal to the first 6 hex characters of the appended ledger line's
 `statement.md`, `writeup.tex` and `verification-shared.md` (added only when absent on main); allowlisted extensions, no
 symlinks or executables, the size cap; and `ledger.jsonl` modified by appending exactly one line.
 Usage: scripts/check_archive_pr.py --base <ref> [--head HEAD] [--repo DIR]. Exit 1 with one ERROR line per violation.
-Standard library only; imports the allowlist constants from api/archive.py (no FastAPI needed)."""
+Standard library only; the shape constants are a copy of the archive bot's (functions/api/archive.ts)."""
 import argparse, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from api.archive import ARCHIVE_ALLOWLIST, ARCHIVE_MAX_BYTES, SLUG_RE, SUBMISSIONS_DIR, TOP_LEVEL_FILES, id6  # noqa: E402
+
+# The archive bot's shape constants (functions/api/archive.ts); tests/test_check_archive_pr.py keeps the two in step.
+ARCHIVE_ALLOWLIST = {".md", ".tex", ".lean", ".py", ".sage", ".txt", ".json", ".csv", ".toml", ".bib", ".drat", ".cnf"}
+ARCHIVE_MAX_BYTES = 2 * 1024 * 1024
+SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SUBMISSIONS_DIR = "submissions"
+TOP_LEVEL_FILES = ("statement.md", "writeup.tex", "verification-shared.md")
+
+def id6(sid) -> str:
+    return str(sid).replace("-", "")[:6]
 
 ID6_RE = re.compile(r"^[0-9a-f]{6}$")
 

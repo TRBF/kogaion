@@ -62,15 +62,15 @@ Artifacts(attempts: list[str], verifications: list[(filename, verdict)],
   carried only a note.
 - `kind` is chosen by `classify(note) -> kind`: an ordered list of
   `(regex, kind)` pairs tested against the first 40 characters of the note,
-  case-insensitive. Kinds and the phrases that select them:
+  case-insensitive, first match wins, in the order of this table:
 
   | kind | phrases |
   |---|---|
   | scout | `discovered by scout`, `scout flagged`, `proof written by scout` |
   | litcheck | `lit-check`, `litcheck`, `lit check` |
   | novelty | `novelty` |
-  | solve | `solver`, `attempt`, `round` (when not matched by compute) |
-  | compute | `computer`, `computation`, `gap round`, `sat`, `drat-instance`, `v2 ` |
+  | compute | `computer`, `computation`, `gap round`, `drat-instance`, `\bsat\b` |
+  | solve | `solver`, `attempt`, `round` (compute patterns are tested first, so `gap round` and `computer round` are compute) |
   | verify | `verifier`, `verification`, `lemma verifier`, `verifiers`, `critique` |
   | promote | `promoted to`, `upgraded to`, `downgraded to` |
   | writeup | `writeup`, `write-up` |

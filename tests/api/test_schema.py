@@ -23,9 +23,10 @@ def test_lookup_indexes_exist(db):
                  "public.submissions USING btree (worker_state, created_at)"):
         assert want in idx, want
 
+MIGRATE_LOCK = 727272   # functions/api/db.ts
+
 def test_migrate_waits_for_the_advisory_lock(db, pg_dsn):
     import threading, time, psycopg
-    from api.db import MIGRATE_LOCK
     with psycopg.connect(pg_dsn, autocommit=True) as other:
         other.execute("SELECT pg_advisory_lock(%s)", (MIGRATE_LOCK,))
         t = threading.Thread(target=db.migrate, daemon=True); t.start()
@@ -34,12 +35,6 @@ def test_migrate_waits_for_the_advisory_lock(db, pg_dsn):
         other.execute("SELECT pg_advisory_unlock(%s)", (MIGRATE_LOCK,))
         t.join(timeout=10)
         assert not t.is_alive()
-
-def test_charge_rejects_unknown_kind(db, lab):
-    import pytest
-    from api.auth import charge
-    with pytest.raises(AssertionError):
-        charge(db, lab["id"], "writes = 0, submissions")
 
 def test_migrate_upgrades_legacy_bare_fail_build_verdicts(client, db, lab):
     """A database from before the fail:<reason> vocabulary may hold build_verdict='fail'; re-adding the CHECK would

@@ -132,3 +132,17 @@ def test_top_level_files_without_a_submission_directory_fail(tmp_path):
     with open(r / "ledger.jsonl", "a") as f: f.write(LINE)
     _commit(r, g)
     assert "archive PR must add files under problems/<slug>/submissions/<id6>/" in check(str(r), "main", "HEAD")
+
+
+def test_shape_constants_match_the_archive_bot():
+    """scripts/check_archive_pr.py carries a copy of the archive bot's constants (functions/api/archive.ts)."""
+    import re, check_archive_pr as c
+    ts = (ROOT / "functions" / "api" / "archive.ts").read_text()
+    def ts_list(name):
+        m = re.search(rf"export const {name}[^=]*= \[(.*?)\];", ts, re.S)
+        return re.findall(r'"([^"]+)"', m.group(1))
+    assert set(ts_list("ARCHIVE_ALLOWLIST")) == c.ARCHIVE_ALLOWLIST
+    assert tuple(ts_list("TOP_LEVEL_FILES")) == c.TOP_LEVEL_FILES
+    assert re.search(r'export const SUBMISSIONS_DIR = "(\w+)"', ts).group(1) == c.SUBMISSIONS_DIR
+    assert re.search(r"export const ARCHIVE_MAX_BYTES = (.+?);", ts).group(1).replace(" ", "") == "2*1024*1024" and c.ARCHIVE_MAX_BYTES == 2 * 1024 * 1024
+    assert re.search(r"export const SLUG_RE = /(.+?)/;", ts).group(1) == c.SLUG_RE.pattern

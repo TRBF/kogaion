@@ -1,5 +1,5 @@
-"""Minimal GitHub REST v3 client over urllib with an injectable transport. Standard library only, so
-scripts/archive_merge.py can import it in CI without the API venv."""
+"""Minimal GitHub REST v3 client over urllib with an injectable transport, for scripts/archive_merge.py. Standard
+library only. The API's own client is functions/api/github.ts."""
 import base64, json, urllib.error, urllib.parse, urllib.request
 
 API = "https://api.github.com"
