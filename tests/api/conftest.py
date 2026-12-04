@@ -84,7 +84,7 @@ def api_url(pg_dsn, migrated):
     if not NODE:
         pytest.skip("node not installed")
     port = _free_port()
-    env = {**os.environ, "DATABASE_URL": pg_dsn, "PORT": str(port), "HOST": "127.0.0.1", "KOGAION_TEST_HOOKS": "1"}
+    env = {**os.environ, "DATABASE_URL": pg_dsn, "PORT": str(port), "HOST": "127.0.0.1", "KOGAION_TEST_HOOKS": "1", "KOGAION_GITHUB_USERS_STUB": "1"}
     for k in ("GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_REPO"):
         env.pop(k, None)   # no archive bot in the contract suite: tests/functions covers it with a fake GitHub
     p = subprocess.Popen([NODE, str(ROOT / "functions" / "api" / "bin" / "serve.ts")], env=env, cwd=ROOT,
@@ -138,6 +138,10 @@ def new_key():
     import base64, hashlib, secrets
     key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip("=")
     return key, hashlib.sha256(key.encode()).hexdigest()
+
+def gh(i, login):
+    """A stub GitHub token the test server resolves to user id `i`, login `login` (StubGitHubUsers)."""
+    return f"token:{i}:{login}"
 
 def _mk(db, name, role):
     key, h = new_key()

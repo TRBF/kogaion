@@ -5,7 +5,7 @@
 import { attachDatabasePool, waitUntil } from "@neon/functions";
 import { createApp } from "./app.ts";
 import { Db, databaseUrl } from "./db.ts";
-import { appFromEnv } from "./github.ts";
+import { appFromEnv, GitHubUsers } from "./github.ts";
 
 const db = new Db(databaseUrl(), 4);
 attachDatabasePool(db.pool);
@@ -20,6 +20,7 @@ const app = createApp({
   github: appFromEnv(),
   background: (p) => waitUntil(p.catch(() => {})),
   ready,
+  githubUsers: new GitHubUsers(), // production never uses the stub, whatever the env says
 });
 
 export default app.hono;

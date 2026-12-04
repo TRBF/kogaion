@@ -7,7 +7,8 @@ import type { Background } from "./archive.ts";
 import type { Env } from "./auth.ts";
 import type { Db } from "./db.ts";
 import { ApiError, INVALID_ID_BODY, isDataError } from "./errors.ts";
-import type { GitHubApp, GitHubClient } from "./github.ts";
+import { githubUsersFromEnv } from "./github.ts";
+import type { GitHubApp, GitHubClient, GitHubUserLookup } from "./github.ts";
 import { BoardCache, boardRoutes } from "./routes/board.ts";
 import { claimsRoutes } from "./routes/claims.ts";
 import { healthRoutes } from "./routes/health.ts";
@@ -31,6 +32,8 @@ export interface AppOptions {
   testHooks?: boolean;
   /** awaited before every request: the schema migration */
   ready?: Promise<unknown>;
+  /** resolves registration tokens to GitHub users; the stub when KOGAION_GITHUB_USERS_STUB=1 */
+  githubUsers?: GitHubUserLookup;
 }
 
 export interface App {
@@ -64,6 +67,7 @@ export function createApp(opts: AppOptions): App {
   const background: Background = opts.background ?? ((p) => { p.catch(() => {}); });
   const archive = new Archive(opts.github ?? null, background);
   const board = new BoardCache();
+  const users = opts.githubUsers ?? githubUsersFromEnv();
   const app = new Hono<Env>();
 
   app.onError((e, c) => {
@@ -98,7 +102,7 @@ export function createApp(opts: AppOptions): App {
   }
 
   app.route("/", healthRoutes(db, archive));
-  app.route("/", labsRoutes(db, opts.peerIp));
+  app.route("/", labsRoutes(db, opts.peerIp, users));
   app.route("/", problemsRoutes(db));
   app.route("/", claimsRoutes(db));
   app.route("/", submissionsRoutes(db, archive));

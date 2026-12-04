@@ -24,11 +24,11 @@ def test_malformed_problem_id_detail_is_fixed_string(client, lab):
 
 def test_registration_limit_uses_rightmost_forwarded_for(client):
     for i in range(3):
-        r = client.post("/labs", json={"name": f"l{i}", "accept_licence": True}, headers={"X-Forwarded-For": "1.1.1.1, 10.0.0.9"})
+        r = client.post("/labs", json={"name": f"l{i}", "accept_licence": True, "github_token": "token:1:h"}, headers={"X-Forwarded-For": "1.1.1.1, 10.0.0.9"})
         assert r.status_code == 201
-    spoofed = client.post("/labs", json={"name": "l3", "accept_licence": True}, headers={"X-Forwarded-For": "2.2.2.2, 10.0.0.9"})
+    spoofed = client.post("/labs", json={"name": "l3", "accept_licence": True, "github_token": "token:1:h"}, headers={"X-Forwarded-For": "2.2.2.2, 10.0.0.9"})
     assert spoofed.status_code == 429  # a different leftmost entry is attacker-controlled and ignored
-    other = client.post("/labs", json={"name": "l4", "accept_licence": True}, headers={"X-Forwarded-For": "1.1.1.1, 10.0.0.10"})
+    other = client.post("/labs", json={"name": "l4", "accept_licence": True, "github_token": "token:1:h"}, headers={"X-Forwarded-For": "1.1.1.1, 10.0.0.10"})
     assert other.status_code == 201
 
 # ---- /health counts only Lean submissions (the only kind the worker ever leases)
