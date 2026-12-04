@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from "react";
 import ShapeEl from "@/components/ShapeEl";
 import { STATUS_LABEL, fmtDate, type HistoryEntry } from "@/lib/data";
 import { beadPoint3, beadShapes, coreShapes, depthOpacity, project, ring3, ringFrame, ringRadius, strokeFor, type Journey, type Ring, type Vec3 } from "@/lib/sigil";
@@ -40,7 +40,7 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
   const [hover, setHover] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const host = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; yaw: number; dragging: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; yaw: number; dragging: boolean } | null>(null);
   const dragged = useRef(false);   // set once a gesture crosses the drag threshold; click handlers consume+reset it
   const onScreen = useRef(false);  // IntersectionObserver state
   const visible = useRef(true);    // !document.hidden
@@ -77,7 +77,13 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
     const vis = () => { visible.current = !document.hidden; sync(); };
     document.addEventListener("visibilitychange", vis);
 
-    return () => { stop(); io?.disconnect(); document.removeEventListener("visibilitychange", vis); };
+    return () => {
+      stop();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", vis);
+      live.current = false;
+      onScreen.current = false; // so a remount's sync() sees a fresh "off" state and can start the loop again
+    };
   }, []);
 
   useEffect(() => {
@@ -93,7 +99,6 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
   const hoverBead = hover == null ? null : d.beads.find((b) => b.event === hover) ?? null;
 
   const pickRing = (ring: number) => {
-    if (dragged.current) { dragged.current = false; return; } // this click ended a drag; swallow it once
     setPicked((p) => (p === ring ? null : ring));
   };
   const onBeadKeyDown = (e: RKeyboardEvent<SVGGElement>, ring: number) => {
@@ -101,15 +106,18 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
   };
 
   const onDown = (e: RPointerEvent<SVGSVGElement>) => {
+    dragged.current = false; // every new gesture starts clean, even one that follows a swallowed post-drag click
     if (e.button !== 0) return; // left button only; right/middle never start a drag
-    drag.current = { x: e.clientX, yaw, dragging: false };
+    drag.current = { x: e.clientX, y: e.clientY, yaw, dragging: false };
   };
   const onMove = (e: RPointerEvent<SVGSVGElement>) => {
     const g = drag.current;
     if (!g) return;
+    if (e.buttons === 0) { onUp(); return; } // button released outside the svg; onUp/onPointerUp never fired there
     const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
     if (!g.dragging) {
-      if (Math.abs(dx) <= DRAG_THRESHOLD) return;
+      if (Math.hypot(dx, dy) <= DRAG_THRESHOLD) return;
       g.dragging = true;
       dragged.current = true;
       e.currentTarget.setPointerCapture(e.pointerId); // capture only now, so an un-dragged click still reaches the path/bead
@@ -117,12 +125,16 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
     setYaw(g.yaw + dx * 0.01);
   };
   const onUp = () => { drag.current = null; };
+  const onLeave = () => { if (drag.current && !drag.current.dragging) drag.current = null; }; // released off-svg before crossing the threshold
+  const onClickCapture = (e: RMouseEvent<SVGSVGElement>) => {
+    if (dragged.current) { e.stopPropagation(); dragged.current = false; } // swallow the click that immediately follows a drag
+  };
 
   return (
     <div className="orrery" style={{ width: size }} ref={host}>
       <div className="orrery__stage">
         <svg width={size} height={size} viewBox="-120 -120 240 240" role="group" aria-label={`research history as an orrery, ${STATUS_LABEL[status] ?? status}`}
-          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onClickCapture={onClickCapture}>
           {d.rings.map((r) => {
             const st = strokeFor(r.status);
             const depth = r.pts.reduce((a, p) => a + p[2], 0) / r.pts.length;
@@ -132,7 +144,7 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
                 <path d={path} fill="none" stroke="currentColor" className="orrery__ring"
                   strokeWidth={r.locked ? st.width * 0.6 + 0.6 : 1} strokeDasharray={r.locked ? (st.dash === "none" ? undefined : st.dash) : "3 3"}
                   opacity={depthOpacity(depth) * dim(r.ring)} onClick={() => pickRing(r.ring)} />
-                <path d={path} fill="none" stroke="transparent" strokeWidth={8} style={{ pointerEvents: "stroke" }} onClick={() => pickRing(r.ring)} />
+                <path d={path} fill="none" stroke="transparent" strokeWidth={8} className="orrery__ring" style={{ pointerEvents: "stroke" }} onClick={() => pickRing(r.ring)} />
               </g>
             );
           })}
