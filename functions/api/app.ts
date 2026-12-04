@@ -14,6 +14,7 @@ import { claimsRoutes } from "./routes/claims.ts";
 import { healthRoutes } from "./routes/health.ts";
 import { labsRoutes } from "./routes/labs.ts";
 import type { PeerIp } from "./routes/labs.ts";
+import { LeaderboardCache, leaderboardRoutes } from "./routes/leaderboard.ts";
 import { problemsRoutes } from "./routes/problems.ts";
 import { submissionsRoutes } from "./routes/submissions.ts";
 import { workerRoutes } from "./routes/worker.ts";
@@ -40,6 +41,7 @@ export interface App {
   hono: Hono<Env>;
   archive: Archive;
   board: BoardCache;
+  leaderboard: LeaderboardCache;
 }
 
 /** Refuse request bodies over the per-route limit before any handler (or budget charge) runs. A body without
@@ -67,6 +69,7 @@ export function createApp(opts: AppOptions): App {
   const background: Background = opts.background ?? ((p) => { p.catch(() => {}); });
   const archive = new Archive(opts.github ?? null, background);
   const board = new BoardCache();
+  const leaderboard = new LeaderboardCache();
   const users = opts.githubUsers ?? githubUsersFromEnv();
   const app = new Hono<Env>();
 
@@ -95,8 +98,8 @@ export function createApp(opts: AppOptions): App {
   if (opts.testHooks) {
     app.post("/__test/board_ttl", async (c) => {
       const b = await c.req.json<{ ttl?: number; clear?: boolean }>();
-      if (b.ttl !== undefined) board.ttlS = Number(b.ttl);
-      if (b.clear) board.clear();
+      if (b.ttl !== undefined) { board.ttlS = Number(b.ttl); leaderboard.ttlS = Number(b.ttl); }
+      if (b.clear) { board.clear(); leaderboard.clear(); }
       return c.json({ ok: true, ttl: board.ttlS });
     });
   }
@@ -108,6 +111,7 @@ export function createApp(opts: AppOptions): App {
   app.route("/", submissionsRoutes(db, archive));
   app.route("/", workerRoutes(db, archive));
   app.route("/", boardRoutes(db, board));
+  app.route("/", leaderboardRoutes(db, leaderboard));
 
   // FastAPI-compatible 404 / 405 bodies: a known path with another method is 405, anything else 404
   const known = app.routes.filter((r) => r.method !== "ALL" && !r.path.startsWith("/__test")).map((r) => ({ method: r.method, re: routePattern(r.path) }));
@@ -117,5 +121,5 @@ export function createApp(opts: AppOptions): App {
     return c.json({ detail: "Not Found" }, 404);
   });
 
-  return { hono: app, archive, board };
+  return { hono: app, archive, board, leaderboard };
 }
