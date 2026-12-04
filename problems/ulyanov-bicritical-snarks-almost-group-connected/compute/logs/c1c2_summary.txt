@@ -1,0 +1,13 @@
+c1c2/bicrit_snarks_10.jsonl graphs 1 sets tested 445 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_snarks_18.jsonl graphs 2 sets tested 5306 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_snarks_20.jsonl graphs 1 sets tested 3030 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_snarks_22.jsonl graphs 2 sets tested 6602 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_snarks_26.jsonl graphs 111 sets tested 404041 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_snarks_28.jsonl graphs 33 sets tested 124430 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_vcrit_30.jsonl graphs 115 sets tested 445689 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/bicrit_vcrit_32.jsonl graphs 13 sets tested 51646 graphs failing C1 0 graphs failing C2 0 witness errors 0
+c1c2/nonbicrit_snarks_20.jsonl graphs 5 sets tested 15129 graphs failing C1 5 graphs failing C2 5 witness errors 0
+c1c2/nonbicrit_snarks_22.jsonl graphs 18 sets tested 59319 graphs failing C1 18 graphs failing C2 18 witness errors 0
+c1c2/nonbicrit_snarks_24.jsonl graphs 38 sets tested 132604 graphs failing C1 38 graphs failing C2 38 witness errors 0
+c1c2/nonbicrit_snarks_26.jsonl graphs 40 sets tested 145827 graphs failing C1 40 graphs failing C2 40 witness errors 0
+c1c2/nonbicrit_snarks_28.jsonl graphs 40 sets tested 150743 graphs failing C1 40 graphs failing C2 40 witness errors 0

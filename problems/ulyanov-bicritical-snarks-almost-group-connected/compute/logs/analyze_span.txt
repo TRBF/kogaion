@@ -1,0 +1,61 @@
+20 Rcomps [3] cliques True |S_R| 16 Z22 16 subset_of_S_R True equal True Z4 16 subset_of_S_R True equal True
+20 Rcomps [3] cliques True |S_R| 16 Z22 16 subset_of_S_R True equal True Z4 16 subset_of_S_R True equal True
+20 Rcomps [3] cliques True |S_R| 16 Z22 16 subset_of_S_R True equal True Z4 16 subset_of_S_R True equal True
+20 Rcomps [4] cliques False |S_R| 64 Z22 28 subset_of_S_R True equal False Z4 28 subset_of_S_R True equal False
+20 Rcomps [4] cliques False |S_R| 64 Z22 28 subset_of_S_R True equal False Z4 28 subset_of_S_R True equal False
+22 Rcomps [3, 3] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [3, 3] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [3, 3] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [3, 3] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [4, 3] cliques False |S_R| 1024 Z22 448 subset_of_S_R True equal False Z4 448 subset_of_S_R True equal False
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [4, 3] cliques False |S_R| 1024 Z22 448 subset_of_S_R True equal False Z4 448 subset_of_S_R True equal False
+22 Rcomps [4, 4] cliques False |S_R| 4096 Z22 640 subset_of_S_R True equal False Z4 640 subset_of_S_R True equal False
+22 Rcomps [4, 3] cliques False |S_R| 1024 Z22 448 subset_of_S_R True equal False Z4 448 subset_of_S_R True equal False
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [5] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+22 Rcomps [4, 4] cliques False |S_R| 4096 Z22 784 subset_of_S_R True equal False Z4 784 subset_of_S_R True equal False
+22 Rcomps [4, 4] cliques False |S_R| 4096 Z22 1360 subset_of_S_R False equal False Z4 976 subset_of_S_R False equal False
+22 Rcomps [3, 3] cliques True |S_R| 256 Z22 256 subset_of_S_R True equal True Z4 256 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7, 2] cliques True |S_R| 16384 Z22 4099 subset_of_S_R True equal False Z4 4099 subset_of_S_R True equal False
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [3, 5] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4384 subset_of_S_R False equal False Z4 4192 subset_of_S_R False equal False
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4384 subset_of_S_R False equal False Z4 4192 subset_of_S_R False equal False
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4384 subset_of_S_R False equal False Z4 4192 subset_of_S_R False equal False
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [5, 3] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7744 subset_of_S_R False equal False Z4 7232 subset_of_S_R False equal False
+24 Rcomps [4, 5] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [2] cliques True |S_R| 4 Z22 4 subset_of_S_R True equal True Z4 4 subset_of_S_R True equal True
+24 Rcomps [2] cliques True |S_R| 4 Z22 4 subset_of_S_R True equal True Z4 4 subset_of_S_R True equal True
+24 Rcomps [5, 4] cliques False |S_R| 16384 Z22 7360 subset_of_S_R False equal False Z4 7232 subset_of_S_R False equal False
+24 Rcomps [5, 4] cliques False |S_R| 16384 Z22 7168 subset_of_S_R True equal False Z4 7168 subset_of_S_R True equal False
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4096 subset_of_S_R True equal True Z4 4096 subset_of_S_R True equal True
+24 Rcomps [7] cliques True |S_R| 4096 Z22 4384 subset_of_S_R False equal False Z4 4192 subset_of_S_R False equal False

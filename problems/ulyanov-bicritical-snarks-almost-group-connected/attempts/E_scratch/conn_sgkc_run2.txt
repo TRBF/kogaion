@@ -1,0 +1,14 @@
+graph 0 n 26 min#cycles histogram over pairs {0: 325}
+graph 17 n 26 min#cycles histogram over pairs {0: 325}
+graph 40 n 26 min#cycles histogram over pairs {0: 325}
+graph 80 n 26 min#cycles histogram over pairs {0: 325}
+graph 110 n 26 min#cycles histogram over pairs {0: 325}
+graph 0 n 28 min#cycles histogram over pairs {0: 60}
+graph 3 n 28 min#cycles histogram over pairs {0: 60}
+graph 20 n 28 min#cycles histogram over pairs {0: 60}
+graph 32 n 28 min#cycles histogram over pairs {0: 60}
+graph 0 n 30 min#cycles histogram over pairs {0: 40}
+graph 50 n 30 min#cycles histogram over pairs {0: 40}
+graph 114 n 30 min#cycles histogram over pairs {0: 40}
+graph 5 n 26 SGKC [tested,fails] with d-vertex: [1470, 0] without: [178, 0] inexact(b) samples: 0
+graph 40 n 26 SGKC [tested,fails] with d-vertex: [1470, 0] without: [178, 0] inexact(b) samples: 0

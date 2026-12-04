@@ -1,0 +1,15 @@
+graph 0 n 10 pairs 45 (z,w) tests 1260 KC2x fails 0 KC2cyc fails 0 max#real 24
+graph 0 n 18 pairs 153 (z,w) tests 18360 KC2x fails 0 KC2cyc fails 0 max#real 86
+graph 1 n 18 pairs 153 (z,w) tests 18360 KC2x fails 0 KC2cyc fails 0 max#real 96
+graph 0 n 20 pairs 190 (z,w) tests 29070 KC2x fails 0 KC2cyc fails 0 max#real 132
+graph 0 n 22 pairs 231 (z,w) tests 43890 KC2x fails 0 KC2cyc fails 0 max#real 168
+graph 1 n 22 pairs 231 (z,w) tests 43890 KC2x fails 0 KC2cyc fails 0 max#real 168
+graph 0 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 242
+graph 5 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 308
+graph 17 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 156
+graph 40 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 324
+graph 80 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 216
+graph 110 n 26 pairs 30 (z,w) tests 8280 KC2x fails 0 KC2cyc fails 0 max#real 270
+graph 0 n 28 pairs 20 (z,w) tests 6500 KC2x fails 0 KC2cyc fails 0 max#real 354
+graph 3 n 28 pairs 20 (z,w) tests 6500 KC2x fails 0 KC2cyc fails 0 max#real 516
+graph 20 n 28 pairs 20 (z,w) tests 6500 KC2x fails 0 KC2cyc fails 0 max#real 470

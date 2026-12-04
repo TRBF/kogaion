@@ -1,0 +1,5 @@
+allsnarks 20: SUMMARY graphs=6 pairs=1140 colourable_pairs=1121 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+allsnarks 22: SUMMARY graphs=20 pairs=4620 colourable_pairs=4466 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+allsnarks 24: SUMMARY graphs=38 pairs=10488 colourable_pairs=9881 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.0s
+allsnarks 26: SUMMARY graphs=280 pairs=91000 colourable_pairs=85543 KC_fail_pairs=0 KC_fail_triples=0 graphs_with_fail=0 cpu=0.5s
+allsnarks 28: SUMMARY graphs=2900 pairs=1096200 colourable_pairs=1016828 KC_fail_pairs=133 KC_fail_triples=266 graphs_with_fail=31 cpu=9.3s

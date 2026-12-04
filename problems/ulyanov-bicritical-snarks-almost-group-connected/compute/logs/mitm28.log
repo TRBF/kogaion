@@ -1,0 +1,4 @@
+  split k=14 cut=6 left prefixes 16384 right 16384 (3.1s)
+  compat built (3.6s)
+  classes L 16384 R 16056; states L 867 R 765 (10.5s)
+  Acc done (10.5s), rejected class pairs 131530753

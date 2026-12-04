@@ -1,0 +1,3 @@
+graph 0 n=18 b'=3557148 inadmissible=0 GKC_tests=48306384 GKC_fail=0 GKC0_tests=222768 GKC0_fail=0
+graph 1 n=18 b'=3557148 inadmissible=0 GKC_tests=48306384 GKC_fail=0 GKC0_tests=222768 GKC0_fail=0
+SUMMARY graphs=2 b'=7114296 inadmissible=0 GKC_tests=96612768 GKC_fail=0 (b' with a fail: 0) GKC0_tests=445536 GKC0_fail=0 (b' with a fail: 0) cpu=23.5s

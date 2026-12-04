@@ -1,0 +1,7 @@
+failgraph Q???C@?K?WEAK_o_?[AQ?`G?KG? edgeconn 1 triangles 4 bridges [(6, 12)] fail_triples 20
+class (1, 'notri') graphs 33 KC-failing graphs 0
+class (1, 'tri') graphs 1402 KC-failing graphs 1
+class (2, 'notri') graphs 6 KC-failing graphs 0
+class (2, 'tri') graphs 59 KC-failing graphs 0
+class (3, 'notri') graphs 20 KC-failing graphs 0
+class (3, 'tri') graphs 94 KC-failing graphs 0

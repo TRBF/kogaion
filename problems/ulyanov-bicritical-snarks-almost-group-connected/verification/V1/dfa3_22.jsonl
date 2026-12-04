@@ -1,0 +1,17 @@
+{"idx": 16, "g6": "U?`W@e?GKCGA?_?@G???O??g?@W?E??@cg??CG?G", "width": 6, "Z22": {"nonadm_zero_sum": 1360, "maxstates": 44779}, "Z4": {"nonadm_zero_sum": 976, "maxstates": 78954}, "time": 2.5}
+{"idx": 0, "g6": "U?HI?cA?GO?B_G??o@?_Bc??C@G?G@A?D??AGC?G", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 211450}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 638095}, "time": 16.46}
+{"idx": 1, "g6": "U?HA@cAGGO?@_G??o@?_Bc??C@GG???gD?C?A??g", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 2761350}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 5021847}, "time": 199.15}
+{"idx": 3, "g6": "U?hW@aOGGC?A_?O@g???X?_??AG?OG?@OB?????w", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 200143}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 440902}, "time": 8.78}
+{"idx": 4, "g6": "U?hW@eOGGC?A_AO@GO??G??_??W?O_?AO??c???w", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 211450}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 638095}, "time": 21.69}
+{"idx": 5, "g6": "U??G@eOGG?GB_AO_g_?CP_??C?@O????[O?CA?AG", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 237762}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 501021}, "time": 13.86}
+{"idx": 7, "g6": "U?gW@eOGG?GA_?O_g_??@??C?IGC???Oc?K???Ag", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 257330}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 543095}, "time": 16.38}
+{"idx": 8, "g6": "U?hW@eOGG?GB_??_g?G???_C?GG?O_?CC??o??@W", "width": 6, "Z22": {"nonadm_zero_sum": 448, "maxstates": 163148}, "Z4": {"nonadm_zero_sum": 448, "maxstates": 402591}, "time": 8.14}
+{"idx": 9, "g6": "U?hW@eOGG?GB_??_G?G?P?_??I??C???s?@A??BG", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 1853371}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 4138557}, "time": 118.46}
+{"idx": 10, "g6": "U?hW@eOGG?GB_A?_G???P?_??A??B???[?@C??EG", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 224271}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 602414}, "time": 11.14}
+{"idx": 11, "g6": "U?hW@eOGG?GB_??_g??C@?A_??_?O??AK??Q??BG", "width": 6, "Z22": {"nonadm_zero_sum": 448, "maxstates": 1903089}, "Z4": {"nonadm_zero_sum": 448, "maxstates": 4188694}, "time": 136.81}
+{"idx": 12, "g6": "U?hW@eOGG?GB_A?_g???@??C?@GC?_?@G?GG???w", "width": 6, "Z22": {"nonadm_zero_sum": 640, "maxstates": 231761}, "Z4": {"nonadm_zero_sum": 640, "maxstates": 594966}, "time": 9.77}
+{"idx": 13, "g6": "U?hW@eOGG?GA_A?_g???@?B??@_C?_??S?GO??@W", "width": 6, "Z22": {"nonadm_zero_sum": 448, "maxstates": 67490}, "Z4": {"nonadm_zero_sum": 448, "maxstates": 232994}, "time": 5.97}
+{"idx": 14, "g6": "U?hW@eOGG?GA_A??g??C@?@??@gC???OS?GO??Og", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 1651578}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 3899631}, "time": 106.97}
+{"idx": 15, "g6": "U?hW@eOGKCGA?_?@????QO?G?AG?D??AC??o??@W", "width": 6, "Z22": {"nonadm_zero_sum": 784, "maxstates": 193053}, "Z4": {"nonadm_zero_sum": 784, "maxstates": 387641}, "time": 7.38}
+{"idx": 17, "g6": "U?_W@a?OGCCAP??Bo??C@O?C?G_E????[g??CG?G", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 2717719}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 4659456}, "time": 207.06}
+{"idx": 19, "g6": "U?GY@EOOKCCAP??B_??A@??CG??_?O?@M??_??BG", "width": 6, "Z22": {"nonadm_zero_sum": 256, "maxstates": 211450}, "Z4": {"nonadm_zero_sum": 256, "maxstates": 638095}, "time": 21.23}
