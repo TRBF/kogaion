@@ -84,6 +84,7 @@ def test_status_shared_pulls_and_prints(home, capsys):
 
 def _rec(status, **kw):
     base = {"slug": "kourovka-21-27", "status": status, "N": 3, "T": 0.1, "lit_verdict": "OPEN (high)",
+            "next_step": "computer on statement.md -> compute/report.md", "note": "test",
             "scout_record": {"statement": "Is every element a product of two derangements?", "source": "Kourovka Notebook No. 21",
                              "source_type": "Kourovka 21.27 (T. C. Burness)"}, "title": "Kourovka 21.27"}
     base.update(kw); return base
@@ -949,9 +950,10 @@ def _ledger_at(monkeypatch, root, ks_root):
 def test_ledger_upsert_round_note_and_stalled_note_reach_the_outbox(tmp_path, monkeypatch):
     ledger = _ledger_at(monkeypatch, tmp_path, tmp_path)
     ledger.upsert(_rec("OPEN"))
-    ledger.upsert({"slug": "kourovka-21-27", "status": "IN_PROGRESS", "note": "starting round 1"})
+    ledger.upsert({"slug": "kourovka-21-27", "status": "IN_PROGRESS", "note": "starting round 1", "round": 1})
     ledger.upsert({"slug": "kourovka-21-27", "note": "Round 1 done: 3 solvers, gap in lemma 2"})
-    ledger.upsert({"slug": "kourovka-21-27", "status": "STALLED", "note": "both solvers hit the same obstruction"})
+    ledger.upsert({"slug": "kourovka-21-27", "status": "STALLED", "note": "both solvers hit the same obstruction",
+                   "stall_reason": "SHARED_OBSTRUCTION", "revisit_if": "a new tool", "best_partial": "none"})
     out = [json.loads(l) for l in (tmp_path / ".kogaion" / "outbox.jsonl").read_text().splitlines()]
     assert [(o["op"], o.get("kind")) for o in out] == [("assess", None), ("claim", None), ("event", "round_done"),
                                                        ("event", "stalled"), ("release", None)]

@@ -5,8 +5,10 @@ Usage: doctor.py [--root DIR] [--json]
 
 Exit code is always 0: a missing tool is information for the agents, not an
 error. Agents read tools/manifest.json and avoid strategies whose tool is absent.
+Keys: python, venv, cadical, kissat, drat_trim, nauty, lean, gap, pdftotext (on
+PATH; the §6 verifiers read PDF sources with it), checked_at.
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, datetime, json, os, shutil, subprocess, sys
 
 
 def find_root(start):
@@ -50,6 +52,7 @@ def probe(root):
         "nauty": exe(os.path.join(T, "nauty2_8_9", "geng")),
         "lean": bool(lean_ok),
         "gap": exe(os.path.join(T, "gap", "gap")),
+        "pdftotext": bool(shutil.which("pdftotext")),  # verifiers read PDF sources with it (poppler-utils)
         "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -69,7 +72,7 @@ def main():
         print(json.dumps(m, indent=1))
         return
     print(f"{'tool':<10} status")
-    for k in ["venv", "cadical", "kissat", "drat_trim", "nauty", "lean", "gap"]:
+    for k in ["venv", "cadical", "kissat", "drat_trim", "nauty", "lean", "gap", "pdftotext"]:
         print(f"{k:<10} {'OK' if m[k] else 'missing'}")
     print(f"\npython {m['python']}; manifest written to tools/manifest.json")
     if [k for k in ["venv", "cadical", "kissat", "drat_trim", "nauty"] if not m[k]]:
@@ -78,6 +81,8 @@ def main():
         print("lean tier absent: ./setup.sh --lean   (formalizer agent will be skipped)")
     if not m["gap"]:
         print("gap tier absent:  ./setup.sh --gap    (group-theory computations limited)")
+    if not m["pdftotext"]:
+        print("pdftotext absent: install poppler-utils (verifiers return CANNOT_VERIFY on PDF-only sources without it)")
 
 
 if __name__ == "__main__":

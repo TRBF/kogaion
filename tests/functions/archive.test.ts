@@ -510,7 +510,7 @@ describe("against the real checkers", () => {
     const app = testApp(db);
     const repo = mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), "kogaion-repo-"));
     git(repo, "init", "-q", "-b", "main"); git(repo, "config", "user.email", "t@t"); git(repo, "config", "user.name", "t");
-    writeFileSync(join(repo, "ledger.jsonl"), '{"slug": "old", "status": "OPEN"}\n');
+    writeFileSync(join(repo, "ledger.jsonl"), '{"slug": "old", "status": "OPEN", "N": 3, "T": 0.5, "target": "prove it", "lit_verdict": "open", "next_step": "solve"}\n');
     mkdirSync(join(repo, "problems/old"), { recursive: true }); writeFileSync(join(repo, "problems/old/statement.md"), "# old\n");
     git(repo, "add", "-A"); git(repo, "commit", "-qm", "base");
     const [pid, sid1] = await acceptedSubmission(app, lab);

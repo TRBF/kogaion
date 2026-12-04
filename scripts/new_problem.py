@@ -27,8 +27,8 @@ TEMPLATE = """# {slug}
 
 {statement}
 
-## Interpretation
-(orchestrator: record any reading of ambiguous quantifiers or definitions here, explicitly)
+## Reading fixed at intake
+(orchestrator, before any solver: if the source is a question, the published precise form quoted VERBATIM with citation from the lit-checker's PRECISE FORM; for user-supplied text, the user's own resolution of any ambiguous quantifier. A reading not quoted from the source or the user is not a target. Frozen once the slug is IN_PROGRESS.)
 
 ## Notability evidence
 (to be filled by lit-checker)

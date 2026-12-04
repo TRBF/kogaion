@@ -9,7 +9,7 @@ import type { Archive } from "../archive.ts";
 
 export const MAX_BYTES = 3 * 1024 * 1024;
 // the lab ledger's status vocabulary, in scripts/ledger.py ORDER (tests/api keeps the two in step)
-export const CLAIMED_STATUSES = ["SOLVED_FORMAL", "SOLVED_INFORMAL", "PARTIAL", "UNVERIFIED", "IN_PROGRESS", "OPEN", "CANDIDATE",
+export const CLAIMED_STATUSES = ["SOLVED_FORMAL", "SOLVED_INFORMAL", "PARTIAL", "UNVERIFIED", "IN_PROGRESS", "OPEN", "CANDIDATE", "PARKED",
   "STALLED", "REJECTED", "KNOWN_RESULT", "ALREADY_SOLVED", "AMBIGUOUS", "SKIPPED"] as const;
 
 const Review = z.object({
