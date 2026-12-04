@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
 import Sigil from "@/components/Sigil";
-import { fmtDate } from "@/lib/data";
+import { fmtDate } from "@/lib/labels";
 import type { Journey } from "@/lib/sigil";
 import { SHARED_STATUS_LABEL, SHARED_STATUS_MEANING, SHARED_STATUS_ORDER, ageDays, gateText, safeUrl, type Shared, type SharedProblem } from "@/lib/shared";
 

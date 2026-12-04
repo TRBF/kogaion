@@ -79,9 +79,17 @@ export function statusArcs(events: JourneyEvent[]): { a0: number; a1: number; st
   return out;
 }
 
+/** Round an emitted coordinate to 2 decimals, so server and client markup match byte for byte. */
+export const r2 = (v: number): number => Math.round(v * 100) / 100;
+
 export function arcPath(a0: number, a1: number, r: number): string {
   const f = (v: number) => Number(v.toFixed(3));
   const x0 = f(r * Math.cos(a0)), y0 = f(r * Math.sin(a0)), x1 = f(r * Math.cos(a1)), y1 = f(r * Math.sin(a1));
+  if (a1 - a0 >= 2 * Math.PI - 1e-6) {
+    // A single arc with coincident endpoints is dropped by SVG: draw the full circle as two half-arcs.
+    const am = a0 + Math.PI, xm = f(r * Math.cos(am)), ym = f(r * Math.sin(am));
+    return `M${x0},${y0} A${r},${r} 0 1,1 ${xm},${ym} A${r},${r} 0 1,1 ${x0},${y0}`;
+  }
   const large = a1 - a0 > Math.PI ? 1 : 0;
   return `M${x0},${y0} A${r},${r} 0 ${large},1 ${x1},${y1}`;
 }

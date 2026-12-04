@@ -69,6 +69,15 @@ describe("statusArcs", () => {
     expect(arcPath(0, Math.PI / 2, 10)).toMatch(/A10,10 0 0,1/);
     expect(arcPath(0, 1.5 * Math.PI, 10)).toMatch(/A10,10 0 1,1/);
   });
+  it("a one-event journey is a single full-circle run, drawn as two half-arcs", () => {
+    const arcs = statusArcs([{ t: "2026-01-01", kind: "lit", status: "CANDIDATE", h: 0 }]);
+    expect(arcs).toHaveLength(1);
+    expect(arcs[0].a0).toBeCloseTo(-Math.PI / 2);
+    expect(arcs[0].a1).toBeCloseTo(1.5 * Math.PI);
+    const d = arcPath(arcs[0].a0, arcs[0].a1, 104);
+    expect(d.match(/A/g)).toHaveLength(2);
+    expect(d).toMatch(/^M0,-104 A104,104 0 1,1 0,104 A104,104 0 1,1 0,-104$/);
+  });
 });
 
 describe("ladderNotches", () => {

@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from "react";
 import ShapeEl from "@/components/ShapeEl";
-import { STATUS_LABEL, fmtDate, type HistoryEntry } from "@/lib/data";
-import { beadPoint3, beadShapes, coreShapes, depthOpacity, project, ring3, ringFrame, ringRadius, strokeFor, type Journey, type Ring, type Vec3 } from "@/lib/sigil";
+import { STATUS_LABEL, fmtDate, type HistoryEntry } from "@/lib/labels";
+import { beadPoint3, beadShapes, coreShapes, depthOpacity, project, r2, ring3, ringFrame, ringRadius, strokeFor, type Journey, type Ring, type Vec3 } from "@/lib/sigil";
 
 const TILT = 0.25;
 const STEPS = 72;
@@ -38,6 +38,8 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
   const [yaw, setYaw] = useState(0);
   const [t, setT] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
+  const hoverRef = useRef<number | null>(null);  // mirrors `hover` for the rAF tick (no stale closure)
+  useEffect(() => { hoverRef.current = hover; }, [hover]);
   const [picked, setPicked] = useState<number | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; yaw: number; dragging: boolean } | null>(null);
@@ -56,7 +58,8 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!drag.current) { setYaw((y) => y + dt * IDLE_SPIN); setT((v) => v + dt); }
+      // Idle motion pauses while dragging and while a bead is hovered or focused, so its tooltip stays put.
+      if (!drag.current && hoverRef.current == null) { setYaw((y) => y + dt * IDLE_SPIN); setT((v) => v + dt); }
       raf.current = requestAnimationFrame(tick);
     };
     const start = () => { last = performance.now(); raf.current = requestAnimationFrame(tick); };
@@ -142,13 +145,13 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
             return (
               <g key={`r${r.ring}`}>
                 <path d={path} fill="none" stroke="currentColor" className="orrery__ring"
-                  strokeWidth={r.locked ? st.width * 0.6 + 0.6 : 1} strokeDasharray={r.locked ? (st.dash === "none" ? undefined : st.dash) : "3 3"}
-                  opacity={depthOpacity(depth) * dim(r.ring)} onClick={() => pickRing(r.ring)} />
+                  strokeWidth={r.locked ? r2(st.width * 0.6 + 0.6) : 1} strokeDasharray={r.locked ? (st.dash === "none" ? undefined : st.dash) : "3 3"}
+                  opacity={r2(depthOpacity(depth) * dim(r.ring))} onClick={() => pickRing(r.ring)} />
                 <path d={path} fill="none" stroke="transparent" strokeWidth={8} className="orrery__ring" style={{ pointerEvents: "stroke" }} onClick={() => pickRing(r.ring)} />
               </g>
             );
           })}
-          {d.beads.filter((b) => b.kind === "verify").map((b) => <line key={`s${b.event}`} x1={b.p[0]} y1={b.p[1]} x2={d.core[0]} y2={d.core[1]} stroke="currentColor" strokeWidth={0.8} opacity={depthOpacity(b.p[2]) * dim(b.ring)} />)}
+          {d.beads.filter((b) => b.kind === "verify").map((b) => <line key={`s${b.event}`} x1={r2(b.p[0])} y1={r2(b.p[1])} x2={r2(d.core[0])} y2={r2(d.core[1])} stroke="currentColor" strokeWidth={0.8} opacity={r2(depthOpacity(b.p[2]) * dim(b.ring))} />)}
           {d.beads.map((b) => {
             const e = journey.events[b.event];
             const noteOrKind = noteFor(history, e.h) || e.kind;
@@ -159,14 +162,14 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
                 onClick={() => pickRing(b.ring)} onKeyDown={(e) => onBeadKeyDown(e, b.ring)}>
                 {beadShapes(b.kind, b.p[0], b.p[1], (1 - b.p[2] / 700) * beadScale(b.ring)).map((s, j) =>
                   <ShapeEl key={j} s={s} opacity={depthOpacity(b.p[2]) * dim(b.ring)} />)}
-                <circle cx={b.p[0]} cy={b.p[1]} r={9} fill="transparent" />
+                <circle cx={r2(b.p[0])} cy={r2(b.p[1])} r={9} fill="transparent" />
               </g>
             );
           })}
           {coreShapes(status, 9).map((s, i) => <ShapeEl key={`c${i}`} s={s} />)}
         </svg>
         {hovered && hoverBead && (
-          <div className="orrery__tip" style={{ left: `${((hoverBead.p[0] + 120) / 240) * 100}%`, top: `${((hoverBead.p[1] + 120) / 240) * 100}%` }}>
+          <div className="orrery__tip" style={{ left: `${r2(((hoverBead.p[0] + 120) / 240) * 100)}%`, top: `${r2(((hoverBead.p[1] + 120) / 240) * 100)}%` }}>
             <time>{fmtDate(hovered.t)}</time>{noteFor(history, hovered.h) || hovered.kind}
           </div>
         )}
@@ -179,7 +182,7 @@ function OrreryFigure({ journey, status, history, size }: { journey: Journey; st
           {journey.rings[picked].to === journey.rings[picked].from && <li><time>{STATUS_LABEL[journey.rings[picked].status ?? ""] ?? journey.rings[picked].status}</time>status set without a note</li>}
         </ol>
       )}
-      <p className="orrery__hint mono muted">{journey.events.length} events · drag to turn · click a ring</p>
+      <p className="orrery__hint mono muted">{journey.events.length} {journey.events.length === 1 ? "event" : "events"} · drag to turn · click a ring</p>
     </div>
   );
 }

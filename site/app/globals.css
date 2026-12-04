@@ -245,7 +245,7 @@ h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.0
 
 .orrery { position: relative; max-width: 100%; color: var(--ink); }
 .orrery__stage { position: relative; } /* tooltip percentages resolve against this box, not .orrery (which also holds the hint and list) */
-.orrery svg { display: block; width: 100%; height: auto; touch-action: none; }
+.orrery svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .orrery__hint { font-size: 11px; margin: 6px 0 0; }
 .block--figure { padding-top: 0; }
 
