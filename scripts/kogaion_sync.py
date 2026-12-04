@@ -68,11 +68,16 @@ def _write_config(api_url, lab_key, lab_id):
     CONFIG_PATH.write_text(f'api_url = {json.dumps(api_url)}\nlab_key = {json.dumps(lab_key)}\nlab_id = {json.dumps(lab_id)}\n')
     os.chmod(CONFIG_PATH, 0o600)
 
-def cmd_register(api_url, name, accept):
+def cmd_register(api_url, name, accept, github_token=None):
+    # github_token is a stand-in until the device flow (Task 6) fills it in automatically; callers pass it explicitly
+    # for now (e.g. --github-token, or a test's stub token).
     if not accept:
         print("register: you must pass --accept-licence (results you submit are published under the repo licence)")
         return 2
-    status, j = TRANSPORT("POST", f"{api_url.rstrip('/')}/labs", {"name": name, "accept_licence": True}, {"Content-Type": "application/json"}, None)
+    body = {"name": name, "accept_licence": True}
+    if github_token:
+        body["github_token"] = github_token
+    status, j = TRANSPORT("POST", f"{api_url.rstrip('/')}/labs", body, {"Content-Type": "application/json"}, None)
     if status != 201:
         print(f"register failed: {status} {j}")
         return 1
@@ -518,6 +523,7 @@ def main(argv):
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("register"); r.add_argument("--api", required=True); r.add_argument("--name", required=True); r.add_argument("--accept-licence", action="store_true")
+    r.add_argument("--github-token")  # stand-in until the device flow (Task 6) obtains this automatically
     sy = sub.add_parser("sync"); sy.add_argument("--pick", action="append", default=[], metavar="SLUG=ID")
     sy.add_argument("--confirm-new", action="append", default=[], dest="confirm_new", metavar="SLUG")
     sub.add_parser("status-shared")
@@ -530,7 +536,7 @@ def main(argv):
     r.add_argument("--report"); r.add_argument("--citation")
     args = ap.parse_args(argv)
     if args.cmd == "register":
-        return cmd_register(args.api, args.name, args.accept_licence)
+        return cmd_register(args.api, args.name, args.accept_licence, args.github_token)
     if args.cmd == "status-shared":
         return cmd_status_shared()
     if args.cmd == "sync":
