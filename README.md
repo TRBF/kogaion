@@ -166,9 +166,9 @@ These are the first lines of [ORCHESTRATOR.md](ORCHESTRATOR.md) and override eve
 | [`docs/`](docs/) | [methodology](docs/METHODOLOGY.md), [running the lab](docs/RUNNING.md), design specs, plans |
 | [`site/`](site/) | presentation website (Next.js static export), built from `site/data/ledger.json` |
 | [`.github/`](.github/) | CI ([check.yml](.github/workflows/check.yml)), Pages deploy, issue and PR templates |
-| [`api/`](api/) | the shared ledger service (FastAPI + Postgres): registration, claims, submissions, review gates |
+| [`functions/`](functions/) | the shared ledger service as Neon Functions (TypeScript + Postgres): registration, claims, submissions, review gates, the archive bot, and the schedule dispatcher; `neon.ts` is its deployment |
 | [`worker/`](worker/) | the build gate: rebuilds every submitted Lean proof in a rootless podman sandbox |
-| [`deploy/`](deploy/) | idempotent scripts for the reference instance on Azure, and `docker-compose.yml` for self-hosting ([docs/SELF-HOSTING.md](docs/SELF-HOSTING.md)) |
+| [`deploy/`](deploy/) | `docker-compose.yml` for self-hosting the API ([docs/SELF-HOSTING.md](docs/SELF-HOSTING.md)); the reference instance is described in [docs/OPS.md](docs/OPS.md) |
 
 ## Reproducing a result
 

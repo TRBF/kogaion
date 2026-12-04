@@ -7,8 +7,8 @@ Usage:
   scripts/mint_key.py --role maintainer|worker --name NAME [--dsn DSN]   # DSN defaults to $DATABASE_URL
   scripts/mint_key.py --rotate LAB_ID [--dsn DSN]                          # new key for an existing lab row
 
-The key is printed once. Store it in Key Vault (deploy/70_secrets.sh), the maintainer's .kogaion/lab.toml,
-or the worker's /etc/kogaion/worker.env; never in git. Standard library only; needs the `psql` binary.
+The key is printed once. Store it in the maintainer's .kogaion/lab.toml or the worker's /etc/kogaion/worker.env;
+never in git. Standard library only; needs the `psql` binary.
 """
 import argparse, base64, hashlib, os, secrets, subprocess, sys, uuid
 

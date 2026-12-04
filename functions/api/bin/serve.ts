@@ -1,0 +1,23 @@
+// Plain Node server for the API: the test suite and self-hosting (docs/SELF-HOSTING.md). Reads DATABASE_URL, applies the
+// schema, then listens on PORT (default 8080). KOGAION_TEST_HOOKS=1 enables the test-only endpoints; never set it in
+// production. Prints "listening <port>" once ready.
+//   node functions/api/bin/serve.ts
+import { serve } from "@hono/node-server";
+import { getConnInfo } from "@hono/node-server/conninfo";
+import { createApp } from "../app.ts";
+import { Db, databaseUrl } from "../db.ts";
+import { appFromEnv } from "../github.ts";
+
+const db = new Db(databaseUrl(), 4);
+await db.migrate();
+const app = createApp({
+  db,
+  github: appFromEnv(),
+  peerIp: (c) => getConnInfo(c).remote.address,
+  testHooks: process.env.KOGAION_TEST_HOOKS === "1",
+});
+const port = Number(process.env.PORT ?? 8080);
+const host = process.env.HOST ?? "0.0.0.0";
+serve({ fetch: app.hono.fetch, port, hostname: host }, (info) => {
+  console.log(`listening ${info.port}`);
+});

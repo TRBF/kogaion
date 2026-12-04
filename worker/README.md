@@ -69,6 +69,7 @@ about the submission. The lease then runs out and the API hands the job out agai
 
 ## Headless reviews
 
-`worker/review_job.py` runs separately, as its own user, with `worker/review.env.example` and the
-`kogaion-review.service`/`.timer` units. It only writes report files; a maintainer applies them by hand with
+`worker/review_job.py` runs separately from the worker: on the reference instance as the GitHub Actions workflow
+`.github/workflows/review.yml` (hourly, reports pushed to the `review-reports` branch), or by hand anywhere with the
+variables in `worker/review.env.example`. It only writes report files; a maintainer applies them by hand with
 `scripts/ledger.py review`.

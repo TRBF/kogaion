@@ -71,7 +71,7 @@ class Journey:
 # --- verification ladder (ORCHESTRATOR §6.1-6.4) ------------------------------
 
 RUNGS = ('6.1', '6.2', '6.3', '6.4')
-_DONE = re.compile(r'MATCHES|CORRECT|\bNEW\b|COMPLETE|FAITHFUL|VERIFIED|\bpass\b|LEAN COMPLETE|\bFORMAL\b', re.I)
+_DONE = re.compile(r'MATCHES|CORRECT|\bNEW\b|COMPLETE|FAITHFUL|VERIFIED|\bpass\b|LEAN COMPLETE|\bFORMAL\b|reproof', re.I)
 _PARTIAL = re.compile(r'PARTIAL|in progress', re.I)
 _NONE = re.compile(r'not attempted|not applicable|\bnone\b|no Lean', re.I)
 
@@ -113,7 +113,7 @@ def _first_verdict_line(path):
         with open(path, encoding='utf-8', errors='replace') as f:
             for line in f:
                 if _VERDICT.search(line):
-                    return re.sub(r'^[#\s]+', '', line).replace('**', '').strip()[:60]
+                    return re.sub(r'^[-*#\s]+', '', line).replace('**', '').strip()[:60]
     except OSError:
         return '(unreadable)'
     return ''
@@ -139,7 +139,7 @@ def read_artifacts(problem_dir, rec):
         if f.startswith('verification') and f.endswith('.md'):
             a.verifications.append((f, _first_verdict_line(os.path.join(problem_dir, f))))
     lean_dir = os.path.join(problem_dir, 'lean')
-    lean_files = sorted(os.listdir(lean_dir)) if os.path.isdir(lean_dir) else []
+    lean_files = sorted(f for f in os.listdir(lean_dir) if f != '__pycache__') if os.path.isdir(lean_dir) else []
     manifest = os.path.join(lean_dir, 'MANIFEST.json')
     if rec.get('lean') in ('yes', 'partial', 'none'):
         a.lean = rec['lean']
@@ -254,6 +254,10 @@ def _clip(text, n, full):
     return text[:max(n - 1, 0)] + '…'
 
 
+def _status_width(statuses, floor=10):
+    return max([floor] + [len(s) for s in statuses if s])
+
+
 def _prio(j):
     try: return round(float(j.N) * float(j.T), 2)
     except (TypeError, ValueError): return None
@@ -271,6 +275,7 @@ def render_journey(j, width=80, color=False, full=False):
     src = _clip(j.source, width - len(head) - 2, full) if j.source else ''
     out.append(paint(head, j.status, color) + (f"  {src}" if src else ''))
     out.append('')
+    sw = _status_width(e.status for e in j.events)
     last_day = None
     for ev in j.events:
         day, clock = (ev.t[5:10], ev.t[11:16]) if len(ev.t) >= 16 else ('     ', '     ')
@@ -278,7 +283,7 @@ def render_journey(j, width=80, color=False, full=False):
         last_day = day
         glyph = row_glyph(ev, j.lean)
         key = ev.status or ev.kind
-        status_col = f"{ev.status:<12}" if ev.status else f"{'│':<12}"
+        status_col = f"{ev.status:<{sw}}" if ev.status else f"{'│':<{sw}}"
         prefix_plain = f"{date_col} {clock}  {glyph}  {status_col} "
         text = _clip(ev.text, width - len(prefix_plain), full)
         if color:
@@ -313,12 +318,13 @@ def render_overview(journeys, width=80, color=False, show_all=False):
     shown = [j for j in journeys if show_all or len(j.events) > 2]
     hidden = len(journeys) - len(shown)
     out = []
+    sw = _status_width(j.status for j in shown)
     for j in shown:
         glyph = status_glyph(j.status)
-        status_col = f"{(j.status or '?'):<12}"
+        status_col = f"{(j.status or '?'):<{sw}}"
         strip = ''.join(row_glyph(e, j.lean) for e in j.events)
         count = f"{len(j.events)} ev"
-        slug_w = max(width - (1 + 2 + 12 + 1 + 2 + len(strip) + 2 + len(count)), 8)
+        slug_w = max(width - (1 + 2 + sw + 1 + 2 + len(strip) + 2 + len(count)), 8)
         slug = j.slug if len(j.slug) <= slug_w else j.slug[:slug_w - 1] + '…'
         plain = f"{glyph}  {status_col} {slug:<{slug_w}}  {strip}  {count}"
         if len(plain) > width:  # long journey: shorten the strip instead of the slug
@@ -332,3 +338,59 @@ def render_overview(journeys, width=80, color=False, show_all=False):
     if hidden:
         out.append(paint(f"({hidden} single-event problem{'s' if hidden != 1 else ''} hidden; use --all)", 'dim', color))
     return '\n'.join(out)
+
+
+# --- CLI ------------------------------------------------------------------------
+
+def resolve_slug(query, slugs):
+    if query in slugs: return query, []
+    pref = [s for s in slugs if s.startswith(query)]
+    if len(pref) == 1: return pref[0], []
+    if len(pref) > 1: return None, sorted(pref)
+    sub = [s for s in slugs if query in s]
+    if len(sub) == 1: return sub[0], []
+    return None, sorted(sub)
+
+
+def _use_color(no_color_flag):
+    return (not no_color_flag) and sys.stdout.isatty() and not os.environ.get('NO_COLOR')
+
+
+USAGE = """usage: ledger.py journey [slug-prefix] [--full] [--no-color] [--all]
+  no slug      one row per problem with more than two events (--all: every problem)
+  slug-prefix  the full timeline of one problem; exact slug, unique prefix, or unique substring
+  --full       do not truncate notes to the terminal width
+  --no-color   plain output (also honoured: NO_COLOR, or stdout not a TTY)"""
+
+
+def main(argv):
+    import ledger
+    flags = {a for a in argv if a.startswith('-')}
+    pos = [a for a in argv if not a.startswith('-')]
+    unknown = flags - {'--full', '--no-color', '--all', '--help', '-h'}
+    if unknown or flags & {'--help', '-h'} or len(pos) > 1:
+        print(USAGE); return 0 if flags & {'--help', '-h'} else 2
+    if not os.path.exists(ledger.LEDGER):
+        print(f"journey: no ledger at {os.path.relpath(ledger.LEDGER, ledger.ROOT)}", file=sys.stderr); return 1
+    lines = ledger.load_events()
+    recs = ledger.load()
+    width = shutil.get_terminal_size((80, 24)).columns
+    color = _use_color('--no-color' in flags)
+    problems_root = os.path.join(ledger.ROOT, 'problems')
+    if not pos:
+        js = build_all(lines, recs, problems_root)
+        print(render_overview(js, width=width, color=color, show_all='--all' in flags)); return 0
+    slug, cands = resolve_slug(pos[0], list(recs))
+    if slug is None:
+        if cands:
+            print(f"journey: '{pos[0]}' matches {len(cands)} problems:")
+            for c in cands: print(f"  {c}")
+        else:
+            print(f"journey: no problem matches '{pos[0]}'")
+        return 1
+    j = build_journey(slug, lines, recs[slug], os.path.join(problems_root, slug))
+    print(render_journey(j, width=width, color=color, full='--full' in flags)); return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -93,7 +93,7 @@ def test_seed_takes_key_from_env_when_flag_omitted(tmp_path, db):
     assert out.returncode == 2 and "KOGAION_MAINTAINER_KEY" in out.stderr
 
 def test_dockerfile_runs_unprivileged_with_healthcheck():
-    df = (ROOT / "api" / "Dockerfile").read_text()
+    df = (ROOT / "functions" / "Dockerfile").read_text()
     users = [l.split()[1] for l in df.splitlines() if l.startswith("USER ")]
     assert users and users[-1] not in ("root", "0")
     hc = [l for l in df.splitlines() if l.startswith("HEALTHCHECK")]

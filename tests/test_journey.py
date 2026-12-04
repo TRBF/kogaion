@@ -76,6 +76,11 @@ def test_parse_ladder_not_attempted_and_missing():
     assert journey.parse_ladder(None) == {k: 'unknown' for k in ('6.1', '6.2', '6.3', '6.4')}
 
 
+def test_parse_ladder_shared_ledger_reproof_counts_as_novelty_done():
+    vl = "shared ledger: Lean kernel build pass (x); fidelity pass; novelty independent_reproof; theorems: T"
+    assert journey.parse_ladder(vl) == {'6.1': 'done', '6.2': 'done', '6.3': 'unknown', '6.4': 'done'}
+
+
 def test_parse_ladder_shared_ledger_form():
     vl = ("shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1; axioms ['propext']); "
           "fidelity partial; novelty new; theorems: RectangleFreeGrid5.exists_rectangleFree_11x36")
@@ -104,6 +109,8 @@ def make_fixture(tmp_path):
     (pd / "verification.md").write_text("# Verification report\n\n## Statement fidelity: MATCHES\nbody\n")
     (pd / "lean").mkdir()
     (pd / "lean" / "gen.py").write_text("")
+    (pd / "lean" / "__pycache__").mkdir()
+    (pd / "verification_B.md").write_text("# Report\n- 6.1 fidelity (`reviews/fid.md`): MATCHES Q13\n")
     (pd / "compute" / "sat").mkdir(parents=True)
     (pd / "verification_compute").mkdir()
     (pd / "writeup.tex").write_text("\\documentclass{article}")
@@ -130,8 +137,9 @@ def test_build_journey_events_and_artifacts(tmp_path):
     assert j.events[3].text == "PARTIAL"              # status-only line
     a = j.artifacts
     assert a.attempts == ["01-algebraic"]
-    assert a.verifications == [("verification.md", "Statement fidelity: MATCHES")]
-    assert a.lean == "wip" and "gen.py" in a.lean_detail
+    assert a.verifications == [("verification.md", "Statement fidelity: MATCHES"),
+                               ("verification_B.md", "6.1 fidelity (`reviews/fid.md`): MATCHES Q13")]
+    assert a.lean == "wip" and a.lean_detail == "gen.py"
     assert a.writeup == "tex"
     assert sorted(a.compute_dirs) == ["sat", "verification_compute"]
     assert a.ladder == {"6.1": "done", "6.2": "done", "6.3": "done", "6.4": "none"}
@@ -214,3 +222,42 @@ def test_render_overview_all(tmp_path):
     js = _fixture_all(tmp_path)
     out = journey.render_overview(js, width=80, color=False, show_all=True)
     assert "other" in out and "hidden" not in out
+
+
+def test_resolve_slug():
+    slugs = ["kourovka-20-37-hooshmand", "kourovka-21-27-derangement", "behague-hypercube", "hahn-rainbow"]
+    assert journey.resolve_slug("behague-hypercube", slugs) == ("behague-hypercube", [])
+    assert journey.resolve_slug("beh", slugs) == ("behague-hypercube", [])
+    assert journey.resolve_slug("rainbow", slugs) == ("hahn-rainbow", [])          # substring fallback
+    assert journey.resolve_slug("kourovka", slugs) == (None, ["kourovka-20-37-hooshmand", "kourovka-21-27-derangement"])
+    assert journey.resolve_slug("nope", slugs) == (None, [])
+
+
+def _run(*args):
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "ledger.py"), "journey", *args],
+                          capture_output=True, text=True, env={**os.environ, "NO_COLOR": "1"})
+
+
+def test_cli_single_problem_live_ledger():
+    r = _run("behague-hyper", "--no-color")
+    assert r.returncode == 0, r.stderr
+    assert "PARTIAL" in r.stdout and "ON DISK" in r.stdout and "\x1b" not in r.stdout
+
+
+def test_cli_ambiguous_prefix_lists_candidates():
+    r = _run("kourovka")
+    assert r.returncode == 1
+    assert r.stdout.count("kourovka-") >= 2
+
+
+def test_cli_unknown_slug():
+    r = _run("definitely-not-a-slug")
+    assert r.returncode == 1 and "no problem" in (r.stdout + r.stderr).lower()
+
+
+def test_cli_overview_live_ledger():
+    r = _run()
+    assert r.returncode == 0, r.stderr
+    assert "kamatchi-arumugam-distance-antimagic" in r.stdout
+    assert "hidden" in r.stdout
+    assert "--all" in r.stdout

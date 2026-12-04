@@ -1,0 +1,27 @@
+{
+  "name": "kogaion-functions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "kogaion shared ledger: the API and the schedule dispatcher as Neon Functions (functions/)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "serve": "node functions/api/bin/serve.ts",
+    "migrate": "node functions/api/bin/migrate.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@neon/config": "^1.14.17",
+    "@neon/functions": "^0.11.0",
+    "hono": "^4.13.23",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -50,6 +50,11 @@ docs/private/
 .superpowers/
 .venv-api/
 .kogaion/
-api/.env
-deploy/azure.env
 deploy/.env
+
+# Neon Functions (functions/, neon.ts): link file, pulled env, node packages
+.neon
+.env
+.env.local
+.env.*.local
+node_modules/

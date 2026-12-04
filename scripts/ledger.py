@@ -8,6 +8,9 @@ Usage:
   ledger.py list [STATUS]
   ledger.py scoreboard                # markdown table of SOLVED_*/PARTIAL results
   ledger.py readme                    # rewrite the scoreboard block in README.md
+  ledger.py journey                   # one row per problem: status, journey glyph strip, event count
+  ledger.py journey <slug-prefix>     # one problem's full timeline + what exists under problems/<slug>/
+  ledger.py journey ... --full --no-color --all
   (status also writes site/data/ledger.json for the website)
   ledger.py register --api URL --name NAME --accept-licence   # join the shared ledger
   ledger.py sync                      # push/pull with the shared ledger
@@ -192,6 +195,9 @@ if __name__=='__main__':
     elif cmd=='list':
         for r in load().values():
             if len(sys.argv)<3 or r.get('status')==sys.argv[2]: print(r['slug'],r.get('status'),r.get('N'),r.get('T'),r.get('title',''))
+    elif cmd=='journey':
+        import journey  # scripts/ on sys.path
+        sys.exit(journey.main(sys.argv[2:]))
     elif cmd in ('register','sync','submit','review','status-shared'):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import kogaion_sync

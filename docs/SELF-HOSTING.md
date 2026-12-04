@@ -1,6 +1,6 @@
 # Self-hosting the shared ledger
 
-The reference instance runs in the maintainer's Azure subscription (see `docs/OPS.md`), but nothing in it is Azure-specific. This page sets up the same service on one Linux box with Docker. Any lab can then point `.kogaion/lab.toml` at your URL.
+The reference instance runs on Neon (see `docs/OPS.md`), but nothing in it needs Neon. This page sets up the same service on one Linux box with Docker. Any lab can then point `.kogaion/lab.toml` at your URL.
 
 ## What you need
 
@@ -15,7 +15,9 @@ The reference instance runs in the maintainer's Azure subscription (see `docs/OP
     docker compose -f deploy/docker-compose.yml up -d --build
     curl -s localhost:8080/health                    # {"db":"ok","queue_depth":0,...}
 
-The API reads one variable, `DATABASE_URL`; any PostgreSQL 16 with the `pg_trgm` and `pgcrypto` extensions works (a managed one too: append `?sslmode=require`). Inside the compose file the api and db containers talk over the private compose network, not the public internet, so that URL uses `sslmode=disable` there; a database reachable from outside the box should use `sslmode=require` instead. The schema (`api/schema.sql`) is applied by the API on every start; it is idempotent, so upgrades are `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
+The API (`functions/api`, TypeScript on Node 24) reads one variable, `DATABASE_URL`; any PostgreSQL 16 or newer with the `pg_trgm` and `pgcrypto` extensions works (a managed one too: append `?sslmode=require`). Inside the compose file the api and db containers talk over the private compose network, not the public internet, so that URL uses `sslmode=disable` there; a database reachable from outside the box should use `sslmode=require` instead. The schema (`functions/api/schema.ts`; `node functions/api/bin/schema.ts` prints it) is applied by the API on every start; it is idempotent, so upgrades are `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
+
+Without Docker: `npm ci && DATABASE_URL=postgresql://... PORT=8080 node functions/api/bin/serve.ts` runs the same server (Node 24 or newer).
 
 ## TLS
 
@@ -25,22 +27,22 @@ Caddy, as `/etc/caddy/Caddyfile`:
         reverse_proxy localhost:8080
     }
 
-Any reverse proxy works; the API trusts no proxy headers, so the registration rate limit (3 per IP per day) counts the proxy's address unless you terminate TLS on the same host.
+Any reverse proxy works. The registration rate limit (3 per IP per day) keys on the rightmost `X-Forwarded-For` hop when the header is present and on the socket peer otherwise; a proxy that does not set the header makes every registration count against the proxy's own address.
 
 ## Keys
 
-Labs register themselves (`scripts/ledger.py register --api https://api.example.org --name "<lab>" --accept-licence`). The two privileged roles, maintainer and worker, are minted straight into the database, never through the API. Use `DATABASE_URL=... scripts/mint_key.py --role maintainer|worker --name NAME`. Each key is printed once: the maintainer key goes into that person's `.kogaion/lab.toml`, and the worker key goes into the worker's `/etc/kogaion/worker.env` (`KOGAION_WORKER_KEY`). Rotate a key with `scripts/mint_key.py --rotate <lab id>` and update the holder's config.
+Labs register themselves (`scripts/ledger.py register --api https://api.example.org --name "<lab>" --accept-licence`). The two privileged roles, maintainer and worker, are minted straight into the database, never through the API. Use `DATABASE_URL=... scripts/mint_key.py --role maintainer|worker --name NAME` (needs `psql`). Each key is printed once: the maintainer key goes into that person's `.kogaion/lab.toml`, and the worker key goes into the worker's `/etc/kogaion/worker.env` (`KOGAION_WORKER_KEY`). Rotate a key with `scripts/mint_key.py --rotate <lab id>` and update the holder's config.
 
 ## Worker
 
-`worker/README.md` lists what the worker needs: a dedicated user with rootless podman, a checkout of this repo (only the three pin files under `lean/OpenProblems/` are read), a deps directory (`toolchain/`, `packages/`, `lean4checker`) mounted read-only into every sandbox, `/etc/kogaion/worker.env` from `worker/worker.env.example`, and the systemd *user* unit `worker/systemd/kogaion-worker.service`. Then run `python3 -m worker.run_fixtures` as the worker user once: every row must say ok. Headless fidelity/novelty reports (`worker/review_job.py`, `claude -p`) need a Claude Code OAuth token in `/etc/kogaion/review.env` and cost tokens on that account.
+`worker/README.md` lists what the worker needs: a dedicated user with rootless podman, a checkout of this repo (only the three pin files under `lean/OpenProblems/` are read), a deps directory (`toolchain/`, `packages/`, `lean4checker`) mounted read-only into every sandbox, `/etc/kogaion/worker.env` from `worker/worker.env.example`, and the systemd *user* unit `worker/systemd/kogaion-worker.service`. Then run `python3 -m worker.run_fixtures` as the worker user once: every row must say ok. Headless fidelity/novelty reports (`worker/review_job.py`, `claude -p`) need a Claude Code OAuth token and cost tokens on that account; the reference instance runs them as a GitHub Actions workflow (`.github/workflows/review.yml`).
 
 ## Snapshot for your own site
 
-A lab that wants its own copy of the board can use what the reference site uses: `scripts/shared_snapshot.py` (standard library only) reads `GET /problems` and `GET /submissions` with an ordinary lab key (`KOGAION_API_URL`, `KOGAION_SNAPSHOT_KEY`) and writes `site/data/shared.json`; `.github/workflows/shared-snapshot.yml` runs it every 15 minutes and commits the file only when the board moved.
+A lab that wants its own copy of the board can use what the reference site uses: `scripts/shared_snapshot.py` (standard library only) reads `GET /problems` and `GET /submissions` with an ordinary lab key (`KOGAION_API_URL`, `KOGAION_SNAPSHOT_KEY`) and writes `site/data/shared.json`; `.github/workflows/shared-snapshot.yml` runs it every 15 minutes and commits the file only when the board moved. `GET /board` serves the same shape without a key.
 
 ## Backups and limits
 
     docker compose -f deploy/docker-compose.yml exec db pg_dump -U kogaion kogaion | gzip > kogaion-$(date +%F).sql.gz
 
-Budgets are constants in `api/auth.py` (200 writes, 5 submissions, 5 live claims per lab per UTC day; 3 registrations per IP per day). The archive bot needs a GitHub App installed on your archive repository with Contents, Pull requests and Issues set to read and write (`deploy/80_github_app_check.sh` checks all three); leave the `GITHUB_APP_*` variables empty to run without it (accepted results then stay on the board only).
+Budgets are constants in `functions/api/auth.ts` (200 writes, 5 submissions, 5 live claims per lab per UTC day; 3 registrations per IP per day). The archive bot needs a GitHub App installed on your archive repository with Contents, Pull requests and Issues set to read and write; set `GITHUB_REPO`, `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` in `deploy/.env`, or leave them empty to run without it (accepted results then stay on the board only).

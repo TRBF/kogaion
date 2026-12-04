@@ -3,7 +3,7 @@
 
 Failure = /health unreachable (including any non-2xx answer), db != ok, jobs waiting (queue_depth > 0) while the
 worker has not been seen for 15 minutes, or the oldest queued job older than 24 hours. A sleeping worker with an
-empty queue is fine: the VM is deallocated when idle. Env: KOGAION_API_URL (default https://api.kogaion-lab.com).
+empty queue is fine: the worker host may be off when idle. Env: KOGAION_API_URL (default https://api.kogaion-lab.com).
 """
 import json, os, sys, urllib.request
 

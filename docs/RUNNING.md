@@ -90,6 +90,16 @@ Then, inside the agent:
 
 With the plugin, the same commands are `/kogaion:hunt` and `/kogaion:attack`.
 
+### Seeing what the lab has done
+
+`scripts/ledger.py journey` prints one row per problem that has more than two ledger
+events: status glyph, status, slug, a strip of glyphs summarising its history, and the
+event count. `scripts/ledger.py journey <slug-prefix>` prints that problem's full
+timeline (scout, lit-check, solvers, verifiers, promotions, write-up, Lean) followed by
+what exists under `problems/<slug>/` and its 6.1–6.4 verification ladder. Colour is
+used only on a TTY; `--no-color`, `--full` (no truncation) and `--all` (include
+single-event candidates) are the flags.
+
 ## What it costs
 
 Agents run on Claude Opus by default; the `model:` line in each

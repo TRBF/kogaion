@@ -1,14 +1,6 @@
-# Build context is the repo root; only the API package and the worker package (the archive bot
-# imports worker.extractor) enter the image. Last match wins.
+# Build context is the repo root (functions/Dockerfile); only the Node package files and the functions enter the image.
 *
-!api/
-!worker/
-api/__pycache__/
-api/**/__pycache__/
-api/.env
-api/.env.*
-!api/.env.example
-worker/fixtures/
-worker/lean/
-worker/__pycache__/
-worker/**/__pycache__/
+!package.json
+!package-lock.json
+!functions/
+functions/**/*.test.ts
