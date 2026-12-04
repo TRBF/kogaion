@@ -12,7 +12,7 @@ export default function ShapeEl({ s, opacity = 1 }: { s: Shape; opacity?: number
     case "poly":
       return <polygon points={s.pts.map((p) => `${p[0]},${p[1]}`).join(" ")} fill={s.fill ? "currentColor" : "var(--paper)"} stroke="currentColor" strokeWidth={s.fill ? 0 : (s.w ?? 1.5)} opacity={o} />;
     case "line":
-      return <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="currentColor" strokeWidth={s.w} strokeDasharray={s.dash && s.dash !== "faint" ? s.dash : undefined} opacity={o} />;
+      return <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="currentColor" strokeWidth={s.w} strokeDasharray={s.dash && s.dash !== "faint" && s.dash !== "none" ? s.dash : undefined} opacity={o} />;
     case "path":
       return <path d={s.d} fill={s.fill ? "currentColor" : "none"} stroke={s.fill ? "none" : "currentColor"} strokeWidth={s.w} strokeDasharray={s.dash && s.dash !== "faint" && s.dash !== "none" ? s.dash : undefined} opacity={o} />;
   }
