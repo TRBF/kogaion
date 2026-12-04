@@ -60,3 +60,23 @@ def test_classify_real_note_openings():
     }
     for note, kind in cases.items():
         assert journey.classify(note) == kind, note
+
+
+def test_parse_ladder_full_text():
+    vl = ("6.1 fidelity CORRECT (Behague Q5 as stated); 6.2 novelty: values and lift-based attack NEW, "
+          "covering lemma = standard; 6.3: certificate verifier CORRECT (~95%) + two independent lemma "
+          "verifiers CORRECT; 6.4 Lean formalization in progress")
+    assert journey.parse_ladder(vl) == {'6.1': 'done', '6.2': 'done', '6.3': 'done', '6.4': 'partial'}
+
+
+def test_parse_ladder_not_attempted_and_missing():
+    vl = "6.1 fidelity MATCHES; 6.2 novelty NEW; 6.3: one verifier CORRECT; 6.4 not attempted"
+    assert journey.parse_ladder(vl)['6.4'] == 'none'
+    assert journey.parse_ladder("6.1 fidelity MATCHES") == {'6.1': 'done', '6.2': 'unknown', '6.3': 'unknown', '6.4': 'unknown'}
+    assert journey.parse_ladder(None) == {k: 'unknown' for k in ('6.1', '6.2', '6.3', '6.4')}
+
+
+def test_parse_ladder_shared_ledger_form():
+    vl = ("shared ledger: Lean kernel build pass (leanprover/lean4:v4.37.0-rc1; axioms ['propext']); "
+          "fidelity partial; novelty new; theorems: RectangleFreeGrid5.exists_rectangleFree_11x36")
+    assert journey.parse_ladder(vl) == {'6.1': 'partial', '6.2': 'done', '6.3': 'unknown', '6.4': 'done'}

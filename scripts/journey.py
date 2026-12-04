@@ -66,3 +66,38 @@ class Journey:
     lean: 'str | None'
     events: list
     artifacts: 'Artifacts | None'
+
+
+# --- verification ladder (ORCHESTRATOR §6.1-6.4) ------------------------------
+
+RUNGS = ('6.1', '6.2', '6.3', '6.4')
+_DONE = re.compile(r'MATCHES|CORRECT|\bNEW\b|COMPLETE|FAITHFUL|VERIFIED|\bpass\b|LEAN COMPLETE|\bFORMAL\b', re.I)
+_PARTIAL = re.compile(r'PARTIAL|in progress', re.I)
+_NONE = re.compile(r'not attempted|not applicable|\bnone\b|no Lean', re.I)
+
+
+def _grade(segment):
+    """none beats everything; 'in progress' beats done; otherwise done beats partial."""
+    if not segment: return 'unknown'
+    if _NONE.search(segment): return 'none'
+    if re.search(r'in progress', segment, re.I): return 'partial'
+    if _DONE.search(segment): return 'done'
+    if _PARTIAL.search(segment): return 'partial'
+    return 'unknown'
+
+
+def parse_ladder(vl):
+    out = {r: 'unknown' for r in RUNGS}
+    if not vl: return out
+    if vl.lower().startswith('shared ledger:'):
+        for p in vl.split(':', 1)[1].split(';'):
+            p = p.strip(); low = p.lower()
+            if 'lean kernel build pass' in low: out['6.4'] = 'done'
+            elif low.startswith('fidelity'): out['6.1'] = _grade(p)
+            elif low.startswith('novelty'): out['6.2'] = _grade(p)
+        return out
+    # Split at each "6.x" marker; the text after a marker belongs to that rung.
+    for piece in re.split(r'(?=\b6\.[1-4]\b)', vl):
+        m = re.match(r'\s*(6\.[1-4])', piece)
+        if m: out[m.group(1)] = _grade(piece[m.end():])
+    return out
