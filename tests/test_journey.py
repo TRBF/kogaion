@@ -190,3 +190,27 @@ def test_render_journey_color_and_missing_dir(tmp_path):
     assert "\x1b[" in journey.render_journey(j, color=True)
     j.artifacts = None
     assert "(no problems/fx/ directory)" in journey.render_journey(j, color=False)
+
+
+def _fixture_all(tmp_path):
+    p, problems = make_fixture(tmp_path)
+    lines = ledger.load_events(p)
+    recs = load_fixture_recs(p)
+    return journey.build_all(lines, recs, problems)
+
+
+def test_render_overview_hides_single_event_problems(tmp_path):
+    js = _fixture_all(tmp_path)
+    out = journey.render_overview(js, width=80, color=False)
+    assert "fx" in out and "other" not in out.split("hidden")[0]
+    assert "1 single-event" in out
+    row = [l for l in out.splitlines() if " fx" in l][0]
+    assert row[0] == "●" and "PARTIAL" in row
+    assert "○○✓●" in row and row.rstrip().endswith("4 ev")
+    assert all(len(l) <= 80 for l in out.splitlines())
+
+
+def test_render_overview_all(tmp_path):
+    js = _fixture_all(tmp_path)
+    out = journey.render_overview(js, width=80, color=False, show_all=True)
+    assert "other" in out and "hidden" not in out

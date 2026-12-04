@@ -305,3 +305,30 @@ def render_journey(j, width=80, color=False, full=False):
     ladder = '  '.join(f"{r} {LADDER_GLYPH[a.ladder.get(r, 'unknown')]}" for r in RUNGS)
     out.append(f"  LADDER  {ladder}")
     return '\n'.join(out)
+
+
+# --- overview -------------------------------------------------------------------
+
+def render_overview(journeys, width=80, color=False, show_all=False):
+    shown = [j for j in journeys if show_all or len(j.events) > 2]
+    hidden = len(journeys) - len(shown)
+    out = []
+    for j in shown:
+        glyph = status_glyph(j.status)
+        status_col = f"{(j.status or '?'):<12}"
+        strip = ''.join(row_glyph(e, j.lean) for e in j.events)
+        count = f"{len(j.events)} ev"
+        slug_w = max(width - (1 + 2 + 12 + 1 + 2 + len(strip) + 2 + len(count)), 8)
+        slug = j.slug if len(j.slug) <= slug_w else j.slug[:slug_w - 1] + '…'
+        plain = f"{glyph}  {status_col} {slug:<{slug_w}}  {strip}  {count}"
+        if len(plain) > width:  # long journey: shorten the strip instead of the slug
+            keep = max(len(strip) - (len(plain) - width) - 1, 1)
+            strip = strip[:keep] + '…'
+            plain = f"{glyph}  {status_col} {slug:<{slug_w}}  {strip}  {count}"
+        line = plain
+        if color:
+            line = f"{paint(glyph, j.status, True)}  {paint(status_col, j.status, True)} {slug:<{slug_w}}  {strip}  {count}"
+        out.append(line.rstrip())
+    if hidden:
+        out.append(paint(f"({hidden} single-event problem{'s' if hidden != 1 else ''} hidden; use --all)", 'dim', color))
+    return '\n'.join(out)
