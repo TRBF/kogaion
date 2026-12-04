@@ -18,6 +18,8 @@ def test_scaffold_and_refuse_overwrite(tmp_path):
     assert (d / "statement.md").exists() and (d / "attempts").is_dir() and (d / "compute").is_dir()
     txt = (d / "statement.md").read_text()
     assert "sum of two squares" in txt and "user, 2026-11-30" in txt
+    # C-06: every scaffolded statement.md carries the intake-reading section (frozen once IN_PROGRESS)
+    assert "## Reading fixed at intake" in txt
     rec = json.loads((tmp_path / "ledger.jsonl").read_text().strip().splitlines()[-1])
     assert rec["slug"] == "toy-sum-of-two-squares"
     assert rec["status"] == "CANDIDATE" and rec["N"] == 1 and rec["T"] == 0.9

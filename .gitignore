@@ -58,3 +58,7 @@ deploy/.env
 .env.local
 .env.*.local
 node_modules/
+
+# secrets and local worktrees
+migration-key.pem
+.claude/worktrees/

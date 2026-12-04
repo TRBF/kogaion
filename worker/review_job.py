@@ -3,7 +3,7 @@
   python3 -m worker.review_job <submission_id> --gate fidelity|novelty
   python3 -m worker.review_job --pending
 Env: KOGAION_API_URL, KOGAION_REVIEW_KEY (an ordinary lab key: read access only), KOGAION_REVIEW_DIR (default /var/lib/kogaion/reviews).
-Runs `claude -p` with the repo's verifier / lit-checker agent prompts (plugin/agents/*.md). Standard library only."""
+Runs `claude -p` with the repo's verifier-fidelity / lit-checker agent prompts (plugin/agents/*.md). Standard library only."""
 import argparse, os, re, subprocess, sys, time
 from pathlib import Path
 
@@ -76,15 +76,17 @@ def _head(problem, sub):
 
 def fidelity_prompt(sub, problem) -> str:
     manifest = sub.get("manifest") or {}
-    return "\n".join([agent_prompt("verifier"), "", "---", "", "# Task: statement fidelity of a kernel-checked Lean submission (gate 2 of the shared ledger)", "",
-        "You see ONLY the worker's checker output for the manifest names (readable form, raw pp.all form, constant provenance and the submission's own definitions), the problem's verbatim statement and its source citation. Fetch the source if you can.",
+    return "\n".join([agent_prompt("verifier-fidelity"), "", "---", "", "# Task: statement fidelity of a kernel-checked Lean submission (gate 2 of the shared ledger)", "",
+        "ROLE: FIDELITY. There is no claim packet on disk and nothing to write: the material below IS the packet (the problem's verbatim statement plays statement.md, the worker's Lean block plays claim.md and lean/). Apply F1 (fetch the source if you can and quote it) and F4 (the Lean statement); F2 and F3 are N-A unless the Lean block proves a different statement than the one asked.",
+        "You see ONLY the worker's checker output for the manifest names (readable form, raw pp.all form, constant provenance and the submission's own definitions), the problem's verbatim statement and its source citation.",
         "Compare the raw form (not a hash, not the readable form) against the original problem.",
         "Decide whether the Lean statement(s) faithfully encode the ORIGINAL problem: quantifiers, ranges, edge cases, definitions, normalisations.",
         f"bounded_computation = {bool(manifest.get('bounded_computation'))}: if true, the proved claim must be a finite statement (a bounded check); say so explicitly.",
         "A manifest that names only a trivial lemma, a special case or a weaker variant is PARTIAL or MISMATCH, never MATCHES.", ""]
         + _head(problem, sub)
-        + ["Write the Verification report in the format above (Statement fidelity: MATCHES / MISMATCH / PARTIAL with the exact reason), then end with one line:",
-           "FIDELITY: MATCHES | PARTIAL | MISMATCH"])
+        + ["Write the Verification report in the format above (YAML header, checklist with evidence, issues, fetched source, most suspicious step), then end with one line in the gate's vocabulary:",
+           "FIDELITY: MATCHES | PARTIAL | MISMATCH",
+           "(CORRECT with scope FULL → MATCHES; CORRECT with scope PARTIAL → PARTIAL; MISMATCH, VACUOUS or CANNOT_VERIFY → MISMATCH, with the reason in the report. Never MATCHES without a fetched source.)"])
 
 def novelty_prompt(sub, problem) -> str:
     summary = _flatten((sub.get("summary") or "")[:2000])
