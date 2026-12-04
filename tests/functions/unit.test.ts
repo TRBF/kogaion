@@ -4,6 +4,8 @@ import { charge } from "../../functions/api/auth.ts";
 import { Db, databaseUrl, isoTimestamp } from "../../functions/api/db.ts";
 import { ApiError } from "../../functions/api/errors.ts";
 import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
+import { GitHubError, GitHubUsers, StubGitHubUsers, githubUsersFromEnv } from "../../functions/api/github.ts";
+import type { Transport } from "../../functions/api/github.ts";
 
 describe("db", () => {
   it("timestamps are serialized like Python's datetime.isoformat()", () => {
@@ -52,5 +54,30 @@ describe("archive text helpers", () => {
     expect(untrusted("a\u0085b\n\nc `d`")).toBe("`a b c 'd'`");
     expect(untrusted("")).toBe("`(empty)`");
     expect(untrusted("x".repeat(3000), 10)).toBe("`xxxxxxxxxx [truncated]`");
+  });
+});
+
+describe("github user lookup", () => {
+  it("reads id, login and avatar from GET /user with the token as a bearer", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const t: Transport = async (_m, url, _b, headers) => { seen.push({ url, headers }); return [200, { id: 42, login: "octo", avatar_url: "https://a/42" }]; };
+    const u = await new GitHubUsers(t).user("gho_x");
+    expect(u).toEqual({ id: 42, login: "octo", avatar_url: "https://a/42" });
+    expect(seen[0].url).toBe("https://api.github.com/user");
+    expect(seen[0].headers.Authorization).toBe("Bearer gho_x");
+  });
+
+  it("maps a 401 and a malformed body to GitHubError", async () => {
+    await expect(new GitHubUsers(async () => [401, { message: "Bad credentials" }]).user("x")).rejects.toMatchObject({ status: 401 });
+    await expect(new GitHubUsers(async () => [200, { nope: true }]).user("x")).rejects.toBeInstanceOf(GitHubError);
+    await expect(new GitHubUsers(async () => { throw new Error("socket"); }).user("x")).rejects.toMatchObject({ status: 502 });
+  });
+
+  it("the stub parses token:<id>:<login> and rejects anything else as 401", async () => {
+    const s = new StubGitHubUsers();
+    expect(await s.user("token:7:ada")).toEqual({ id: 7, login: "ada", avatar_url: "https://avatars.githubusercontent.com/u/7?v=4" });
+    await expect(s.user("gho_real")).rejects.toMatchObject({ status: 401 });
+    expect(githubUsersFromEnv({ KOGAION_GITHUB_USERS_STUB: "1" })).toBeInstanceOf(StubGitHubUsers);
+    expect(githubUsersFromEnv({})).toBeInstanceOf(GitHubUsers);
   });
 });
