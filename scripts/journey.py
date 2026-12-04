@@ -103,6 +103,64 @@ def parse_ladder(vl):
     return out
 
 
+# --- site export (docs/superpowers/specs/2026-12-04-orrery-visual-design.md) ------
+
+# Statuses whose last ring is still turning on the website.
+LIVE_STATUSES = frozenset({'CANDIDATE', 'LITCHECK', 'OPEN', 'IN_PROGRESS', 'UNVERIFIED'})
+
+_DRAW_KIND = {'scout': 'lit', 'litcheck': 'lit', 'novelty': 'lit', 'session': 'break'}
+_BEAD_KINDS = frozenset({'lit', 'compute', 'solve', 'verify', 'writeup', 'lean', 'break'})
+
+
+def draw_kind(kind):
+    """Collapse the classifier's kinds to the drawing alphabet: lit, compute, solve, verify, writeup, lean, break, other."""
+    k = _DRAW_KIND.get(kind, kind)
+    return k if k in _BEAD_KINDS else 'other'
+
+
+def rings(events, current_status):
+    """Group exported events into phases: a new ring at every status change.
+
+    `from` inclusive, `to` exclusive. A status-only promotion at the end (or a problem with no
+    events) yields an empty final ring carrying the current status. Every ring is locked except the
+    last one of a live problem (LIVE_STATUSES).
+    """
+    out = []
+    for i, e in enumerate(events):
+        if out and out[-1]['status'] == e['status']:
+            out[-1]['to'] = i + 1
+        else:
+            out.append({'status': e['status'], 'from': i, 'to': i + 1, 'locked': True})
+    if not out or out[-1]['status'] != current_status:
+        n = len(events)
+        out.append({'status': current_status, 'from': n, 'to': n, 'locked': True})
+    if current_status in LIVE_STATUSES:
+        out[-1]['locked'] = False
+    return out
+
+
+def export_journey(slug, lines, rec):
+    """The website's `journey` object for one problem, from the raw ledger lines.
+
+    Events are the note-bearing lines (one bead each), with `status` the status in force after the
+    line and `h` the index of the note in rec['history'] (ledger.load() appends every truthy note
+    there, so h counts truthy notes, including whitespace-only ones). A note that classifies as
+    `promote` still makes a bead, of kind `other`, whose note is hoverable; only status-only lines
+    (no note) produce no event, though their status carries into the next event and the rings.
+    """
+    events, status, h = [], None, 0
+    for l in lines:
+        if l.get('slug') != slug: continue
+        if l.get('status'): status = l['status']
+        note = l.get('note')
+        if not note: continue
+        if note.strip():
+            events.append({'t': l.get('t') or '', 'kind': draw_kind(classify(note)), 'status': status, 'h': h})
+        h += 1
+    return {'events': events, 'rings': rings(events, rec.get('status')),
+            'ladder': parse_ladder(rec.get('verification_level'))}
+
+
 # --- problems/<slug>/ on disk ---------------------------------------------------
 
 _VERDICT = re.compile(r'fidelity|verdict', re.I)

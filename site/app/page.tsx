@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Certificate from "@/components/Certificate";
 import Counter from "@/components/Counter";
 import Glyph from "@/components/Glyph";
+import Sigil from "@/components/Sigil";
 import CopyBlock from "@/components/CopyBlock";
 import Link from "next/link";
 import SharedBadge from "@/components/SharedBadge";
@@ -111,7 +112,10 @@ export default function Home() {
             <li key={p.slug} data-reveal>
               <span className="tbl__status"><Glyph status={p.status} size={12} />{STATUS_LABEL[p.status]}</span>
               <div>
-                <Link className="found__title" href={`/p/${p.slug}/`}>{humanTitle(p)}</Link>
+                <div className="found__head">
+                  <Sigil journey={p.journey} status={p.status} size={28} />
+                  <Link className="found__title" href={`/p/${p.slug}/`}>{humanTitle(p)}</Link>
+                </div>
                 <p className="found__blurb">{BLURBS[p.slug] ?? firstSentence(p.result_summary)}</p>
                 <p className="found__links mono">
                   {p.writeup_pdf && <a href={`${REPO}/blob/main/problems/${p.slug}/writeup.pdf`} rel="noopener">write-up (PDF) ↗</a>}
