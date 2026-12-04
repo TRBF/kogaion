@@ -31,7 +31,7 @@ SLEEP = time.sleep  # injectable so tests never wait
 TRIES = 5
 NO_CONFIG_MSG = "shared ledger: no .kogaion/lab.toml, nothing to do (run `scripts/ledger.py register --api URL --name NAME --accept-licence`)"
 
-# GitHub OAuth App for the device flow (public client id; device flow needs no secret). The owner pastes the App's id
+# GitHub App (or OAuth App) client id for the device flow (public; device flow needs no secret). The owner pastes the App's id
 # here; a fork or self-hosted ledger can override it with KOGAION_GITHUB_CLIENT_ID.
 GITHUB_OAUTH_CLIENT_ID = os.environ.get("KOGAION_GITHUB_CLIENT_ID", "")
 GITHUB_DEVICE_URL = "https://github.com/login/device/code"

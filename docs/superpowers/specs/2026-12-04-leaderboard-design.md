@@ -46,7 +46,7 @@ Many labs may share one `github_id` (one person, several machines); the leaderbo
 
 1. `POST https://github.com/login/device/code` with `client_id=GITHUB_OAUTH_CLIENT_ID` and an empty `scope`
    (an empty scope reads the public profile only). The client id is a public constant in
-   `scripts/kogaion_sync.py` (the owner creates the OAuth App on GitHub, enables device flow, pastes the id).
+   `scripts/kogaion_sync.py` (the owner enables device flow on the existing GitHub App, pastes the id).
 2. Print `user_code` and `verification_uri`; poll `POST https://github.com/login/oauth/access_token` every
    `interval` seconds until `access_token`, `expired_token` or `access_denied`.
 3. Send the token once to the API: `POST /labs {name, accept_licence, github_token}` or
@@ -172,7 +172,7 @@ served from a `LeaderboardCache` with the same TTL and shape as `BoardCache` (an
 
 ## Owner steps
 
-1. Create a GitHub OAuth App (Settings → Developer settings → OAuth Apps), enable **Device flow**, paste its
+1. On the existing GitHub App (Settings → Developer settings → GitHub Apps), enable **Device flow**, paste its
    client id into `GITHUB_OAUTH_CLIENT_ID` in `scripts/kogaion_sync.py`. No secret is needed or stored.
 2. After deploy, run `kogaion_sync.py link-github` once for the maintainer lab so the owner's future accepted
    submissions appear under their GitHub login.

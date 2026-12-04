@@ -88,8 +88,8 @@ The archive bot's GitHub App (`kogaion-archive-bot`) is installed on `TRBF/kogai
 `GET /leaderboard` is public and cached 60 s; `scripts/shared_snapshot.py` commits `site/data/leaderboard.json`
 next to the board snapshot. Rollout order:
 
-1. Create the GitHub OAuth App (Settings → Developer settings → OAuth Apps → New; any name and homepage; enable
-   **Device flow**; no client secret is used). Paste the Client ID into `GITHUB_OAUTH_CLIENT_ID` in
+1. Use the existing GitHub App (kogaion-archive-bot): Settings → Developer settings → GitHub Apps → its page → General; enable
+   **Device flow** (under "Identifying and authorizing users"); the Client ID is on the same page; no client secret is used). Paste the Client ID into `GITHUB_OAUTH_CLIENT_ID` in
    `scripts/kogaion_sync.py` and commit it on the feature branch before merging, or set `KOGAION_GITHUB_CLIENT_ID`
    in the environment of every machine that registers. Until the id is set, `register` prints instructions and
    exits 1.
