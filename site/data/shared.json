@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-01T20:52:07+00:00",
+"fetched_at": "2026-12-04T18:33:21+00:00",
 "problems": [
 {
 "id": "4a038339-086a-44c1-ab8a-c2d3d2ac3c44",
@@ -11,7 +11,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.08,
 "labs": 0,
 "lit_verdict": "open",
@@ -29,7 +29,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.35,
 "labs": 0,
 "lit_verdict": "open",
@@ -47,7 +47,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "partially",
@@ -65,7 +65,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.08,
 "labs": 0,
 "lit_verdict": "open",
@@ -83,7 +83,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 4.0,
+"N": 4,
 "T": 0.02,
 "labs": 0,
 "lit_verdict": "ambiguous",
@@ -101,7 +101,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 4.0,
+"N": 4,
 "T": 0.02,
 "labs": 0,
 "lit_verdict": "ambiguous",
@@ -119,7 +119,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.05,
 "labs": 0,
 "lit_verdict": "open",
@@ -133,17 +133,25 @@
 "title": "Proper sources of CTLNs die",
 "source_key": null,
 "source_url": null,
-"status": "UNVERIFIED_EXTERNAL",
+"status": "SOLVED_FORMAL",
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.85,
 "labs": 0,
 "lit_verdict": "no",
 "maintainer": true
 },
-"accepted": null
+"accepted": {
+"lab": "kogaion",
+"summary": "Every proper source of a CTLN dies: x_j(t) -> 0 for a source node j with an outgoing edge (CTLN.proper_source_dies_legal); independent third proof, see novelty review",
+"novelty": "independent_reproof",
+"fidelity": "pass",
+"flags": [
+"independent_reproof"
+]
+}
 },
 {
 "id": "e9cd3292-92df-481c-8e74-dcc6711fc62f",
@@ -155,7 +163,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.05,
 "labs": 0,
 "lit_verdict": "open",
@@ -173,7 +181,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "open",
@@ -191,7 +199,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.08,
 "labs": 0,
 "lit_verdict": "open",
@@ -209,7 +217,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 4.0,
+"N": 4,
 "T": 0.04,
 "labs": 0,
 "lit_verdict": "open",
@@ -227,7 +235,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "open",
@@ -245,7 +253,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.25,
 "labs": 0,
 "lit_verdict": "open",
@@ -263,7 +271,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.12,
 "labs": 0,
 "lit_verdict": "open",
@@ -281,7 +289,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.35,
 "labs": 0,
 "lit_verdict": "open",
@@ -299,7 +307,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.15,
 "labs": 0,
 "lit_verdict": "open",
@@ -317,7 +325,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.05,
 "labs": 0,
 "lit_verdict": "partially",
@@ -335,7 +343,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.25,
 "labs": 0,
 "lit_verdict": "open",
@@ -353,7 +361,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.35,
 "labs": 0,
 "lit_verdict": "open",
@@ -371,7 +379,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.03,
 "labs": 0,
 "lit_verdict": "open",
@@ -389,7 +397,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "open",
@@ -407,7 +415,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.1,
 "labs": 0,
 "lit_verdict": "partially",
@@ -425,7 +433,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.05,
 "labs": 0,
 "lit_verdict": "partially",
@@ -443,7 +451,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.15,
 "labs": 0,
 "lit_verdict": "open",
@@ -461,7 +469,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.25,
 "labs": 0,
 "lit_verdict": "open",
@@ -479,7 +487,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.12,
 "labs": 0,
 "lit_verdict": "open",
@@ -497,7 +505,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.05,
 "labs": 0,
 "lit_verdict": "open",
@@ -515,7 +523,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.08,
 "labs": 0,
 "lit_verdict": "partially",
@@ -533,7 +541,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "open",
@@ -551,7 +559,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.1,
 "labs": 0,
 "lit_verdict": "partially",
@@ -565,17 +573,23 @@
 "title": "lattice-sensitivity-zd-colorings",
 "source_key": "mo:31482",
 "source_url": null,
-"status": "UNVERIFIED_EXTERNAL",
+"status": "PARTIAL",
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "open",
 "maintainer": true
 },
-"accepted": null
+"accepted": {
+"lab": "kogaion",
+"summary": "Boppana arXiv:1207.1824 Conjecture 1 (Aaronson): every nontrivial 2-colouring of Z^d has a point of sensitivity at least (d/3)^(1/4); Lean statement LatticeSensitivity.lattice_sensitivity_lower_bound",
+"novelty": "new",
+"fidelity": "partial",
+"flags": []
+}
 },
 {
 "id": "897959a5-8268-4f4e-9713-eca697e155e3",
@@ -587,7 +601,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
+"N": 2,
 "T": 0.35,
 "labs": 0,
 "lit_verdict": "open",
@@ -605,7 +619,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "partially",
@@ -623,8 +637,8 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
-"T": 0.0,
+"N": 2,
+"T": 0,
 "labs": 0,
 "lit_verdict": "already_solved",
 "maintainer": true
@@ -641,7 +655,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.15,
 "labs": 0,
 "lit_verdict": "open",
@@ -659,8 +673,8 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
-"T": 0.0,
+"N": 2,
+"T": 0,
 "labs": 0,
 "lit_verdict": "already_solved",
 "maintainer": true
@@ -677,8 +691,8 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 2.0,
-"T": 0.0,
+"N": 2,
+"T": 0,
 "labs": 0,
 "lit_verdict": "already_solved",
 "maintainer": true
@@ -695,7 +709,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.2,
 "labs": 0,
 "lit_verdict": "partially",
@@ -709,17 +723,23 @@
 "title": "rectangle-free-grid-5-coloring",
 "source_key": "arxiv:1005.3750#Q791",
 "source_url": null,
-"status": "UNVERIFIED_EXTERNAL",
+"status": "PARTIAL",
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.3,
 "labs": 0,
 "lit_verdict": "open",
 "maintainer": true
 },
-"accepted": null
+"accepted": {
+"lab": "kogaion",
+"summary": "Explicit rectangle-free 5-colourings of the 11x36, 11x37, 11x38 and 12x36 grids, kernel-checked (decide); 5-colourability only, not the full OBS_5 question",
+"novelty": "new",
+"fidelity": "partial",
+"flags": []
+}
 },
 {
 "id": "a31fcc1d-62e1-4010-91b0-72592a2d802e",
@@ -731,7 +751,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.3,
 "labs": 0,
 "lit_verdict": "open",
@@ -749,7 +769,7 @@
 "live_claims": 0,
 "claims": [],
 "assessment": {
-"N": 3.0,
+"N": 3,
 "T": 0.03,
 "labs": 0,
 "lit_verdict": "partially",
@@ -762,50 +782,50 @@
 {
 "id": "e311c37a-db61-47df-b295-cb1fdccc5fcd",
 "problem_id": "ae89c986-549e-4210-8bd8-b37b2b9929aa",
-"lab": "lab-75e3f3",
+"lab": "kogaion",
 "kind": "lean",
 "claimed_status": "SOLVED_FORMAL",
 "created_at": "2026-12-01T20:16:39.517011+00:00",
-"accepted_at": null,
+"accepted_at": "2026-12-01T21:03:54.627391+00:00",
 "gates": {
 "build": "pass",
-"fidelity": null,
-"novelty": null
+"fidelity": "partial",
+"novelty": "new"
 },
 "worker_state": "done",
-"archive_pr": null
+"archive_pr": "https://github.com/TRBF/kogaion/pull/5"
 },
 {
 "id": "634dec1b-f094-4a0b-81e8-7ea705af82d5",
 "problem_id": "6d80af0a-ed34-4836-8322-a2e0870d291d",
-"lab": "lab-75e3f3",
+"lab": "kogaion",
 "kind": "lean",
 "claimed_status": "PARTIAL",
 "created_at": "2026-12-01T19:55:13.608920+00:00",
-"accepted_at": null,
+"accepted_at": "2026-12-01T21:03:43.887720+00:00",
 "gates": {
 "build": "pass",
-"fidelity": null,
-"novelty": null
+"fidelity": "partial",
+"novelty": "new"
 },
 "worker_state": "done",
-"archive_pr": null
+"archive_pr": "https://github.com/TRBF/kogaion/pull/4"
 },
 {
 "id": "6e804299-0097-46e3-9737-e7c1e9ba58ce",
 "problem_id": "aa7d28a5-dd21-45cc-b8e3-ed604d8b5b0e",
-"lab": "lab-75e3f3",
+"lab": "kogaion",
 "kind": "lean",
 "claimed_status": "SOLVED_FORMAL",
 "created_at": "2026-12-01T19:55:06.680513+00:00",
-"accepted_at": null,
+"accepted_at": "2026-12-01T21:03:43.063281+00:00",
 "gates": {
 "build": "pass",
-"fidelity": null,
-"novelty": null
+"fidelity": "pass",
+"novelty": "independent_reproof"
 },
 "worker_state": "done",
-"archive_pr": null
+"archive_pr": "https://github.com/TRBF/kogaion/pull/3"
 }
 ]
 }
