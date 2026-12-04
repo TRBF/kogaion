@@ -12,10 +12,18 @@ class FakeApi:
         self.events = [{"kind": "lemma", "text": "x_j -> 0 **always**", "lab": "lab-abc123", "received_at": "2026-12-01T00:00:00+00:00"}]
         self.submissions = []
         self.toolchain = {"lean": None, "mathlib_rev": None}
+        self.polls = 0
     def __call__(self, method, url, body, headers, raw):
         self.calls.append((method, url, body))
         self.last_headers = headers; self.last_raw = raw
         path = url.split("/", 3)[3] if url.startswith("http") else url
+        if url.startswith("https://github.com/login/device/code"):
+            return 200, {"device_code": "dev-1", "user_code": "ABCD-1234", "verification_uri": "https://github.com/login/device", "interval": 0, "expires_in": 30}
+        if url.startswith("https://github.com/login/oauth/access_token"):
+            self.polls = getattr(self, "polls", 0) + 1
+            return (200, {"access_token": "gho_fake", "token_type": "bearer", "scope": ""}) if self.polls >= 2 else (200, {"error": "authorization_pending"})
+        if method == "POST" and path == "labs/github/link":
+            return 200, {"lab_id": "11111111-2222-3333-4444-555555555555", "github_login": "ada"}
         if method == "GET" and path == "toolchain":
             return 200, dict(self.toolchain)
         if method == "POST" and path.startswith("submissions") and "/" not in path:
@@ -56,6 +64,7 @@ def home(tmp_path, monkeypatch):
     for name, fn in files.items():
         monkeypatch.setattr(ks, name, tmp_path / ".kogaion" / fn, raising=False)
     monkeypatch.setattr(ks, "SLEEP", lambda s: None, raising=False)
+    monkeypatch.setattr(ks, "GITHUB_OAUTH_CLIENT_ID", "Iv1.test", raising=False)
     fake = FakeApi(); monkeypatch.setattr(ks, "TRANSPORT", fake)
     return tmp_path, fake
 
@@ -64,13 +73,45 @@ def test_no_config_means_noop(home, capsys):
     assert ks.main(["sync"]) == 0
     assert "no .kogaion/lab.toml" in capsys.readouterr().out
 
-def test_register_writes_config_and_prints_key_once(home, capsys):
+def test_register_runs_the_device_flow_and_sends_the_token(home, capsys, monkeypatch):
     tmp, fake = home
+    monkeypatch.setattr(ks, "GITHUB_OAUTH_CLIENT_ID", "Iv1.test")
     assert ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"]) == 0
+    out = capsys.readouterr().out
+    assert "https://github.com/login/device" in out and "ABCD-1234" in out
+    labs = [c for c in fake.calls if c[0] == "POST" and c[1].endswith("/labs")]
+    assert labs[0][2] == {"name": "alpha", "accept_licence": True, "github_token": "gho_fake"}
+    assert fake.polls == 2
     cfg = ks.load_config()
     assert cfg["api_url"] == "https://api.example.test" and cfg["lab_key"] == "k" * 43
-    out = capsys.readouterr().out
-    assert "k" * 43 in out and (tmp / ".kogaion" / "lab.toml").stat().st_mode & 0o077 == 0
+    assert "k" * 43 in out and "gho_fake" not in (tmp / ".kogaion" / "lab.toml").read_text()
+    assert (tmp / ".kogaion" / "lab.toml").stat().st_mode & 0o077 == 0
+
+def test_register_without_a_client_id_explains_and_exits(home, capsys, monkeypatch):
+    monkeypatch.setattr(ks, "GITHUB_OAUTH_CLIENT_ID", ""); monkeypatch.delenv("KOGAION_GITHUB_CLIENT_ID", raising=False)
+    assert ks.main(["register", "--api", "https://x", "--name", "a", "--accept-licence"]) == 1
+    assert "KOGAION_GITHUB_CLIENT_ID" in capsys.readouterr().out
+
+def test_device_flow_stops_on_denial_and_expiry(home, capsys, monkeypatch):
+    tmp, fake = home
+    monkeypatch.setattr(ks, "TRANSPORT", lambda m, url, b, h, raw: (200, {"device_code": "d", "user_code": "U", "verification_uri": "https://g", "interval": 0, "expires_in": 1})
+                        if "device/code" in url else (200, {"error": "access_denied", "error_description": "The user denied the request"}))
+    assert ks.github_device_token("Iv1.test") is None and "access_denied" in capsys.readouterr().out
+    monkeypatch.setattr(ks, "TRANSPORT", lambda m, url, b, h, raw: (200, {"device_code": "d", "user_code": "U", "verification_uri": "https://g", "interval": 5, "expires_in": 10})
+                        if "device/code" in url else (200, {"error": "authorization_pending"}))
+    assert ks.github_device_token("Iv1.test") is None and "expired" in capsys.readouterr().out
+
+def test_link_github_posts_the_token_with_the_lab_key(home, capsys, monkeypatch):
+    tmp, fake = home
+    monkeypatch.setattr(ks, "GITHUB_OAUTH_CLIENT_ID", "Iv1.test")
+    ks.main(["register", "--api", "https://api.example.test", "--name", "alpha", "--accept-licence"]); fake.polls = 0; capsys.readouterr()
+    assert ks.main(["link-github"]) == 0
+    link = [c for c in fake.calls if c[1].endswith("/labs/github/link")]
+    assert link[0][2] == {"github_token": "gho_fake"} and fake.last_headers["Authorization"] == "Bearer " + "k" * 43
+    assert "linked to GitHub user ada" in capsys.readouterr().out
+
+def test_link_github_without_config_is_a_noop(home, capsys):
+    assert ks.main(["link-github"]) == 0 and "no .kogaion/lab.toml" in capsys.readouterr().out
 
 def test_register_refuses_without_licence_flag(home):
     assert ks.main(["register", "--api", "https://x", "--name", "a"]) == 2

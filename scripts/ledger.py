@@ -20,6 +20,7 @@ Usage:
   ledger.py submit                    # submit a claim to the shared ledger
   ledger.py review                    # review maintainer-gated submissions
   ledger.py status-shared             # show shared-ledger problem status
+  ledger.py link-github                                       # attach your GitHub identity to an existing lab (leaderboard)
 
 Record fields beyond status/N/T/title (all plain keys merged by upsert):
   next_step    the exact instruction for the next subagent dispatch on this record: agent type, inputs, output
@@ -554,7 +555,7 @@ if __name__=='__main__':
     elif cmd=='journey':
         import journey  # scripts/ on sys.path
         sys.exit(journey.main(sys.argv[2:]))
-    elif cmd in ('register','sync','submit','review','status-shared'):
+    elif cmd in ('register','sync','submit','review','status-shared','link-github'):
         import kogaion_sync
         sys.exit(kogaion_sync.main(sys.argv[1:]))
     else:

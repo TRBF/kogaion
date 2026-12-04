@@ -31,6 +31,13 @@ SLEEP = time.sleep  # injectable so tests never wait
 TRIES = 5
 NO_CONFIG_MSG = "shared ledger: no .kogaion/lab.toml, nothing to do (run `scripts/ledger.py register --api URL --name NAME --accept-licence`)"
 
+# GitHub OAuth App for the device flow (public client id; device flow needs no secret). The owner pastes the App's id
+# here; a fork or self-hosted ledger can override it with KOGAION_GITHUB_CLIENT_ID.
+GITHUB_OAUTH_CLIENT_ID = os.environ.get("KOGAION_GITHUB_CLIENT_ID", "")
+GITHUB_DEVICE_URL = "https://github.com/login/device/code"
+GITHUB_TOKEN_URL = "https://github.com/login/oauth/access_token"
+GITHUB_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
+
 def _urllib_transport(method, url, body, headers, raw):
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
@@ -68,21 +75,61 @@ def _write_config(api_url, lab_key, lab_id):
     CONFIG_PATH.write_text(f'api_url = {json.dumps(api_url)}\nlab_key = {json.dumps(lab_key)}\nlab_id = {json.dumps(lab_id)}\n')
     os.chmod(CONFIG_PATH, 0o600)
 
-def cmd_register(api_url, name, accept, github_token=None):
-    # github_token is a stand-in until the device flow (Task 6) fills it in automatically; callers pass it explicitly
-    # for now (e.g. --github-token, or a test's stub token).
+def github_device_token(client_id=None, out=print):
+    """GitHub device flow (RFC 8628) with an empty scope: prints the code and URL, polls until the user approves.
+    Returns the access token, or None after printing why. The token is never written to disk."""
+    cid = client_id or GITHUB_OAUTH_CLIENT_ID
+    if not cid:
+        out("github: no OAuth client id. The lab owner sets GITHUB_OAUTH_CLIENT_ID in scripts/kogaion_sync.py; "
+            "a self-hosted ledger sets KOGAION_GITHUB_CLIENT_ID in the environment.")
+        return None
+    hdr = {"Accept": "application/json", "Content-Type": "application/json"}
+    st, j = TRANSPORT("POST", GITHUB_DEVICE_URL, {"client_id": cid, "scope": ""}, hdr, None)
+    if st != 200 or not isinstance(j, dict) or "device_code" not in j:
+        out(f"github: device flow could not start: {st} {j}"); return None
+    out(f"Open {j['verification_uri']} and enter the code {j['user_code']} to prove your GitHub identity.")
+    interval = max(0, int(j.get("interval", 5))); expires = int(j.get("expires_in", 900))
+    for _ in range(max(1, expires // max(interval, 1))):
+        SLEEP(interval)
+        st, t = TRANSPORT("POST", GITHUB_TOKEN_URL, {"client_id": cid, "device_code": j["device_code"], "grant_type": GITHUB_GRANT}, hdr, None)
+        t = t if isinstance(t, dict) else {}
+        if st == 200 and t.get("access_token"):
+            return t["access_token"]
+        err = t.get("error")
+        if err == "authorization_pending":
+            continue
+        if err == "slow_down":
+            interval += 5; continue
+        out(f"github: {err or st}: {t.get('error_description', '')}".rstrip(": ")); return None
+    out("github: device code expired before it was approved; run the command again"); return None
+
+def cmd_register(api_url, name, accept, token=None):
     if not accept:
         print("register: you must pass --accept-licence (results you submit are published under the repo licence)")
         return 2
-    body = {"name": name, "accept_licence": True}
-    if github_token:
-        body["github_token"] = github_token
-    status, j = TRANSPORT("POST", f"{api_url.rstrip('/')}/labs", body, {"Content-Type": "application/json"}, None)
+    token = token or github_device_token()
+    if not token:
+        return 1
+    status, j = TRANSPORT("POST", f"{api_url.rstrip('/')}/labs", {"name": name, "accept_licence": True, "github_token": token}, {"Content-Type": "application/json"}, None)
     if status != 201:
         print(f"register failed: {status} {j}")
         return 1
     _write_config(api_url, j["key"], j["lab_id"])
     print(f"registered lab {j['lab_id']}\nkey (shown once, saved to {CONFIG_PATH.relative_to(ROOT)}): {j['key']}")
+    return 0
+
+def cmd_link_github(token=None):
+    """Attach (or replace) the GitHub identity of an already registered lab."""
+    cfg = load_config()
+    if not cfg:
+        print(NO_CONFIG_MSG); return 0
+    token = token or github_device_token()
+    if not token:
+        return 1
+    status, j = request("POST", "labs/github/link", {"github_token": token}, cfg=cfg)
+    if status != 200:
+        print(f"link-github failed: {status} {j}"); return 1
+    print(f"lab {j['lab_id']} linked to GitHub user {j['github_login']}")
     return 0
 
 def pull_shared(cfg):
@@ -517,13 +564,14 @@ def cmd_review(args):
     return 0 if st == 200 else 1
 
 def main(argv):
-    if (argv and argv[0] in ("sync", "submit", "review") and not ({"-h", "--help"} & set(argv))
+    if (argv and argv[0] in ("sync", "submit", "review", "link-github") and not ({"-h", "--help"} & set(argv))
             and not load_config()):
         print(NO_CONFIG_MSG); return 0
     ap = argparse.ArgumentParser(prog="ledger.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("register"); r.add_argument("--api", required=True); r.add_argument("--name", required=True); r.add_argument("--accept-licence", action="store_true")
-    r.add_argument("--github-token")  # stand-in until the device flow (Task 6) obtains this automatically
+    r.add_argument("--github-token", help="skip the device flow with a token you already hold (automation and tests)")
+    sub.add_parser("link-github")
     sy = sub.add_parser("sync"); sy.add_argument("--pick", action="append", default=[], metavar="SLUG=ID")
     sy.add_argument("--confirm-new", action="append", default=[], dest="confirm_new", metavar="SLUG")
     sub.add_parser("status-shared")
@@ -537,6 +585,8 @@ def main(argv):
     args = ap.parse_args(argv)
     if args.cmd == "register":
         return cmd_register(args.api, args.name, args.accept_licence, args.github_token)
+    if args.cmd == "link-github":
+        return cmd_link_github()
     if args.cmd == "status-shared":
         return cmd_status_shared()
     if args.cmd == "sync":
