@@ -1,10 +1,10 @@
 name: Shared ledger snapshot
 
 # Every 15 minutes: fetch the shared board with an ordinary lab key (`snapshot-bot`, repo secret KOGAION_SNAPSHOT_KEY;
-# never the maintainer key) into site/data/shared.json. scripts/shared_snapshot.py prints "changed" only when the
+# never the maintainer key) into site/data/shared.json and site/data/leaderboard.json. scripts/shared_snapshot.py prints "changed" only when the
 # content other than fetched_at moved, or fetched_at is older than 12 hours; only then is a commit made. Pushes made
 # with the Actions token trigger no workflows, so this workflow dispatches pages.yml itself (needs actions: write).
-# check.yml ignores pushes that touch only site/data/shared.json.
+# check.yml ignores pushes that touch only site/data/shared.json and site/data/leaderboard.json.
 # Two consecutive failures open one issue (labels shared-ledger, bot): a failing run looks at the conclusion of the
 # previous completed run of this workflow (`gh run list`); if one is already open, the run comments on it instead.
 # No state file is kept.
@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/shared.json
+          git add site/data/shared.json site/data/leaderboard.json
           git commit -m "shared: board snapshot $(date -u +%FT%TZ)"
           git pull --rebase --quiet origin main
           git push origin HEAD:main
