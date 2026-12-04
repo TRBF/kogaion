@@ -83,6 +83,17 @@ Lab-role bots — `review-bot` (headless reviews) and `snapshot-bot` (the 15-min
 
 The archive bot's GitHub App (`kogaion-archive-bot`) is installed on `TRBF/kogaion` with Contents, Pull requests and Issues, each read and write. Its id and a private key are the `api` function's `GITHUB_APP_*` env (above). If the App's login does not match the default `kogaion-archive-bot[bot]`, set the repository variable `ARCHIVE_BOT_LOGIN`, or the merge workflow rejects every PR the bot opens as not-the-bot. Giving the App the *Actions: read and write* permission as well lets the `cron` function use it instead of a PAT.
 
+## Leaderboard
+
+`GET /leaderboard` is public and cached 60 s; `scripts/shared_snapshot.py` commits `site/data/leaderboard.json`
+next to the board snapshot. Owner steps after deploy:
+
+1. GitHub → Settings → Developer settings → OAuth Apps → New. Any name and homepage; enable **Device flow**. Paste
+   the Client ID into `GITHUB_OAUTH_CLIENT_ID` in `scripts/kogaion_sync.py` and commit. No client secret is used.
+2. Run `scripts/ledger.py link-github` once with the maintainer lab's `.kogaion/lab.toml` so the owner's accepted
+   submissions appear under their GitHub login.
+3. `neon deploy` as usual; the schema change is additive and applies on the function's first request.
+
 ## Daily surface
 
 - `curl -s https://api.kogaion-lab.com/health` → `{db, queue_depth, oldest_queued_age_s, worker_last_seen_s, archive_pending}`; `/toolchain` → the pin the worker builds with.
