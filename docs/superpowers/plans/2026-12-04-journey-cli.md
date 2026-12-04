@@ -42,7 +42,7 @@ Existing conventions to follow: `ledger.py` is a flat script with module-level `
 **Interfaces:**
 - Produces: `ledger.load_events(path: str | None = None) -> list[dict]`. Each dict is one raw JSON line from the ledger in file order, untouched (keys `slug`, `t`, and optionally `status`, `note`, `lean`, `verification_level`, ...). Blank lines skipped. A malformed line prints `ledger: skipping malformed line N` to stderr and is skipped. Missing file raises `FileNotFoundError`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Create `tests/test_journey.py`:
 
@@ -74,12 +74,12 @@ def test_load_events_keeps_per_line_status_and_skips_bad_lines(tmp_path, capsys)
     assert "malformed line 4" in capsys.readouterr().err
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: FAIL with `AttributeError: module 'ledger' has no attribute 'load_events'`
 
-- [ ] **Step 3: Implement `load_events`**
+- [x] **Step 3: Implement `load_events`**
 
 In `scripts/ledger.py`, insert directly after the `load()` function (before `def upsert`):
 
@@ -103,12 +103,12 @@ def load_events(path=None):
     return out
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `1 passed`
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -131,7 +131,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Produces dataclasses `Event(t, kind, status, text)`, `Artifacts(attempts, verifications, lean, lean_detail, writeup, compute_dirs, ladder)`, `Journey(slug, status, title, N, T, source, lean, events, artifacts)`.
 - Produces `CLASSIFIER: list[tuple[re.Pattern, str]]` at module top level (ordered, first match wins, tested against the first 40 characters, case-insensitive).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Append to `tests/test_journey.py`:
 
@@ -174,12 +174,12 @@ def test_classify_real_note_openings():
         assert journey.classify(note) == kind, note
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'journey'`
 
-- [ ] **Step 3: Create the module with the model and classifier**
+- [x] **Step 3: Create the module with the model and classifier**
 
 Create `scripts/journey.py`:
 
@@ -251,14 +251,14 @@ class Journey:
     artifacts: 'Artifacts | None'
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `2 passed`
 
 Note on ordering: `critique` must be matched before `\bround`, so "round-1 critique" is `verify`; `compute` is before `solve` so "Computer round" is `compute`; "Promoted to PARTIAL. Lemma verifier B" is `promote` only because `verifier` appears after character 40? No: "Promoted to PARTIAL. Lemma verifier B" has `verifier` at position 27, inside the 40-char head, and the verify pattern is tested before promote. If the test fails on that case, move the `promote` pattern above `verify` in `CLASSIFIER` (a promotion line always opens with the promotion phrase, so this is safe) and re-run.
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -279,7 +279,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 **Interfaces:**
 - Produces: `journey.parse_ladder(verification_level: str | None) -> dict` with keys `'6.1'..'6.4'` and values in `('done','partial','none','unknown')`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Append to `tests/test_journey.py`:
 
@@ -304,12 +304,12 @@ def test_parse_ladder_shared_ledger_form():
     assert journey.parse_ladder(vl) == {'6.1': 'partial', '6.2': 'done', '6.3': 'unknown', '6.4': 'done'}
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k ladder`
 Expected: FAIL with `AttributeError: module 'journey' has no attribute 'parse_ladder'`
 
-- [ ] **Step 3: Implement `parse_ladder`**
+- [x] **Step 3: Implement `parse_ladder`**
 
 Append to `scripts/journey.py` after `classify`:
 
@@ -351,14 +351,14 @@ def parse_ladder(vl):
     return out
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k ladder`
 Expected: `3 passed`
 
 If `test_parse_ladder_full_text` fails on `6.4` (expected `partial`, got `done` because `formalization` contains `FORMAL`), change `_DONE` to use `\bFORMAL\b` and `LEAN COMPLETE` only, i.e. replace `|FORMAL` with `|\bFORMAL\b`, and re-run. If `6.3` comes out `partial` because the segment is `CORRECT (~95%) ... CORRECT`, that is a bug in `_grade`: the intended rule is `none` beats `partial` beats `done` only when the partial phrase is `in progress`; otherwise `done` beats `partial`. The implementation above encodes that; verify by reading the test expectation again before editing.
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -382,7 +382,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Produces: `journey.build_journey(slug: str, lines: list[dict], rec: dict, problem_dir: str) -> Journey`.
 - Produces: `journey.build_all(lines: list[dict], recs: dict, problems_root: str) -> list[Journey]` sorted by `ledger.ORDER` then slug.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_journey.py`:
 
@@ -457,12 +457,12 @@ def test_build_all_sorted_by_order(tmp_path):
     assert [j.slug for j in js] == ["fx", "other"]   # PARTIAL sorts before CANDIDATE
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k build`
 Expected: FAIL with `AttributeError: module 'journey' has no attribute 'build_journey'`
 
-- [ ] **Step 3: Implement the reader and builder**
+- [x] **Step 3: Implement the reader and builder**
 
 Append to `scripts/journey.py`:
 
@@ -565,12 +565,12 @@ def build_all(lines, recs, problems_root):
     return js
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `8 passed`
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -593,7 +593,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Produces: `journey.status_glyph(status) -> str`, `journey.kind_glyph(kind, lean=None) -> str`, `journey.row_glyph(event, lean=None) -> str` (status glyph when the event set a status, else kind glyph). Task 6 reuses `row_glyph`.
 - Produces: `journey.paint(text, status_or_kind, color) -> str` wrapping in ANSI when `color` is true.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_journey.py`:
 
@@ -644,12 +644,12 @@ def test_render_journey_color_and_missing_dir(tmp_path):
 
 Add `import re` to the top of the test file if it is not already imported.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k render_journey`
 Expected: FAIL with `AttributeError: module 'journey' has no attribute 'render_journey'`
 
-- [ ] **Step 3: Implement glyphs, colour and the timeline renderer**
+- [x] **Step 3: Implement glyphs, colour and the timeline renderer**
 
 Append to `scripts/journey.py`:
 
@@ -762,14 +762,14 @@ def render_journey(j, width=80, color=False, full=False):
     return '\n'.join(out)
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `11 passed`
 
 If `test_render_journey_plain` fails on the `LADDER` assertion, check spacing: the expected string is `LADDER  6.1 ●  6.2 ●  6.3 ●  6.4 ○` (two spaces after LADDER, two between rungs, one between rung and glyph). If it fails on `prio=1.0`, note that `round(2*0.5, 2)` is `1.0` and the header uses `prio={p}`.
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -791,7 +791,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Consumes: `row_glyph`, `status_glyph`, `paint`, `_clip` from Task 5.
 - Produces: `journey.render_overview(journeys: list[Journey], width: int = 80, color: bool = False, show_all: bool = False) -> str`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_journey.py`:
 
@@ -824,12 +824,12 @@ def test_render_overview_all(tmp_path):
     assert "other" in out and "hidden" not in out
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k overview`
 Expected: FAIL with `AttributeError: module 'journey' has no attribute 'render_overview'`
 
-- [ ] **Step 3: Implement `render_overview`**
+- [x] **Step 3: Implement `render_overview`**
 
 Append to `scripts/journey.py`:
 
@@ -861,12 +861,12 @@ def render_overview(journeys, width=80, color=False, show_all=False):
     return '\n'.join(out)
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `13 passed`
 
-- [ ] **Step 5: Run the full suite and commit**
+- [x] **Step 5: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
@@ -892,7 +892,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - Produces: `journey.main(argv: list[str]) -> int` implementing `journey [slug-prefix] [--full] [--no-color] [--all]`.
 - `ledger.py` dispatcher: `elif cmd=='journey': import journey; sys.exit(journey.main(sys.argv[2:]))`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_journey.py`:
 
@@ -936,12 +936,12 @@ def test_cli_overview_live_ledger():
     assert "--all" in r.stdout
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q -k "resolve or cli"`
 Expected: `test_resolve_slug` FAILS with `AttributeError`; the CLI tests FAIL because `ledger.py journey` raises `NameError`/falls through with a non-zero code and no output.
 
-- [ ] **Step 3: Implement `resolve_slug` and `main`**
+- [x] **Step 3: Implement `resolve_slug` and `main`**
 
 Append to `scripts/journey.py`:
 
@@ -1018,7 +1018,7 @@ And add to the docstring at the top of `scripts/ledger.py`, after the `ledger.py
   ledger.py journey ... --full --no-color --all
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `.venv/bin/python -m pytest tests/test_journey.py -q`
 Expected: `18 passed`
@@ -1033,7 +1033,7 @@ Then eyeball the real output once:
 
 Expected: the overview lists 42 rows and a `hidden` line; the behague timeline shows dates `11-27` once, status rows `CANDIDATE`, `LITCHECK`, `IN_PROGRESS`, `UNVERIFIED`, `PARTIAL`, leaf rows with `✓` for verifiers, an `ON DISK` block with `attempts 2`, `verification 3`, and a `LADDER` line. If a row glyph or kind looks wrong for a real note, extend `CLASSIFIER` in `scripts/journey.py` and add that note to `test_classify_real_note_openings` rather than special-casing the renderer.
 
-- [ ] **Step 5: Document**
+- [x] **Step 5: Document**
 
 In `CLAUDE.md`, after line 6 (`- Entry points: ...`), add:
 
@@ -1055,7 +1055,7 @@ used only on a TTY; `--no-color`, `--full` (no truncation) and `--all` (include
 single-event candidates) are the flags.
 ```
 
-- [ ] **Step 6: Run the full suite and commit**
+- [x] **Step 6: Run the full suite and commit**
 
 ```bash
 .venv/bin/python -m pytest tests -q
