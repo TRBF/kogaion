@@ -150,3 +150,43 @@ def test_build_all_sorted_by_order(tmp_path):
     recs = load_fixture_recs(p)
     js = journey.build_all(lines, recs, problems)
     assert [j.slug for j in js] == ["fx", "other"]   # PARTIAL sorts before CANDIDATE
+
+
+def _fixture_journey(tmp_path):
+    p, problems = make_fixture(tmp_path)
+    lines = ledger.load_events(p)
+    recs = load_fixture_recs(p)
+    return journey.build_journey("fx", lines, recs["fx"], str(tmp_path / "problems" / "fx"))
+
+
+def test_render_journey_plain(tmp_path):
+    j = _fixture_journey(tmp_path)
+    out = journey.render_journey(j, width=80, color=False)
+    assert "\x1b" not in out
+    lines = out.splitlines()
+    assert lines[0].startswith("fx")
+    assert "PARTIAL" in lines[1] and "N=2" in lines[1] and "prio=1.0" in lines[1]
+    assert out.count("11-27") == 1 and out.count("11-28") == 1   # date once per day
+    rows = [l for l in lines if re.match(r"^(11-\d\d|\s{5}) \d\d:\d\d", l)]
+    assert len(rows) == 4
+    assert rows[2][13] == "✓" and "│" in rows[2]                   # verifier row is a leaf on the rail
+    assert "PARTIAL" in rows[3] and rows[3][13] == "●"
+    assert "ON DISK" in out and "attempts" in out and "01-algebraic" in out
+    assert "LADDER  6.1 ●  6.2 ●  6.3 ●  6.4 ○" in out
+    assert all(len(l) <= 80 for l in lines)
+
+
+def test_render_journey_truncates_unless_full(tmp_path):
+    j = _fixture_journey(tmp_path)
+    j.events[2].text = "Verifier 1: " + "x" * 200
+    short = journey.render_journey(j, width=60, color=False)
+    assert any(l.endswith("…") for l in short.splitlines())
+    assert all(len(l) <= 60 for l in short.splitlines())
+    assert "x" * 200 in journey.render_journey(j, width=60, color=False, full=True)
+
+
+def test_render_journey_color_and_missing_dir(tmp_path):
+    j = _fixture_journey(tmp_path)
+    assert "\x1b[" in journey.render_journey(j, color=True)
+    j.artifacts = None
+    assert "(no problems/fx/ directory)" in journey.render_journey(j, color=False)

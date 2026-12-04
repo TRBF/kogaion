@@ -201,3 +201,107 @@ def build_all(lines, recs, problems_root):
     js = [build_journey(s, lines, r, os.path.join(problems_root, s)) for s, r in recs.items()]
     js.sort(key=lambda j: (order.get(j.status, 99), j.slug))
     return js
+
+
+# --- glyphs and colour ----------------------------------------------------------
+
+STATUS_GLYPH = {
+    'CANDIDATE': '○', 'LITCHECK': '○',
+    'OPEN': '◐', 'IN_PROGRESS': '◐',
+    'UNVERIFIED': '◑',
+    'PARTIAL': '●', 'SOLVED_INFORMAL': '●',
+    'SOLVED_FORMAL': '★',
+    'STALLED': '✗', 'SKIPPED': '✗', 'REJECTED': '✗', 'POLICY': '✗',
+    'ALREADY_SOLVED': '⊘', 'KNOWN_RESULT': '⊘', 'AMBIGUOUS': '⊘',
+}
+KIND_GLYPH = {'scout': '⌕', 'litcheck': '⌕', 'novelty': '⌕', 'solve': '∑', 'compute': '⚙',
+              'verify': '✓', 'writeup': '✎', 'lean': '◇', 'session': '‖', 'other': '·'}
+LADDER_GLYPH = {'done': '●', 'partial': '◐', 'none': '○', 'unknown': '?'}
+
+_ANSI = {'dim': '2', 'blue': '34', 'yellow': '33', 'green': '32', 'bgreen': '1;32',
+         'red': '31', 'magenta': '35', 'bold': '1', 'cyan': '36'}
+STATUS_COLOR = {
+    'CANDIDATE': 'dim', 'LITCHECK': 'dim', 'OPEN': 'blue', 'IN_PROGRESS': 'blue',
+    'UNVERIFIED': 'yellow', 'PARTIAL': 'green', 'SOLVED_INFORMAL': 'green', 'SOLVED_FORMAL': 'bgreen',
+    'STALLED': 'red', 'SKIPPED': 'red', 'REJECTED': 'red', 'POLICY': 'red',
+    'ALREADY_SOLVED': 'magenta', 'KNOWN_RESULT': 'magenta', 'AMBIGUOUS': 'magenta',
+}
+KIND_COLOR = {'verify': 'green', 'lean': 'cyan', 'writeup': 'cyan', 'session': 'dim', 'other': 'dim'}
+
+
+def paint(text, key, color):
+    code = _ANSI.get(STATUS_COLOR.get(key) or KIND_COLOR.get(key) or key)
+    if not color or not code: return text
+    return f'\x1b[{code}m{text}\x1b[0m'
+
+
+def status_glyph(status):
+    return STATUS_GLYPH.get(status or '', '·')
+
+
+def kind_glyph(kind, lean=None):
+    if kind == 'lean' and lean == 'yes': return '◆'
+    return KIND_GLYPH.get(kind, '·')
+
+
+def row_glyph(ev, lean=None):
+    return status_glyph(ev.status) if ev.status else kind_glyph(ev.kind, lean)
+
+
+def _clip(text, n, full):
+    text = text.replace('\n', ' ')
+    if full or n <= 0 or len(text) <= n: return text
+    return text[:max(n - 1, 0)] + '…'
+
+
+def _prio(j):
+    try: return round(float(j.N) * float(j.T), 2)
+    except (TypeError, ValueError): return None
+
+
+# --- timeline -------------------------------------------------------------------
+
+def render_journey(j, width=80, color=False, full=False):
+    out = [paint(j.slug, 'bold', color)]
+    head = f"{j.status or '?'}"
+    if j.N is not None: head += f" · N={j.N}"
+    if j.T is not None: head += f" T={j.T}"
+    p = _prio(j)
+    if p is not None: head += f" prio={p}"
+    src = _clip(j.source, width - len(head) - 2, full) if j.source else ''
+    out.append(paint(head, j.status, color) + (f"  {src}" if src else ''))
+    out.append('')
+    last_day = None
+    for ev in j.events:
+        day, clock = (ev.t[5:10], ev.t[11:16]) if len(ev.t) >= 16 else ('     ', '     ')
+        date_col = day if day != last_day else ' ' * 5
+        last_day = day
+        glyph = row_glyph(ev, j.lean)
+        key = ev.status or ev.kind
+        status_col = f"{ev.status:<12}" if ev.status else f"{'│':<12}"
+        prefix_plain = f"{date_col} {clock}  {glyph}  {status_col} "
+        text = _clip(ev.text, width - len(prefix_plain), full)
+        if color:
+            prefix = f"{date_col} {clock}  {paint(glyph, key, True)}  " + \
+                     paint(status_col, key if ev.status else 'dim', True) + ' '
+        else:
+            prefix = prefix_plain
+        out.append(prefix + text)
+    out.append('')
+    a = j.artifacts
+    if a is None:
+        out.append(f"ON DISK  (no problems/{j.slug}/ directory)")
+        return '\n'.join(out)
+    out.append(paint(f"ON DISK  problems/{j.slug}/", 'bold', color))
+    rows = [
+        ('attempts', f"{len(a.attempts)}   {' '.join(a.attempts)}".rstrip()),
+        ('verification', f"{len(a.verifications)}   {' · '.join(v or '(no verdict line)' for _, v in a.verifications)}".rstrip()),
+        ('lean', f"{a.lean}  {a.lean_detail}".rstrip()),
+        ('writeup', a.writeup or '—'),
+        ('compute', f"{len(a.compute_dirs)} dirs   {' '.join(a.compute_dirs)}".rstrip() if a.compute_dirs else '—'),
+    ]
+    for label, val in rows:
+        out.append(_clip(f"  {label:<14} {val}", width, full))
+    ladder = '  '.join(f"{r} {LADDER_GLYPH[a.ladder.get(r, 'unknown')]}" for r in RUNGS)
+    out.append(f"  LADDER  {ladder}")
+    return '\n'.join(out)
