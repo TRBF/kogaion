@@ -35,7 +35,7 @@ export function coreShapes(status: string | null | undefined, r: number): Shape[
   const half = (sweep: 0 | 1): Shape => ({ k: "path", d: `M0,${-r} A${r},${r} 0 0,${sweep} 0,${r} Z`, fill: true, w: 0 });
   switch (s) {
     case "PARTIAL": return [outline, half(1)];
-    case "OPEN": case "IN_PROGRESS": return [outline, { k: "path", d: `M0,${-r} A${r},${r} 0 0,0 0,${r} Z`, fill: true, w: 0, dash: "faint" }];  // faint left half (ShapeEl renders dash "faint" at 35% opacity)
+    case "OPEN": case "IN_PROGRESS": return [outline, { ...half(0) as Extract<Shape, { k: "path" }>, dash: "faint" }];  // faint left half (ShapeEl renders dash "faint" at 35% opacity)
     case "UNVERIFIED": case "AMBIGUOUS": return [outline, { k: "circle", cx: 0, cy: 0, r: r * 0.35, fill: true }];
     case "STALLED": case "SKIPPED": case "REJECTED": case "POLICY":
       return [outline, { k: "line", x1: -r * 0.8, y1: r * 0.8, x2: r * 0.8, y2: -r * 0.8, w: 1.5 }];
@@ -59,7 +59,7 @@ export function beadShapes(kind: string, x: number, y: number, s: number): Shape
 
 // Clock layout: angle = time (index), radius = kind (lit outermost, lean innermost). Fractions of R.
 const CLOCK_RADIUS: Record<string, number> = { lit: 0.88, other: 0.8, compute: 0.7, break: 0.62, solve: 0.53, verify: 0.38, writeup: 0.25, lean: 0.17 };
-export function angleAt(i: number, n: number): number { return -Math.PI / 2 + (i / Math.max(n, 1)) * 2 * Math.PI; }
+function angleAt(i: number, n: number): number { return -Math.PI / 2 + (i / Math.max(n, 1)) * 2 * Math.PI; }
 
 export function clockLayout(events: JourneyEvent[], R: number): { x: number; y: number; kind: string; i: number }[] {
   const n = events.length;
