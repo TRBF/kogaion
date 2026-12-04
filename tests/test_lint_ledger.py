@@ -266,6 +266,23 @@ def test_archive_lines_are_exempt_from_per_status_fields(tmp_path):
     assert r.returncode == 0, out(r)
 
 
+def test_archive_result_line_needs_the_submission_gate_record(tmp_path):
+    sid = "0123abcd-0000-4000-8000-000000000000"
+    pd = lab(tmp_path, {"slug": "toy", "status": "SOLVED_FORMAL", "t": NEW, "title": "toy", "lean": "yes",
+                        "result_summary": "accepted via the shared ledger", "verification_level": "shared ledger: kernel-checked",
+                        "novelty": "new", "submitted_by": "lab-abcdef", "submission_id": sid})
+    (pd / "writeup.tex").write_text("\\documentclass{article}")
+    (pd / "verification-shared.md").write_text("# Verification via the shared ledger\n\npointer only\n")
+    r = lint(tmp_path)
+    assert r.returncode == 1 and "submissions/<id6>/" in r.stdout, out(r)
+    gate = pd / "submissions" / "0123ab" / "verification-shared.md"
+    gate.parent.mkdir(parents=True)
+    (gate.parent / "lean").mkdir()
+    gate.write_text("| gate | verdict |\n|---|---|\n| 1 build | `pass` |\n")
+    r = lint(tmp_path)
+    assert r.returncode == 0, out(r)
+
+
 # ---------------------------------------------------------------- §6.5 a report without a verdict is no report (C-13)
 
 def test_empty_verification_report_is_not_evidence(tmp_path):

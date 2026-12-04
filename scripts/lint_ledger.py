@@ -111,6 +111,19 @@ def _verdict_reports(slug, root):
     return out
 
 
+SUBMISSIONS_DIR = "submissions"   # archive bot layout: problems/<slug>/submissions/<id6>/ (functions/api/archive.ts)
+
+
+def archive_gate_record(slug, submission_id, root):
+    """Path of the archive bot's gate record for an archive-bot ledger line, or None when it is missing. <id6> is the
+    first 6 hex characters of submission_id without dashes, the same rule check_archive_pr.py enforces on the PR."""
+    sid = str(submission_id or "").replace("-", "")[:6]
+    if len(sid) != 6:
+        return None
+    path = os.path.join(root, "problems", slug, SUBMISSIONS_DIR, sid, "verification-shared.md")
+    return path if os.path.isfile(path) else None
+
+
 def verdict_reports(slug, root):
     fn = getattr(ledger, "verdict_reports", None)
     return fn(slug, root) if fn else _verdict_reports(slug, root)
@@ -272,7 +285,14 @@ def main(root=ROOT):
 
         # results: evidence files and fields
         if st in RESULT:
-            if not verdict_reports(slug, root):
+            if archive:
+                # the bot's top-level verification-shared.md is a pointer; the gate record (build / fidelity / novelty
+                # verdicts) lives under submissions/<id6>/, named by the line's submission_id (check_archive_pr.py)
+                rec = archive_gate_record(slug, r.get("submission_id"), root)
+                if not rec:
+                    errors.append(f"{slug}: status {st} (archive line) but no problems/{slug}/{SUBMISSIONS_DIR}/<id6>/"
+                                  f"verification-shared.md for submission_id {r.get('submission_id')!r}")
+            elif not verdict_reports(slug, root):
                 errors.append(f"{slug}: status {st} but no problems/{slug}/verification*.md containing a verdict "
                               f"('## Verdict' / 'VERDICT:' / CORRECT|WRONG)")
             if not has("writeup.tex"):
