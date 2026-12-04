@@ -135,7 +135,11 @@ Live at https://kogaion-lab.com/. [`site/`](../site/) is a static
 Next.js site (white, black, pixels) that presents the scoreboard, the
 pipeline, and the install and run instructions. It is built from
 `site/data/ledger.json`, which `scripts/ledger.py status` writes next to
-`STATUS.md`, so the site is always in sync with the ledger. `site/data/shared.json` is the shared board (claims, accepted results and pending submissions from every lab), written every 15 minutes by `.github/workflows/shared-snapshot.yml`; when it is missing or older than 24 hours the site shows the local ledger only and the badge "shared board stale". The GitHub Actions
+`STATUS.md`, so the site is always in sync with the ledger. Every problem page carries an *orrery*, a rotating figure of the problem's research history (one ring per
+status phase, events as beads, the status as the core), and every results/board row a small flat *sigil* of the
+same events. Both are generated at build time from the `journey` field that `scripts/ledger.py status` writes
+into `site/data/ledger.json` (`scripts/journey.py export_journey`); the geometry lives in `site/lib/sigil.ts`
+and is tested with `npm test` inside `site/`. `site/data/shared.json` is the shared board (claims, accepted results and pending submissions from every lab), written every 15 minutes by `.github/workflows/shared-snapshot.yml`; when it is missing or older than 24 hours the site shows the local ledger only and the badge "shared board stale". The GitHub Actions
 workflow in [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
 rebuilds and publishes it to GitHub Pages on every push to `main`.
 
