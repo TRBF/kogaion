@@ -1,0 +1,50 @@
+graph 0 U?hW@aOGGC?A_?O@g???X?_??AG?OG?@OB?????w Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 1 U?HA@cAGGO?@_G??o@?_Bc??C@GG???gD?C?A??g Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 2 U?HI?cA?GO?B_G??o@?_Bc??C@G?G@A?D??AGC?G Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 3 U?hW@eOGGC?A_AO@GO??G??_??W?O_?AO??c???w Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 4 U??G@eOGG?GB_AO_g_?CP_??C?@O????[O?CA?AG Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 5 U?_W@C?GG?GB_AO_g_?CP_G?P?@O??`????K???w Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 6 U?gW@eOGG?GA_?O_g_??@??C?IGC???Oc?K???Ag Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 7 U?hW@eOGG?GB_??_G?G?P?_??I??C???s?@A??BG Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 8 U?hW@eOGG?GB_A?_G???P?_??A??B???[?@C??EG Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 9 U?hW@eOGG?GB_??_g?G???_C?GG?O_?CC??o??@W Bad 24 sum uncov2 447 sum uncov4 447 reported 448 448
+graph 10 U?hW@eOGG?GB_??_g??C@?A_??_?O??AK??Q??BG Bad 24 sum uncov2 447 sum uncov4 447 reported 448 448
+graph 11 U?hW@eOGG?GB_A?_g???@??C?@GC?_?@G?GG???w Bad 32 sum uncov2 639 sum uncov4 639 reported 640 640
+graph 12 U?hW@eOGG?GA_A??g??C@?@??@gC???OS?GO??Og Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 13 U?hW@eOGG?GA_A?_g???@?B??@_C?_??S?GO??@W Bad 24 sum uncov2 447 sum uncov4 447 reported 448 448
+graph 14 U?hW@eOGKCGA?_?@????QO?G?AG?D??AC??o??@W Bad 36 sum uncov2 783 sum uncov4 783 reported 784 784
+graph 15 U?_W@a?OGCCAP??Bo??C@O?C?G_E????[g??CG?G Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256
+graph 16 U?`W@e?GKCGA?_?@G???O??g?@W?E??@cg??CG?G Bad 68 sum uncov2 1359 sum uncov4 975 reported 1360 976
+   T [2, 3, 4, 6, 7, 8] uncov2 16 uncov4 0   <-- one covered, other not
+   T [0, 2, 3, 4, 8, 10] uncov2 16 uncov4 0   <-- one covered, other not
+   T [2, 3, 4, 7, 8, 10] uncov2 16 uncov4 0   <-- one covered, other not
+   T [0, 2, 3, 4, 6, 8] uncov2 16 uncov4 0   <-- one covered, other not
+   T [5, 6, 7, 11] uncov2 24 uncov4 16 
+   T [0, 5, 6, 11] uncov2 24 uncov4 16 
+   T [1, 5, 6, 7] uncov2 24 uncov4 16 
+   T [0, 1, 5, 6] uncov2 24 uncov4 16 
+   T [5, 7, 10, 11] uncov2 24 uncov4 16 
+   T [0, 5, 10, 11] uncov2 24 uncov4 16 
+   T [1, 5, 7, 10] uncov2 24 uncov4 16 
+   T [0, 1, 5, 10] uncov2 24 uncov4 16 
+   T [6, 7, 9, 11] uncov2 24 uncov4 16 
+   T [0, 6, 9, 11] uncov2 24 uncov4 16 
+   T [1, 6, 7, 9] uncov2 24 uncov4 16 
+   T [0, 1, 6, 9] uncov2 24 uncov4 16 
+   T [7, 9, 10, 11] uncov2 24 uncov4 16 
+   T [0, 9, 10, 11] uncov2 24 uncov4 16 
+   T [1, 7, 9, 10] uncov2 24 uncov4 16 
+   T [0, 1, 9, 10] uncov2 24 uncov4 16 
+   T [2, 3, 4, 5, 8, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 5, 8] uncov2 16 uncov4 0   <-- one covered, other not
+   T [2, 3, 4, 5, 6, 8, 10, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 5, 6, 8, 10] uncov2 16 uncov4 0   <-- one covered, other not
+   T [2, 3, 4, 8, 9, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 8, 9] uncov2 16 uncov4 0   <-- one covered, other not
+   T [2, 3, 4, 6, 8, 9, 10, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 6, 8, 9, 10] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 6, 7, 8, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [0, 1, 2, 3, 4, 8, 10, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [1, 2, 3, 4, 7, 8, 10, 11] uncov2 16 uncov4 0   <-- one covered, other not
+   T [0, 1, 2, 3, 4, 6, 8, 11] uncov2 16 uncov4 0   <-- one covered, other not
+graph 17 U?GY@EOOKCCAP??B_??A@??CG??_?O?@M??_??BG Bad 16 sum uncov2 255 sum uncov4 255 reported 256 256

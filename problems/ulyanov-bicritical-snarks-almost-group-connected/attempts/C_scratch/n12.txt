@@ -1,0 +1,5 @@
+{'g6': 'K?ABCiWFBOKO', 'girth': 3, 'bridges': 1, 'pairs_bad': 31, 'bicrit_wide': False, 'almost_Z22': False, 'minsupp_Z22': 2, 'T1_Z22': True, 'almost_Z4': False, 'minsupp_Z4': 2, 'T1_Z4': True}
+{'g6': 'K?ABBF_e?wB_', 'girth': 3, 'bridges': 1, 'pairs_bad': 31, 'bicrit_wide': False, 'almost_Z22': False, 'minsupp_Z22': 2, 'T1_Z22': True, 'almost_Z4': False, 'minsupp_Z4': 2, 'T1_Z4': True}
+{'g6': 'K?`@E`gFCKEO', 'girth': 3, 'bridges': 0, 'pairs_bad': 3, 'bicrit_wide': False, 'almost_Z22': False, 'minsupp_Z22': 2, 'T1_Z22': True, 'almost_Z4': False, 'minsupp_Z4': 2, 'T1_Z4': True}
+{'g6': 'K?`@CqW[AKCo', 'girth': 3, 'bridges': 1, 'pairs_bad': 31, 'bicrit_wide': False, 'almost_Z22': False, 'minsupp_Z22': 2, 'T1_Z22': True, 'almost_Z4': False, 'minsupp_Z4': 2, 'T1_Z4': True}
+{'g6': 'K?`CPbGP`gEG', 'girth': 3, 'bridges': 1, 'pairs_bad': 31, 'bicrit_wide': False, 'almost_Z22': False, 'minsupp_Z22': 2, 'T1_Z22': True, 'almost_Z4': False, 'minsupp_Z4': 2, 'T1_Z4': True}

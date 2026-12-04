@@ -1,0 +1,5 @@
+K?ABCiWFBOKO 12 bic False bad 1024 NA22 1048576 NA4 1048576 shiftall True
+K?ABBF_e?wB_ 12 bic False bad 1024 NA22 1048576 NA4 1048576 shiftall True
+K?`@E`gFCKEO 12 bic False bad 4 NA22 16 NA4 16 shiftall True
+K?`@CqW[AKCo 12 bic False bad 1024 NA22 1048576 NA4 1048576 shiftall True
+K?`CPbGP`gEG 12 bic False bad 1024 NA22 1048576 NA4 1048576 shiftall True

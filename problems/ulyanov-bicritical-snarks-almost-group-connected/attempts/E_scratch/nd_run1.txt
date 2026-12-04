@@ -1,0 +1,6 @@
+graph 0 n 10 ND tests 1728 fails 0 constant b sampled 185 nonadm 0 inexact 0
+graph 0 n 18 ND tests 1422 fails 0 constant b sampled 100 nonadm 0 inexact 0
+graph 1 n 18 ND tests 1422 fails 0 constant b sampled 100 nonadm 0 inexact 0
+graph 0 n 20 ND tests 1408 fails 0 constant b sampled 111 nonadm 0 inexact 0
+graph 1 n 22 ND tests 1070 fails 0 constant b sampled 83 nonadm 0 inexact 0
+graph 17 n 26 ND tests 490 fails 0 constant b sampled 49 nonadm 0 inexact 0

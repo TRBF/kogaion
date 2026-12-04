@@ -1,0 +1,4 @@
+graph 0 n 10 SGKC [tested,fails] with d-vertex: [2436, 0] without: [576, 0] inexact(b) samples: 0
+graph 0 n 18 SGKC [tested,fails] with d-vertex: [2042, 0] without: [370, 0] inexact(b) samples: 0
+graph 0 n 20 SGKC [tested,fails] with d-vertex: [2148, 0] without: [340, 0] inexact(b) samples: 0
+graph 0 n 22 SGKC [tested,fails] with d-vertex: [2074, 0] without: [178, 0] inexact(b) samples: 0

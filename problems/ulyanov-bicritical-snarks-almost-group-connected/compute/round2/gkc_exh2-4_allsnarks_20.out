@@ -1,0 +1,41 @@
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={1,12,} c=1 x=5 missing_w=10,14, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={1,12,} c=1 x=9 missing_w=10,14, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={1,12,} c=1 x=10 missing_w=5,9, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={1,12,} c=1 x=14 missing_w=5,9, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={11,12,} c=1 x=5 missing_w=10,14, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={11,12,} c=1 x=9 missing_w=10,14, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={11,12,} c=1 x=10 missing_w=5,9, nreal=48
+GKC0_FAIL g=0 S?hW@eOGG??B_?O@g???C?a???wC@??Oc S'={11,12,} c=1 x=14 missing_w=5,9, nreal=48
+graph 0 n=20 b'=20710 inadmissible=4 GKC_tests=162622 GKC_fail=0 GKC0_tests=80886 GKC0_fail=8
+graph 1 n=20 b'=20710 inadmissible=4 GKC_tests=162622 GKC_fail=0 GKC0_tests=80886 GKC0_fail=0
+graph 2 n=20 b'=20710 inadmissible=4 GKC_tests=162622 GKC_fail=0 GKC0_tests=80886 GKC0_fail=0
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=0 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=1 missing_w=0,2,3,4,7,8,18,19, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=2 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=3 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=4 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=7 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=8 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=11 missing_w=0,2,3,4,7,8,18,19, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=14 missing_w=0,2,3,4,7,8,18,19, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=17 missing_w=0,2,3,4,7,8,18,19, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=18 missing_w=1,11,14,17, nreal=72
+GKC0_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C S'={5,9,} c=1 x=19 missing_w=1,11,14,17, nreal=72
+GKC_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C b'={1:1,5:2,9:2,11:1} x=1 d=2 missing_w=0,2,3,4,7,8,18,19, nreal=72
+GKC_FAIL g=3 S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C b'={1:1,5:2,9:2,11:1} x=11 d=2 missing_w=0,2,3,4,7,8,18,19, nreal=72
+graph 3 n=20 b'=20710 inadmissible=7 GKC_tests=162608 GKC_fail=2 GKC0_tests=80850 GKC0_fail=12
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=1 missing_w=6,12,13,15,16,17,18,19, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=5 missing_w=6,12,13,15,16,17,18,19, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=6 missing_w=1,5,9,11, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=9 missing_w=6,12,13,15,16,17,18,19, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=11 missing_w=6,12,13,15,16,17,18,19, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=12 missing_w=1,5,9,11, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=13 missing_w=1,5,9,11, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=15 missing_w=1,5,9,11, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=16 missing_w=1,5,9,11, nreal=72
+GKC0_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS S'={10,14,} c=1 x=17 missing_w=1,5,9,11, nreal=72
+GKC_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS b'={1:1,10:2,11:1,14:2} x=1 d=2 missing_w=6,12,13,15,16,17,18,19, nreal=72
+GKC_FAIL g=4 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS b'={1:1,10:2,11:1,14:2} x=11 d=2 missing_w=6,12,13,15,16,17,18,19, nreal=72
+graph 4 n=20 b'=20710 inadmissible=7 GKC_tests=162608 GKC_fail=2 GKC0_tests=80850 GKC0_fail=12
+graph 5 n=20 b'=20710 inadmissible=0 GKC_tests=162640 GKC_fail=0 GKC0_tests=80940 GKC0_fail=0
+SUMMARY graphs=6 b'=124260 inadmissible=26 GKC_tests=975722 GKC_fail=4 (b' with a fail: 2) GKC0_tests=485298 GKC0_fail=32 (b' with a fail: 4) cpu=0.7s

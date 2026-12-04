@@ -1,0 +1,4 @@
+graph 0 n 10 constructions checked 894 (b,d,x) with a covering f0: 894 without (in first 5000 realizations): 0
+graph 0 n 18 constructions checked 593 (b,d,x) with a covering f0: 593 without (in first 5000 realizations): 0
+graph 0 n 20 constructions checked 594 (b,d,x) with a covering f0: 594 without (in first 5000 realizations): 0
+graph 0 n 22 constructions checked 448 (b,d,x) with a covering f0: 448 without (in first 5000 realizations): 0

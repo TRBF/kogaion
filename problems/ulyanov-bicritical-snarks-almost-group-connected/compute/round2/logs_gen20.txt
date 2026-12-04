@@ -1,0 +1,2 @@
+total 510489 class2 14059
+( $G -cq -d3 -D3 20 | ./class2 > data/class2_20.g6; )  146,11s user 0,70s system 99% cpu 2:27,96 total

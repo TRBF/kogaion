@@ -1,0 +1,2225 @@
+[
+{
+"graph6": "Q???C@?K?WEAK_o_?[AQ?`G?KG?",
+"x": 2,
+"y": 6,
+"z": [
+4,
+5,
+10,
+17
+],
+"n": 18,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "Q???C@?K?WEAK_o_?[AQ?`G?KG?",
+"x": 3,
+"y": 6,
+"z": [
+4,
+5,
+10,
+17
+],
+"n": 18,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "Q???C@?K?WEAK_o_?[AQ?`G?KG?",
+"x": 6,
+"y": 9,
+"z": [
+4,
+5,
+10,
+17
+],
+"n": 18,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "Q???C@?K?WEAK_o_?[AQ?`G?KG?",
+"x": 6,
+"y": 11,
+"z": [
+4,
+5,
+10,
+17
+],
+"n": 18,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "Q???C@?K?WEAK_o_?[AQ?`G?KG?",
+"x": 6,
+"y": 12,
+"z": [
+4,
+5,
+10,
+17
+],
+"n": 18,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 2,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 3,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 6,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 7,
+"y": 10,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 7,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 7,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_GaK_AWEA??[@G_CG_?WG?",
+"x": 7,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OKEC??s?GoAI??WG?",
+"x": 2,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OKEC??s?GoAI??WG?",
+"x": 3,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OKEC??s?GoAI??WG?",
+"x": 6,
+"y": 10,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OKEC??s?GoAI??WG?",
+"x": 6,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OKEC??s?GoAI??WG?",
+"x": 6,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OWAE??[@G_CG_?WG?",
+"x": 2,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OWAE??[@G_CG_?WG?",
+"x": 3,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OWAE??[@G_CG_?WG?",
+"x": 6,
+"y": 10,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OWAE??[@G_CG_?WG?",
+"x": 6,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAK_OWAE??[@G_CG_?WG?",
+"x": 6,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG?",
+"x": 4,
+"y": 7,
+"z": [
+2,
+3,
+10,
+12
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG?",
+"x": 5,
+"y": 7,
+"z": [
+2,
+3,
+10,
+12
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG?",
+"x": 7,
+"y": 11,
+"z": [
+2,
+3,
+10,
+12
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG?",
+"x": 7,
+"y": 18,
+"z": [
+2,
+3,
+10,
+12
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_KAg_WGAD?Cc?@o?Y??WG?",
+"x": 7,
+"y": 19,
+"z": [
+2,
+3,
+10,
+12
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 2,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 3,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 6,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 7,
+"y": 10,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 7,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 7,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_?XEA??[@G_CG_?WG?",
+"x": 7,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_WOAB??MA@O?Y??WG?",
+"x": 4,
+"y": 7,
+"z": [
+2,
+3,
+6,
+10,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_WOAB??MA@O?Y??WG?",
+"x": 5,
+"y": 7,
+"z": [
+2,
+3,
+6,
+10,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_WOAB??MA@O?Y??WG?",
+"x": 7,
+"y": 11,
+"z": [
+2,
+3,
+6,
+10,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_WOAB??MA@O?Y??WG?",
+"x": 7,
+"y": 18,
+"z": [
+2,
+3,
+6,
+10,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_@_K_K_WOAB??MA@O?Y??WG?",
+"x": 7,
+"y": 19,
+"z": [
+2,
+3,
+6,
+10,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?O@_D?BAD@BOF??OW?Ao?M?CA_?",
+"x": 2,
+"y": 15,
+"z": [
+6,
+18
+],
+"n": 20,
+"edge_connectivity": 3,
+"girth": 5,
+"cyclic_edge_connectivity": 3
+},
+{
+"graph6": "S????A?WA_@_?oB@D_E?_KGAQ??BO?EC?",
+"x": 2,
+"y": 4,
+"z": [
+6,
+7,
+12,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?WA_@_?oB@D_E?_KGAQ??BO?EC?",
+"x": 2,
+"y": 5,
+"z": [
+6,
+7,
+12,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?WA_@_?oB@D_E?_KGAQ??BO?EC?",
+"x": 2,
+"y": 11,
+"z": [
+6,
+7,
+12,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?WA_@_?oB@D_E?_KGAQ??BO?EC?",
+"x": 2,
+"y": 13,
+"z": [
+6,
+7,
+12,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S????A?WA_@_?oB@D_E?_KGAQ??BO?EC?",
+"x": 2,
+"y": 14,
+"z": [
+6,
+7,
+12,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO?",
+"x": 0,
+"y": 4,
+"z": [
+3,
+6,
+10,
+17,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO?",
+"x": 0,
+"y": 5,
+"z": [
+3,
+6,
+10,
+17,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO?",
+"x": 0,
+"y": 11,
+"z": [
+3,
+6,
+10,
+17,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO?",
+"x": 0,
+"y": 12,
+"z": [
+3,
+6,
+10,
+17,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_B@b?[?@B?OS?Q_?Co?cO?",
+"x": 0,
+"y": 13,
+"z": [
+3,
+6,
+10,
+17,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 0,
+"y": 1,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 0,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 0,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 1,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 1,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 1,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 1,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 6,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 6,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 7,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 7,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 8,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 8,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 12,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oGSB_??M?WO@GO?WG?",
+"x": 13,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 1,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 4,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 5,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 11,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 15,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 0,
+"y": 19,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 1,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 1,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 1,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 1,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 4,
+"y": 6,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 4,
+"y": 7,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 4,
+"y": 12,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 4,
+"y": 13,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 5,
+"y": 6,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 5,
+"y": 7,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 5,
+"y": 12,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 5,
+"y": 13,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 6,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 6,
+"y": 11,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 6,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 6,
+"y": 15,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 6,
+"y": 19,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 7,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 7,
+"y": 11,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 7,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 7,
+"y": 15,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 7,
+"y": 19,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 8,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 8,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 11,
+"y": 12,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 11,
+"y": 13,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 12,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 12,
+"y": 15,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 12,
+"y": 19,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 13,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 13,
+"y": 15,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKCA`??e?WO@GO?WG?",
+"x": 13,
+"y": 19,
+"z": [
+1,
+8,
+14,
+15
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKO@`?OE?WG?H_?WG?",
+"x": 0,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKO@`?OE?WG?H_?WG?",
+"x": 6,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKO@`?OE?WG?H_?WG?",
+"x": 7,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKO@`?OE?WG?H_?WG?",
+"x": 12,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@__o_oKO@`?OE?WG?H_?WG?",
+"x": 13,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 0,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 1,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 6,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 6,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 6,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 6,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oO_WGS@c??e?WO@GO?WG?",
+"x": 6,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 0,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 1,
+"y": 6,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 6,
+"y": 7,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 6,
+"y": 8,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 6,
+"y": 12,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 6,
+"y": 13,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoG?[@c??e?WO@GO?WG?",
+"x": 6,
+"y": 14,
+"z": [
+4,
+5,
+11,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoGEG?c_?M?aG?[??WG?",
+"x": 4,
+"y": 6,
+"z": [
+0,
+1,
+7,
+8,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoGEG?c_?M?aG?[??WG?",
+"x": 5,
+"y": 6,
+"z": [
+0,
+1,
+7,
+8,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoGEG?c_?M?aG?[??WG?",
+"x": 6,
+"y": 11,
+"z": [
+0,
+1,
+7,
+8,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoGEG?c_?M?aG?[??WG?",
+"x": 6,
+"y": 18,
+"z": [
+0,
+1,
+7,
+8,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_@_oOoGEG?c_?M?aG?[??WG?",
+"x": 6,
+"y": 19,
+"z": [
+0,
+1,
+7,
+8,
+12,
+13
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG?",
+"x": 1,
+"y": 14,
+"z": [
+0,
+4,
+7,
+11,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG?",
+"x": 5,
+"y": 14,
+"z": [
+0,
+4,
+7,
+11,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG?",
+"x": 8,
+"y": 14,
+"z": [
+0,
+4,
+7,
+11,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG?",
+"x": 12,
+"y": 14,
+"z": [
+0,
+4,
+7,
+11,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "S???C@?G?_P?PGPGE_?c_Ga?GW?U?CAG?",
+"x": 13,
+"y": 14,
+"z": [
+0,
+4,
+7,
+11,
+18,
+19
+],
+"n": 20,
+"edge_connectivity": 1,
+"girth": 3,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 2,
+"y": 18,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 7,
+"y": 18,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 8,
+"y": 18,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 11,
+"y": 18,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 18,
+"y": 19,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 18,
+"y": 20,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U??????_A?C?F?E_B_EG?OcAAG@?o@B??@c??X??",
+"x": 18,
+"y": 21,
+"z": [
+3,
+4,
+5,
+12,
+13,
+14
+],
+"n": 22,
+"edge_connectivity": 1,
+"girth": 4,
+"cyclic_edge_connectivity": 1
+},
+{
+"graph6": "U????A?O@?A?B?o?gSCC_B_?w??aO?GW?@o?GP??",
+"x": 7,
+"y": 20,
+"z": [
+4,
+5,
+12,
+16
+],
+"n": 22,
+"edge_connectivity": 3,
+"girth": 4,
+"cyclic_edge_connectivity": 3
+},
+{
+"graph6": "U????A?O@?A?B?o_HC?D_B_?s??aO??[A@O?GP??",
+"x": 7,
+"y": 20,
+"z": [
+4,
+5,
+12,
+16
+],
+"n": 22,
+"edge_connectivity": 3,
+"girth": 4,
+"cyclic_edge_connectivity": 3
+},
+{
+"graph6": "U???C@?G?_@?@?w?CKAa?F??EC?S_?Cc??M?_I??",
+"x": 2,
+"y": 9,
+"z": [
+3,
+10
+],
+"n": 22,
+"edge_connectivity": 3,
+"girth": 4,
+"cyclic_edge_connectivity": 3
+},
+{
+"graph6": "U???C@?G?_@?@?w?CKC__?M?[??KG??[@B??A__?",
+"x": 6,
+"y": 20,
+"z": [
+3,
+10
+],
+"n": 22,
+"edge_connectivity": 3,
+"girth": 5,
+"cyclic_edge_connectivity": 3
+}
+]

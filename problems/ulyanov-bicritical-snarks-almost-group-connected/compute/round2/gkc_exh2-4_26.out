@@ -1,0 +1,142 @@
+graph 0 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 1 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 2 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 3 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 4 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 5 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 6 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 7 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 8 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 9 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 10 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 11 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 12 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=10 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=11 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=12 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=13 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=14 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=15 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=16 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=17 missing_w=18,19,20,21,22,23,24,25, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=18 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=19 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=20 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=21 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=22 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=23 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=24 missing_w=10,11,12,13,14,15,16,17, nreal=96
+GKC0_FAIL g=13 Y?HI@eOGG??B_??@g???T?a??@k?????CO?????gO?????L@??O???E_ S'={3,9,} c=1 x=25 missing_w=10,11,12,13,14,15,16,17, nreal=96
+graph 13 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=16
+graph 14 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 15 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 16 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 17 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 18 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 19 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 20 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 21 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={0,3,} c=1 x=2 missing_w=11,14, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={0,3,} c=1 x=11 missing_w=2,25, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={0,3,} c=1 x=14 missing_w=2,25, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={0,3,} c=1 x=25 missing_w=11,14, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={3,9,} c=1 x=12 missing_w=20,23, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={3,9,} c=1 x=16 missing_w=20,23, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={3,9,} c=1 x=20 missing_w=12,16, nreal=96
+GKC0_FAIL g=22 Y?HQ?eOGG??B_??@g???T?a??@gA??G?EG?????H???_??HA??@???c_ S'={3,9,} c=1 x=23 missing_w=12,16, nreal=96
+graph 22 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=8
+graph 23 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 24 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 25 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 26 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 27 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 28 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 29 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 30 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 31 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 32 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 33 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 34 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 35 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 36 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 37 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 38 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 39 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 40 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 41 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+GKC0_FAIL g=42 Y?GQ@e?GGC?B_?O@g_??T_??O_?W????O??G??@O??C???FA??G???Q_ S'={0,9,} c=1 x=11 missing_w=21,24, nreal=96
+GKC0_FAIL g=42 Y?GQ@e?GGC?B_?O@g_??T_??O_?W????O??G??@O??C???FA??G???Q_ S'={0,9,} c=1 x=14 missing_w=21,24, nreal=96
+GKC0_FAIL g=42 Y?GQ@e?GGC?B_?O@g_??T_??O_?W????O??G??@O??C???FA??G???Q_ S'={0,9,} c=1 x=21 missing_w=11,14, nreal=96
+GKC0_FAIL g=42 Y?GQ@e?GGC?B_?O@g_??T_??O_?W????O??G??@O??C???FA??G???Q_ S'={0,9,} c=1 x=24 missing_w=11,14, nreal=96
+graph 42 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=4
+graph 43 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 44 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 45 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 46 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 47 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 48 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 49 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 50 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 51 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 52 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 53 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 54 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 55 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 56 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 57 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 58 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 59 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 60 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 61 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 62 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 63 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 64 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 65 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 66 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 67 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 68 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 69 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 70 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 71 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 72 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 73 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 74 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 75 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 76 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 77 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 78 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 79 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 80 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 81 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 82 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 83 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 84 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 85 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 86 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 87 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 88 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 89 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 90 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 91 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 92 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 93 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 94 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 95 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 96 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 97 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 98 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 99 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 100 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 101 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 102 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 103 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 104 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 105 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+GKC0_FAIL g=106 Y??G@eO?KCCAP??BP???@G??C?W_?_O?T?O????GC????OBO??A??OC_ S'={3,13,} c=1 x=1 missing_w=4,5,14,15,16,17,18,19, nreal=72
+GKC0_FAIL g=106 Y??G@eO?KCCAP??BP???@G??C?W_?_O?T?O????GC????OBO??A??OC_ S'={3,13,} c=1 x=4 missing_w=1,12,20,21,22,23,24,25, nreal=72
+graph 106 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=16
+graph 107 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 108 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 109 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+graph 110 n=26 b'=62725 inadmissible=0 GKC_tests=495300 GKC_fail=0 GKC0_tests=336700 GKC0_fail=0
+SUMMARY graphs=111 b'=6962475 inadmissible=0 GKC_tests=54978300 GKC_fail=0 (b' with a fail: 0) GKC0_tests=37373700 GKC0_fail=44 (b' with a fail: 5) cpu=139.0s

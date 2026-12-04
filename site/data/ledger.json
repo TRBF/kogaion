@@ -1,10 +1,10 @@
 {
-"generated": "2026-12-04T18:05:33+00:00",
+"generated": "2026-12-04T18:06:26+00:00",
 "counts": {
-"PARTIAL": 11,
+"PARTIAL": 12,
 "ALREADY_SOLVED": 3,
 "STALLED": 5,
-"CANDIDATE": 124,
+"CANDIDATE": 123,
 "UNVERIFIED": 2,
 "PARKED": 13,
 "OPEN": 4,
@@ -877,6 +877,48 @@
 {
 "t": "2026-12-04T11:06:33+00:00",
 "note": "novelty_class backfilled: not assessed under the 2026-12-05 procedure"
+}
+]
+},
+{
+"slug": "ulyanov-bicritical-snarks-almost-group-connected",
+"status": "PARTIAL",
+"title": "Bicritical snarks are almost Z2^2- and Z4-connected (Ulyanov, C&C 2025 Problem 7.1)",
+"N": 2.0,
+"T": 0.25,
+"L": null,
+"target": null,
+"lean_route": null,
+"formal_route": "",
+"lean": "none (Lean tier not installed on this machine)",
+"lean_statement": "",
+"source_short": "Onderko (ed.), Open problems of the 33rd Workshop on Cycles ",
+"source": "Onderko (ed.), Open problems of the 33rd Workshop on Cycles and Colourings (Nový Smokovec, Aug-Sep 2025), arXiv:2511.02892 (Nov 2025). https://arxiv.org/abs/2511.02892 (Problem 7.1, Nikolay Ulyanov).",
+"statement": "[...] by exhaustive search it's possible to show that for the Petersen graph all boundaries are admissible except for $\\partial f = 0$, both for $\\mathbb{Z}_2^2$ and $\\mathbb{Z}_4$ groups. We will call such graphs \\textit{almost}-$A$-\\textit{connected} graphs. [...] Every bicritical snark is almost-$\\mathbb{Z}_2^2$-connected and almost-$\\mathbb{Z}_4$-connected. [A snark is bicritical if the removal of any two distinct vertices produces a 3-edge-colourable graph; $G$ is $A$-connected if for every $b\\colon V \\rightarrow A$ with $\\sum_{x \\in V}b(x)=0$ there is an $f\\colon E \\rightarrow A - \\{0\\}$ with $b = \\partial f$.]",
+"partial_results": "Verified for Petersen and both Blanuša snarks (18 vertices). Converse direction observed for Tietze, all 24-vertex snarks, smallest critical non-bicritical 32-vertex snarks.",
+"lit_verdict": "OPEN (med-high), lit-check 2026-12-01: no follow-up; Ulyanov arXiv/Zenodo Graph Puzzles series do not touch it",
+"claimed_result": "",
+"result_summary": "Ulyanov's Problem 7.1 (arXiv:2511.02892; still open, not solved) checked for every bicritical snark on at most 28 vertices and on the HoG bicritical lists for 30 and 32 vertices (all almost-Z2^2- and almost-Z4-connected), plus partial theorems and Kempe-cover counterexamples. (1) COMPUTED: every bicritical snark on n <= 28 vertices (1,2,1,2,0,111,33 graphs; complete lists) and every graph on the HoG bicritical lists for n = 30 (115) and 32 (13), plus 7 sampled at n = 34, is almost-Z2^2- and almost-Z4-connected (previously checked: Petersen, Blanusa only); all 3097 non-bicritical snarks n = 20..28 fail both. (2) Converse in general: a class-2 cubic graph that is almost-A-connected is bicritical (two-point lemma; KNOWN in substance, Macajova-Skoviera Thm 4). (3) NEW partial theorems: 3-supports and connected supports of size <= 4 admissible in bicritical snarks; Z4/Z2^2 shift lemma and conditional transfer; 7.1 <= (C1) (Catlin collapsibility minus R=empty; easy corollary of Lai 1999) and Z2^2 half <= (ND). (4) NEGATIVE: Kempe-cover conjecture KC fails for class-2 cubic graphs in general (n=20, and non-bicritical 28-vertex snarks) though it holds on all bicritical snarks n <= 36 tested; all-pairs GKC0 fails in 4 bicritical 26-vertex snarks.",
+"verification_level": "6.1 fidelity MATCHES (V1); 6.2 novelty: computations and small-support/shift-lemma/ND results NEW, converse KNOWN in substance (Macajova-Skoviera), (C1)=>7.1 easy corollary of Catlin/Lai, L0.4 = Kochol 2022, HoG counts confirmed vs arXiv:2112.04335; 6.3 three independent adversarial verifiers found no substantive error (V1 own code: counts n<=28 and almost-connectivity of every bicritical snark n<=28 recomputed (n=28 completed 2026-12-02), non-bicritical counts n=20,22 match; V2 items 0-3 CORRECT, SAT on all class-2 cubic n<=16; V3 items 4-7 CORRECT, certificates reproduced); 6.4 NOT DONE: Lean tier absent on this machine. lean: none. Same-model reviewers; human expert review recommended.",
+"blocked_on_human": "",
+"writeup_pdf": true,
+"updated": "2026-12-02T02:14:38+00:00",
+"history": [
+{
+"t": "2026-11-27T14:58:09+00:00",
+"note": "discovered by scout"
+},
+{
+"t": "2026-12-01T17:28:18+00:00",
+"note": "intake via new_problem.py (/attack); lit-check pending"
+},
+{
+"t": "2026-12-01T17:34:56+00:00",
+"note": "/attack intake 2026-12-01; snark = cubic, non-3-edge-colourable, cyclically 4-edge-connected, girth>=5"
+},
+{
+"t": "2026-12-01T19:53:47+00:00",
+"note": "Round 1 (2026-12-01): no counterexample; all bicritical snarks n<=28 and HoG bicritical lists n=30,32 (+7 sampled n=34) almost-Z2^2 and almost-Z4 (exact, cross-checked, UNVERIFIED by 6.3). Converse (non-bicritical => fails) proved by solvers A/B/C, critic: correct but KNOWN in substance (Macajova-Skoviera arXiv:1709.08111 Thm 4). Partial Z2^2 support cases (A Thms B-D). Round 2 running: prove KC (critic_round1.md), GKC induction, Z4 transfer."
 }
 ]
 },
@@ -4736,36 +4778,6 @@
 "source": "Onderko (ed.), Open problems of the 32nd Workshop on Cycles and Colourings (Poprad, Sept 2024), arXiv:2411.10046 (Nov 2024). https://arxiv.org/abs/2411.10046 (Problem 7.1, Zsolt Tuza; from Caro-Tuza, arXiv:2408.04257).",
 "statement": "Suppose that the vertices of a graph $G$ are put in a linear order $v_1,\\dots,v_n$. For $i=1,\\dots,n$ define $d^-(v_i) = |\\{j < i \\colon v_iv_j \\in E(G)\\}|$ and $d^+(v_i) = |\\{j > i \\colon v_iv_j \\in E(G)\\}|$. [...] Type-A order: for each $v \\in V(G)$, $d^-(v)$ is odd or equal to 0; Type-B order: for each $v \\in V(G)$, $d^-(v)$ is odd or equal to 0 (as in a Type-A order), or $d^-(v)$ is even and $d^+(v) = 0$. [...] Can it be decided in polynomial time whether a graph $G$ admits a Type-A order, or a Type-B order?",
 "partial_results": "Borsik-Madarasi (arXiv:2509.05245) give a complexity landscape for related vertex-ordering problems with left-degree constraints (not this parity one, as far as I could tell).",
-"lit_verdict": "",
-"claimed_result": "",
-"result_summary": "",
-"verification_level": "",
-"blocked_on_human": "",
-"writeup_pdf": false,
-"updated": "2026-11-27T14:58:09+00:00",
-"history": [
-{
-"t": "2026-11-27T14:58:09+00:00",
-"note": "discovered by scout"
-}
-]
-},
-{
-"slug": "ulyanov-bicritical-snarks-almost-group-connected",
-"status": "CANDIDATE",
-"title": "ulyanov-bicritical-snarks-almost-group-connected",
-"N": 1.0,
-"T": 0.3,
-"L": null,
-"target": null,
-"lean_route": null,
-"formal_route": "",
-"lean": "",
-"lean_statement": "",
-"source_short": "arXiv workshop open problem session (Cycles and Colourings 2",
-"source": "Onderko (ed.), Open problems of the 33rd Workshop on Cycles and Colourings (Nový Smokovec, Aug-Sep 2025), arXiv:2511.02892 (Nov 2025). https://arxiv.org/abs/2511.02892 (Problem 7.1, Nikolay Ulyanov).",
-"statement": "[...] by exhaustive search it's possible to show that for the Petersen graph all boundaries are admissible except for $\\partial f = 0$, both for $\\mathbb{Z}_2^2$ and $\\mathbb{Z}_4$ groups. We will call such graphs \\textit{almost}-$A$-\\textit{connected} graphs. [...] Every bicritical snark is almost-$\\mathbb{Z}_2^2$-connected and almost-$\\mathbb{Z}_4$-connected. [A snark is bicritical if the removal of any two distinct vertices produces a 3-edge-colourable graph; $G$ is $A$-connected if for every $b\\colon V \\rightarrow A$ with $\\sum_{x \\in V}b(x)=0$ there is an $f\\colon E \\rightarrow A - \\{0\\}$ with $b = \\partial f$.]",
-"partial_results": "Verified for Petersen and both Blanuša snarks (18 vertices). Converse direction observed for Tietze, all 24-vertex snarks, smallest critical non-bicritical 32-vertex snarks.",
 "lit_verdict": "",
 "claimed_result": "",
 "result_summary": "",

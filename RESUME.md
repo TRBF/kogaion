@@ -1,13 +1,13 @@
-# RESUME — generated 2026-12-04T18:05+00:00; do not edit. Set next_step / note on records instead (scripts/ledger.py upsert).
+# RESUME — generated 2026-12-04T18:06+00:00; do not edit. Set next_step / note on records instead (scripts/ledger.py upsert).
 
 ## Operator priority
 - 2026-12-04: 2026-12-02: more SOLVED_FORMAL results. Finish UNVERIFIED first (verification is never budget-limited), then the formalization backlog (formalizer or honest lean/INFEASIBLE.md) before any new problem. Prefer problems whose plausible outcome is a kernel-checkable Lean theorem or certificate. Honesty bar unchanged: SOLVED_FORMAL needs 6.1-6.4 in full; never lower the bar to raise the count.
 
 ## Backlog
-counts: untriaged CANDIDATE 124 (N>=4: 49), scored OPEN 4, workable OPEN 3, STALLED 5
+counts: untriaged CANDIDATE 123 (N>=4: 49), scored OPEN 4, workable OPEN 3, STALLED 5
 VERIFY: kourovka-21-27-derangement-products UNVERIFIED for 163.4 h — dispatch a verifier unless one is already running (§6)
 VERIFY: horak-rosa-extended-petersen-class-1 UNVERIFIED for 91.5 h — dispatch a verifier unless one is already running (§6)
-FORMALIZE: 11 PARTIAL/INFORMAL without Lean or lean/INFEASIBLE.md — formalizer feasibility pass or honest INFEASIBLE.md (§6.4): barat-non-nested-matching-ordered-ramsey, behague-hypercube-connected-1-factorization-r-d, binary-determinant-spectrum, hahn-rainbow-connection-dirac-rc2, intersecting-triangulations-ekr, kardos-strong-6-edge-colouring-truncated-cubic, kourovka-20-37-hooshmand-subset-factorization, kourovka-21-130-sun-distinct-cyclic-sums, lattice-sensitivity-zd-colorings, meunier-stable-kneser-chromatic-number, rectangle-free-grid-5-coloring
+FORMALIZE: 12 PARTIAL/INFORMAL without Lean or lean/INFEASIBLE.md — formalizer feasibility pass or honest INFEASIBLE.md (§6.4): barat-non-nested-matching-ordered-ramsey, behague-hypercube-connected-1-factorization-r-d, binary-determinant-spectrum, hahn-rainbow-connection-dirac-rc2, intersecting-triangulations-ekr, kardos-strong-6-edge-colouring-truncated-cubic, kourovka-20-37-hooshmand-subset-factorization, kourovka-21-130-sun-distinct-cyclic-sums, lattice-sensitivity-zd-colorings, meunier-stable-kneser-chromatic-number, rectangle-free-grid-5-coloring, ulyanov-bicritical-snarks-almost-group-connected
 TRIAGE: 3 workable OPEN (< 5; T >= 0.15 with a counted target) — lit-check CANDIDATEs (§3), 49 untriaged with N>=4; run discovery (§2) only if lit-check cannot fill the queue
 
 ## Do first: UNVERIFIED, then IN_PROGRESS
@@ -33,6 +33,7 @@ TRIAGE: 3 workable OPEN (< 5; T >= 0.15 with a counted target) — lit-check CAN
 - lattice-sensitivity-zd-colorings [PARTIAL, lean=partial] next: formalizer: confirm Lean state: if complete set lean: yes with #print axioms output, else record the gap. Ledger history shows SOLVED_FORMAL (2026-11-30, LEAN COMPLETE, 0 sorry) followed by a shared-ledger line (2026-12-01, submission e311c37a) that set status PARTIAL and lean: partial with 'fidelity partial'; a verifier must reconcile the two before any status change.
 - meunier-stable-kneser-chromatic-number [PARTIAL, lean=none] next: formalizer: the 31 instances via a Lean-checked colouring (upper bound) + the DRAT-certified lower bounds are outside Lean; the theorem needs Talbot 2003 Thm 3 formalized. Assess feasibility (§6.4), write lean/INFEASIBLE.md if not.
 - rectangle-free-grid-5-coloring [PARTIAL, lean=partial] next: formalizer: confirm Lean state: if complete set lean: yes with #print axioms output, else record the gap (6.4 complete for the colourability part; OBS_5 membership of G_{12,37}, G_{13,36} verified informally only).
+- ulyanov-bicritical-snarks-almost-group-connected [PARTIAL, lean=none] next: formalizer feasibility pass (§6.4) or lean/INFEASIBLE.md
 
 ## Blocked on human
 _none_

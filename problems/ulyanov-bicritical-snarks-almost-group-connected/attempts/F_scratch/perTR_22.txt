@@ -1,0 +1,66 @@
+graph 0 reported 256 256 badT 15 withR 15 noR 0
+graph 1 reported 256 256 badT 15 withR 15 noR 0
+graph 2 reported 256 256 badT 15 withR 15 noR 0
+graph 3 reported 256 256 badT 15 withR 15 noR 0
+graph 4 reported 256 256 badT 15 withR 15 noR 0
+graph 5 reported 256 256 badT 15 withR 15 noR 0
+graph 6 reported 256 256 badT 15 withR 15 noR 0
+graph 7 reported 256 256 badT 15 withR 15 noR 0
+graph 8 reported 256 256 badT 15 withR 15 noR 0
+graph 9 reported 448 448 badT 23 withR 23 noR 0
+graph 10 reported 448 448 badT 23 withR 23 noR 0
+graph 11 reported 640 640 badT 31 withR 31 noR 0
+graph 12 reported 256 256 badT 15 withR 15 noR 0
+graph 13 reported 448 448 badT 23 withR 23 noR 0
+graph 14 reported 784 784 badT 35 withR 35 noR 0
+graph 15 reported 256 256 badT 15 withR 15 noR 0
+graph 16 reported 1360 976 badT 67 withR 19 noR 48
+   noR T [2, 3, 4, 6, 7, 8] maxparts 44 uncov2 16 uncov4 0
+   noR T [0, 2, 3, 4, 8, 10] maxparts 44 uncov2 16 uncov4 0
+   noR T [2, 3, 4, 7, 8, 10] maxparts 40 uncov2 16 uncov4 0
+   noR T [0, 2, 3, 4, 6, 8] maxparts 40 uncov2 16 uncov4 0
+   noR T [5, 6, 7, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 5, 6, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [1, 5, 6, 7] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 1, 5, 6] maxparts 62 uncov2 24 uncov4 16
+   noR T [5, 7, 10, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 5, 10, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [1, 5, 7, 10] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 1, 5, 10] maxparts 62 uncov2 24 uncov4 16
+   noR T [6, 7, 9, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 6, 9, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [1, 6, 7, 9] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 1, 6, 9] maxparts 62 uncov2 24 uncov4 16
+   noR T [7, 9, 10, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 9, 10, 11] maxparts 62 uncov2 24 uncov4 16
+   noR T [1, 7, 9, 10] maxparts 62 uncov2 24 uncov4 16
+   noR T [0, 1, 9, 10] maxparts 62 uncov2 24 uncov4 16
+   noR T [2, 3, 4, 5, 8, 11] maxparts 40 uncov2 16 uncov4 0
+   noR T [1, 2, 3, 4, 5, 8] maxparts 44 uncov2 16 uncov4 0
+   noR T [2, 3, 4, 5, 6, 8, 10, 11] maxparts 42 uncov2 16 uncov4 0
+   noR T [1, 2, 3, 4, 5, 6, 8, 10] maxparts 46 uncov2 16 uncov4 0
+   noR T [2, 3, 4, 8, 9, 11] maxparts 44 uncov2 16 uncov4 0
+   noR T [1, 2, 3, 4, 8, 9] maxparts 40 uncov2 16 uncov4 0
+   noR T [2, 3, 4, 6, 8, 9, 10, 11] maxparts 46 uncov2 16 uncov4 0
+   noR T [1, 2, 3, 4, 6, 8, 9, 10] maxparts 42 uncov2 16 uncov4 0
+   noR T [6, 11, 20, 21] maxparts 56 uncov2 8 uncov4 8
+   noR T [1, 6, 20, 21] maxparts 56 uncov2 8 uncov4 8
+   noR T [10, 11, 20, 21] maxparts 56 uncov2 8 uncov4 8
+   noR T [1, 10, 20, 21] maxparts 56 uncov2 8 uncov4 8
+   noR T [5, 6, 9, 11, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [1, 5, 6, 9, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [5, 9, 10, 11, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [1, 5, 9, 10, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [0, 6, 7, 11, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [0, 1, 6, 7, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [0, 7, 10, 11, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [0, 1, 7, 10, 20, 21] maxparts 62 uncov2 8 uncov4 8
+   noR T [0, 5, 6, 7, 9, 11, 20, 21] maxparts 44 uncov2 8 uncov4 8
+   noR T [0, 1, 5, 6, 7, 9, 20, 21] maxparts 44 uncov2 8 uncov4 8
+   noR T [0, 5, 7, 9, 10, 11, 20, 21] maxparts 44 uncov2 8 uncov4 8
+   noR T [0, 1, 5, 7, 9, 10, 20, 21] maxparts 44 uncov2 8 uncov4 8
+   noR T [1, 2, 3, 4, 6, 7, 8, 11] maxparts 46 uncov2 16 uncov4 0
+   noR T [0, 1, 2, 3, 4, 8, 10, 11] maxparts 46 uncov2 16 uncov4 0
+   noR T [1, 2, 3, 4, 7, 8, 10, 11] maxparts 42 uncov2 16 uncov4 0
+   noR T [0, 1, 2, 3, 4, 6, 8, 11] maxparts 42 uncov2 16 uncov4 0
+graph 17 reported 256 256 badT 15 withR 15 noR 0

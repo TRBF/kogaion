@@ -1,0 +1,5 @@
+{"g6": "S?hW@eOGG??B_?O@g???C?a???wC@??Oc", "n": 20, "tested_sets": 3020, "C1_fail": [[1, 11], [1, 13], [11, 13]], "C2_fail": [[1, 11], [1, 13], [11, 13]], "C2_witness_check_errors": 0}
+{"g6": "S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c", "n": 20, "tested_sets": 3019, "C1_fail": [[6, 10], [6, 12], [10, 12]], "C2_fail": [[6, 10], [6, 12], [10, 12]], "C2_witness_check_errors": 0}
+{"g6": "S?`W@e?GG?GA_A??g?GCP?_O?KHO??`?C", "n": 20, "tested_sets": 3041, "C1_fail": [[1, 5], [1, 9], [1, 11], [5, 11], [9, 11]], "C2_fail": [[1, 5], [1, 9], [1, 11], [5, 11], [9, 11]], "C2_witness_check_errors": 0}
+{"g6": "S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S", "n": 20, "tested_sets": 3057, "C1_fail": [[2, 7], [2, 9], [7, 9]], "C2_fail": [[2, 7], [2, 9], [7, 9]], "C2_witness_check_errors": 0}
+{"g6": "S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS", "n": 20, "tested_sets": 2992, "C1_fail": [[1, 10], [1, 11], [1, 14], [10, 11], [11, 14]], "C2_fail": [[1, 10], [1, 11], [1, 14], [10, 11], [11, 14]], "C2_witness_check_errors": 0}

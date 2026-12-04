@@ -1,0 +1,5 @@
+data/class2_14.g6 {'ec<3': 30, ('girth', 4, 'cyc3'): 1, ('girth', 3, 'cyc3'): 3}
+data/class2_16.g6 {'ec<3': 194, ('girth', 3, 'cyc3'): 15, ('girth', 4, 'cyc3'): 3}
+data/class2_18.g6 {'ec<3': 1500, ('girth', 4, 'cyc3'): 17, ('girth', 3, 'cyc3'): 94, ('girth', 5, 'cyc4'): 2, ('girth', 5, 'cyc3'): 1}
+data/class2_20.g6 {'ec<3': 13212, ('girth', 4, 'cyc3'): 115, ('girth', 3, 'cyc3'): 719, ('girth', 5, 'cyc3'): 7, ('girth', 5, 'cyc4'): 6}
+data/class2_tf_22.g6 {'ec<3': 2674, ('girth', 4, 'cyc3'): 1053, ('girth', 5, 'cyc3'): 77, ('girth', 5, 'cyc4'): 20, ('girth', 4, 'cyc4'): 11}

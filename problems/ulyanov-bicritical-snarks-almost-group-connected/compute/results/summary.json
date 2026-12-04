@@ -1,0 +1,82 @@
+{
+ "results/snarks_10.jsonl": {
+  "graphs": 1,
+  "snark_ok": 1,
+  "bicritical": 1,
+  "critical": 1,
+  "bicrit_almost_Z22": 1,
+  "bicrit_almost_Z4": 1
+ },
+ "results/snarks_18.jsonl": {
+  "graphs": 2,
+  "snark_ok": 2,
+  "bicritical": 2,
+  "critical": 2,
+  "bicrit_almost_Z22": 2,
+  "bicrit_almost_Z4": 2
+ },
+ "results/snarks_20.jsonl": {
+  "graphs": 6,
+  "snark_ok": 6,
+  "bicritical": 1,
+  "critical": 1,
+  "nonbicrit_fails_Z22": 5,
+  "nonbicrit_fails_Z4": 5,
+  "bicrit_almost_Z22": 1,
+  "bicrit_almost_Z4": 1
+ },
+ "results/snarks_22.jsonl": {
+  "graphs": 20,
+  "snark_ok": 20,
+  "bicritical": 2,
+  "critical": 2,
+  "nonbicrit_fails_Z22": 18,
+  "nonbicrit_fails_Z4": 18,
+  "bicrit_almost_Z22": 2,
+  "bicrit_almost_Z4": 2
+ },
+ "results/snarks_24.jsonl": {
+  "graphs": 38,
+  "snark_ok": 38,
+  "bicritical": 0,
+  "critical": 0,
+  "nonbicrit_fails_Z22": 38,
+  "nonbicrit_fails_Z4": 38
+ },
+ "results/snarks_26.jsonl": {
+  "graphs": 280,
+  "snark_ok": 280,
+  "bicritical": 111,
+  "critical": 111,
+  "nonbicrit_fails_Z22": 169,
+  "nonbicrit_fails_Z4": 169,
+  "bicrit_almost_Z22": 111,
+  "bicrit_almost_Z4": 111
+ },
+ "results/snarks_28.jsonl": {
+  "graphs": 2900,
+  "snark_ok": 2900,
+  "bicritical": 33,
+  "critical": 33,
+  "nonbicrit_fails_Z22": 2867,
+  "nonbicrit_fails_Z4": 2867,
+  "bicrit_almost_Z22": 33,
+  "bicrit_almost_Z4": 33
+ },
+ "results/vcrit_30.jsonl": {
+  "graphs": 115,
+  "snark_ok": 115,
+  "bicritical": 115,
+  "critical": 115,
+  "bicrit_almost_Z22": 115,
+  "bicrit_almost_Z4": 115
+ },
+ "results/vcrit_32.jsonl": {
+  "graphs": 13,
+  "snark_ok": 13,
+  "bicritical": 13,
+  "critical": 13,
+  "bicrit_almost_Z22": 13,
+  "bicrit_almost_Z4": 13
+ }
+}

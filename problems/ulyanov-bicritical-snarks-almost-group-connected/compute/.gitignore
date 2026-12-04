@@ -1,0 +1,6 @@
+__pycache__/
+# >5 MB, regenerate with pipeline.py / pipeline v1 (see report.md)
+results/snarks_24.jsonl
+results_v1/snarks_24.jsonl
+# raw geng output (regenerate: geng -cq -d3 -D3 -tf n)
+gen/cubic_g5_*.g6
