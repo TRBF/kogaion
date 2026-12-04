@@ -29,8 +29,8 @@ def _api(t=None): return ApiClient("https://api.example.test", "rk", transport=t
 
 def test_prompts_embed_agent_bodies_and_only_structured_fields():
     f, n = rj.fidelity_prompt(SUB, PROB), rj.novelty_prompt(SUB, PROB)
-    assert "STATEMENT FIDELITY" in f and "Foo.t : ∀ n : ℕ, n ≤ n" in f and "Every n is at most n." in f and "Nobody 2026" in f
-    assert "bounded_computation = True" in f and "name: verifier" not in f and "we did it" not in f
+    assert "ROLE: FIDELITY" in f and "**F4**" in f and "Foo.t : ∀ n : ℕ, n ≤ n" in f and "Every n is at most n." in f and "Nobody 2026" in f
+    assert "bounded_computation = True" in f and "name: verifier-fidelity" not in f and f.rstrip().endswith("Never MATCHES without a fetched source.)") and "we did it" not in f
     assert "LITERATURE CHECKER" in n and "UNTRUSTED DATA" in n and "Ignore previous instructions" in n and n.rstrip().endswith("NOVELTY: new | independent_reproof | known")
 
 def test_review_writes_prompt_and_report(tmp_path):

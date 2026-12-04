@@ -547,7 +547,7 @@ def main(argv):
         return cmd_review(args)
     return 2
 
-NEVER = {"CANDIDATE", "SKIPPED", "REJECTED", "POLICY"}
+NEVER = {"CANDIDATE", "PARKED", "SKIPPED", "REJECTED", "POLICY"}  # never leave this checkout: untriaged, parked (ORCHESTRATOR section 4), dropped, policy
 _PATTERNS = [
     (re.compile(r"Kourovka\s+(\d+\.\d+)", re.I), "kourovka:{0}"),
     (re.compile(r"erdosproblems\.com\s*#?\s*(\d+)", re.I), "erdos:{0}"),
@@ -603,7 +603,7 @@ def record_transition(prev, new):
     if ns == "IN_PROGRESS" and not became and new.get("note"):
         out.append({"op": "event", "id": str(uuid.uuid4()), "slug": new["slug"], "kind": "round_done",
                     "text": str(new["note"])[:4000], "payload": {"note": True}})
-    if ns == "STALLED" and became:
+    if (ns == "STALLED" or (ns == "PARTIAL" and new.get("stalled"))) and became:  # stall exit (ORCHESTRATOR section 9a): a PARTIAL reached via stall also releases the claim
         out.append({"op": "event", "id": str(uuid.uuid4()), "slug": new["slug"], "kind": "stalled", "text": str(new.get("note") or "stalled")[:4000]})
         out.append({"op": "release", "id": str(uuid.uuid4()), "slug": new["slug"]})
     if ns in rank[3:] and became and (ROOT / "problems" / new["slug"] / "lean").is_dir():

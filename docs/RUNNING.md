@@ -84,13 +84,22 @@ claude            # open your coding agent in the folder (Claude Code today; Cod
 Then, inside the agent:
 
 - `/hunt` runs the autonomous loop: discover, lit-check, prioritize, solve,
-  verify, repeat. `/hunt resume` picks up interrupted work from `RESUME.md`.
+  verify, repeat. `/hunt resume` works the generated `RESUME.md` (Backlog,
+  Do first, Paused, Formalization backlog) top to bottom.
 - `/attack <statement | URL | arXiv id>` skips discovery and runs lit-check,
   solve, and verify on one problem you bring.
 
 With the plugin, the same commands are `/kogaion:hunt` and `/kogaion:attack`.
 
 ### Seeing what the lab has done
+
+`scripts/ledger.py status` regenerates three files from `ledger.jsonl`:
+`STATUS.md` (the public view), `RESUME.md` (the orchestrator's working
+summary: operator priority, backlog flags, do-first list, paused and
+formalization backlogs, top of queue) and `site/data/ledger.json`. None of
+the three is edited by hand; `scripts/lint_ledger.py` fails on a hand-written
+`RESUME.md`. Change the ledger instead, with `scripts/ledger.py upsert` and
+the `note` / `next_step` fields.
 
 `scripts/ledger.py journey` prints one row per problem that has more than two ledger
 events: status glyph, status, slug, a strip of glyphs summarising its history, and the
@@ -107,8 +116,43 @@ Agents run on Claude Opus by default; the `model:` line in each
 full solving round on one problem (one computer, three solvers, one critic) is
 on the order of 1.5M subagent tokens, and the budget policy in
 `ORCHESTRATOR.md` section 9 caps most problems at two rounds. Verification is
-never budget-limited. The results in the README were produced on a 16-core
-machine with 7 GB of RAM; long SAT sweeps run under `timeout`.
+never budget-limited. The first results in the README were produced on a
+16-core machine with 7 GB of RAM; long SAT sweeps run under `timeout`. Since
+2026-11-30 compute and Lean agents run only on machines with 16 GB or more (see
+Operating discipline below).
+
+## Operating discipline
+
+These rules apply to every machine that runs `/hunt` or `/attack` against
+this repository's ledger; the orchestrator follows them without being asked.
+
+- **One orchestrator at a time.** Only ONE orchestrator may run at a time on
+  this ledger. Two concurrent runs produce conflicting `ledger.jsonl` appends
+  and duplicate dispatches; stop one before starting another.
+- **Pull before dispatching.** Before dispatching anything run
+  `git pull --ff-only origin main`.
+- **Commit after every problem-level event and push.** A status change, a
+  subagent report landing under `problems/<slug>/`, a new `next_step`: each is
+  committed and pushed before the next dispatch. If the push is rejected as
+  non-fast-forward, `git pull --rebase` and retry; never force-push. If the
+  push fails for authentication reasons, keep committing locally and continue;
+  the operator pulls from that machine.
+- **Compute needs memory.** Machines with less than 16 GB of RAM must not run
+  `computer` or `formalizer` agents (Mathlib alone needs several GB; long SAT
+  and GAP runs need more). Such a machine may still run the orchestrator,
+  `scout`, `lit-checker`, `solver` and `verifier` roles that do not recompute.
+- **Standing priorities live in the ledger, not in a file.** The operator sets
+  one with
+
+  ```bash
+  scripts/ledger.py upsert '{"slug":"_operator","status":"POLICY","note":"<date>: <priority>"}'
+  ```
+
+  The newest five such notes appear at the top of the generated `RESUME.md`;
+  nothing else is ever written to `_operator`. Hand-written notes files are
+  not read by anyone and fail lint.
+- **History rewrites are the human's call.** See the repo history note below;
+  agents never rewrite history.
 
 ## Permissions during long runs
 
@@ -150,6 +194,9 @@ settings, and set `NEXT_PUBLIC_BASE_PATH` in the workflow to
 ## Repo history note
 
 History was rewritten on 2026-11-30 to remove an accidentally committed GAP
-install and superseded raw compute outputs (old head `944a7e27`, new head
-`283cd6f1`; every commit and the final tree are unchanged). Clones made before
-that date must be re-cloned.
+install (`tools/gap`) and superseded raw compute outputs (old head `944a7e27`,
+new head `283cd6f1`; every commit and the final tree are unchanged). Clones
+made before that date must be re-cloned. Before the rewrite the pack was about
+790 MB; `git count-objects -vH` shows the current size. If it grows again
+(compute artifacts over 5 MB belong in `.gitignore`, with a regeneration note
+in `compute/report.md`), any further history rewrite is the human's call.
