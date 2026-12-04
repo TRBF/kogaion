@@ -1,0 +1,56 @@
+// Unit tests of the API internals that the HTTP contract suite (tests/api, Python) cannot reach.
+import { describe, expect, it } from "vitest";
+import { charge } from "../../functions/api/auth.ts";
+import { Db, databaseUrl, isoTimestamp } from "../../functions/api/db.ts";
+import { ApiError } from "../../functions/api/errors.ts";
+import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
+
+describe("db", () => {
+  it("timestamps are serialized like Python's datetime.isoformat()", () => {
+    expect(isoTimestamp("2026-12-01 20:52:07.123456+00")).toBe("2026-12-01T20:52:07.123456+00:00");
+    expect(isoTimestamp("2026-12-01 20:52:07+00")).toBe("2026-12-01T20:52:07+00:00");
+    expect(isoTimestamp("2026-12-01 20:52:07.5+00")).toBe("2026-12-01T20:52:07.500000+00:00");
+    expect(isoTimestamp("2026-12-01 20:52:07.000000+00")).toBe("2026-12-01T20:52:07+00:00");
+    expect(isoTimestamp("2026-12-01 22:52:07.25+02")).toBe("2026-12-01T20:52:07.250000+00:00"); // another session time zone normalises to UTC
+    expect(isoTimestamp("2026-12-01 15:22:07+05:30")).toBe("2026-12-01T09:52:07+00:00");
+    expect(() => isoTimestamp("garbage")).toThrow();
+  });
+
+  it("DATABASE_URL is the only connection string source and is named when missing", () => {
+    expect(databaseUrl({ DATABASE_URL: "postgresql://u@db.example:5432/kogaion?sslmode=require" })).toBe("postgresql://u@db.example:5432/kogaion?sslmode=verify-full");
+    expect(databaseUrl({ DATABASE_URL: "postgresql://u@h/d?sslmode=require&channel_binding=require" })).toBe("postgresql://u@h/d?sslmode=verify-full&channel_binding=require");
+    expect(databaseUrl({ DATABASE_URL: "postgresql://u@h/d?sslmode=disable" })).toBe("postgresql://u@h/d?sslmode=disable");
+    expect(() => databaseUrl({})).toThrow(/DATABASE_URL/);
+    expect(() => databaseUrl({ NEON_DSN: "postgresql://old/kogaion" })).toThrow(/DATABASE_URL/); // the deprecated name is gone
+  });
+
+  it("charge refuses an unknown kind before touching SQL", async () => {
+    const db = { one: async () => { throw new Error("must not be called"); } } as unknown as Db;
+    await expect(charge(db, "00000000-0000-0000-0000-000000000000", "writes = 0, submissions" as any)).rejects.toThrow(/unknown kind/);
+  });
+});
+
+describe("errors", () => {
+  it("ApiError bodies carry error, detail, retry and extras", () => {
+    expect(new ApiError(429, "budget_exceeded", "writes limit 200/day", true, { retry_after: 5 }).body()).toEqual({ error: "budget_exceeded", detail: "writes limit 200/day", retry: true, retry_after: 5 });
+    expect(new ApiError(404, "not_found", "problem").body()).toEqual({ error: "not_found", detail: "problem", retry: false });
+  });
+});
+
+describe("archive text helpers", () => {
+  it("asciiJson matches json.dumps defaults", () => {
+    expect(asciiJson({ slug: "a", t: "x\u0085y z", n: [1, "b"], q: null, b: true })).toBe('{"slug": "a", "t": "x\\u0085y\\u2028z", "n": [1, "b"], "q": null, "b": true}');
+    expect(asciiJson("é")).toBe('"\\u00e9"');
+    expect(asciiJson({ a: "tab\there" })).toBe('{"a": "tab\\there"}');
+  });
+  it("pyList matches Python's repr of a list of strings", () => {
+    expect(pyList(["propext", "Classical.choice"])).toBe("['propext', 'Classical.choice']");
+    expect(pyList([])).toBe("[]");
+    expect(pyList(null)).toBe("None");
+  });
+  it("untrusted flattens Python-whitespace including NEL and strips backticks", () => {
+    expect(untrusted("a\u0085b\n\nc `d`")).toBe("`a b c 'd'`");
+    expect(untrusted("")).toBe("`(empty)`");
+    expect(untrusted("x".repeat(3000), 10)).toBe("`xxxxxxxxxx [truncated]`");
+  });
+});

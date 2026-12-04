@@ -1,6 +1,6 @@
-# kogaion shared ledger, self-hosted: the API container plus Postgres 16 on one Linux box.
+# kogaion shared ledger, self-hosted: the API (functions/api, run as a plain Node server) plus Postgres 16 on one Linux box.
 # Usage (from the repo root):  cp deploy/compose.env.example deploy/.env  &&  edit  &&  docker compose -f deploy/docker-compose.yml up -d --build
-# See docs/SELF-HOSTING.md. The same api/Dockerfile is what the reference instance runs on Azure.
+# See docs/SELF-HOSTING.md. The reference instance runs the same code as a Neon Function (docs/OPS.md).
 services:
   db:
     image: postgres:16
@@ -19,7 +19,7 @@ services:
   api:
     build:
       context: ..
-      dockerfile: api/Dockerfile
+      dockerfile: functions/Dockerfile
     image: kogaion-api:local
     depends_on:
       db:

@@ -1,25 +1,12 @@
-import json, subprocess, sys, threading, time
+import json, subprocess, sys
 from pathlib import Path
-import pytest, uvicorn
+import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.fixture
-def live_api(db, pg_dsn):
-    from api.app import create_app
-    app = create_app(pg_dsn, db=db)
-    cfg = uvicorn.Config(app, host="127.0.0.1", port=0, log_level="warning", ws="none")
-    server = uvicorn.Server(cfg)
-    t = threading.Thread(target=server.run, daemon=True); t.start()
-    deadline = time.monotonic() + 15
-    while not server.started:
-        assert t.is_alive() and time.monotonic() < deadline, "uvicorn did not start"
-        time.sleep(0.05)
-    port = server.servers[0].sockets[0].getsockname()[1]
-    try:
-        yield f"http://127.0.0.1:{port}"
-    finally:
-        server.should_exit = True; t.join(timeout=5)
-        assert not t.is_alive(), "uvicorn thread still running"
+def live_api(db, api_url):
+    """The session's Node API server (conftest), with a clean database."""
+    return api_url
 
 RECS = [{"slug": "kourovka-21-27", "status": "OPEN", "N": 3, "T": 0.1, "lit_verdict": "OPEN (high)", "title": "K 21.27",
          "scout_record": {"statement": "Is every element a product of two derangements in a finite simple transitive group?", "source": "Kourovka 21", "source_type": "Kourovka 21.27 (Burness)"}},
@@ -28,7 +15,7 @@ RECS = [{"slug": "kourovka-21-27", "status": "OPEN", "N": 3, "T": 0.1, "lit_verd
          "scout_record": {"statement": "Some statement long enough to pass", "source": "erdosproblems.com #999", "source_type": "erdosproblems.com #999"}}]
 
 def _seed(ledger, api, key, aliases, *extra):
-    return subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", api, f"--key={key}",  # keys may start with "-"
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "seed_from_ledger.py"), "--ledger", str(ledger), "--api", api, f"--key={key}",  # keys may start with "-"
                            "--aliases", str(aliases), *extra], cwd=ROOT, capture_output=True, text=True)
 
 def test_seed_three_records_and_sync_round_trip(live_api, maintainer, tmp_path, db, monkeypatch):
@@ -82,7 +69,10 @@ def test_dry_run_posts_and_writes_nothing(tmp_path, db):
     assert "kourovka:21.27" in out.stdout and "erdos:999" in out.stdout and "cand" not in out.stdout
 
 def test_lit_verdict_mapping():
-    from api.seed_from_ledger import lit_verdict
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("seed_from_ledger", ROOT / "scripts" / "seed_from_ledger.py")
+    seed = importlib.util.module_from_spec(spec); spec.loader.exec_module(seed)
+    lit_verdict = seed.lit_verdict
     assert lit_verdict({"status": "ALREADY_SOLVED", "lit_verdict": "SOLVED: x"}) == "already_solved"
     assert lit_verdict({"status": "KNOWN_RESULT", "lit_verdict": "OPEN (high)"}) == "known"
     assert lit_verdict({"status": "OPEN", "lit_verdict": "OPEN (med-high). Kourovka"}) == "open"
@@ -94,16 +84,16 @@ def test_seed_takes_key_from_env_when_flag_omitted(tmp_path, db):
     import os
     ledger = tmp_path / "ledger.jsonl"; ledger.write_text("".join(json.dumps(r) + "\n" for r in RECS))
     env = {**os.environ, "KOGAION_MAINTAINER_KEY": "from-env"}
-    out = subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "seed_from_ledger.py"), "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
                           "--aliases", str(tmp_path / "aliases.json"), "--dry-run"], cwd=ROOT, capture_output=True, text=True, env=env)
     assert out.returncode == 0, out.stderr
     env.pop("KOGAION_MAINTAINER_KEY")
-    out = subprocess.run([sys.executable, "-m", "api.seed_from_ledger", "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "seed_from_ledger.py"), "--ledger", str(ledger), "--api", "http://127.0.0.1:9",
                           "--aliases", str(tmp_path / "aliases.json"), "--dry-run"], cwd=ROOT, capture_output=True, text=True, env=env)
     assert out.returncode == 2 and "KOGAION_MAINTAINER_KEY" in out.stderr
 
 def test_dockerfile_runs_unprivileged_with_healthcheck():
-    df = (ROOT / "api" / "Dockerfile").read_text()
+    df = (ROOT / "functions" / "Dockerfile").read_text()
     users = [l.split()[1] for l in df.splitlines() if l.startswith("USER ")]
     assert users and users[-1] not in ("root", "0")
     hc = [l for l in df.splitlines() if l.startswith("HEALTHCHECK")]

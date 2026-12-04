@@ -1,4 +1,5 @@
-import base64, gzip, io, json, tarfile, uuid
+import base64, gzip, io, json, re, tarfile, uuid
+from tests.api.conftest import try_accept
 from tests.api.test_claims_events import _problem
 
 def _tgz(files: dict[str, bytes]) -> bytes:
@@ -49,7 +50,6 @@ def test_review_and_acceptance_rule(client, lab, maintainer, db):
     client.post(f"/submissions/{sid}/review", json={"gate": "novelty", "verdict": "new", "report": "nothing found", "citation": ""}, headers=maintainer["headers"])
     assert client.get(f"/submissions/{sid}", headers=lab["headers"]).json()["accepted_at"] is None  # no build pass yet
     db.exec("UPDATE submissions SET build_verdict='pass', worker_state='done' WHERE id=%s", (sid,))
-    from api.routes.submissions import try_accept
     assert try_accept(db, sid) is True
     assert client.get(f"/problems/{pid}", headers=lab["headers"]).json()["status"] == "SOLVED_FORMAL"
     pub = client.get("/submissions", params={"public": 1}, headers=lab["headers"]).json()["submissions"]
@@ -72,13 +72,26 @@ def test_submission_detail_scoped_per_lab(client, lab, lab2, maintainer):
     assert "build_log" in as_maintainer
     assert client.get(f"/submissions/{uuid.uuid4()}", headers=lab["headers"]).status_code == 404
 
-def test_content_length_precheck_rejects_oversize_before_buffering_and_is_not_charged(client, lab, db):
+def test_content_length_precheck_rejects_oversize_before_buffering_and_is_not_charged(client, lab, db, api_url):
+    """A raw socket, because an HTTP client library refuses to send a body shorter than its declared Content-Length:
+    the server must answer 413 from the header alone, before any of the 4 MiB would have arrived."""
+    import socket
+    from urllib.parse import urlparse
     pid = _problem(client, lab)
     before = _subs_budget(db, lab)
-    r = client.post("/submissions", params={"problem_id": pid, "kind": "lean", "claimed_status": "SOLVED_FORMAL", "summary": "s"},
-                    headers={**lab["headers"], "X-Manifest": _manifest(), "Content-Type": "application/gzip",
-                             "Content-Length": str(4 * 1024 * 1024)}, content=b"x")
-    assert r.status_code == 413
+    u = urlparse(api_url)
+    req = (f"POST /submissions?problem_id={pid}&kind=lean&claimed_status=SOLVED_FORMAL&summary=s HTTP/1.1\r\n"
+           f"Host: {u.hostname}:{u.port}\r\nAuthorization: {lab['headers']['Authorization']}\r\nX-Manifest: {_manifest()}\r\n"
+           f"Content-Type: application/gzip\r\nContent-Length: {4 * 1024 * 1024}\r\nConnection: close\r\n\r\nx")
+    with socket.create_connection((u.hostname, u.port), timeout=10) as s:
+        s.sendall(req.encode())
+        s.settimeout(10)
+        head = b""
+        while b"\r\n\r\n" not in head:
+            chunk = s.recv(4096)
+            if not chunk: break
+            head += chunk
+    assert head.startswith(b"HTTP/1.1 413"), head[:200]
     assert _subs_budget(db, lab) == before
 
 def test_missing_content_length_rejected_with_411(client, lab):
@@ -104,7 +117,6 @@ def test_informal_never_accepts(client, lab, maintainer, db):
     for gate, v in (("fidelity", "pass"), ("novelty", "new")):
         client.post(f"/submissions/{sid}/review", json={"gate": gate, "verdict": v, "report": "r"}, headers=maintainer["headers"])
     db.exec("UPDATE submissions SET build_verdict='pass' WHERE id=%s", (sid,))
-    from api.routes.submissions import try_accept
     assert try_accept(db, sid) is False
 
 def test_claimed_status_must_be_a_ledger_status(client, lab):
@@ -116,10 +128,13 @@ def test_claimed_status_must_be_a_ledger_status(client, lab):
 def test_claimed_status_vocabulary_matches_scripts_ledger():
     import importlib.util
     from pathlib import Path
-    from api.routes.submissions import CLAIMED_STATUSES
-    spec = importlib.util.spec_from_file_location("_ledger_for_test", Path(__file__).resolve().parents[2] / "scripts" / "ledger.py")
+    root = Path(__file__).resolve().parents[2]
+    ts = (root / "functions" / "api" / "routes" / "submissions.ts").read_text()
+    m = re.search(r"export const CLAIMED_STATUSES = \[(.*?)\] as const;", ts, re.S)
+    statuses = re.findall(r'"([A-Z_]+)"', m.group(1))
+    spec = importlib.util.spec_from_file_location("_ledger_for_test", root / "scripts" / "ledger.py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    assert list(CLAIMED_STATUSES) == mod.ORDER
+    assert statuses == mod.ORDER
 
 def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, maintainer, db):
     pid = _problem(client, lab)
@@ -128,7 +143,6 @@ def test_summary_hidden_from_other_labs_until_accepted(client, lab, lab2, mainta
     assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] is None
     assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] is None
     db.exec("UPDATE submissions SET build_verdict='pass', worker_state='done', fidelity_verdict='pass', novelty_verdict='new' WHERE id=%s", (sid,))
-    from api.routes.submissions import try_accept
     assert try_accept(db, sid)
     assert client.get(f"/submissions/{sid}", headers=lab2["headers"]).json()["summary"] == "proof"
     assert client.get("/submissions", headers=lab2["headers"]).json()["submissions"][0]["summary"] == "proof"

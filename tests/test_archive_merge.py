@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import archive_merge as am
-from api.github_client import GitHubClient
+from github_client import GitHubClient
 
 NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
 BOT_LOGIN = "kogaion-archive-bot[bot]"

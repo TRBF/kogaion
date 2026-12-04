@@ -1,0 +1,5 @@
+# The API contract suite (tests/api) drives the Node service over HTTP and reads the database directly.
+# The service itself has no Python: see package.json. Pinned 2026-12-04.
+psycopg[binary]==3.3.2
+httpx==0.28.1
+pytest==9.2.0

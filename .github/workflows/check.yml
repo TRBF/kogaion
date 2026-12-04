@@ -19,20 +19,34 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
       - run: python -m pip install -q -r requirements.txt
+      - run: npm ci   # tests/worker/test_extractor_parity.py runs the TypeScript extractor
       - name: Ledger lint
         run: python scripts/lint_ledger.py
       - name: Tests
         run: python -m pytest tests -q --ignore=tests/api
 
   api:
+    # The shared ledger API (functions/): type check, unit tests (vitest, throwaway Postgres), and the Python
+    # contract suite driving the Node server over HTTP.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: echo "/usr/lib/postgresql/$(ls /usr/lib/postgresql | sort -V | tail -1)/bin" >> $GITHUB_PATH
-      - run: python -m pip install -q -r api/requirements.txt
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json --noEmit
+      - run: npx vitest run
+      - run: python -m pip install -q -r tests/api/requirements.txt
       - run: python -m pytest tests/api -q
 
   compose:

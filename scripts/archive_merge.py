@@ -15,8 +15,8 @@ import argparse, json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from api.github_client import GitHubClient  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from github_client import GitHubClient  # noqa: E402
 
 ARCHIVE_VETO_HOURS = 1   # owner decision 2026-12-01 (spec default was 24); change it here only
 ARCHIVE_BOT_LOGIN = os.environ.get("ARCHIVE_BOT_LOGIN", "kogaion-archive-bot[bot]")

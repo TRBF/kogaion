@@ -1,4 +1,4 @@
-"""Laptop tier of the worker fixture suite (worker/fixtures). The sandbox tier runs on the VM: python3 -m worker.run_fixtures."""
+"""Laptop tier of the worker fixture suite (worker/fixtures). The sandbox tier runs on the worker host: python3 -m worker.run_fixtures."""
 import gzip, io, json, os, re, tarfile
 import pytest
 from worker import run_fixtures

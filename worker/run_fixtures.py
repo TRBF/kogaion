@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Adversarial and positive fixture suite for the worker. Runs the same `process()` as the runner, no API involved.
-On a machine with podman and the deps mount (the VM): `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
+On a machine with podman and the deps mount (the worker host): `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
 Needs KOGAION_LEAN_ROOT and KOGAION_DEPS_DIR (and the optional names) in the environment; KOGAION_API_URL/KEY may be dummies.
 Fixture layout and schema: worker/fixtures/README.md. Standard library only."""
 import argparse, fnmatch, glob, gzip, hashlib, importlib.util, io, json, os, subprocess, sys, tarfile, time, uuid

@@ -1,0 +1,75 @@
+name: Headless reviews
+
+# Hourly: write fidelity / novelty report drafts for every build-passed submission that still lacks that gate
+# (worker/review_job.py --pending, headless `claude -p`). The job only writes report files; a maintainer applies a
+# verdict by hand with `scripts/ledger.py review`. Reports accumulate on the orphan branch `review-reports`
+# (reviews/<submission id>/<gate>.md next to the prompt that produced it), which is also how the job remembers what it
+# has already reviewed, so a report is never paid for twice.
+# Secrets: KOGAION_REVIEW_KEY (an ordinary lab key, read-only use), CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`;
+# the reviews bill that account). Optional repo variable: KOGAION_API_URL. Without the two secrets the run ends
+# green with a ::notice:: and does nothing else.
+# GitHub's schedule events do not fire for this repository; the Neon `cron` function dispatches this workflow on the
+# same cadence (neon.ts).
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push the review-reports branch
+
+concurrency:
+  group: review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for the secrets
+        id: keys
+        run: echo "ok=${{ secrets.KOGAION_REVIEW_KEY != '' && secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
+      - name: No secrets, nothing to do
+        if: steps.keys.outputs.ok != 'true'
+        run: echo "::notice::KOGAION_REVIEW_KEY or CLAUDE_CODE_OAUTH_TOKEN not set; reviews skipped"
+      - name: Fetch the report branch
+        if: steps.keys.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          if git fetch --depth 1 origin review-reports 2>/dev/null; then
+            git worktree add reports origin/review-reports
+          else
+            git worktree add --detach reports
+            git -C reports checkout --orphan review-reports
+            git -C reports rm -rfq . || true
+            git -C reports clean -fdxq
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.keys.outputs.ok == 'true'
+        with:
+          node-version: 24
+      - name: Install Claude Code
+        if: steps.keys.outputs.ok == 'true'
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Write pending reports
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          KOGAION_API_URL: ${{ vars.KOGAION_API_URL || 'https://api.kogaion-lab.com' }}
+          KOGAION_REVIEW_KEY: ${{ secrets.KOGAION_REVIEW_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KOGAION_REVIEW_DIR: ${{ github.workspace }}/reports/reviews
+        run: python3 -m worker.review_job --pending
+      - name: Push the reports
+        if: steps.keys.outputs.ok == 'true'
+        working-directory: reports
+        run: |
+          set -euo pipefail
+          git add -A reviews
+          if git diff --cached --quiet; then echo "no new reports"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "reviews: $(date -u +%FT%TZ)"
+          git push origin HEAD:review-reports

@@ -11,7 +11,7 @@ Two stages:
   variant `fail_module_private_bypass`) test the real boundary. Every laptop
   test run checks them (`tests/worker/test_fixtures.py`), with a fake podman that fails the test if it is called.
 - `stage: sandbox` fixtures need podman and the deps mount. The laptop test only checks that they reach the sandbox;
-  the real verdicts come from the VM: `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
+  the real verdicts come from the worker host: `python3 -m worker.run_fixtures [--only NAME] [--write-results]`.
 
 | fixture | threat | stage | expected |
 |---|---|---|---|
