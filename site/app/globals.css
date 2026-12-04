@@ -247,3 +247,13 @@ h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.0
 .orrery svg { display: block; width: 100%; height: auto; touch-action: none; }
 .orrery__hint { font-size: 11px; margin: 6px 0 0; }
 .block--figure { padding-top: 0; }
+
+.orrery svg { cursor: grab; }
+.orrery svg:active { cursor: grabbing; }
+.orrery__ring { cursor: pointer; }
+.orrery__bead { cursor: pointer; outline: none; }
+.orrery__bead:focus-visible circle:last-child { stroke: var(--ink); stroke-width: 1; fill: transparent; }
+.orrery__tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); max-width: 240px; background: var(--paper); border: 1px solid var(--ink); padding: 6px 8px; font-size: 12px; line-height: 1.35; pointer-events: none; z-index: 2; }
+.orrery__tip time { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.orrery__list { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .orrery svg { cursor: default; } }
