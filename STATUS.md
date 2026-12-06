@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-04T18:06+00:00
+# STATUS — regenerated 2026-12-04T21:58+00:00
 
 ## ⏳ FORMALIZATION DUE (§6.4)
 
@@ -17,8 +17,8 @@
 
 | slug | status | h since last ledger line | verification report with verdict | action |
 |---|---|---|---|---|
-| horak-rosa-extended-petersen-class-1 | UNVERIFIED | 7.0 | none | no verdict on disk: dispatch verifier (§6.3); a verifier that returned without a report is DEAD, not a pass |
-| kourovka-21-27-derangement-products | UNVERIFIED | 7.0 | verification.md | verdict on disk, ledger not updated: adjudicate and upsert |
+| horak-rosa-extended-petersen-class-1 | UNVERIFIED | 10.9 | none | no verdict on disk: dispatch verifier (§6.3); a verifier that returned without a report is DEAD, not a pass |
+| kourovka-21-27-derangement-products | UNVERIFIED | 10.9 | verification.md | verdict on disk, ledger not updated: adjudicate and upsert |
 
 ## In flight
 
@@ -27,8 +27,8 @@ _none_
 ## Backlog
 
 counts: untriaged CANDIDATE 123 (N>=4: 49), scored OPEN 4, workable OPEN 3, STALLED 5
-VERIFY: kourovka-21-27-derangement-products UNVERIFIED for 163.4 h — dispatch a verifier unless one is already running (§6)
-VERIFY: horak-rosa-extended-petersen-class-1 UNVERIFIED for 91.5 h — dispatch a verifier unless one is already running (§6)
+VERIFY: kourovka-21-27-derangement-products UNVERIFIED for 167.3 h — dispatch a verifier unless one is already running (§6)
+VERIFY: horak-rosa-extended-petersen-class-1 UNVERIFIED for 95.4 h — dispatch a verifier unless one is already running (§6)
 FORMALIZE: 12 PARTIAL/INFORMAL without Lean or lean/INFEASIBLE.md — formalizer feasibility pass or honest INFEASIBLE.md (§6.4): barat-non-nested-matching-ordered-ramsey, behague-hypercube-connected-1-factorization-r-d, binary-determinant-spectrum, hahn-rainbow-connection-dirac-rc2, intersecting-triangulations-ekr, kardos-strong-6-edge-colouring-truncated-cubic, kourovka-20-37-hooshmand-subset-factorization, kourovka-21-130-sun-distinct-cyclic-sums, lattice-sensitivity-zd-colorings, meunier-stable-kneser-chromatic-number, rectangle-free-grid-5-coloring, ulyanov-bicritical-snarks-almost-group-connected
 TRIAGE: 3 workable OPEN (< 5; T >= 0.15 with a counted target) — lit-check CANDIDATEs (§3), 49 untriaged with N>=4; run discovery (§2) only if lit-check cannot fill the queue
 

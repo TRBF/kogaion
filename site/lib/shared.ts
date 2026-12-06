@@ -1,4 +1,5 @@
 import sharedRaw from "@/data/shared.json";
+import leaderboardRaw from "@/data/leaderboard.json";
 import type { Problem } from "@/lib/data";
 
 // Shape written by scripts/shared_snapshot.py (every 15 minutes, committed only when the board changed).
@@ -35,6 +36,21 @@ export const sharedFetchedAt: string | null = raw.fetched_at;
 export const snapshot: Shared = raw;
 /** Public, read-only, cached a minute on the server; CORS open. Same shape as the snapshot (api/board.py). */
 export const BOARD_URL = "https://api.kogaion-lab.com/board";
+
+// Shape written by scripts/shared_snapshot.py from GET /leaderboard (functions/api/routes/leaderboard.ts).
+export type Outcome = "formal" | "partial" | "reproof" | "known";
+export type Solve = { submission_id: string; problem_id: string; slug: string | null; title: string | null; source_url: string | null; outcome: Outcome; accepted_at: string; archive_pr: string | null; self_posted: boolean };
+export type LeaderboardUser = { rank: number; github_id: number; login: string; avatar: string; labs: number; formal: number; partial: number; reproof: number; known: number; self_posted: number; first_accepted_at: string; last_accepted_at: string; solves: Solve[] };
+export type Leaderboard = { fetched_at: string | null; skipped: number; users: LeaderboardUser[] };
+export const LEADERBOARD_URL = "https://api.kogaion-lab.com/leaderboard";
+export const leaderboardSnapshot: Leaderboard = leaderboardRaw as Leaderboard;
+export const OUTCOME_LABEL: Record<Outcome, string> = { formal: "formal", partial: "partial", reproof: "reproof", known: "known result" };
+export const OUTCOME_MEANING: Record<Outcome, string> = {
+  formal: "Kernel-checked proof of the full statement, new to the literature.",
+  partial: "Kernel-checked proof of a weaker statement, new to the literature.",
+  reproof: "Kernel-checked proof of a result already known; an independent reproof.",
+  known: "Correct, but the result was already in the literature.",
+};
 
 const bySlug = new Map<string, SharedProblem>();
 const byId = new Map<string, SharedProblem>();

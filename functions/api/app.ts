@@ -7,12 +7,14 @@ import type { Background } from "./archive.ts";
 import type { Env } from "./auth.ts";
 import type { Db } from "./db.ts";
 import { ApiError, INVALID_ID_BODY, isDataError } from "./errors.ts";
-import type { GitHubApp, GitHubClient } from "./github.ts";
+import { GitHubUsers } from "./github.ts";
+import type { GitHubApp, GitHubClient, GitHubUserLookup } from "./github.ts";
 import { BoardCache, boardRoutes } from "./routes/board.ts";
 import { claimsRoutes } from "./routes/claims.ts";
 import { healthRoutes } from "./routes/health.ts";
 import { labsRoutes } from "./routes/labs.ts";
 import type { PeerIp } from "./routes/labs.ts";
+import { LeaderboardCache, leaderboardRoutes } from "./routes/leaderboard.ts";
 import { problemsRoutes } from "./routes/problems.ts";
 import { submissionsRoutes } from "./routes/submissions.ts";
 import { workerRoutes } from "./routes/worker.ts";
@@ -31,12 +33,16 @@ export interface AppOptions {
   testHooks?: boolean;
   /** awaited before every request: the schema migration */
   ready?: Promise<unknown>;
+  /** resolves registration tokens to GitHub users; defaults to the real lookup. bin/serve.ts passes
+   *  githubUsersFromEnv(), which substitutes the stub when KOGAION_GITHUB_USERS_STUB=1 (tests only). */
+  githubUsers?: GitHubUserLookup;
 }
 
 export interface App {
   hono: Hono<Env>;
   archive: Archive;
   board: BoardCache;
+  leaderboard: LeaderboardCache;
 }
 
 /** Refuse request bodies over the per-route limit before any handler (or budget charge) runs. A body without
@@ -64,6 +70,8 @@ export function createApp(opts: AppOptions): App {
   const background: Background = opts.background ?? ((p) => { p.catch(() => {}); });
   const archive = new Archive(opts.github ?? null, background);
   const board = new BoardCache();
+  const leaderboard = new LeaderboardCache();
+  const users = opts.githubUsers ?? new GitHubUsers();
   const app = new Hono<Env>();
 
   app.onError((e, c) => {
@@ -91,19 +99,20 @@ export function createApp(opts: AppOptions): App {
   if (opts.testHooks) {
     app.post("/__test/board_ttl", async (c) => {
       const b = await c.req.json<{ ttl?: number; clear?: boolean }>();
-      if (b.ttl !== undefined) board.ttlS = Number(b.ttl);
-      if (b.clear) board.clear();
+      if (b.ttl !== undefined) { board.ttlS = Number(b.ttl); leaderboard.ttlS = Number(b.ttl); }
+      if (b.clear) { board.clear(); leaderboard.clear(); }
       return c.json({ ok: true, ttl: board.ttlS });
     });
   }
 
   app.route("/", healthRoutes(db, archive));
-  app.route("/", labsRoutes(db, opts.peerIp));
+  app.route("/", labsRoutes(db, opts.peerIp, users));
   app.route("/", problemsRoutes(db));
   app.route("/", claimsRoutes(db));
   app.route("/", submissionsRoutes(db, archive));
   app.route("/", workerRoutes(db, archive));
   app.route("/", boardRoutes(db, board));
+  app.route("/", leaderboardRoutes(db, leaderboard));
 
   // FastAPI-compatible 404 / 405 bodies: a known path with another method is 405, anything else 404
   const known = app.routes.filter((r) => r.method !== "ALL" && !r.path.startsWith("/__test")).map((r) => ({ method: r.method, re: routePattern(r.path) }));
@@ -113,5 +122,5 @@ export function createApp(opts: AppOptions): App {
     return c.json({ detail: "Not Found" }, 404);
   });
 
-  return { hono: app, archive, board };
+  return { hono: app, archive, board, leaderboard };
 }

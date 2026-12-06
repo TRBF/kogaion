@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths-ignore:
       - "site/data/shared.json"   # snapshot commits; shared-snapshot.yml dispatches pages.yml itself
+      - "site/data/leaderboard.json"   # snapshot commits; shared-snapshot.yml dispatches pages.yml itself
 
 permissions:
   contents: read
@@ -57,12 +58,12 @@ jobs:
         working-directory: deploy
         run: |
           set -euo pipefail
-          printf 'POSTGRES_PASSWORD=ci-only-%s\n' "$RANDOM$RANDOM" > .env
+          printf 'POSTGRES_PASSWORD=ci-only-%s\nKOGAION_GITHUB_USERS_STUB=1\n' "$RANDOM$RANDOM" > .env
           docker compose up -d --build --wait --wait-timeout 240
           for i in $(seq 1 30); do curl -fs localhost:8080/health > health.json && break; sleep 2; done
           cat health.json; echo
           python3 -c "import json; d=json.load(open('health.json')); assert d['db']=='ok', d"
-          curl -fs -X POST localhost:8080/labs -H 'content-type: application/json' -d '{"name":"ci","accept_licence":true}' | grep -q '"key"'
+          curl -fs -X POST localhost:8080/labs -H 'content-type: application/json' -d '{"name":"ci","accept_licence":true,"github_token":"token:1:ci"}' | grep -q '"key"'
       - name: Logs on failure
         if: failure()
         working-directory: deploy

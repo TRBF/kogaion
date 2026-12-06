@@ -20,6 +20,7 @@ Usage:
   ledger.py submit                    # submit a claim to the shared ledger
   ledger.py review                    # review maintainer-gated submissions
   ledger.py status-shared             # show shared-ledger problem status
+  ledger.py link-github                                       # attach your GitHub identity to an existing lab (leaderboard)
 
 Record fields beyond status/N/T/title (all plain keys merged by upsert):
   next_step    the exact instruction for the next subagent dispatch on this record: agent type, inputs, output
@@ -299,9 +300,15 @@ def fields():
 
 # ---------------------------------------------------------------- generated views
 
-def export_site(recs=None, path=None):
-    """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md."""
+def export_site(recs=None, path=None, lines=None):
+    """Write site/data/ledger.json: everything the static website needs, in sync with STATUS.md.
+
+    `lines` are the raw ledger lines (load_events()); each problem gets a `journey` object from them
+    (scripts/journey.py export_journey) for the website's orrery and sigil figures.
+    """
+    import journey  # scripts/ is on sys.path when ledger.py runs; tests insert it
     recs = recs if recs is not None else load()
+    lines = lines if lines is not None else load_events()
     path = path or os.path.join(ROOT, 'site', 'data', 'ledger.json')  # ROOT may be overridden by callers
     if path == os.path.join(ROOT, 'site', 'data', 'ledger.json') and not os.path.isdir(os.path.join(ROOT, 'site')):
         return  # sparse install without the website: nothing to export
@@ -322,6 +329,7 @@ def export_site(recs=None, path=None):
             'blocked_on_human': r.get('blocked_on_human',''),
             'writeup_pdf': os.path.exists(os.path.join(ROOT,'problems',r['slug'],'writeup.pdf')),
             'updated': r.get('t'), 'history': r.get('history', []),
+            'journey': journey.export_journey(r['slug'], lines, r),
         })
     out.sort(key=lambda r: ((ORDER.index(r['status']) if r['status'] in ORDER else 99), r['slug']))
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -554,7 +562,7 @@ if __name__=='__main__':
     elif cmd=='journey':
         import journey  # scripts/ on sys.path
         sys.exit(journey.main(sys.argv[2:]))
-    elif cmd in ('register','sync','submit','review','status-shared'):
+    elif cmd in ('register','sync','submit','review','status-shared','link-github'):
         import kogaion_sync
         sys.exit(kogaion_sync.main(sys.argv[1:]))
     else:

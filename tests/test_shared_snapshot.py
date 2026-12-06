@@ -17,16 +17,23 @@ SUBS = {"submissions": [
     {"id": "s2", "problem_id": "p2", "lab": "lab-def456", "kind": "lean", "claimed_status": "PARTIAL", "summary": "SECRET PROSE", "worker_state": "queued",
      "build_verdict": None, "fidelity_verdict": None, "novelty_verdict": None, "axioms": None, "accepted_at": None, "archive_pr": None, "created_at": "2026-12-02T09:00:00+00:00"}]}
 
+LB = {"fetched_at": "2026-12-02T12:00:00+00:00", "skipped": 0, "users": [
+    {"rank": 1, "github_id": 1, "login": "ada", "avatar": "https://a/1", "labs": 1, "formal": 1, "partial": 0, "reproof": 0, "known": 0, "self_posted": 0,
+     "first_accepted_at": "2026-12-01T10:00:00+00:00", "last_accepted_at": "2026-12-01T10:00:00+00:00",
+     "solves": [{"submission_id": "s1", "problem_id": "p1", "slug": "alpha", "title": "Alpha", "source_url": "https://e/1", "outcome": "formal",
+                 "accepted_at": "2026-12-01T10:00:00+00:00", "archive_pr": None, "self_posted": False}]}]}
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    out = tmp_path / "shared.json"
-    monkeypatch.setattr(ss, "OUT", str(out))
+    out = tmp_path / "shared.json"; out_lb = tmp_path / "leaderboard.json"
+    monkeypatch.setattr(ss, "OUT", str(out)); monkeypatch.setattr(ss, "OUT_LEADERBOARD", str(out_lb))
     monkeypatch.setenv("KOGAION_SNAPSHOT_KEY", "k")
-    calls = {"fail": False, "seen": []}
+    calls = {"fail": False, "fail_lb": False, "seen": [], "lb": LB}
     def fake_get(api, key, path):
         calls["seen"].append((api, key, path))
         if calls["fail"]: raise ss.urllib.error.URLError("down")
-        return PROBLEMS if path == "problems" else SUBS
+        if calls["fail_lb"] and path == "leaderboard": raise ss.urllib.error.URLError("down")
+        return PROBLEMS if path == "problems" else SUBS if path == "submissions" else calls["lb"]
     monkeypatch.setattr(ss, "get", fake_get)
     return out, calls
 
@@ -103,3 +110,40 @@ def test_get_sends_bearer_key(monkeypatch):
     monkeypatch.setattr(ss.urllib.request, "urlopen", fake)
     assert ss.get("http://api.test/", "k1", "submissions") == {"ok": 1}
     assert seen == {"url": "http://api.test/submissions", "auth": "Bearer k1"}
+
+def test_main_writes_the_leaderboard_next_to_the_board(env, capsys):
+    out, calls = env
+    assert ss.main() == 0 and capsys.readouterr().out.strip() == "changed"
+    lb = json.loads((out.parent / "leaderboard.json").read_text())
+    assert lb["users"][0]["login"] == "ada" and lb["fetched_at"] and ("x", "k", "leaderboard") not in calls["seen"]
+    assert [c[2] for c in calls["seen"]] == ["problems", "submissions", "leaderboard"]
+
+def test_leaderboard_change_alone_is_a_change(env, capsys):
+    out, calls = env
+    ss.main(); capsys.readouterr()
+    assert ss.main() == 0 and capsys.readouterr().out.strip() == "unchanged"
+    calls["lb"] = {**LB, "users": []}
+    assert ss.main() == 0 and capsys.readouterr().out.strip() == "changed"
+    assert json.loads((out.parent / "leaderboard.json").read_text())["users"] == []
+
+def test_leaderboard_failure_keeps_both_files(env, capsys):
+    out, calls = env
+    ss.main(); before = (out.read_text(), (out.parent / "leaderboard.json").read_text()); calls["fail"] = True
+    with pytest.raises(SystemExit):
+        ss.main()
+    assert (out.read_text(), (out.parent / "leaderboard.json").read_text()) == before
+
+def test_leaderboard_failure_still_refreshes_the_board(env, capsys):
+    out, calls = env
+    ss.main(); capsys.readouterr()
+    lb_path = out.parent / "leaderboard.json"
+    board_before = out.read_text(); lb_before = lb_path.read_text()
+    doc = json.loads(board_before); doc["fetched_at"] = "2020-01-01T00:00:00+00:00"; out.write_text(json.dumps(doc))
+    calls["fail_lb"] = True
+    with pytest.raises(SystemExit) as e:
+        ss.main()
+    err = capsys.readouterr().err
+    assert e.value.code != 0 and e.value.code
+    assert "leaderboard failed" in err
+    assert json.loads(out.read_text())["fetched_at"] != "2020-01-01T00:00:00+00:00"  # the board file was refreshed
+    assert lb_path.read_text() == lb_before  # the leaderboard file kept its previous content

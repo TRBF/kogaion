@@ -4,6 +4,10 @@ import { charge } from "../../functions/api/auth.ts";
 import { Db, databaseUrl, isoTimestamp } from "../../functions/api/db.ts";
 import { ApiError } from "../../functions/api/errors.ts";
 import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
+import { GitHubError, GitHubUsers, StubGitHubUsers, githubUsersFromEnv } from "../../functions/api/github.ts";
+import type { GitHubUserLookup, Transport } from "../../functions/api/github.ts";
+import { lookupUser } from "../../functions/api/routes/labs.ts";
+import { LOCAL_SLUG, SOURCE_KEY } from "../../functions/api/routes/problems.ts";
 
 describe("db", () => {
   it("timestamps are serialized like Python's datetime.isoformat()", () => {
@@ -52,5 +56,69 @@ describe("archive text helpers", () => {
     expect(untrusted("a\u0085b\n\nc `d`")).toBe("`a b c 'd'`");
     expect(untrusted("")).toBe("`(empty)`");
     expect(untrusted("x".repeat(3000), 10)).toBe("`xxxxxxxxxx [truncated]`");
+  });
+});
+
+describe("github user lookup", () => {
+  it("reads id, login and avatar from GET /user with the token as a bearer", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const t: Transport = async (_m, url, _b, headers) => { seen.push({ url, headers }); return [200, { id: 42, login: "octo", avatar_url: "https://a/42" }]; };
+    const u = await new GitHubUsers(t).user("gho_x");
+    expect(u).toEqual({ id: 42, login: "octo", avatar_url: "https://a/42" });
+    expect(seen[0].url).toBe("https://api.github.com/user");
+    expect(seen[0].headers.Authorization).toBe("Bearer gho_x");
+  });
+
+  it("maps a 401 and a malformed body to GitHubError", async () => {
+    await expect(new GitHubUsers(async () => [401, { message: "Bad credentials" }]).user("x")).rejects.toMatchObject({ status: 401 });
+    await expect(new GitHubUsers(async () => [200, { nope: true }]).user("x")).rejects.toBeInstanceOf(GitHubError);
+    await expect(new GitHubUsers(async () => { throw new Error("socket"); }).user("x")).rejects.toMatchObject({ status: 502 });
+  });
+
+  it("the stub parses token:<id>:<login> and rejects anything else as 401", async () => {
+    const s = new StubGitHubUsers();
+    expect(await s.user("token:7:ada")).toEqual({ id: 7, login: "ada", avatar_url: "https://avatars.githubusercontent.com/u/7?v=4" });
+    await expect(s.user("gho_real")).rejects.toMatchObject({ status: 401 });
+    expect(githubUsersFromEnv({ KOGAION_GITHUB_USERS_STUB: "1" })).toBeInstanceOf(StubGitHubUsers);
+    expect(githubUsersFromEnv({})).toBeInstanceOf(GitHubUsers);
+  });
+});
+
+describe("lookupUser", () => {
+  it("maps a GitHub transport failure to a retryable 502 github_unavailable", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new GitHubError(500, "boom"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject(
+        { status: 502, code: "github_unavailable", retry: true });
+    } finally { console.warn = orig; }
+  });
+
+  it("maps a 401 to a non-retryable 400 github_token_invalid", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new GitHubError(401, "Bad credentials"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject(
+        { status: 400, code: "github_token_invalid" });
+    } finally { console.warn = orig; }
+  });
+
+  it("maps a plain Error to a 502 as well", async () => {
+    const orig = console.warn; console.warn = () => {};
+    try {
+      const users: GitHubUserLookup = { user: async () => { throw new Error("socket reset"); } };
+      await expect(lookupUser(users, "x")).rejects.toMatchObject({ status: 502, code: "github_unavailable" });
+    } finally { console.warn = orig; }
+  });
+});
+
+describe("problem registration", () => {
+  it("local_slug is a kebab-case identifier; prototype names and anything an object key could trip on are refused", () => {
+    for (const ok of ["a", "gb2", "goldbach", "ctln-proper-sources-die", "erdos-1.2_x", "x".repeat(120)]) expect(LOCAL_SLUG.test(ok)).toBe(true);
+    for (const bad of ["__proto__", "_x", "-x", ".x", "Goldbach", "a b", "a/b", "", "x".repeat(121), "slug\n"]) expect(LOCAL_SLUG.test(bad)).toBe(false);
+  });
+  it("source_key keeps its own alphabet", () => {
+    expect(SOURCE_KEY.test("erdos:123")).toBe(true);
+    expect(SOURCE_KEY.test("bogus:1")).toBe(false);
   });
 });

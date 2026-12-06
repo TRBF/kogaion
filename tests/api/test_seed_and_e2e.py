@@ -35,7 +35,7 @@ def test_seed_three_records_and_sync_round_trip(live_api, maintainer, tmp_path, 
         monkeypatch.setattr(ks, name, tmp_path / ".kogaion" / getattr(ks, name).name)
     monkeypatch.setattr(ks, "SLEEP", lambda s: None)
     assert ks.TRANSPORT is ks._urllib_transport  # the real HTTP path, not a fake
-    assert ks.main(["register", "--api", live_api, "--name", "e2e", "--accept-licence"]) == 0
+    assert ks.main(["register", "--api", live_api, "--name", "e2e", "--accept-licence", "--github-token", "token:5001:e2e"]) == 0
     ks.record_transition(None, recs[0]); ks.record_transition(recs[0], {**recs[0], "status": "IN_PROGRESS"})
     assert ks.main(["sync"]) == 0
     assert db.one("SELECT count(*) AS n FROM live_claims")["n"] == 1

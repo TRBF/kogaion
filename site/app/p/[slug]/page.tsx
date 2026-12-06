@@ -4,6 +4,7 @@ import Link from "next/link";
 import Glyph from "@/components/Glyph";
 import JsonLd from "@/components/JsonLd";
 import Tex from "@/components/Tex";
+import Orrery from "@/components/Orrery";
 import { problemDescription, problemJsonLd } from "@/lib/seo";
 import { sharedFor, ageDays, SHARED_STATUS_LABEL } from "@/lib/shared";
 import { ledger, REPO, STATUS_LABEL, STATUS_MEANING, bySlug, humanTitle, fmtDate } from "@/lib/data";
@@ -75,6 +76,9 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           {p.blocked_on_human && <Block title="Question for a human" text={p.blocked_on_human} />}
         </div>
         <aside>
+          <div className="block block--figure">
+            <Orrery journey={p.journey} status={p.status} history={p.history} />
+          </div>
           <div className="block">
             <h2>Scores</h2>
             <ul className="kv">

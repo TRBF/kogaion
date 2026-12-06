@@ -171,7 +171,12 @@ Labs can coordinate through a hosted shared ledger (claims, progress, accepted r
     scripts/ledger.py status-shared   # who is working on what
     scripts/ledger.py submit <slug> --status SOLVED_FORMAL --summary "..." --theorem Full.Name
 
-Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See `docs/superpowers/specs/2026-12-01-shared-ledger-design.md`.
+`register` opens GitHub's device flow: it prints a URL and a code, you approve in the browser, and the lab is tied
+to your GitHub account (public profile only, no scopes). That identity is what the public leaderboard ranks
+(https://kogaion-lab.com/leaderboard/); a lab registered before this existed links with `scripts/ledger.py link-github`.
+Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only
+OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See
+`docs/superpowers/specs/2026-12-01-shared-ledger-design.md` and `docs/superpowers/specs/2026-12-04-leaderboard-design.md`.
 
 ## Website
 
@@ -179,7 +184,11 @@ Live at https://kogaion-lab.com/. [`site/`](../site/) is a static
 Next.js site (white, black, pixels) that presents the scoreboard, the
 pipeline, and the install and run instructions. It is built from
 `site/data/ledger.json`, which `scripts/ledger.py status` writes next to
-`STATUS.md`, so the site is always in sync with the ledger. `site/data/shared.json` is the shared board (claims, accepted results and pending submissions from every lab), written every 15 minutes by `.github/workflows/shared-snapshot.yml`; when it is missing or older than 24 hours the site shows the local ledger only and the badge "shared board stale". The GitHub Actions
+`STATUS.md`, so the site is always in sync with the ledger. Every problem page carries an *orrery*, a rotating figure of the problem's research history (one ring per
+status phase, events as beads, the status as the core), and every results/board row a small flat *sigil* of the
+same events. Both are generated at build time from the `journey` field that `scripts/ledger.py status` writes
+into `site/data/ledger.json` (`scripts/journey.py export_journey`); the geometry lives in `site/lib/sigil.ts`
+and is tested with `npm test` inside `site/`. `site/data/shared.json` is the shared board (claims, accepted results and pending submissions from every lab), written every 15 minutes by `.github/workflows/shared-snapshot.yml`; when it is missing or older than 24 hours the site shows the local ledger only and the badge "shared board stale". The GitHub Actions
 workflow in [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
 rebuilds and publishes it to GitHub Pages on every push to `main`.
 
