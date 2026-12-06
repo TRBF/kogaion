@@ -7,6 +7,7 @@ import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
 import { GitHubError, GitHubUsers, StubGitHubUsers, githubUsersFromEnv } from "../../functions/api/github.ts";
 import type { GitHubUserLookup, Transport } from "../../functions/api/github.ts";
 import { lookupUser } from "../../functions/api/routes/labs.ts";
+import { LOCAL_SLUG, SOURCE_KEY } from "../../functions/api/routes/problems.ts";
 
 describe("db", () => {
   it("timestamps are serialized like Python's datetime.isoformat()", () => {
@@ -108,5 +109,16 @@ describe("lookupUser", () => {
       const users: GitHubUserLookup = { user: async () => { throw new Error("socket reset"); } };
       await expect(lookupUser(users, "x")).rejects.toMatchObject({ status: 502, code: "github_unavailable" });
     } finally { console.warn = orig; }
+  });
+});
+
+describe("problem registration", () => {
+  it("local_slug is a kebab-case identifier; prototype names and anything an object key could trip on are refused", () => {
+    for (const ok of ["a", "gb2", "goldbach", "ctln-proper-sources-die", "erdos-1.2_x", "x".repeat(120)]) expect(LOCAL_SLUG.test(ok)).toBe(true);
+    for (const bad of ["__proto__", "_x", "-x", ".x", "Goldbach", "a b", "a/b", "", "x".repeat(121), "slug\n"]) expect(LOCAL_SLUG.test(bad)).toBe(false);
+  });
+  it("source_key keeps its own alphabet", () => {
+    expect(SOURCE_KEY.test("erdos:123")).toBe(true);
+    expect(SOURCE_KEY.test("bogus:1")).toBe(false);
   });
 });

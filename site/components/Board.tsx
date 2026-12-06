@@ -2,11 +2,14 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
-import { fmtDate } from "@/lib/data";
-import { SHARED_STATUS_LABEL, SHARED_STATUS_MEANING, SHARED_STATUS_ORDER, ageDays, gateText, safeUrl, type Shared, type SharedProblem } from "@/lib/shared";
+import Sigil from "@/components/Sigil";
+import { fmtDate } from "@/lib/labels";
+import type { Journey } from "@/lib/sigil";
+import { SHARED_STATUS_ORDER, ageDays, gateText, safeUrl, type Shared, type SharedProblem } from "@/lib/shared";
+import { countByStatus, displayTitle, own, statusLabel, statusMeaning } from "@/lib/board";
 
 type Source = "snapshot" | "live" | "unreachable";
-type Props = { initial: Shared; boardUrl: string; localSlugs: string[]; localTitles: Record<string, string> };
+type Props = { initial: Shared; boardUrl: string; localSlugs: string[]; localTitles: Record<string, string>; localJourneys: Record<string, { journey: Journey; status: string }> };
 
 const FETCH_TIMEOUT_MS = 20000;
 
@@ -26,7 +29,7 @@ function hhmm(iso: string | null): string {
   return `${fmtDate(iso)} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
 }
 
-export default function Board({ initial, boardUrl, localSlugs, localTitles }: Props) {
+export default function Board({ initial, boardUrl, localSlugs, localTitles, localJourneys }: Props) {
   const [data, setData] = useState<Shared>(initial);
   const [source, setSource] = useState<Source>("snapshot");
   const [status, setStatus] = useState<string | null>(null);
@@ -49,17 +52,14 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
   const local = useMemo(() => new Set(localSlugs), [localSlugs]);
   const byId = useMemo(() => new Map(data.problems.map((p) => [p.id, p])), [data]);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const p of data.problems) c[p.status] = (c[p.status] ?? 0) + 1;
-    return c;
-  }, [data]);
+  const counts = useMemo(() => countByStatus(data.problems), [data]);
   const statuses = useMemo(
-    () => Object.keys(counts).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
+    () => [...counts.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
     [counts],
   );
 
-  const title = (p: SharedProblem) => (p.slug && localTitles[p.slug]) || p.title || p.slug || p.id.slice(0, 8);
+  // Slugs and statuses come from other labs: every keyed lookup goes through lib/board (own properties only).
+  const title = (p: SharedProblem) => displayTitle(p, localTitles);
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -67,7 +67,7 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
       .filter((p) => !status || p.status === status)
       .filter((p) => {
         if (!needle) return true;
-        const hay = [title(p), p.slug, p.source_key, p.status, SHARED_STATUS_LABEL[p.status], p.accepted?.lab, ...p.claims.map((c) => c.lab)]
+        const hay = [title(p), p.slug, p.source_key, p.status, statusLabel(p.status), p.accepted?.lab, ...p.claims.map((c) => c.lab)]
           .filter(Boolean).join(" ").toLowerCase();
         return hay.includes(needle);
       })
@@ -88,9 +88,9 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
       <div className="counts counts--board" style={{ ["--n" as string]: Math.max(2, statuses.length) }}>
         {statuses.map((s) => (
           <button key={s} type="button" className={`count count--btn${status === s ? " is-on" : ""}`} onClick={() => setStatus(status === s ? null : s)}
-                  aria-pressed={status === s} title={SHARED_STATUS_MEANING[s] ?? s}>
-            <span className="count__n">{counts[s]}</span>
-            <span className="count__l mono"><Glyph status={s} size={12} />{SHARED_STATUS_LABEL[s] ?? s.toLowerCase()}</span>
+                  aria-pressed={status === s} title={statusMeaning(s) || s}>
+            <span className="count__n">{counts.get(s)}</span>
+            <span className="count__l mono"><Glyph status={s} size={12} />{statusLabel(s)}</span>
           </button>
         ))}
       </div>
@@ -100,14 +100,14 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
           <button type="button" className={`chip mono${status === null ? " is-on" : ""}`} aria-pressed={status === null} onClick={() => setStatus(null)}>all · {data.problems.length}</button>
           {statuses.map((s) => (
             <button key={s} type="button" className={`chip mono${status === s ? " is-on" : ""}`} aria-pressed={status === s} onClick={() => setStatus(status === s ? null : s)}>
-              {SHARED_STATUS_LABEL[s] ?? s.toLowerCase()} · {counts[s]}
+              {statusLabel(s)} · {counts.get(s)}
             </button>
           ))}
         </div>
         <input className="search mono" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="search title, source, lab" aria-label="Search the board" />
       </div>
 
-      {status && <p className="meaning">{SHARED_STATUS_MEANING[status] ?? ""}</p>}
+      {status && <p className="meaning">{statusMeaning(status)}</p>}
 
       <div className="sub__scroll" role="region" aria-label="Problems on the shared board" tabIndex={0}>
         <table className="sub board__tbl">
@@ -118,10 +118,12 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles }: Pr
             {rows.map((p) => {
               const src = safeUrl(p.source_url);
               const here = p.slug && local.has(p.slug);
+              const journey = here ? own(localJourneys, p.slug) : undefined;
               return (
                 <tr key={p.id}>
-                  <td><span className="tbl__status"><Glyph status={p.status} size={12} />{SHARED_STATUS_LABEL[p.status] ?? p.status.toLowerCase()}</span></td>
+                  <td><span className="tbl__status"><Glyph status={p.status} size={12} />{statusLabel(p.status)}</span></td>
                   <td className="board__prob">
+                    {journey && <Sigil journey={journey.journey} status={journey.status} size={22} />}
                     {here ? <Link href={`/p/${p.slug}/`}>{title(p)}</Link> : <span>{title(p)}</span>}
                     {p.slug && title(p) !== p.slug && <span className="mono muted">{p.slug}</span>}
                   </td>
