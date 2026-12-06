@@ -7,6 +7,9 @@ import { jsonBody, query, z } from "../validate.ts";
 
 export const SOURCE_KEY = /^(erdos|kourovka|arxiv|mo|oeis|wiki|other):[A-Za-z0-9._#/-]{1,120}$/;
 export const SIMILARITY = 0.45;
+// A lab's local slug is a kebab-case identifier. It becomes the board's canonical_slug and is used as an object key
+// downstream (the website, other labs' tooling), so names such as `__proto__` are refused here, not patched over there.
+export const LOCAL_SLUG = /^[a-z0-9][a-z0-9._-]{0,119}$/;
 
 const NewProblem = z.object({
   statement_verbatim: z.string().min(10).max(20000),
@@ -14,7 +17,7 @@ const NewProblem = z.object({
   source_url: z.string().nullable().optional(),
   source_key: z.string().nullable().optional(),
   title: z.string().min(3).max(200),
-  local_slug: z.string().min(1).max(120),
+  local_slug: z.string().regex(LOCAL_SLUG, "lowercase letters, digits, . _ - ; must start with a letter or digit"),
   confirm_new: z.boolean().default(false),
   pick: z.string().nullable().optional(),
 });

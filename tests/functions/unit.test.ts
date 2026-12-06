@@ -4,6 +4,7 @@ import { charge } from "../../functions/api/auth.ts";
 import { Db, databaseUrl, isoTimestamp } from "../../functions/api/db.ts";
 import { ApiError } from "../../functions/api/errors.ts";
 import { asciiJson, pyList, untrusted } from "../../functions/api/archive.ts";
+import { LOCAL_SLUG, SOURCE_KEY } from "../../functions/api/routes/problems.ts";
 
 describe("db", () => {
   it("timestamps are serialized like Python's datetime.isoformat()", () => {
@@ -52,5 +53,16 @@ describe("archive text helpers", () => {
     expect(untrusted("a\u0085b\n\nc `d`")).toBe("`a b c 'd'`");
     expect(untrusted("")).toBe("`(empty)`");
     expect(untrusted("x".repeat(3000), 10)).toBe("`xxxxxxxxxx [truncated]`");
+  });
+});
+
+describe("problem registration", () => {
+  it("local_slug is a kebab-case identifier; prototype names and anything an object key could trip on are refused", () => {
+    for (const ok of ["a", "gb2", "goldbach", "ctln-proper-sources-die", "erdos-1.2_x", "x".repeat(120)]) expect(LOCAL_SLUG.test(ok)).toBe(true);
+    for (const bad of ["__proto__", "_x", "-x", ".x", "Goldbach", "a b", "a/b", "", "x".repeat(121), "slug\n"]) expect(LOCAL_SLUG.test(bad)).toBe(false);
+  });
+  it("source_key keeps its own alphabet", () => {
+    expect(SOURCE_KEY.test("erdos:123")).toBe(true);
+    expect(SOURCE_KEY.test("bogus:1")).toBe(false);
   });
 });
