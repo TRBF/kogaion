@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Glyph from "@/components/Glyph";
 import JsonLd from "@/components/JsonLd";
+import Tex from "@/components/Tex";
 import Orrery from "@/components/Orrery";
 import { problemDescription, problemJsonLd } from "@/lib/seo";
 import { sharedFor, ageDays, SHARED_STATUS_LABEL } from "@/lib/shared";
@@ -35,7 +36,7 @@ function Block({ title, text }: { title: string; text: string }) {
   return (
     <div className="block">
       <h2>{title}</h2>
-      <p>{text}</p>
+      <Tex text={text} />
     </div>
   );
 }
@@ -64,7 +65,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
         <div>
           <div className="block">
             <h2>Statement, as recorded from the source</h2>
-            <p className="statement">{p.statement || "No verbatim statement recorded in the ledger. See statement.md in the repository."}</p>
+            <Tex className="statement" text={p.statement || "No verbatim statement recorded in the ledger. See statement.md in the repository."} />
             {p.source && <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>{p.source}</p>}
           </div>
           <Block title="Result" text={p.result_summary} />

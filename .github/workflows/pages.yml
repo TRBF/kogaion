@@ -41,6 +41,8 @@ jobs:
         run: |
           if [ -n "$GITHUB_TOKEN" ]; then python3 scripts/record_traffic.py || echo "::warning::install stats not refreshed"; else echo "::warning::TRAFFIC_TOKEN unset; using committed install stats"; fi
           if [ -n "$KOGAION_SNAPSHOT_KEY" ]; then python3 scripts/shared_snapshot.py || echo "::warning::board snapshot not refreshed"; else echo "::warning::KOGAION_SNAPSHOT_KEY unset; using committed board snapshot"; fi
+      - name: TeX renderer tests
+        run: node --test ../tests/site/tex.test.mjs
       - run: npm run build
       - name: The ledger and leaderboard pages are in the export
         run: |

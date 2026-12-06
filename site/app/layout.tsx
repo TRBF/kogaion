@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import "katex/dist/katex.min.css";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { REPO } from "@/lib/data";
