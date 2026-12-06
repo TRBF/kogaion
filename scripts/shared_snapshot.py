@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Write site/data/shared.json from the shared ledger. Standard library only.
+"""Write site/data/shared.json and site/data/leaderboard.json from the shared ledger. Standard library only.
 
-Usage: shared_snapshot.py [--api URL] [--key KEY] [--out PATH]
+Usage: shared_snapshot.py [--api URL] [--key KEY] [--out PATH] [--out-leaderboard PATH]
 Env:   KOGAION_API_URL (default https://api.kogaion-lab.com), KOGAION_SNAPSHOT_KEY (an ordinary lab key such as
        `snapshot-bot`, never the maintainer key; it only reads). Flags override the environment.
 
-Prints "changed" or "unchanged" and exits 0; exits 1 on any API failure, leaving the previous file untouched.
+Prints "changed" or "unchanged" and exits 0 on success. Exits 1 if the problems/submissions fetch fails, leaving
+both files untouched. If only the leaderboard fetch fails (e.g. the API is deployed but /leaderboard is not live
+yet), site/data/shared.json is still refreshed and site/data/leaderboard.json keeps its previous content; a
+"leaderboard failed, previous file kept: <e>" message goes to stderr and the process still exits 1.
 "unchanged" compares everything except fetched_at, so the Action commits only when the board moved; fetched_at is
 still refreshed (and committed) every REFRESH_HOURS so a healthy but quiet board never looks stale on the site.
+The leaderboard (GET /leaderboard, public) is stored as the API returns it; "changed" is printed when either file moved.
 The file is written atomically (temp file in the same directory, then os.replace).
 """
 import argparse, http.client, json, os, sys, tempfile, urllib.error, urllib.request
@@ -15,6 +19,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "data", "shared.json")
+OUT_LEADERBOARD = os.path.join(ROOT, "site", "data", "leaderboard.json")
 DEFAULT_API = "https://api.kogaion-lab.com"
 REFRESH_HOURS = 12
 
@@ -75,27 +80,49 @@ def _write_atomic(path, doc):
         if os.path.exists(tmp): os.unlink(tmp)
         raise
 
+def _leaderboard(doc, fetched_at):
+    """The API's leaderboard, verbatim except fetched_at (set here so both files share one timestamp)."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("users"), list):
+        raise ValueError("leaderboard: unexpected shape")
+    return {"fetched_at": fetched_at, "skipped": int(doc.get("skipped") or 0), "users": doc["users"]}
+
+def _refresh(path, new):
+    """Write `new` unless the previous file matches it (ignoring fetched_at) and is younger than REFRESH_HOURS. Returns True when written."""
+    old = _read(path)
+    if isinstance(old, dict) and _strip(old) == _strip(new) and _age_hours(old.get("fetched_at")) < REFRESH_HOURS:
+        return False
+    _write_atomic(path, new)
+    return True
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--api", default=None, help="API base URL (default: $KOGAION_API_URL or %s)" % DEFAULT_API)
     ap.add_argument("--key", default=None, help="lab key (default: $KOGAION_SNAPSHOT_KEY)")
     ap.add_argument("--out", default=None, help="output file (default: site/data/shared.json)")
+    ap.add_argument("--out-leaderboard", default=None, dest="out_leaderboard", help="leaderboard output file (default: site/data/leaderboard.json)")
     a = ap.parse_args([] if argv is None else argv)
     api = a.api or os.environ.get("KOGAION_API_URL") or DEFAULT_API
     key = a.key or os.environ.get("KOGAION_SNAPSHOT_KEY")
     out = a.out or OUT
     if not key:
         sys.exit("KOGAION_SNAPSHOT_KEY not set")
+    out_lb = a.out_leaderboard or OUT_LEADERBOARD
+    exc = (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException)
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
         problems, submissions = get(api, key, "problems"), get(api, key, "submissions")
-        new = build(problems, submissions, datetime.now(timezone.utc).isoformat(timespec="seconds"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException) as e:
-        sys.exit(f"snapshot failed, previous file kept: {e}")
-    old = _read(out)
-    if isinstance(old, dict) and _strip(old) == _strip(new) and _age_hours(old.get("fetched_at")) < REFRESH_HOURS:
-        print("unchanged"); return 0
-    _write_atomic(out, new)
-    print("changed"); return 0
+        new = build(problems, submissions, fetched_at)
+    except exc as e:
+        sys.exit(f"snapshot failed, previous files kept: {e}")
+    try:
+        lb = _leaderboard(get(api, key, "leaderboard"), fetched_at)
+    except exc as e:
+        print(f"leaderboard failed, previous file kept: {e}", file=sys.stderr)
+        _refresh(out, new)
+        sys.exit(1)
+    changed = _refresh(out, new)
+    changed = _refresh(out_lb, lb) or changed
+    print("changed" if changed else "unchanged"); return 0
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

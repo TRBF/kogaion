@@ -83,6 +83,23 @@ Lab-role bots — `review-bot` (headless reviews) and `snapshot-bot` (the 15-min
 
 The archive bot's GitHub App (`kogaion-archive-bot`) is installed on `TRBF/kogaion` with Contents, Pull requests and Issues, each read and write. Its id and a private key are the `api` function's `GITHUB_APP_*` env (above). If the App's login does not match the default `kogaion-archive-bot[bot]`, set the repository variable `ARCHIVE_BOT_LOGIN`, or the merge workflow rejects every PR the bot opens as not-the-bot. Giving the App the *Actions: read and write* permission as well lets the `cron` function use it instead of a PAT.
 
+## Leaderboard
+
+`GET /leaderboard` is public and cached 60 s; `scripts/shared_snapshot.py` commits `site/data/leaderboard.json`
+next to the board snapshot. Rollout order:
+
+1. Use the existing GitHub App (kogaion-archive-bot): Settings → Developer settings → GitHub Apps → its page → General; enable
+   **Device flow** (under "Identifying and authorizing users"); the Client ID is on the same page; no client secret is used). Paste the Client ID into `GITHUB_OAUTH_CLIENT_ID` in
+   `scripts/kogaion_sync.py` and commit it on the feature branch before merging, or set `KOGAION_GITHUB_CLIENT_ID`
+   in the environment of every machine that registers. Until the id is set, `register` prints instructions and
+   exits 1.
+2. `neon deploy` the API. From this moment `POST /labs` rejects registrations without a token (older clients get
+   400 `github_required`), and `GET /leaderboard` exists.
+3. Merge to main. The snapshot workflow starts writing `site/data/leaderboard.json`; if the API is not deployed
+   yet it keeps the previous file and still refreshes the board.
+4. Run `scripts/ledger.py link-github` once with the maintainer lab's `.kogaion/lab.toml` so the owner's accepted
+   submissions appear under their GitHub login.
+
 ## Daily surface
 
 - `curl -s https://api.kogaion-lab.com/health` → `{db, queue_depth, oldest_queued_age_s, worker_last_seen_s, archive_pending}`; `/toolchain` → the pin the worker builds with.

@@ -46,3 +46,11 @@ def test_migrate_upgrades_legacy_bare_fail_build_verdicts(client, db, lab):
     db.exec("UPDATE submissions SET build_verdict='fail' WHERE id=%s", (sid,))
     db.migrate()
     assert db.one("SELECT build_verdict FROM submissions WHERE id=%s", (sid,))["build_verdict"] == "fail:build"
+
+def test_github_identity_columns_exist(db):
+    cols = {r["column_name"]: r["data_type"] for r in db.all(
+        "SELECT column_name, data_type FROM information_schema.columns WHERE table_name='labs'")}
+    assert cols["github_id"] == "bigint" and cols["github_login"] == "text" and cols["github_avatar"] == "text"
+    assert cols["github_linked_at"] == "timestamp with time zone"
+    idx = {r["indexdef"].split(" ON ", 1)[1] for r in db.all("SELECT indexdef FROM pg_indexes WHERE schemaname='public'")}
+    assert "public.labs USING btree (github_id)" in idx

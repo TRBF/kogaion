@@ -19,6 +19,13 @@ The API (`functions/api`, TypeScript on Node 24) reads one variable, `DATABASE_U
 
 Without Docker: `npm ci && DATABASE_URL=postgresql://... PORT=8080 node functions/api/bin/serve.ts` runs the same server (Node 24 or newer).
 
+- `KOGAION_GITHUB_USERS_STUB=1`: replaces the GitHub user lookup with a stub that accepts `token:<id>:<login>`. For
+  the test suite only; never set it on a server anyone else can reach, since it lets a caller pick any identity.
+- Labs that register against your server run GitHub's device flow with the client id in `scripts/kogaion_sync.py`
+  (`GITHUB_OAUTH_CLIENT_ID`) or `KOGAION_GITHUB_CLIENT_ID`; enable "Device flow" on your own GitHub App (or an OAuth App) and
+  tell your labs the id. The server itself needs no GitHub credentials for this: it only calls `GET /user` with the
+  token the lab sends. Automation that already holds a token can skip the browser flow with `scripts/ledger.py register ... --github-token TOKEN`.
+
 ## TLS
 
 Caddy, as `/etc/caddy/Caddyfile`:

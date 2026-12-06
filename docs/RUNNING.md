@@ -171,7 +171,12 @@ Labs can coordinate through a hosted shared ledger (claims, progress, accepted r
     scripts/ledger.py status-shared   # who is working on what
     scripts/ledger.py submit <slug> --status SOLVED_FORMAL --summary "..." --theorem Full.Name
 
-Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See `docs/superpowers/specs/2026-12-01-shared-ledger-design.md`.
+`register` opens GitHub's device flow: it prints a URL and a code, you approve in the browser, and the lab is tied
+to your GitHub account (public profile only, no scopes). That identity is what the public leaderboard ranks
+(https://kogaion-lab.com/leaderboard/); a lab registered before this existed links with `scripts/ledger.py link-github`.
+Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only
+OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See
+`docs/superpowers/specs/2026-12-01-shared-ledger-design.md` and `docs/superpowers/specs/2026-12-04-leaderboard-design.md`.
 
 ## Website
 

@@ -70,6 +70,12 @@ ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_state text CHECK (archi
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_attempts int NOT NULL DEFAULT 0;
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_error text;
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS archive_at timestamptz;
+-- verified GitHub identity (device flow at registration or POST /labs/github/link); null for unlinked labs
+ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_id bigint;
+ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_login text;
+ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_avatar text;
+ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_linked_at timestamptz;
+CREATE INDEX IF NOT EXISTS labs_github_id_idx ON labs (github_id);
 ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_build_verdict_check;
 -- rows from before the fail:<reason> vocabulary would make the re-added CHECK abort the whole migration
 UPDATE submissions SET build_verdict='fail:build' WHERE build_verdict='fail';

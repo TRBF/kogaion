@@ -9,16 +9,19 @@ export const TOKEN_REFRESH_MARGIN_S = 300; // refresh the installation token 5 m
 export type Json = any;
 export type Transport = (method: string, url: string, body: Json | null, headers: Record<string, string>) => Promise<[number, Json]>;
 
-export const fetchTransport: Transport = async (method, url, body, headers) => {
-  const r = await fetch(url, { method, headers, body: body === null ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(60_000) });
-  const raw = await r.text();
-  if (!raw) return [r.status, null];
-  try {
-    return [r.status, JSON.parse(raw)];
-  } catch {
-    return [r.status, { message: raw.slice(0, 300) }];
-  }
-};
+export function fetchTransportWith(timeoutMs: number): Transport {
+  return async (method, url, body, headers) => {
+    const r = await fetch(url, { method, headers, body: body === null ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
+    const raw = await r.text();
+    if (!raw) return [r.status, null];
+    try {
+      return [r.status, JSON.parse(raw)];
+    } catch {
+      return [r.status, { message: raw.slice(0, 300) }];
+    }
+  };
+}
+export const fetchTransport: Transport = fetchTransportWith(60_000);
 
 export class GitHubError extends Error {
   status: number;
@@ -151,4 +154,46 @@ export function appFromEnv(env: Record<string, string | undefined> = process.env
   const appId = env.GITHUB_APP_ID, key = env.GITHUB_APP_PRIVATE_KEY, repo = env.GITHUB_REPO;
   if (!(appId && key && repo)) return null;
   return new GitHubApp(appId, key.replace(/\\n/g, "\n"), repo);
+}
+
+// ---------------------------------------------------------------- GitHub user identity (leaderboard)
+
+export interface GitHubUser { id: number; login: string; avatar_url: string }
+
+/** Resolves a user's OAuth token (device flow, empty scope) to their GitHub identity. Throws GitHubError: 401 for a
+ *  bad token, any other status when GitHub is unreachable or answers oddly. The token is used once and never kept. */
+export interface GitHubUserLookup { user(token: string): Promise<GitHubUser> }
+
+export const USER_LOOKUP_TIMEOUT_MS = 10_000;
+
+export class GitHubUsers implements GitHubUserLookup {
+  transport: Transport;
+  api: string;
+  constructor(transport: Transport = fetchTransportWith(USER_LOOKUP_TIMEOUT_MS), api = API) { this.transport = transport; this.api = api; }
+
+  async user(token: string): Promise<GitHubUser> {
+    let st: number, j: Json;
+    try {
+      [st, j] = await this.transport("GET", `${this.api}/user`, null, {
+        Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kogaion-shared-ledger" });
+    } catch (e) {
+      throw new GitHubError(502, e instanceof Error ? e.message : String(e));
+    }
+    if (st !== 200) throw new GitHubError(st, j && typeof j === "object" && "message" in j ? j.message : j);
+    if (!j || typeof j.id !== "number" || typeof j.login !== "string") throw new GitHubError(502, "unexpected /user body");
+    return { id: j.id, login: j.login, avatar_url: typeof j.avatar_url === "string" ? j.avatar_url : "" };
+  }
+}
+
+/** Test double for the contract suite (KOGAION_GITHUB_USERS_STUB=1 on the plain server): "token:<id>:<login>". */
+export class StubGitHubUsers implements GitHubUserLookup {
+  async user(token: string): Promise<GitHubUser> {
+    const m = /^token:(\d{1,15}):([A-Za-z0-9-]{1,39})$/.exec(token);
+    if (!m) throw new GitHubError(401, "Bad credentials");
+    return { id: Number(m[1]), login: m[2], avatar_url: `https://avatars.githubusercontent.com/u/${m[1]}?v=4` };
+  }
+}
+
+export function githubUsersFromEnv(env: Record<string, string | undefined> = process.env): GitHubUserLookup {
+  return env.KOGAION_GITHUB_USERS_STUB === "1" ? new StubGitHubUsers() : new GitHubUsers();
 }

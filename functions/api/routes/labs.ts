@@ -1,10 +1,12 @@
 import { Hono } from "hono";
 import { isIP } from "node:net";
 import type { Context } from "hono";
-import { chargeRegistration, me, newKey, requireRole } from "../auth.ts";
+import { charge, chargeRegistration, me, newKey, requireRole } from "../auth.ts";
 import type { Env } from "../auth.ts";
 import type { Db } from "../db.ts";
 import { ApiError } from "../errors.ts";
+import { GitHubError } from "../github.ts";
+import type { GitHubUser, GitHubUserLookup } from "../github.ts";
 import { jsonBody, z } from "../validate.ts";
 
 export type PeerIp = (c: Context<any>) => string | undefined;
@@ -20,19 +22,42 @@ export function clientIp(c: Context<any>, peerIp?: PeerIp): string {
   return peerIp?.(c) ?? "0.0.0.0";
 }
 
-const Register = z.object({ name: z.string().min(1).max(40), accept_licence: z.boolean().default(false) });
+const Register = z.object({ name: z.string().min(1).max(40), accept_licence: z.boolean().default(false), github_token: z.string().max(512).optional() });
+const Link = z.object({ github_token: z.string().min(1).max(512) });
 
-export function labsRoutes(db: Db, peerIp?: PeerIp): Hono<Env> {
+/** Resolve a device-flow token to a GitHub user, mapping GitHub's answers to API errors. The token is not logged. */
+export async function lookupUser(users: GitHubUserLookup, token: string): Promise<GitHubUser> {
+  try {
+    return await users.user(token);
+  } catch (e) {
+    if (e instanceof GitHubError && e.status === 401) throw new ApiError(400, "github_token_invalid", "GitHub did not accept the token");
+    console.warn(`github user lookup failed: ${e instanceof GitHubError ? `status ${e.status}` : "transport error"}`);
+    throw new ApiError(502, "github_unavailable", "could not reach GitHub to verify the token", true);
+  }
+}
+
+export function labsRoutes(db: Db, peerIp: PeerIp | undefined, users: GitHubUserLookup): Hono<Env> {
   const r = new Hono<Env>();
 
   r.post("/labs", async (c) => {
     const body = await jsonBody(c, Register);
     if (!body.accept_licence) throw new ApiError(400, "licence_required", "set accept_licence=true to register");
+    if (!body.github_token) throw new ApiError(400, "github_required", "register with a GitHub device-flow token (github_token); see docs/RUNNING.md");
     const ip = clientIp(c, peerIp);
-    await chargeRegistration(db, ip);
+    await chargeRegistration(db, ip);                    // before the GitHub call: a flood must pay before it makes us call out
+    const u = await lookupUser(users, body.github_token);
     const { key, hash } = newKey();
-    const row = await db.one("INSERT INTO labs(name,key_hash,role,licence_accepted_at,reg_ip) VALUES ($1,$2,'lab',now(),$3) RETURNING id", [body.name, hash, ip]);
+    const row = await db.one(`INSERT INTO labs(name,key_hash,role,licence_accepted_at,reg_ip,github_id,github_login,github_avatar,github_linked_at)
+                              VALUES ($1,$2,'lab',now(),$3,$4,$5,$6,now()) RETURNING id`, [body.name, hash, ip, u.id, u.login, u.avatar_url]);
     return c.json({ lab_id: String(row!.id), key }, 201);
+  });
+
+  r.post("/labs/github/link", requireRole(db, "lab", "maintainer"), async (c) => {
+    const body = await jsonBody(c, Link);
+    await charge(db, me(c).id, "writes");
+    const u = await lookupUser(users, body.github_token);
+    await db.exec("UPDATE labs SET github_id=$1, github_login=$2, github_avatar=$3, github_linked_at=now() WHERE id=$4", [u.id, u.login, u.avatar_url, me(c).id]);
+    return c.json({ lab_id: me(c).id, github_login: u.login });
   });
 
   r.post("/labs/rotate", requireRole(db, "lab", "maintainer", "worker"), async (c) => {
