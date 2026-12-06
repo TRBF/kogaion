@@ -30,6 +30,8 @@ services:
       GITHUB_REPO: ${GITHUB_REPO:-}
       GITHUB_APP_ID: ${GITHUB_APP_ID:-}
       GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      # Empty (the default) means real GitHub lookups at registration; "1" is the test stub (CI smoke test only, docs/SELF-HOSTING.md).
+      KOGAION_GITHUB_USERS_STUB: ${KOGAION_GITHUB_USERS_STUB:-}
     ports:
       - "${API_PORT:-8080}:8080"
     restart: unless-stopped
