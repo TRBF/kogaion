@@ -3,6 +3,7 @@ import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { fmtDate } from "@/lib/data";
 import { OUTCOME_LABEL, OUTCOME_MEANING, safeUrl, type Leaderboard as Data, type LeaderboardUser } from "@/lib/shared";
+import { own } from "@/lib/board";
 
 type Source = "snapshot" | "live" | "unreachable";
 type Props = { initial: Data; url: string; localSlugs: string[]; localTitles: Record<string, string> };
@@ -40,7 +41,11 @@ export default function Leaderboard({ initial, url, localSlugs, localTitles }: P
   }, [url]);
 
   const local = new Set(localSlugs);
-  const title = (s: { slug: string | null; title: string | null; problem_id: string }) => (s.slug && localTitles[s.slug]) || s.title || s.slug || s.problem_id.slice(0, 8);
+  // Slugs come from the shared board (other labs), so the local-title lookup is own-property only (see lib/board).
+  const title = (s: { slug: string | null; title: string | null; problem_id: string }): string => {
+    const t = own(localTitles, s.slug) || s.title || s.slug || s.problem_id.slice(0, 8);
+    return typeof t === "string" ? t : s.problem_id.slice(0, 8);
+  };
 
   const row = (u: LeaderboardUser) => {
     const gh = ghUrl(u.login);
