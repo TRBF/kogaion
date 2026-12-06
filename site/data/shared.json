@@ -1,6 +1,42 @@
 {
-"fetched_at": "2026-12-06T07:03:18+00:00",
+"fetched_at": "2026-12-06T14:03:15+00:00",
 "problems": [
+{
+"id": "42406b91-7aa6-4218-8542-b534b0bc5828",
+"slug": "__proto__",
+"title": "whatever",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": null,
+"T": null,
+"labs": 0,
+"lit_verdict": null,
+"maintainer": false
+},
+"accepted": null
+},
+{
+"id": "b6cd5e2d-7577-4384-86f5-bfcb4679fc63",
+"slug": "__proto__",
+"title": "whatever",
+"source_key": null,
+"source_url": null,
+"status": "OPEN",
+"live_claims": 0,
+"claims": [],
+"assessment": {
+"N": null,
+"T": null,
+"labs": 0,
+"lit_verdict": null,
+"maintainer": false
+},
+"accepted": null
+},
 {
 "id": "4a038339-086a-44c1-ab8a-c2d3d2ac3c44",
 "slug": "avoidability-index-6-pattern",
