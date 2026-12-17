@@ -179,21 +179,27 @@
    "unique_clones": 86,
    "unique_views": 1,
    "views": 3
+  },
+  "2026-12-16": {
+   "clones": 396,
+   "unique_clones": 79,
+   "unique_views": 1,
+   "views": 2
   }
  },
  "latest": {
-  "clones": 5523,
+  "clones": 5490,
   "date": "2026-12-17",
-  "unique_clones": 920,
-  "unique_views": 54,
-  "views": 391
+  "unique_clones": 867,
+  "unique_views": 47,
+  "views": 255
  },
  "since": "2026-11-16",
  "totals": {
-  "clones": 6074,
-  "views": 645
+  "clones": 6470,
+  "views": 647
  },
- "updated": "2026-12-17T05:23:12+00:00",
+ "updated": "2026-12-17T06:23:19+00:00",
  "windows": [
   {
    "clones": 18,
@@ -315,11 +321,11 @@
    "views": 391
   },
   {
-   "clones": 5523,
+   "clones": 5490,
    "date": "2026-12-17",
-   "unique_clones": 920,
-   "unique_views": 54,
-   "views": 391
+   "unique_clones": 867,
+   "unique_views": 47,
+   "views": 255
   }
  ]
 }
