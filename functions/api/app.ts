@@ -31,8 +31,8 @@ export interface AppOptions {
   peerIp?: PeerIp;
   /** test-only endpoints (POST /__test/board_ttl); never enabled in a deployment */
   testHooks?: boolean;
-  /** awaited before every request: the schema migration */
-  ready?: Promise<unknown>;
+  /** awaited before every request: the schema check (Db.ready) */
+  ready?: () => Promise<unknown>;
   /** resolves registration tokens to GitHub users; defaults to the real lookup. bin/serve.ts passes
    *  githubUsersFromEnv(), which substitutes the stub when KOGAION_GITHUB_USERS_STUB=1 (tests only). */
   githubUsers?: GitHubUserLookup;
@@ -90,7 +90,7 @@ export function createApp(opts: AppOptions): App {
   });
 
   app.use("*", async (c, next) => {
-    if (opts.ready) await opts.ready;
+    if (opts.ready) await opts.ready();
     const refused = bodyCap(c);
     if (refused) return refused;
     await next();

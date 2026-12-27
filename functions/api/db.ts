@@ -1,5 +1,6 @@
 // Postgres access: one pg Pool per isolate (module scope in index.ts), thin one/all/exec helpers that return plain
 // objects, and the schema migration under an advisory lock. Any PostgreSQL 16+ with pg_trgm and pgcrypto works.
+import { createHash } from "node:crypto";
 import pg from "pg";
 import { SCHEMA_SQL } from "./schema.ts";
 
@@ -36,6 +37,13 @@ types.setTypeParser(1700, (v: string) => Number(v));
 
 export const MIGRATE_LOCK = 727272; // advisory lock key: two isolates starting together must not race on CREATE EXTENSION/TABLE
 
+// Errors a schema run may hit only because of what else was running: worth another attempt.
+const TRANSIENT_SQLSTATES: ReadonlySet<string> = new Set(["40P01", "40001", "55P03"]); // deadlock_detected, serialization_failure, lock_not_available
+const MIGRATE_ATTEMPTS = 5;
+
+const sqlstate = (e: unknown): string => (typeof e === "object" && e !== null && "code" in e ? String((e as { code?: unknown }).code) : "");
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
 export type Row = Record<string, any>;
 export type Params = readonly unknown[];
 
@@ -45,6 +53,7 @@ export class Db {
     this.pool = new Pool({ connectionString, max, idleTimeoutMillis: 30_000, allowExitOnIdle: true });
   }
 
+  /** Apply the schema unconditionally (bin/migrate.ts, tests). A server start goes through ensureSchema() instead. */
   async migrate(schemaSql: string = SCHEMA_SQL): Promise<void> {
     const c = await this.pool.connect();
     try {
@@ -52,6 +61,8 @@ export class Db {
       // transaction-scoped, so it is released on commit or rollback and never leaks into the pool
       await c.query("SELECT pg_advisory_xact_lock($1)", [MIGRATE_LOCK]);
       await c.query(schemaSql);
+      await c.query(`INSERT INTO schema_applied(id, sha256) VALUES (1, $1)
+                     ON CONFLICT (id) DO UPDATE SET sha256=EXCLUDED.sha256, at=now()`, [schemaHash(schemaSql)]);
       await c.query("COMMIT");
     } catch (e) {
       await c.query("ROLLBACK").catch(() => {});
@@ -59,6 +70,42 @@ export class Db {
     } finally {
       c.release();
     }
+  }
+
+  /** Apply the schema only when the database does not already record this exact version. The DDL takes ACCESS EXCLUSIVE
+   *  locks on most tables, so running it on every isolate start deadlocks with requests other isolates are serving. */
+  async ensureSchema(): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+      if (await this.schemaCurrent()) return;
+      try {
+        return await this.migrate();
+      } catch (e) {
+        if (attempt >= MIGRATE_ATTEMPTS || !TRANSIENT_SQLSTATES.has(sqlstate(e))) throw e;
+        await sleep(100 * 2 ** attempt * (0.5 + Math.random()));
+      }
+    }
+  }
+
+  private async schemaCurrent(): Promise<boolean> {
+    try {
+      return (await this.one("SELECT sha256 FROM schema_applied WHERE id=1"))?.sha256 === schemaHash(SCHEMA_SQL);
+    } catch (e) {
+      if (sqlstate(e) === "42P01") return false; // undefined_table: a new database, or one from before schema_applied
+      throw e;
+    }
+  }
+
+  private pending: Promise<void> | null = null;
+
+  /** ensureSchema() once per isolate. A failure is reported to the requests waiting on it and then forgotten, so the
+   *  next request tries again instead of the isolate answering 500 until it is evicted. */
+  ready(): Promise<void> {
+    this.pending ??= this.ensureSchema().catch((e) => {
+      this.pending = null;
+      console.error(`schema migration failed: ${e instanceof Error ? e.message : String(e)}`);
+      throw e;
+    });
+    return this.pending;
   }
 
   async one(sql: string, params: Params = []): Promise<Row | null> {
@@ -79,6 +126,10 @@ export class Db {
   async end(): Promise<void> {
     await this.pool.end();
   }
+}
+
+export function schemaHash(sql: string): string {
+  return createHash("sha256").update(sql).digest("hex");
 }
 
 /** The Postgres connection string from DATABASE_URL (any PostgreSQL 16+; add sslmode=require for a remote server). */

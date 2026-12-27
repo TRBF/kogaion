@@ -10,7 +10,7 @@ import { Db, databaseUrl } from "../db.ts";
 import { appFromEnv, githubUsersFromEnv } from "../github.ts";
 
 const db = new Db(databaseUrl(), 4);
-await db.migrate();
+await db.ensureSchema();
 const app = createApp({
   db,
   github: appFromEnv(),

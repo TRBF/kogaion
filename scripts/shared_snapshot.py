@@ -14,7 +14,7 @@ still refreshed (and committed) every REFRESH_HOURS so a healthy but quiet board
 The leaderboard (GET /leaderboard, public) is stored as the API returns it; "changed" is printed when either file moved.
 The file is written atomically (temp file in the same directory, then os.replace).
 """
-import argparse, http.client, json, os, sys, tempfile, urllib.error, urllib.request
+import argparse, http.client, json, os, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,8 +22,21 @@ OUT = os.path.join(ROOT, "site", "data", "shared.json")
 OUT_LEADERBOARD = os.path.join(ROOT, "site", "data", "leaderboard.json")
 DEFAULT_API = "https://api.kogaion-lab.com"
 REFRESH_HOURS = 12
+RETRY_DELAYS = (2, 5, 15)   # seconds; the API's platform answers 503 for a moment while it replaces an instance
+SLEEP = time.sleep          # injectable so tests never wait
 
 def get(api, key, path):
+    """GET one endpoint; a 5xx or a network failure is retried after each of RETRY_DELAYS, a 4xx is not."""
+    for delay in (*RETRY_DELAYS, None):
+        try:
+            return _get_once(api, key, path)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+            if delay is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500):
+                raise
+            print(f"{path}: {e}; retrying in {delay} s", file=sys.stderr)
+            SLEEP(delay)
+
+def _get_once(api, key, path):
     req = urllib.request.Request(f"{api.rstrip('/')}/{path}",
                                  headers={"Authorization": f"Bearer {key}", "Accept": "application/json", "User-Agent": "kogaion-snapshot"})
     with urllib.request.urlopen(req, timeout=60) as r:
