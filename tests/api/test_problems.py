@@ -29,7 +29,7 @@ def test_assessment_upsert_and_listing_shows_maintainer_row_else_median(client, 
         assert client.post("/assessments", json={"problem_id": pid, "N": n, "T": t, "lit_verdict": "open", "local_status": "OPEN"}, headers=who["headers"]).status_code == 200
     d = client.get("/problems", headers=lab["headers"]).json()["problems"][0]
     assert d["assessment"] == {"N": 4.0, "T": 0.3, "labs": 2, "lit_verdict": None, "maintainer": False}
-    client.post("/assessments", json={"problem_id": pid, "N": 2, "T": 0.1, "lit_verdict": "already_solved", "local_status": "ALREADY_SOLVED"}, headers=maintainer["headers"])
+    client.post("/assessments", json={"problem_id": pid, "N": 2, "T": 0.1, "lit_verdict": "already_solved", "local_status": "ALREADY_SOLVED", "citation": "https://e.org/proof"}, headers=maintainer["headers"])
     d = client.get("/problems", headers=lab["headers"]).json()["problems"][0]
     assert d["assessment"]["maintainer"] is True and d["status"] == "ALREADY_SOLVED"
 

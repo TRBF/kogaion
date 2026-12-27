@@ -22,7 +22,7 @@ def _load_client():
 
 _client = _load_client()
 derive_source_key = _client.derive_source_key
-SKIP = _client.NEVER  # {CANDIDATE, SKIPPED, REJECTED, POLICY}: never shared
+SKIP = _client.NEVER  # {CANDIDATE, SKIPPED, REJECTED, POLICY}: not seeded
 
 def _post(api, key, path, body):
     req = urllib.request.Request(f"{api.rstrip('/')}/{path}", data=json.dumps(body).encode(), method="POST",
@@ -38,8 +38,7 @@ def _post(api, key, path, body):
 
 def lit_verdict(rec):
     s = rec.get("status")
-    if s == "ALREADY_SOLVED": return "already_solved"
-    if s == "KNOWN_RESULT": return "known"
+    if s in _client.NEGATIVE: return _client.NEGATIVE[s]
     lv = (rec.get("lit_verdict") or "").strip().split()
     w = lv[0].lower().strip("(),:;.")[:40] if lv else ""
     return w or None
@@ -59,8 +58,11 @@ def problem_body(slug, r):
             "source_key": derive_source_key(r), "title": r.get("title") or slug, "local_slug": slug, "confirm_new": True}
 
 def assessment_body(pid, r):
+    sr = r.get("scout_record") or {}
     return {"problem_id": pid, "N": float(r.get("N") or 1), "T": float(r.get("T") or 0),
-            "lit_verdict": lit_verdict(r), "local_status": r["status"]}
+            "lit_verdict": lit_verdict(r), "local_status": r["status"],
+            # a negative verdict needs a citation; the maintainer's own record may name nothing better than the source
+            "citation": _client.citation_of(r) or _client.references(str(sr.get("source"))) or str(sr.get("source") or sr.get("source_type") or r["slug"])[:500]}
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="scripts/seed_from_ledger.py")

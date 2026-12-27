@@ -7,6 +7,7 @@ import { ApiError } from "./errors.ts";
 
 export const WRITES_PER_DAY = 200;
 export const SUBMISSIONS_PER_DAY = 5;
+export const CANDIDATES_PER_DAY = 100;
 export const LIVE_CLAIMS = 5;
 export const REG_PER_IP = 3;
 
@@ -51,9 +52,9 @@ export function me(c: Context<Env>): Me {
   return c.var.me;
 }
 
-export async function charge(db: Db, labId: string, kind: "writes" | "submissions"): Promise<void> {
-  if (kind !== "writes" && kind !== "submissions") throw new Error(`charge: unknown kind ${kind}`); // interpolated into SQL below: never a caller-supplied string
-  const limit = kind === "writes" ? WRITES_PER_DAY : SUBMISSIONS_PER_DAY;
+export async function charge(db: Db, labId: string, kind: "writes" | "submissions" | "candidates"): Promise<void> {
+  if (kind !== "writes" && kind !== "submissions" && kind !== "candidates") throw new Error(`charge: unknown kind ${kind}`); // interpolated into SQL below: never a caller-supplied string
+  const limit = { writes: WRITES_PER_DAY, submissions: SUBMISSIONS_PER_DAY, candidates: CANDIDATES_PER_DAY }[kind];
   const row = await db.one(`INSERT INTO budgets(lab_id, day, ${kind}) VALUES ($1, (now() AT TIME ZONE 'UTC')::date, 1)
                             ON CONFLICT (lab_id, day) DO UPDATE SET ${kind} = budgets.${kind} + 1 RETURNING ${kind} AS n`, [labId]);
   if (Number(row!.n) > limit) {

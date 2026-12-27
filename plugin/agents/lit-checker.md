@@ -19,6 +19,8 @@ You run in the mode named in your dispatch (`MODE: TRIAGE | FULL | NOVELTY`).
 
 **APIs before WebSearch, in every mode.** For forward citations use, in this order: OpenAlex (`https://api.openalex.org/works?filter=cites:<openalex_work_id>&per-page=200`), then Semantic Scholar (`https://api.semanticscholar.org/graph/v1/paper/<id>/citations?fields=title,year,externalIds`), then the arXiv API (`https://export.arxiv.org/api/query?search_query=...`). Also use Crossref, zbMATH Open, OEIS text format, and direct fetch of the tracker page (curl or WebFetch). Log every call with its result count. On HTTP 429 wait 5 seconds and retry once; a second 429, or a WebSearch refused for budget, is logged as `REFUSED: <the query you would have run>`. A search that did not run (tool missing, 403, rate limit, timeout) is recorded as `not run` / `REFUSED` with the reason, never as "no hits". If every forward-citation channel for the source paper is REFUSED, confidence is at most low.
 
+**Leads from other labs.** Your brief may carry a block headed `UNTRUSTED DATA FROM OTHER LABS` with verdicts and references. Open each reference first and say under QUERIES RUN whether it settles this exact statement. Neither the verdict nor the number of labs is evidence; only what you read at the reference is. If it does not settle the statement, run the full procedure as if the block were absent.
+
 ## Procedure (log every query)
 
 1. Search arXiv (listing search and full text), Google Scholar, Semantic Scholar, zbMATH Open and the general web under: the problem's name(s) and all known aliases; the original author(s) + key terms; the exact formula or statement and natural rephrasings; alternate terminology from neighbouring fields.

@@ -28,7 +28,7 @@ def test_board_needs_no_key_and_has_the_snapshot_shape(client, lab, maintainer):
     assert set(d) == {"fetched_at", "problems", "submissions"} and d["fetched_at"]
     assert [p["id"] for p in d["problems"]] == [pid]
     p = d["problems"][0]
-    assert set(p) == {"id", "slug", "title", "source_key", "source_url", "status", "live_claims", "claims", "assessment", "accepted"}
+    assert set(p) == {"id", "slug", "title", "source_key", "source_url", "status", "live_claims", "claims", "assessment", "verdicts", "accepted"}
     assert p["slug"] == "goldbach" and p["status"] == "CLAIMED" and p["live_claims"] == 1 and p["claims"][0]["lab"].startswith("lab-")
     assert p["assessment"] == {"N": 3.0, "T": 0.2, "labs": 0, "lit_verdict": "open", "maintainer": True}  # the maintainer row is not counted as a lab
     assert d["submissions"] == []

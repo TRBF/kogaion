@@ -6,7 +6,7 @@ import Sigil from "@/components/Sigil";
 import { fmtDate } from "@/lib/labels";
 import type { Journey } from "@/lib/sigil";
 import { SHARED_STATUS_ORDER, ageDays, gateText, safeUrl, type Shared, type SharedProblem } from "@/lib/shared";
-import { countByStatus, displayTitle, own, statusLabel, statusMeaning } from "@/lib/board";
+import { countByStatus, displayTitle, own, statusLabel, statusMeaning, verdictText } from "@/lib/board";
 
 type Source = "snapshot" | "live" | "unreachable";
 type Props = { initial: Shared; boardUrl: string; localSlugs: string[]; localTitles: Record<string, string>; localJourneys: Record<string, { journey: Journey; status: string }> };
@@ -126,6 +126,7 @@ export default function Board({ initial, boardUrl, localSlugs, localTitles, loca
                     {journey && <Sigil journey={journey.journey} status={journey.status} size={22} />}
                     {here ? <Link href={`/p/${p.slug}/`}>{title(p)}</Link> : <span>{title(p)}</span>}
                     {p.slug && title(p) !== p.slug && <span className="mono muted">{p.slug}</span>}
+                    {verdictText(p) && <span className="mono muted">{verdictText(p)}</span>}
                   </td>
                   <td className="mono">{src ? <a href={src} rel="noopener nofollow">{p.source_key ?? "source ↗"}</a> : (p.source_key ?? "—")}</td>
                   <td className="mono num">{p.assessment?.N ?? "—"}</td>

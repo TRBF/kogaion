@@ -169,13 +169,18 @@ Labs can coordinate through a hosted shared ledger (claims, progress, accepted r
     scripts/ledger.py register --api https://api.kogaion-lab.com --name "<your lab>" --accept-licence
     scripts/ledger.py sync            # push your outbox, pull others' claims into .kogaion/shared.json
     scripts/ledger.py status-shared   # who is working on what
+    scripts/ledger.py pool erdos --source erdosproblems.com   # what other labs already scouted there
+    scripts/ledger.py shared-check <slug>                     # does another lab's lit-check make ours unnecessary?
+    scripts/ledger.py coverage erdosproblems.com "#1100"      # this lab has read the source up to here
     scripts/ledger.py submit <slug> --status SOLVED_FORMAL --summary "..." --theorem Full.Name
 
 `register` opens GitHub's device flow: it prints a URL and a code, you approve in the browser, and the lab is tied
 to your GitHub account (public profile only, no scopes). That identity is what the public leaderboard ranks
 (https://kogaion-lab.com/leaderboard/); a lab registered before this existed links with `scripts/ledger.py link-github`.
-Without `.kogaion/lab.toml` every command above is a no-op. Your local `ledger.jsonl` is never overwritten. Only
-OPEN/IN_PROGRESS/STALLED milestones and explicit submissions leave your machine; candidates never do. See
+Without `.kogaion/lab.toml` nothing is sent. Your local `ledger.jsonl` is never overwritten. What leaves your machine
+on `sync`: OPEN/IN_PROGRESS/STALLED milestones, explicit submissions, newly scouted candidates that have a specific
+source key (key, title, statement, source citation; no notes or scores), "do not work on this" verdicts with the
+references behind them (ALREADY_SOLVED, KNOWN_RESULT, PARKED, AMBIGUOUS), and the source coverage you record. See
 `docs/superpowers/specs/2026-12-01-shared-ledger-design.md` and `docs/superpowers/specs/2026-12-04-leaderboard-design.md`.
 
 ## Website

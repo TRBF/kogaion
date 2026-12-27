@@ -9,6 +9,7 @@ export type SharedAccepted = { lab: string; summary: string | null; novelty: str
 export type SharedProblem = {
   id: string; slug: string | null; title: string | null; source_key: string | null; source_url: string | null;
   status: string; live_claims: number; claims: SharedClaim[]; assessment: SharedAssessment; accepted: SharedAccepted;
+  verdicts?: Record<string, number>; // labs per negative lit-check verdict; absent in snapshots from before issue #15
 };
 export type SharedSubmission = {
   id: string; problem_id: string; lab: string; kind: string; claimed_status: string; created_at: string; accepted_at: string | null;
@@ -73,14 +74,15 @@ export function ageDays(iso: string, now: number = Date.now()): number {
 }
 
 export const SHARED_STATUS_LABEL: Record<string, string> = {
-  OPEN: "open", CLAIMED: "claimed", STALLED: "stalled", UNVERIFIED_EXTERNAL: "submitted, unreviewed",
+  CANDIDATE: "candidate", OPEN: "open", CLAIMED: "claimed", STALLED: "stalled", UNVERIFIED_EXTERNAL: "submitted, unreviewed",
   SOLVED_FORMAL: "solved, formal", PARTIAL: "partial", KNOWN_RESULT: "known result", ALREADY_SOLVED: "already solved",
 };
 
 /** Display order of shared statuses: results first, then work in flight, then the rest. */
-export const SHARED_STATUS_ORDER = ["SOLVED_FORMAL", "PARTIAL", "UNVERIFIED_EXTERNAL", "CLAIMED", "OPEN", "STALLED", "KNOWN_RESULT", "ALREADY_SOLVED"];
+export const SHARED_STATUS_ORDER = ["SOLVED_FORMAL", "PARTIAL", "UNVERIFIED_EXTERNAL", "CLAIMED", "OPEN", "STALLED", "KNOWN_RESULT", "ALREADY_SOLVED", "CANDIDATE"];
 
 export const SHARED_STATUS_MEANING: Record<string, string> = {
+  CANDIDATE: "Found by a lab's scout; no lab has checked the literature and reported it open yet.",
   OPEN: "Registered on the shared board and not claimed by any lab right now.",
   CLAIMED: "At least one lab is working on it; a claim expires unless renewed.",
   STALLED: "Labs have given up on it for now; partial results may exist.",

@@ -562,7 +562,7 @@ if __name__=='__main__':
     elif cmd=='journey':
         import journey  # scripts/ on sys.path
         sys.exit(journey.main(sys.argv[2:]))
-    elif cmd in ('register','sync','submit','review','status-shared','link-github'):
+    elif cmd in ('register','sync','submit','review','status-shared','link-github','shared-check','pool','coverage'):
         import kogaion_sync
         sys.exit(kogaion_sync.main(sys.argv[1:]))
     else:

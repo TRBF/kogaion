@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countByStatus, displayTitle, own, statusLabel, statusMeaning } from "./board";
+import { countByStatus, displayTitle, own, statusLabel, statusMeaning, verdictText } from "./board";
 import type { SharedProblem } from "./shared";
 
 const prob = (over: Partial<SharedProblem>): SharedProblem => ({
@@ -34,6 +34,14 @@ describe("displayTitle", () => {
       expect(t).toBe("whatever");
     }
     expect(displayTitle(prob({ slug: "__proto__", title: null }), titles)).toBe("__proto__");
+  });
+});
+
+describe("verdictText", () => {
+  it("counts labs per negative verdict and ignores what it does not know", () => {
+    expect(verdictText(prob({}))).toBe("");
+    expect(verdictText(prob({ verdicts: { already_solved: 1 } }))).toBe("1 lab says already solved");
+    expect(verdictText(prob({ verdicts: { parked: 1, already_solved: 2, hacked: 9 } }))).toBe("2 labs say already solved, 1 parked");
   });
 });
 

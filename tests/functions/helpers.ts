@@ -8,7 +8,7 @@ import type { Role } from "../../functions/api/auth.ts";
 import { Db } from "../../functions/api/db.ts";
 import type { GitHubClient } from "../../functions/api/github.ts";
 
-export const TRUNCATE = "TRUNCATE labs, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget, worker_heartbeat RESTART IDENTITY CASCADE";
+export const TRUNCATE = "TRUNCATE labs, source_coverage, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget, worker_heartbeat RESTART IDENTITY CASCADE";
 
 let shared: Db | null = null;
 
