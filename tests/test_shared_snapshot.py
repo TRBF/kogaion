@@ -147,3 +147,31 @@ def test_leaderboard_failure_still_refreshes_the_board(env, capsys):
     assert "leaderboard failed" in err
     assert json.loads(out.read_text())["fetched_at"] != "2020-01-01T00:00:00+00:00"  # the board file was refreshed
     assert lb_path.read_text() == lb_before  # the leaderboard file kept its previous content
+
+def _flaky(monkeypatch, *errors):
+    """_get_once raises each of `errors` in turn, then answers; returns the recorded sleeps."""
+    left, slept = list(errors), []
+    def once(api, key, path):
+        if left: raise left.pop(0)
+        return {"ok": path}
+    monkeypatch.setattr(ss, "_get_once", once); monkeypatch.setattr(ss, "SLEEP", slept.append)
+    return slept
+
+def _http(code):
+    return ss.urllib.error.HTTPError("http://api.test/problems", code, "x", {}, None)
+
+def test_get_retries_5xx_and_network_failures(monkeypatch):
+    slept = _flaky(monkeypatch, _http(503), ss.urllib.error.URLError("reset"))
+    assert ss.get("http://api.test", "k", "problems") == {"ok": "problems"} and slept == [2, 5]
+
+def test_get_gives_up_after_the_last_delay(monkeypatch):
+    slept = _flaky(monkeypatch, *[_http(500)] * 4)
+    with pytest.raises(ss.urllib.error.HTTPError):
+        ss.get("http://api.test", "k", "problems")
+    assert slept == list(ss.RETRY_DELAYS)
+
+def test_get_does_not_retry_a_4xx(monkeypatch):
+    slept = _flaky(monkeypatch, _http(401))
+    with pytest.raises(ss.urllib.error.HTTPError):
+        ss.get("http://api.test", "k", "problems")
+    assert slept == []

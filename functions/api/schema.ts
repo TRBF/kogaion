@@ -1,9 +1,12 @@
-// The shared ledger schema. Idempotent (CREATE ... IF NOT EXISTS / CREATE OR REPLACE VIEW), applied by the API on every
-// start under an advisory lock (db.ts). Edit here; `node functions/api/bin/schema.ts` prints it for psql.
+// The shared ledger schema. Idempotent (CREATE ... IF NOT EXISTS / CREATE OR REPLACE VIEW), applied by the API under an
+// advisory lock (db.ts) on the first start after this text changed; schema_applied holds its sha256. Edit here; `node functions/api/bin/schema.ts` prints it for psql.
 export const SCHEMA_SQL = String.raw`
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+CREATE TABLE IF NOT EXISTS schema_applied (
+  id int PRIMARY KEY DEFAULT 1 CHECK (id = 1), sha256 text NOT NULL, at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS labs (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name text NOT NULL CHECK (length(name) <= 40),
