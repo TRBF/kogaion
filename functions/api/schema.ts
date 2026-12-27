@@ -79,6 +79,14 @@ ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_login text;
 ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_avatar text;
 ALTER TABLE labs ADD COLUMN IF NOT EXISTS github_linked_at timestamptz;
 CREATE INDEX IF NOT EXISTS labs_github_id_idx ON labs (github_id);
+-- the shared candidate pool (issue #15): true until a lab reports the problem open or claims it
+ALTER TABLE problems ADD COLUMN IF NOT EXISTS candidate boolean NOT NULL DEFAULT false;
+-- what a negative lit-check verdict rests on (URL or reference)
+ALTER TABLE assessments ADD COLUMN IF NOT EXISTS citation text;
+CREATE TABLE IF NOT EXISTS source_coverage (
+  source text NOT NULL, lab_id uuid REFERENCES labs(id) NOT NULL, scanned_through text NOT NULL,
+  at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (source, lab_id)
+);
 ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_build_verdict_check;
 -- rows from before the fail:<reason> vocabulary would make the re-added CHECK abort the whole migration
 UPDATE submissions SET build_verdict='fail:build' WHERE build_verdict='fail';
@@ -91,6 +99,7 @@ CREATE INDEX IF NOT EXISTS events_problem_received_idx ON events (problem_id, re
 CREATE INDEX IF NOT EXISTS submissions_problem_idx ON submissions (problem_id);
 CREATE INDEX IF NOT EXISTS submissions_queue_idx ON submissions (worker_state, created_at);
 CREATE TABLE IF NOT EXISTS budgets (lab_id uuid REFERENCES labs(id), day date NOT NULL, writes int NOT NULL DEFAULT 0, submissions int NOT NULL DEFAULT 0, PRIMARY KEY (lab_id, day));
+ALTER TABLE budgets ADD COLUMN IF NOT EXISTS candidates int NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS reg_budget (ip inet NOT NULL, day date NOT NULL, n int NOT NULL DEFAULT 0, PRIMARY KEY (ip, day));
 CREATE TABLE IF NOT EXISTS worker_heartbeat (id int PRIMARY KEY DEFAULT 1, lean text, mathlib_rev text, seen_at timestamptz NOT NULL DEFAULT now());
 
@@ -114,6 +123,6 @@ SELECT p.id AS problem_id,
     (SELECT 'STALLED' FROM events e WHERE e.problem_id=p.id AND e.kind='stalled'
        AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.problem_id=p.id AND c.started_at > e.received_at)
        ORDER BY e.received_at DESC LIMIT 1),
-    'OPEN') AS status
+    CASE WHEN p.candidate THEN 'CANDIDATE' ELSE 'OPEN' END) AS status
 FROM problems p;
 `;

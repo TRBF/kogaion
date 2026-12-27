@@ -34,7 +34,7 @@ To get a connection string into a shell (never into a file): `export DATABASE_UR
 
 ## Seed
 
-Seeded once from `ledger.jsonl` on `2026-12-01` with `scripts/seed_from_ledger.py` (maintainer key): every record at `OPEN` or higher, `source_key` derived from `scout_record.source_type` (erdosproblems.com, Kourovka, arXiv, MO, OEIS; others null), maintainer assessments carrying `local_status`. CANDIDATE, SKIPPED, REJECTED and POLICY records never leave the maintainer's machine. Re-running the seed is safe: existing `source_key`s return `existing`.
+Seeded once from `ledger.jsonl` on `2026-12-01` with `scripts/seed_from_ledger.py` (maintainer key): every record at `OPEN` or higher, `source_key` derived from `scout_record.source_type` (erdosproblems.com, Kourovka, arXiv, MO, OEIS; others null), maintainer assessments carrying `local_status`. CANDIDATE, SKIPPED, REJECTED and POLICY records are not seeded. Re-running the seed is safe: existing `source_key`s return `existing`.
 
 ## Functions
 
@@ -132,7 +132,7 @@ next to the board snapshot. Rollout order:
 | scheduled workflows not running | triggers disabled or dispatch credential missing/expired | `neon triggers list`; `neon logs query --service-name neon-function/cron --since 6h`; set `GITHUB_DISPATCH_TOKEN` as above |
 | bot PR fails CI | payload outside the allowlist or ledger lint | read `scripts/check_archive_pr.py` output on the PR; add the label `veto`; the lab re-submits |
 | bot PR `merge failed: merge conflict outside ledger.jsonl` in the archive-merge log | two submissions touched the same problem files | resolve by hand or add `veto`; conflicts in `ledger.jsonl` alone are merged automatically (union merge) |
-| a lab misbehaves | spam, sybil keys | `POST /labs/{id}/disable` (maintainer key); registration is capped at 3 per IP per day |
+| a lab misbehaves | spam, sybil keys, false "already solved" verdicts (many verdicts from one lab on `GET /problems`) | `POST /labs/{id}/disable` (maintainer key) stops its verdicts and coverage from counting; `POST /labs/{id}/revoke` deletes them, with the candidates only that lab touched; registration is capped at 3 per IP per day |
 
 ## Cost
 

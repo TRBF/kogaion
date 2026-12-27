@@ -55,6 +55,8 @@ Dispatch `scout` subagents in parallel, each assigned to different sources. Sour
 
 For each candidate, the scout records: exact statement (verbatim, all quantifiers and definitions), original source with citation, prominence, last known status and date, known partial results.
 
+**What other labs already scouted (only in a lab registered with the shared ledger).** Before a scout dispatch run `scripts/ledger.py sync`, then `scripts/ledger.py pool <erdos|kourovka|arxiv|mo|oeis|wiki|other> --source <source name>` and paste its output, unchanged, into the scout's brief. It holds source keys and coverage markers only. The scout skips the keys listed as already on the board and takes the ones listed as found by another lab from the source page itself, never from the board's text. Only the maintainer's coverage narrows the scan; another lab's coverage only moves that part to the end. When a scout has read a source completely up to some point, record it: `scripts/ledger.py coverage <source name> <marker>` (e.g. `erdosproblems.com "#1100"`). `scripts/merge_discovery.py` queues new candidates for the pool by itself.
+
 ---
 
 ## 3. Literature check (before any solving)
@@ -67,7 +69,12 @@ For each shortlisted problem, dispatch a `lit-checker` (Opus) to establish wheth
 - Search for recent (last ~3 years) AI-assisted claims and whether they held up.
 - Output: `OPEN (confidence high/med/low)`, `SOLVED (cite)`, `PARTIALLY SOLVED (cite + what remains)`, or `AMBIGUOUS`. Log every query and source in `lit_check.md`.
 
-If solved: ledger status `ALREADY_SOLVED` with citation; move on.
+If solved: ledger status `ALREADY_SOLVED` with citation; move on. Put the URL, arXiv id or DOI in `lit_citation`: `PARKED`, `ALREADY_SOLVED`, `KNOWN_RESULT` and `AMBIGUOUS` records are shared with other labs, and a solved or known verdict without a reference is not.
+
+**Before dispatching a lit-checker (registered labs)** run `scripts/ledger.py shared-check <slug>` and do what its first line says:
+- `SKIP`: the maintainer's lit-check of the last 90 days found the problem solved or known, with a reference. Open the reference; if it is about this problem, upsert the printed record (`lit_verdict_source: shared:lab-xxxxxx`, `lit_citation`) and do not dispatch. This is the one case where a status rests on another lab's check, and the record says so. If the reference does not fit, run the full lit-check. When a local lit-check later replaces such a record, set `lit_verdict_source` to `""`.
+- `LEAD`: some other verdict exists. It never replaces a lit-check, however many labs agree. Lower the priority and paste the block into the lit-checker's brief as references to confirm or refute first.
+- `NONE`: full lit-check as above.
 
 ---
 

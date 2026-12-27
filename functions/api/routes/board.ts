@@ -5,7 +5,7 @@
 import { Hono } from "hono";
 import type { Env } from "../auth.ts";
 import type { Db, Row } from "../db.ts";
-import { liveClaimsByProblem, problemSummary } from "./problems.ts";
+import { problemSummaries, verdictCounts } from "./problems.ts";
 import { FULL_FIELDS, PUBLIC_WHERE, publicRow } from "./submissions.ts";
 
 export const BOARD_TTL_S = 60; // one database pass per minute at most, however many readers the website has
@@ -15,14 +15,14 @@ function flags(acc: Row): string[] {
   return acc.novelty === "independent_reproof" ? ["independent_reproof"] : [];
 }
 
-/** problems: problemSummary() rows (any role's view); submissions: publicRow() rows (the lab view). */
+/** problems: problemSummaries() rows (any role's view); submissions: publicRow() rows (the lab view). */
 export function buildBoard(problems: Row[], submissions: Row[], fetchedAt: string) {
   const probs = problems.map((p) => {
     const acc = p.accepted;
     return {
       id: p.id, slug: p.canonical_slug ?? null, title: p.title ?? null, source_key: p.source_key ?? null,
       source_url: p.source_url ?? null, status: p.status, live_claims: p.live_claims ?? 0,
-      claims: p.claims ?? [], assessment: p.assessment ?? null,
+      claims: p.claims ?? [], assessment: p.assessment ?? null, verdicts: verdictCounts(p.verdicts ?? []),
       accepted: !acc ? null : { lab: acc.lab ?? null, summary: acc.summary ?? null, novelty: acc.novelty ?? null, fidelity: acc.fidelity ?? null, flags: flags(acc) },
     };
   });
@@ -48,10 +48,7 @@ export class BoardCache {
   async get(db: Db): Promise<unknown> {
     const now = performance.now() / 1000;
     if (this.cached === null || now - this.cached.at >= this.ttlS) {
-      const rows = await db.all("SELECT p.id FROM problems p JOIN problem_status ps ON ps.problem_id=p.id ORDER BY p.created_at DESC LIMIT 2000");
-      const claims = await liveClaimsByProblem(db);
-      const problems: Row[] = [];
-      for (const r of rows) problems.push((await problemSummary(db, String(r.id), claims))!);
+      const problems = await problemSummaries(db);
       const subs = await db.all(`SELECT ${FULL_FIELDS} FROM submissions s JOIN labs l ON l.id=s.lab_id WHERE ${PUBLIC_WHERE} ORDER BY s.created_at DESC LIMIT 500`);
       const pub: Row[] = [];
       for (const s of subs) pub.push(await publicRow(db, s));

@@ -10,6 +10,8 @@ Every line
 
 Every merged record (status = latest status line)
 - status >= OPEN (incl. PARKED) needs problems/<slug>/statement.md
+- a status copied from the shared ledger (lit_verdict_source: shared:lab-xxxxxx) is ALREADY_SOLVED or KNOWN_RESULT
+  and carries lit_citation (§3)
 - OPEN / IN_PROGRESS need the §4 scoring fields N, T, target; lean_route in witness|argument|none
 - PARTIAL / SOLVED_* need a verification*.md report THAT CONTAINS A VERDICT ('## Verdict' / 'VERDICT:' /
   CORRECT|WRONG; §6.5), writeup.tex, result_summary, verification_level, novelty (alias novelty_class;
@@ -282,6 +284,16 @@ def main(root=ROOT):
                 errors.append(f"{slug}: status {st} without scoring fields {missing} (ORCHESTRATOR §4)")
         if r.get("lean_route") not in (None, "") and r.get("lean_route") not in LEAN_ROUTES:
             errors.append(f"{slug}: lean_route={r.get('lean_route')!r} not in witness|argument|none")
+
+        # a status taken from the shared ledger instead of a local lit-check (§3): who said so, and what it rests on
+        src = r.get("lit_verdict_source")
+        if src not in (None, "") and (line.get("lit_verdict_source") == src or st in ("ALREADY_SOLVED", "KNOWN_RESULT")):
+            if not re.fullmatch(r"shared:lab-[0-9a-f]{6}", str(src)):
+                errors.append(f"{slug}: lit_verdict_source={src!r} is not shared:lab-xxxxxx")
+            if st not in ("ALREADY_SOLVED", "KNOWN_RESULT"):
+                errors.append(f"{slug}: status {st} rests on lit_verdict_source, which supports only ALREADY_SOLVED and KNOWN_RESULT (§3)")
+            if not r.get("lit_citation"):
+                errors.append(f"{slug}: lit_verdict_source without lit_citation (§3)")
 
         # results: evidence files and fields
         if st in RESULT:

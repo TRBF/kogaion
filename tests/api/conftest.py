@@ -15,7 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 NODE = shutil.which("node")
-TRUNCATE = "TRUNCATE labs, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget, worker_heartbeat RESTART IDENTITY CASCADE"
+TRUNCATE = "TRUNCATE labs, source_coverage, problems, aliases, assessments, claims, events, submissions, budgets, reg_budget, worker_heartbeat RESTART IDENTITY CASCADE"
 
 def _free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p

@@ -73,5 +73,23 @@ export function labsRoutes(db: Db, peerIp: PeerIp | undefined, users: GitHubUser
     return c.json({ disabled: labId });
   });
 
+  // Bulk undo for a lab that poisoned the pool: its verdicts, its coverage, and the candidates only it ever touched.
+  r.post("/labs/:lab_id/revoke", requireRole(db, "maintainer"), async (c) => {
+    const labId = c.req.param("lab_id");
+    if (!(await db.one("SELECT 1 AS x FROM labs WHERE id=$1", [labId]))) throw new ApiError(404, "not_found", "lab");
+    const n = (await db.one(`WITH a AS (DELETE FROM assessments WHERE lab_id=$1 RETURNING 1), v AS (DELETE FROM source_coverage WHERE lab_id=$1 RETURNING 1)
+                             SELECT (SELECT count(*) FROM a) AS assessments, (SELECT count(*) FROM v) AS coverage`, [labId]))!;
+    const own = `SELECT p.id FROM problems p WHERE p.created_by=$1 AND p.candidate
+                   AND NOT EXISTS (SELECT 1 FROM aliases x WHERE x.problem_id=p.id AND x.lab_id<>$1)
+                   AND NOT EXISTS (SELECT 1 FROM assessments x WHERE x.problem_id=p.id)
+                   AND NOT EXISTS (SELECT 1 FROM claims x WHERE x.problem_id=p.id)
+                   AND NOT EXISTS (SELECT 1 FROM events x WHERE x.problem_id=p.id)
+                   AND NOT EXISTS (SELECT 1 FROM submissions x WHERE x.problem_id=p.id)`;
+    const ids = (await db.all(own, [labId])).map((r) => String(r.id));
+    await db.exec("DELETE FROM aliases WHERE lab_id=$1 AND problem_id = ANY($2::uuid[])", [labId, ids]);
+    const candidates = await db.exec("DELETE FROM problems WHERE id = ANY($1::uuid[])", [ids]);
+    return c.json({ revoked: labId, assessments: Number(n.assessments), coverage: Number(n.coverage), candidates });
+  });
+
   return r;
 }

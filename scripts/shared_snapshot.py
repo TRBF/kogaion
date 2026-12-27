@@ -46,13 +46,20 @@ def flags(acc):
     # the shared ledger v1 rejects native_decide outright, so there is no axiom flag (no ofReduceBool) to carry
     return ["independent_reproof"] if acc.get("novelty") == "independent_reproof" else []
 
+def verdict_counts(verdicts):
+    """Labs per negative lit-check verdict; the citations and lab tags stay off the public board."""
+    out = {}
+    for v in verdicts or []:
+        out[v["verdict"]] = out.get(v["verdict"], 0) + 1
+    return out
+
 def build(problems, submissions, fetched_at):
     probs = []
     for p in problems.get("problems", []):
         acc = p.get("accepted")
         probs.append({"id": p["id"], "slug": p.get("canonical_slug"), "title": p.get("title"), "source_key": p.get("source_key"),
                       "source_url": p.get("source_url"), "status": p["status"], "live_claims": p.get("live_claims", 0),
-                      "claims": p.get("claims", []), "assessment": p.get("assessment"),
+                      "claims": p.get("claims", []), "assessment": p.get("assessment"), "verdicts": verdict_counts(p.get("verdicts")),
                       "accepted": None if not acc else {"lab": acc.get("lab"), "summary": acc.get("summary"), "novelty": acc.get("novelty"),
                                                         "fidelity": acc.get("fidelity"), "flags": flags(acc)}})
     # submitter prose (summary) is deliberately not copied: the "not yet reviewed" section shows structured fields only

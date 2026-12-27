@@ -30,6 +30,7 @@ export function claimsRoutes(db: Db): Hono<Env> {
     if (n >= LIVE_CLAIMS) throw new ApiError(429, "claim_limit", `at most ${LIVE_CLAIMS} live claims; release one or let one expire`, false);
     await charge(db, who.id, "writes");
     const row = await db.one("INSERT INTO claims(problem_id, lab_id) VALUES ($1,$2) RETURNING id", [body.problem_id, who.id]);
+    await db.exec("UPDATE problems SET candidate=false WHERE id=$1 AND candidate", [body.problem_id]);
     return c.json({ claim_id: String(row!.id) });
   });
 

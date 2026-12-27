@@ -16,6 +16,16 @@ export function displayTitle(p: SharedProblem, localTitles: Record<string, strin
 export function statusLabel(s: string): string { return own(SHARED_STATUS_LABEL, s) ?? s.toLowerCase(); }
 export function statusMeaning(s: string): string { return own(SHARED_STATUS_MEANING, s) ?? ""; }
 
+const VERDICT_TEXT: Record<string, string> = { already_solved: "already solved", known: "known", ambiguous: "ambiguous", parked: "parked" };
+
+/** "2 labs say already solved, 1 parked": the board's negative lit-check counts, "" when there are none. */
+export function verdictText(p: SharedProblem): string {
+  const parts = Object.keys(VERDICT_TEXT)
+    .map((v) => [VERDICT_TEXT[v], own(p.verdicts ?? {}, v)] as const)
+    .filter((x): x is readonly [string, number] => typeof x[1] === "number" && x[1] > 0);
+  return parts.map(([text, n], i) => (i === 0 ? `${n} ${n === 1 ? "lab says" : "labs say"} ${text}` : `${n} ${text}`)).join(", ");
+}
+
 export function countByStatus(problems: readonly SharedProblem[]): Map<string, number> {
   const c = new Map<string, number>();
   for (const p of problems) c.set(p.status, (c.get(p.status) ?? 0) + 1);
