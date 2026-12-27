@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-27T05:48:16+00:00",
+"fetched_at": "2026-12-27T06:33:20+00:00",
 "problems": [
 {
 "id": "4a038339-086a-44c1-ab8a-c2d3d2ac3c44",
@@ -17,6 +17,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -35,6 +36,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -53,6 +55,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -71,6 +74,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -88,6 +92,9 @@
 "labs": 0,
 "lit_verdict": "ambiguous",
 "maintainer": true
+},
+"verdicts": {
+"ambiguous": 1
 },
 "accepted": null
 },
@@ -107,6 +114,9 @@
 "lit_verdict": "ambiguous",
 "maintainer": true
 },
+"verdicts": {
+"ambiguous": 1
+},
 "accepted": null
 },
 {
@@ -125,6 +135,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -143,6 +154,7 @@
 "lit_verdict": "no",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": {
 "lab": "kogaion",
 "summary": "Every proper source of a CTLN dies: x_j(t) -> 0 for a source node j with an outgoing edge (CTLN.proper_source_dies_legal); independent third proof, see novelty review",
@@ -169,6 +181,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -187,6 +200,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -205,6 +219,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -223,6 +238,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -241,6 +257,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -259,6 +276,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -277,6 +295,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -295,6 +314,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -313,6 +333,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -331,6 +352,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -349,6 +371,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -367,6 +390,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -385,6 +409,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -403,6 +428,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -421,6 +447,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -439,6 +466,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -457,6 +485,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -475,6 +504,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -493,6 +523,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -511,6 +542,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -529,6 +561,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -547,6 +580,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -565,6 +599,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -583,6 +618,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": {
 "lab": "kogaion",
 "summary": "Boppana arXiv:1207.1824 Conjecture 1 (Aaronson): every nontrivial 2-colouring of Z^d has a point of sensitivity at least (d/3)^(1/4); Lean statement LatticeSensitivity.lattice_sensitivity_lower_bound",
@@ -607,6 +643,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -625,6 +662,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -642,6 +680,9 @@
 "labs": 0,
 "lit_verdict": "already_solved",
 "maintainer": true
+},
+"verdicts": {
+"already_solved": 1
 },
 "accepted": null
 },
@@ -661,6 +702,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -678,6 +720,9 @@
 "labs": 0,
 "lit_verdict": "already_solved",
 "maintainer": true
+},
+"verdicts": {
+"already_solved": 1
 },
 "accepted": null
 },
@@ -697,6 +742,9 @@
 "lit_verdict": "already_solved",
 "maintainer": true
 },
+"verdicts": {
+"already_solved": 1
+},
 "accepted": null
 },
 {
@@ -715,6 +763,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -733,6 +782,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": {
 "lab": "kogaion",
 "summary": "Explicit rectangle-free 5-colourings of the 11x36, 11x37, 11x38 and 12x36 grids, kernel-checked (decide); 5-colourability only, not the full OBS_5 question",
@@ -757,6 +807,7 @@
 "lit_verdict": "open",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 },
 {
@@ -775,6 +826,7 @@
 "lit_verdict": "partially",
 "maintainer": true
 },
+"verdicts": {},
 "accepted": null
 }
 ],
