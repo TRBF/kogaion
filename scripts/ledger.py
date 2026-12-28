@@ -7,6 +7,7 @@ Usage:
                                      # missing or invalid (ledger.REQUIRED); --force marks the line forced: true (repair only)
   ledger.py fields                    # the required fields per status (ledger.REQUIRED) and the enum vocabularies
   ledger.py status                    # regenerate STATUS.md and RESUME.md (also site/data/ledger.json for the website)
+  ledger.py cost [slug]               # subagent tokens per agent and model from the raw ledger lines (ORCHESTRATOR §7.1)
   ledger.py backlog                   # the flag lines that RESUME.md's Backlog section shows (ORCHESTRATOR §8)
   ledger.py show <slug>
   ledger.py list [STATUS]             # slug status N T title | next: <next_step> | revisit_if: ... (STALLED)
@@ -31,6 +32,10 @@ Record fields beyond status/N/T/title (all plain keys merged by upsert):
   formal_route WITNESS | REFLECT | DECIDE-SMALL | PROOF-MATHLIB | PROOF-GAP | NONE (§3b); L the 0-3 score it implies.
   lean / lean_statement / lean_reason, novelty, claim_type, claim_files, stall_reason, revisit_if, best_partial,
   round, critiqued, triage, triage_note, parent, stalled, side_results: see `ledger.py fields` and ORCHESTRATOR §6.
+Cost fields (ORCHESTRATOR §7.1), written by the orchestrator on the upsert that records each dispatch's report, or alone
+for a dispatch that returned nothing: agent (the subagent type), model_used (opus | sonnet | haiku, or a full model id),
+tokens_in / tokens_out (or tokens_total when the harness reports only a total), escalated_from (the cheaper model whose
+run was INCOMPLETE WORK and re-dispatched on Opus). `cost` sums them over every line, so later lines never overwrite them.
 Meta records have a slug starting with '_' (e.g. `_operator`, status POLICY) and never appear in the queue tables.
 """
 import json, sys, os, re, datetime
@@ -54,7 +59,13 @@ REQUIRED = {
     'REJECTED':        ['verification_report', 'claimed_result'],
 }
 ALWAYS = ['note']
-BOOKKEEPING = {'slug', 'inflight', 'next_step', 't'}  # a status-less upsert with only these keys needs no note (§8)
+COST_FIELDS = ('agent', 'model_used', 'tokens_in', 'tokens_out', 'tokens_total', 'escalated_from')  # §7.1, per dispatch
+TOKEN_FIELDS = ('tokens_in', 'tokens_out', 'tokens_total')
+MODEL_TIERS = ('opus', 'sonnet', 'haiku')       # Claude Code model aliases; a full model id names its tier in it
+AGENTS = {'scout', 'lit-checker', 'solver', 'computer', 'critic', 'verifier', 'verifier-fidelity', 'verifier-steps',
+          'verifier-recompute', 'formalizer', 'general-purpose'}
+# a status-less upsert with only these keys needs no note (§8; cost fields of a dispatch that returned nothing, §7.1)
+BOOKKEEPING = {'slug', 'inflight', 'next_step', 't', *COST_FIELDS}
 STALL_REASONS = {'SHARED_OBSTRUCTION', 'CRITIC_NO_DIRECTION', 'BUDGET', 'COMPUTE_LIMIT', 'VERIFIER_FATAL'}
 LEAN_VALUES = {'yes', 'partial', 'none', 'pending'}
 NOVELTY_VALUES = {'new', 'independent_reproof', 'known'}          # same vocabulary as kogaion_sync --novelty
@@ -239,6 +250,29 @@ def missing_fields(cur, obj):
         out.append('lean: yes (SOLVED_FORMAL requires a kernel-checked proof, §6.4(i))')
     if st == 'STALLED' and merged.get('stall_reason') not in STALL_REASONS:
         out.append('stall_reason in ' + '|'.join(sorted(STALL_REASONS)))
+    out += cost_problems(obj)
+    return out
+
+def model_tier(m):
+    """'opus' | 'sonnet' | 'haiku' for an alias or a full model id (claude-sonnet-5-5 -> sonnet); None if unrecognised."""
+    m = str(m or '').lower()
+    return next((t for t in MODEL_TIERS if t in m), None)
+
+def cost_problems(obj):
+    """Invalid cost fields on this upsert (they are per-dispatch, so only the upsert's own keys are checked)."""
+    out = []
+    for f in TOKEN_FIELDS:
+        if f in obj and (isinstance(obj[f], bool) or not isinstance(obj[f], int) or obj[f] < 0):
+            out.append(f'{f} must be a non-negative integer')
+    for f in ('model_used', 'escalated_from'):
+        if f in obj and model_tier(obj[f]) is None:
+            out.append(f'{f} must name opus|sonnet|haiku (alias or full model id)')
+    if 'agent' in obj and obj['agent'] not in AGENTS:
+        out.append('agent in ' + '|'.join(sorted(AGENTS)))
+    if any(f in obj for f in TOKEN_FIELDS) and not ('agent' in obj and 'model_used' in obj):
+        out.append('token fields travel with agent and model_used')
+    if 'escalated_from' in obj and model_tier(obj.get('model_used')) != 'opus':
+        out.append('escalated_from is set only on the Opus re-dispatch (model_used: opus)')
     return out
 
 def _refuse(obj, cur, miss):
@@ -296,6 +330,55 @@ def fields():
     out.append("claim_type: " + ' | '.join(sorted(CLAIM_TYPES)))
     out.append("lit_verdict starts with: OPEN | SOLVED | PARTIALLY SOLVED | AMBIGUOUS | KNOWN_RESULT")
     out.append("'unknown: <why>' accepted only for: " + ', '.join(sorted(UNKNOWN_OK)))
+    out.append("cost (per dispatch, §7.1): agent in " + ' | '.join(sorted(AGENTS)) + "; model_used / escalated_from name "
+               + ' | '.join(MODEL_TIERS) + "; " + ', '.join(TOKEN_FIELDS) + " non-negative integers, with agent and model_used")
+    return '\n'.join(out)
+
+# ---------------------------------------------------------------- cost (ORCHESTRATOR §7.1)
+
+def line_tokens(e):
+    """Tokens one ledger line records: tokens_total when given, else tokens_in + tokens_out; None when it records none."""
+    if isinstance(e.get('tokens_total'), int): return e['tokens_total']
+    if any(isinstance(e.get(f), int) for f in ('tokens_in', 'tokens_out')):
+        return sum(e.get(f) or 0 for f in ('tokens_in', 'tokens_out') if isinstance(e.get(f), int))
+    return None
+
+def cost_by_slug(events=None):
+    """{slug: total tokens} over every raw ledger line (the merged record keeps only the last dispatch's fields)."""
+    out = {}
+    for e in (events if events is not None else load_events()):
+        n = line_tokens(e)
+        if n is not None: out[e.get('slug')] = out.get(e.get('slug'), 0) + n
+    return out
+
+def cost_rows(slug=None, events=None):
+    """[(agent, model tier, dispatches, tokens_in, tokens_out, total, escalations)] summed over the raw lines."""
+    agg = {}
+    for e in (events if events is not None else load_events()):
+        if slug and e.get('slug') != slug: continue
+        n = line_tokens(e)
+        if n is None and 'model_used' not in e: continue
+        key = (str(e.get('agent') or '?'), model_tier(e.get('model_used')) or str(e.get('model_used') or '?'))
+        a = agg.setdefault(key, [0, 0, 0, 0, 0])
+        a[0] += 1
+        a[1] += e.get('tokens_in') if isinstance(e.get('tokens_in'), int) else 0
+        a[2] += e.get('tokens_out') if isinstance(e.get('tokens_out'), int) else 0
+        a[3] += n or 0
+        a[4] += 1 if e.get('escalated_from') else 0
+    return [(*k, *v) for k, v in sorted(agg.items(), key=lambda kv: -kv[1][3])]
+
+def cost_report(slug=None, events=None):
+    rows = cost_rows(slug, events)
+    head = f"cost for {slug}" if slug else "cost, all problems"
+    if not rows:
+        return f"{head}: no dispatch with agent/model_used/tokens recorded yet (ORCHESTRATOR §7.1)"
+    out = [head, "| agent | model | dispatches | tokens_in | tokens_out | total | escalated to opus |", "|---|---|---|---|---|---|---|"]
+    for r in rows: out.append("| " + " | ".join(str(c) for c in r) + " |")
+    tot = sum(r[5] for r in rows)
+    by_tier = {}
+    for r in rows: by_tier[r[1]] = by_tier.get(r[1], 0) + r[5]
+    out.append(f"total {tot} tokens; " + ", ".join(f"{t} {n}" for t, n in sorted(by_tier.items(), key=lambda kv: -kv[1]))
+               + f"; escalations {sum(r[6] for r in rows)}")
     return '\n'.join(out)
 
 # ---------------------------------------------------------------- generated views
@@ -486,12 +569,13 @@ def status():
     out.append("")
     q=[r for r in recs.values() if r.get('status') in ACTIVE and not meta(r)]
     q.sort(key=lambda r: -prio(r))
-    out.append("## Active queue (priority = N×T×(1+L/3))\n")
-    out.append("| slug | status | N | T | L | route | lean_route | prio | round | target | title | next step |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
+    spent = cost_by_slug(events)
+    out.append("## Active queue (priority = N×T×(1+L/3); tokens = recorded subagent tokens, §7.1)\n")
+    out.append("| slug | status | N | T | L | route | lean_route | prio | round | tokens | target | title | next step |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in q:
         out.append("| " + " | ".join(_cell(c) for c in (
             r['slug'], r['status'], r.get('N',''), r.get('T',''), r.get('L',''), r.get('formal_route',''), r.get('lean_route',''),
-            round(prio(r),2), r.get('round',''), _cell(r.get('target',''), 120), r.get('title',''), r.get('next_step',''))) + " |")
+            round(prio(r),2), r.get('round',''), spent.get(r['slug'], ''), _cell(r.get('target',''), 120), r.get('title',''), r.get('next_step',''))) + " |")
     out.append("")
     parked=[r for r in recs.values() if r.get('status') == 'PARKED']
     out.append("## Parked (lit-checked, not dispatched — §4)\n")
@@ -546,6 +630,7 @@ if __name__=='__main__':
         upsert_many([json.loads(a) for a in sys.argv[2:] if a != '--force'], force)
         status()
     elif cmd=='fields': print(fields())
+    elif cmd=='cost': print(cost_report(sys.argv[2] if len(sys.argv) > 2 else None))
     elif cmd=='status': status()
     elif cmd=='backlog':
         recs = load(); print(counts_line(recs)); print('\n'.join(backlog(recs)))

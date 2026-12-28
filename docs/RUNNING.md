@@ -111,8 +111,15 @@ single-event candidates) are the flags.
 
 ## What it costs
 
-Agents run on Claude Opus by default; the `model:` line in each
-`plugin/agents/*.md` file (symlinked into `.claude/agents/`) is the knob. A
+Each agent role runs on the cheapest model that can do its job (ORCHESTRATOR.md
+section 7.1). `scout` and `computer` default to Sonnet. The lit-checker's TRIAGE pass
+is dispatched on Sonnet. Everything that decides a status runs on Opus: the FULL
+and NOVELTY lit-checks, solvers, the critic, every verifier and the formalizer. The
+`model:` line in each `plugin/agents/*.md` file (symlinked into `.claude/agents/`)
+is the default, and the orchestrator can override it per dispatch. Every dispatch
+records `agent`, `model_used` and its tokens in the ledger: `scripts/ledger.py cost
+[slug]` sums them, and STATUS.md shows tokens per active problem. Before moving a
+role to a cheaper model, run `scripts/shadow_run.py` (section 7.1 rule 7). A
 full solving round on one problem (one computer, three solvers, one critic) is
 on the order of 1.5M subagent tokens, and the budget policy in
 `ORCHESTRATOR.md` section 9 caps most problems at two rounds. Verification is
